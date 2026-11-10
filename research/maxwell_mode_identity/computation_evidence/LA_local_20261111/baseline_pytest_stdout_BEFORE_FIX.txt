@@ -1,0 +1,233 @@
+..F...........Fs.s......FFFFFFFFFFF....................F..               [100%]
+=================================== FAILURES ===================================
+________________ test_integral_exact_for_constant_coefficients _________________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_compensated_abel.py:33: in test_integral_exact_for_constant_coefficients
+    assert integrated_closure_drift(r, g, ca, ce) == pytest.approx(expected, rel=2e-15)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+maxwell_mode_identity/compensated_abel.py:65: in integrated_closure_drift
+    trapz = getattr(np, "trapezoid", np.trapz)
+                                     ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+__________ test_trace_first_matrix_exponential_compensation_is_exact ___________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_compensated_abel.py:186: in test_trace_first_matrix_exponential_compensation_is_exact
+    I = integrated_trace_first_drift(
+maxwell_mode_identity/compensated_abel.py:167: in integrated_trace_first_drift
+    trapz = getattr(np, "trapezoid", np.trapz)
+                                     ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+______________ test_norm_and_trapping_are_positive_and_normalized ______________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:28: in test_norm_and_trapping_are_positive_and_normalized
+    d = diagnose_mode(make_profile())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:121: in diagnose_mode
+    nc, ne = float(_trapz(dc, core.r_m)), float(_trapz(de, env.r_m))
+                   ^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+____________ test_interface_polarization_has_physical_radius_factor ____________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:34: in test_interface_polarization_has_physical_radius_factor
+    d = diagnose_mode(make_profile())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:121: in diagnose_mode
+    nc, ne = float(_trapz(dc, core.r_m)), float(_trapz(de, env.r_m))
+                   ^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+____________ test_norm_is_quadratic_and_trapping_is_scale_invariant ____________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:39: in test_norm_is_quadratic_and_trapping_is_scale_invariant
+    a, b = diagnose_mode(make_profile()), diagnose_mode(make_profile(scale=1e-9))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:121: in diagnose_mode
+    nc, ne = float(_trapz(dc, core.r_m)), float(_trapz(de, env.r_m))
+                   ^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+_____ test_real_interface_sign_reversal_is_separate_from_phase_local_nodes _____
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:48: in test_real_interface_sign_reversal_is_separate_from_phase_local_nodes
+    d = diagnose_mode(ModeProfile(p.core, env, p.frequency_hz, p.ell, p.conversion))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:121: in diagnose_mode
+    nc, ne = float(_trapz(dc, core.r_m)), float(_trapz(de, env.r_m))
+                   ^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+____________ test_overlap_is_one_under_global_sign_and_scale_change ____________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:56: in test_overlap_is_one_under_global_sign_and_scale_change
+    ov = phase_profile_overlap(a, b)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:204: in phase_profile_overlap
+    cross = complex(_trapz(np.sqrt(wai * wbi)
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+_______ test_global_overlap_retains_relative_phase_flip_across_interface _______
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:67: in test_global_overlap_retains_relative_phase_flip_across_interface
+    ov = phase_profile_overlap(a, b)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:204: in phase_profile_overlap
+    cross = complex(_trapz(np.sqrt(wai * wbi)
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+__________________ test_overlap_symmetry_and_phase_resolution __________________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:75: in test_overlap_symmetry_and_phase_resolution
+    ab, ba = phase_profile_overlap(a, b), phase_profile_overlap(b, a)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:204: in phase_profile_overlap
+    cross = complex(_trapz(np.sqrt(wai * wbi)
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+__________ test_complex_profiles_do_not_get_real_sign_reversal_label ___________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:86: in test_complex_profiles_do_not_get_real_sign_reversal_label
+    assert diagnose_mode(ModeProfile(c, e, p.frequency_hz))["interface_W_sign_reversal"] is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:121: in diagnose_mode
+    nc, ne = float(_trapz(dc, core.r_m)), float(_trapz(de, env.r_m))
+                   ^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+__________ test_track_spectra_keeps_branch_id_separate_from_character __________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:92: in test_track_spectra_keeps_branch_id_separate_from_character
+    out = track_spectra(prev, curr, ["B_f", "B_p1"], min_overlap=0.5)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:240: in track_spectra
+    sim = phase_profile_overlap(p, c, samples=overlap_samples)["overall"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:204: in phase_profile_overlap
+    cross = complex(_trapz(np.sqrt(wai * wbi)
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+__________ test_ambiguous_duplicate_profiles_are_not_forced_into_ids ___________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:101: in test_ambiguous_duplicate_profiles_are_not_forced_into_ids
+    out = track_spectra(p, c, ["B0", "B1"], ambiguity_margin=0.05)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:240: in track_spectra
+    sim = phase_profile_overlap(p, c, samples=overlap_samples)["overall"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:204: in phase_profile_overlap
+    cross = complex(_trapz(np.sqrt(wai * wbi)
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+____________ test_global_assignment_nonbest_local_pair_is_ambiguous ____________
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_mode_identity.py:108: in test_global_assignment_nonbest_local_pair_is_ambiguous
+    out = track_spectra([p0, p1], [c0, c1], ["B0", "B1"],
+mode_identity/diagnostics.py:240: in track_spectra
+    sim = phase_profile_overlap(p, c, samples=overlap_samples)["overall"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+mode_identity/diagnostics.py:204: in phase_profile_overlap
+    cross = complex(_trapz(np.sqrt(wai * wbi)
+mode_identity/diagnostics.py:82: in _trapz
+    fn = getattr(np, "trapezoid", np.trapz)
+                                  ^^^^^^^^
+../../../../../.local/lib/python3.12/site-packages/numpy/__init__.py:792: in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+E   AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+_______ test_two_sided_center_surface_concomitant_match_radius_invariant _______
+../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_weighted_wronskian.py:180: in test_two_sided_center_surface_concomitant_match_radius_invariant
+    values=[two_sided_matching_concomitant(out.sol(r),inward.sol(r),h(r),nu(r))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'two_sided_matching_concomitant' is not defined
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED mode_identity/tests/test_compensated_abel.py::test_drift_density_vanishes_for_equal_closures
+PASSED mode_identity/tests/test_compensated_abel.py::test_closure_drift_density_sign_and_dimensions
+PASSED mode_identity/tests/test_compensated_abel.py::test_invalid_chi_and_nonmonotone_radius_rejected
+PASSED mode_identity/tests/test_compensated_abel.py::test_interface_multiplier_contains_lapse_and_enthalpy_jump
+PASSED mode_identity/tests/test_compensated_abel.py::test_interface_multiplier_refuses_singular_transfer
+PASSED mode_identity/tests/test_compensated_abel.py::test_compensated_concomitant_divides_each_crossed_interface_once
+PASSED mode_identity/tests/test_compensated_abel.py::test_compensation_is_json_safe_and_keeps_complex_pair
+PASSED mode_identity/tests/test_compensated_abel.py::test_exact_two_phase_matrix_exponential_bulk_and_interface_chain
+PASSED mode_identity/tests/test_compensated_abel.py::test_solve_ivp_reproduces_predicted_nonbarotropic_drift
+PASSED mode_identity/tests/test_compensated_abel.py::test_multiple_interfaces_telescope_with_general_transfer_maps
+PASSED mode_identity/tests/test_compensated_abel.py::test_tiny_complex_phase_is_never_silently_dropped
+PASSED mode_identity/tests/test_compensated_abel.py::test_trace_first_formula_reduces_to_sound_speed_shortcut
+PASSED mode_identity/tests/test_compensated_abel.py::test_trace_first_formula_retains_extra_composition_terms
+PASSED mode_identity/tests/test_interface_transfer.py::test_transfer_preserves_pressure_perturbation_and_expected_kinematic_quantity[rapid]
+PASSED mode_identity/tests/test_interface_transfer.py::test_map_determinant_and_zero_jump_limit[rapid]
+PASSED mode_identity/tests/test_interface_transfer.py::test_slow_and_rapid_are_distinct_for_nonzero_jump
+PASSED mode_identity/tests/test_interface_transfer.py::test_invalid_coefficients_rejected[args0]
+PASSED mode_identity/tests/test_interface_transfer.py::test_invalid_coefficients_rejected[args1]
+PASSED mode_identity/tests/test_interface_transfer.py::test_invalid_coefficients_rejected[args2]
+PASSED mode_identity/tests/test_interface_transfer.py::test_invalid_conversion_and_state_rejected
+PASSED mode_identity/tests/test_mode_identity.py::test_slow_and_rapid_continuations_are_separate
+PASSED mode_identity/tests/test_mode_identity.py::test_nonmatching_interface_geometry_is_rejected
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_weighted_wronskian_constant_in_smooth_cold_barotrope
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_slow_and_rapid_maps_preserve_weighted_determinant
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_multi_interface_determinant_factors_telescope
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_surface_null_vector_reproduces_current_surface_residual
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_complex_pair_uses_bilinear_not_hermitian_determinant
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_broadcast_profile_and_dependent_pair
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_invalid_enthalpy_rejected[0.0]
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_invalid_enthalpy_rejected[-1.0]
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_invalid_enthalpy_rejected[nan]
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_invalid_enthalpy_rejected[inf]
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_bad_state_rejected
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_collinear_pair_has_zero_concomitant
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_trace_identity_ell_independence_by_exact_matrix_exponential[1]
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_trace_identity_ell_independence_by_exact_matrix_exponential[2]
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_trace_identity_ell_independence_by_exact_matrix_exponential[3]
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_trace_identity_ell_independence_by_exact_matrix_exponential[5]
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_nonbarotropic_chi_mismatch_has_predicted_drift
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_interface_metric_potential_jump_detected
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_unlimited_max_step_is_a_recorded_negative_control
+PASSED mode_identity/tests/test_weighted_wronskian.py::test_zero_inner_concomitant_has_json_safe_undefined_ratio
+SKIPPED [1] ../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_interface_transfer.py:11: need --run-slow option to run
+SKIPPED [1] ../../../../../Dropbox/NS_Cowling_LA/research/maxwell_mode_identity/tests/test_interface_transfer.py:26: need --run-slow option to run
+FAILED mode_identity/tests/test_compensated_abel.py::test_integral_exact_for_constant_coefficients
+FAILED mode_identity/tests/test_compensated_abel.py::test_trace_first_matrix_exponential_compensation_is_exact
+FAILED mode_identity/tests/test_mode_identity.py::test_norm_and_trapping_are_positive_and_normalized
+FAILED mode_identity/tests/test_mode_identity.py::test_interface_polarization_has_physical_radius_factor
+FAILED mode_identity/tests/test_mode_identity.py::test_norm_is_quadratic_and_trapping_is_scale_invariant
+FAILED mode_identity/tests/test_mode_identity.py::test_real_interface_sign_reversal_is_separate_from_phase_local_nodes
+FAILED mode_identity/tests/test_mode_identity.py::test_overlap_is_one_under_global_sign_and_scale_change
+FAILED mode_identity/tests/test_mode_identity.py::test_global_overlap_retains_relative_phase_flip_across_interface
+FAILED mode_identity/tests/test_mode_identity.py::test_overlap_symmetry_and_phase_resolution
+FAILED mode_identity/tests/test_mode_identity.py::test_complex_profiles_do_not_get_real_sign_reversal_label
+FAILED mode_identity/tests/test_mode_identity.py::test_track_spectra_keeps_branch_id_separate_from_character
+FAILED mode_identity/tests/test_mode_identity.py::test_ambiguous_duplicate_profiles_are_not_forced_into_ids
+FAILED mode_identity/tests/test_mode_identity.py::test_global_assignment_nonbest_local_pair_is_ambiguous
+FAILED mode_identity/tests/test_weighted_wronskian.py::test_two_sided_center_surface_concomitant_match_radius_invariant
+14 failed, 42 passed, 2 skipped in 2.18s
+exit=1

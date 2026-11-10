@@ -79,7 +79,7 @@ class ModeProfile:
 
 
 def _trapz(y: np.ndarray, x: np.ndarray) -> complex | float:
-    fn = getattr(np, "trapezoid", np.trapz)
+    fn = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
     value = fn(y, x)
     return value.item() if hasattr(value, "item") else value
 
@@ -144,6 +144,12 @@ def diagnose_mode(profile: ModeProfile, *, relative_zero_tol: float = 1e-8,
         "interface_W_sign_reversal": sign_reversal,
         "interface_W_jump_m3": float(np.real(wo - wi)),
         "interface_V_jump_m2": float(np.real(vo - vi)),
+        "interface_W_jump_real_m3": float(np.real(wo - wi)),
+        "interface_W_jump_imag_m3": float(np.imag(wo - wi)),
+        "interface_W_jump_abs_m3": float(abs(wo - wi)),
+        "interface_V_jump_real_m2": float(np.real(vo - vi)),
+        "interface_V_jump_imag_m2": float(np.imag(vo - vi)),
+        "interface_V_jump_abs_m2": float(abs(vo - vi)),
         "interface_Pi_inner": _interface_polarization(wi, vi, rt, ell, relative_zero_tol),
         "interface_Pi_outer": _interface_polarization(wo, vo, rt, ell, relative_zero_tol),
         "spectral_branch_id": None, "physical_character": "unresolved",

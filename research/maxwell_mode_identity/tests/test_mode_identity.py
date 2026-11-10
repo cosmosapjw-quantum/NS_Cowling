@@ -124,3 +124,28 @@ def test_nonmatching_interface_geometry_is_rejected():
     bad = PhaseProfile(e.r_m + 0.1, e.W_m3, e.V_m2, e.enthalpy_j_m3, e.nu, e.lambda_)
     with pytest.raises(ValueError):
         diagnose_mode(ModeProfile(p.core, bad, p.frequency_hz))
+
+
+def test_complex_interface_jump_has_explicit_real_imag_abs_fields_strict_json():
+    import json
+    p = make_profile()
+    eps = 1e-14j
+    core = PhaseProfile(p.core.r_m, p.core.W_m3.astype(complex), p.core.V_m2.astype(complex),
+                        p.core.enthalpy_j_m3, p.core.nu, p.core.lambda_)
+    env = PhaseProfile(p.envelope.r_m, p.envelope.W_m3.astype(complex) + eps,
+                       p.envelope.V_m2.astype(complex) + 2 * eps,
+                       p.envelope.enthalpy_j_m3, p.envelope.nu, p.envelope.lambda_)
+    d = diagnose_mode(ModeProfile(core, env, p.frequency_hz, p.ell, p.conversion))
+    wj = env.W_m3[0] - core.W_m3[-1]
+    vj = env.V_m2[0] - core.V_m2[-1]
+    # legacy real-projection fields preserved
+    assert d["interface_W_jump_m3"] == float(np.real(wj))
+    assert d["interface_V_jump_m2"] == float(np.real(vj))
+    # explicit fields; tiny imaginary part must not be thresholded away
+    assert d["interface_W_jump_real_m3"] == float(np.real(wj))
+    assert d["interface_W_jump_imag_m3"] == float(np.imag(wj)) != 0.0
+    assert d["interface_W_jump_abs_m3"] == float(abs(wj))
+    assert d["interface_V_jump_real_m2"] == float(np.real(vj))
+    assert d["interface_V_jump_imag_m2"] == float(np.imag(vj)) != 0.0
+    assert d["interface_V_jump_abs_m2"] == float(abs(vj))
+    json.dumps(d, allow_nan=False)

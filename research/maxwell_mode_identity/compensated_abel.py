@@ -62,7 +62,7 @@ def integrated_closure_drift(
     if g.ndim != 1 or g.size != r.size:
         raise ValueError("drift arrays must be one-dimensional and match r_m length")
     density = np.asarray(closure_drift_density(g, ca, ce), dtype=float)
-    trapz = getattr(np, "trapezoid", np.trapz)
+    trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
     result = float(trapz(density, r))
     if not math.isfinite(result):
         raise ArithmeticError("integrated closure drift is not finite")
@@ -164,7 +164,7 @@ def integrated_trace_first_drift(
     if trm.ndim != 1 or trm.size != r.size:
         raise ValueError("trace-first arrays must be one-dimensional and match r_m length")
     gamma = np.asarray(trace_first_drift_density(trm, dlogh, nup), dtype=float)
-    trapz = getattr(np, "trapezoid", np.trapz)
+    trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
     result = float(trapz(gamma, r))
     if not math.isfinite(result):
         raise ArithmeticError("integrated trace-first drift is not finite")

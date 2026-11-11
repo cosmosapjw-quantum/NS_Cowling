@@ -6,7 +6,8 @@ from scipy.linalg import expm
 from mode_identity.interface_transfer import apply_interface_map, interface_map
 from mode_identity.weighted_wronskian import (
     interface_invariant_residual, normalized_matching_determinant,
-    surface_boundary_basis_wv, weighted_wronskian,
+    surface_boundary_basis_wv, two_sided_matching_concomitant,
+    weighted_wronskian,
 )
 
 C_SI = 299792458.0

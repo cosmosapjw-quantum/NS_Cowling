@@ -79,7 +79,7 @@ class ModeProfile:
 
 
 def _trapz(y: np.ndarray, x: np.ndarray) -> complex | float:
-    fn = getattr(np, "trapezoid", np.trapz)
+    fn = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
     value = fn(y, x)
     return value.item() if hasattr(value, "item") else value
 

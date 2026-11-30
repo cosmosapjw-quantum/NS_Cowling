@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/home/cosmosapjw/ns_cowling_wt/n10-install.8HvOKnYW/wheel/bin/python",
+    "-I",
+    "-c",
+    "import json\nfrom compose_eos.stellar_cowling_native import _native_library\nfrom compose_eos.native import NativeExecutionError\ntry:_native_library()\nexcept NativeExecutionError as e:\n print(json.dumps({'category':e.category,'operation':e.operation,'message':str(e)}))\n assert e.category=='BLOCKED_ENV' and e.operation=='native_build'\nelse:raise AssertionError('absent compiler accepted')\n"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"category\": \"BLOCKED_ENV\", \"operation\": \"native_build\", \"message\": \"Fortran compiler failure: executable unavailable: /home/cosmosapjw/ns_cowling_wt/n10-install.8HvOKnYW/missing-fc\"}\n",
+  "stderr": "",
+  "wall_s": 0.5303474660031497
+}

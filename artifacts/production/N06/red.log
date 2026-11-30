@@ -1,0 +1,39 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_native_singleton_shot_for_conditioning __________________
+
+sharp_solver = <compose_eos.stellar_sharp_native.NativeSharpCowlingDVODE object at 0x78e462cbae70>
+
+    def test_native_singleton_shot_for_conditioning(sharp_solver):
+        s=sharp_solver;hi,lo=s._phases
+        f=np.array([1842.]);det=np.zeros(1);n=np.zeros(1,np.int32);st=np.full(1,-1,np.int32)
+        cuts,status=ct.c_int(),ct.c_int(-1)
+        with native._LOCK:
+            dll=native._native_library();s._native_exact_eos_setup(dll)
+            dll.cowling_native_sharp_source_scan(1,f,2,1e-9,1e-12,
+               min(s._smax/200,.002/(2*s._smax)),10,len(hi["s"]),hi["s"],hi["vals"],hi["slopes"],
+               len(lo["s"]),lo["s"],lo["vals"],lo["slopes"],s.background.h_start,.5*hi["s"][-1],wire(s.background),
+               2,.01,det,n,st,ct.byref(cuts),ct.byref(status))
+            native._ACTIVE=None
+>       assert status.value==0 and st[0]==0 and n[0]>0 and cuts.value>0
+E       assert (1 == 0)
+E        +  where 1 = c_int(1).value
+
+python_frontend/tests/production/test_root_conditioning.py:29: AssertionError
+___________________ test_native_polish_retains_failure_trial ___________________
+
+sharp_solver = <compose_eos.stellar_sharp_native.NativeSharpCowlingDVODE object at 0x78e462cbae70>
+
+    def test_native_polish_retains_failure_trial(sharp_solver):
+        # New diagnostic entry must expose actual last bracket and evaluation
+        # count even on rejection, without altering legacy accepted results.
+        lib=native._native_library()
+>       assert hasattr(lib,"cowling_native_sharp_source_brent_diagnostic")
+E       AssertionError: assert False
+E        +  where False = hasattr(<CDLL '/tmp/ns_cowling_native_dvode/libcowling_d854ce95d43aadee5e.so', handle 2f631640 at 0x78e462bf0d70>, 'cowling_native_sharp_source_brent_diagnostic')
+
+python_frontend/tests/production/test_root_conditioning.py:37: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_root_conditioning.py::test_native_singleton_shot_for_conditioning
+FAILED python_frontend/tests/production/test_root_conditioning.py::test_native_polish_retains_failure_trial
+2 failed in 2.80s

@@ -35,7 +35,7 @@ contains
     integer(c_int)::nhc,nlc,shstat,slstat,nfev,shot_stat
     integer::i
     determinants=0._c_double;nfevs=0;statuses=1;source_knots=0;status=1
-    if(nfreq<2.or.nfreq>512.or.nh<4.or.nl<4)return
+    if(nfreq<1.or.nfreq>512.or.nh<4.or.nl<4)return
     if(cowling_native_source_callback_is_active())then
       status=2;return
     endif

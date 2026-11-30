@@ -21,7 +21,7 @@ module compose_eos_cowling_sharp_source_root
   private
   real(c_double),parameter :: pi=3.1415926535897932384626433832795_c_double
   real(c_double),parameter :: c_km_s=299792.458_c_double
-  public :: cowling_native_sharp_source_brent, exact_onejump_det
+  public :: cowling_native_sharp_source_brent, cowling_native_sharp_source_brent_diagnostic, exact_onejump_det
 contains
   ! Integrate exactly one physical phase leg. Build and schedule all chosen
   ! one-sided derivative-discontinuity restarts in Fortran, preserving DVODE
@@ -179,10 +179,53 @@ contains
     real(c_double),intent(in)::sl(nl),vl(5,nl),dl(5,nl),geom(7)
     real(c_double),intent(out)::root_hz,root_residual
     integer(c_int),intent(out)::iterations,total_nfev,restart_count,status
+    real(c_double)::last_bracket(2),trial(2)
+    integer(c_int)::eval_count,trial_valid
+    call source_brent_impl(f_lo,f_hi,ell,rtol,atol,max_ds,mf, &
+        nh,sh,vh,dh,nl,sl,vl,dl,hstart,smatch,geom,conversion, &
+        xtol_hz,relative_jump,root_hz,root_residual,iterations,total_nfev,restart_count,status, &
+        last_bracket,trial,eval_count,trial_valid)
+  end subroutine
+
+  subroutine cowling_native_sharp_source_brent_diagnostic( &
+      f_lo,f_hi,ell,rtol,atol,max_ds,mf, &
+      nh,sh,vh,dh,nl,sl,vl,dl,hstart,smatch,geom,conversion, &
+      xtol_hz,relative_jump,root_hz,root_residual,iterations,total_nfev, &
+      restart_count,status, &
+      last_bracket,trial,eval_count,trial_valid) bind(c)
+    real(c_double),value::f_lo,f_hi,rtol,atol,max_ds,hstart,smatch,xtol_hz,relative_jump
+    integer(c_int),value::ell,mf,nh,nl,conversion
+    real(c_double),intent(in)::sh(nh),vh(5,nh),dh(5,nh)
+    real(c_double),intent(in)::sl(nl),vl(5,nl),dl(5,nl),geom(7)
+    real(c_double),intent(out)::root_hz,root_residual
+    integer(c_int),intent(out)::iterations,total_nfev,restart_count,status
+    real(c_double),intent(out)::last_bracket(2),trial(2)
+    integer(c_int),intent(out)::eval_count,trial_valid
+    call source_brent_impl(f_lo,f_hi,ell,rtol,atol,max_ds,mf, &
+        nh,sh,vh,dh,nl,sl,vl,dl,hstart,smatch,geom,conversion, &
+        xtol_hz,relative_jump,root_hz,root_residual,iterations,total_nfev,restart_count,status, &
+        last_bracket,trial,eval_count,trial_valid)
+  end subroutine
+
+  subroutine source_brent_impl( &
+      f_lo,f_hi,ell,rtol,atol,max_ds,mf, &
+      nh,sh,vh,dh,nl,sl,vl,dl,hstart,smatch,geom,conversion, &
+      xtol_hz,relative_jump,root_hz,root_residual,iterations,total_nfev, &
+      restart_count,status, &
+      last_bracket,trial,eval_count,trial_valid)
+    real(c_double),value::f_lo,f_hi,rtol,atol,max_ds,hstart,smatch,xtol_hz,relative_jump
+    integer(c_int),value::ell,mf,nh,nl,conversion
+    real(c_double),intent(in)::sh(nh),vh(5,nh),dh(5,nh)
+    real(c_double),intent(in)::sl(nl),vl(5,nl),dl(5,nl),geom(7)
+    real(c_double),intent(out)::root_hz,root_residual
+    integer(c_int),intent(out)::iterations,total_nfev,restart_count,status
+    real(c_double),intent(out)::last_bracket(2),trial(2)
+    integer(c_int),intent(out)::eval_count,trial_valid
     real(c_double),allocatable::candidate_h(:),candidate_l(:)
     real(c_double)::a,b,c,fa,fb,fc,d,e,s,p,q,r,tol,xmid
     integer(c_int)::nc_h,nc_l,sel_h,sel_l,nfev,shot_status
     integer::iteration
+    last_bracket=0;trial=0;eval_count=0;trial_valid=0
     root_hz=0._c_double;root_residual=0._c_double
     iterations=0;total_nfev=0;restart_count=0;status=1
     if(cowling_native_source_callback_is_active())then
@@ -234,19 +277,24 @@ contains
     endif
     restart_count=nc_h+nc_l
     a=f_lo;b=f_hi
+    last_bracket=[a,b]
+    eval_count=eval_count+1
     call exact_onejump_det(a,ell,rtol,atol,max_ds,mf, &
        nh,sh,vh,dh,nl,sl,vl,dl,hstart,smatch,geom,conversion, &
        candidate_h(1:nc_h),candidate_l(1:nc_l),fa,nfev,shot_status)
     if(shot_status/=0.or..not.ieee_is_finite(fa))then
       status=100+shot_status;return
     endif
+    trial=[a,fa];trial_valid=1
     total_nfev=total_nfev+nfev
+    eval_count=eval_count+1
     call exact_onejump_det(b,ell,rtol,atol,max_ds,mf, &
        nh,sh,vh,dh,nl,sl,vl,dl,hstart,smatch,geom,conversion, &
        candidate_h(1:nc_h),candidate_l(1:nc_l),fb,nfev,shot_status)
     if(shot_status/=0.or..not.ieee_is_finite(fb))then
       status=100+shot_status;total_nfev=0;return
     endif
+    trial=[b,fb];trial_valid=1
     total_nfev=total_nfev+nfev
     if(fa==0._c_double.or.fb==0._c_double)then
       if(fa==0._c_double)then
@@ -254,6 +302,8 @@ contains
       else
         root_hz=b;root_residual=fb
       endif
+      trial=[root_hz,root_residual]
+      last_bracket=[root_hz,root_hz]
       status=0
       return
     endif
@@ -267,6 +317,8 @@ contains
         fa=fb;fb=fc;fc=fa
       endif
       tol=2._c_double*epsilon(1._c_double)*abs(b)+0.5_c_double*xtol_hz
+      last_bracket=[min(b,c),max(b,c)]
+      trial=[b,fb];trial_valid=1
       xmid=0.5_c_double*(c-b)
       if(abs(xmid)<=tol.or.fb==0._c_double)then
         if(abs(fb)>1.e-5_c_double)then
@@ -304,16 +356,19 @@ contains
       else
         b=b+sign(tol,xmid)
       endif
+      eval_count=eval_count+1
       call exact_onejump_det(b,ell,rtol,atol,max_ds,mf, &
         nh,sh,vh,dh,nl,sl,vl,dl,hstart,smatch,geom,conversion, &
         candidate_h(1:nc_h),candidate_l(1:nc_l),fb,nfev,shot_status)
       if(shot_status/=0.or..not.ieee_is_finite(fb))then
         total_nfev=0;status=100+shot_status;return
       endif
+      trial=[b,fb];trial_valid=1
       total_nfev=total_nfev+nfev
       if(sign(1._c_double,fb)==sign(1._c_double,fc))then
         c=a;fc=fa;d=b-a;e=d
       endif
+      last_bracket=[min(b,c),max(b,c)]
     enddo
     total_nfev=0;status=32
   end subroutine

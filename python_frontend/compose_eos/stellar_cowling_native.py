@@ -29,6 +29,8 @@ _SOURCES = [
     _FORTRAN / "src/compose_eos_cowling_pchip.f90",
     _FORTRAN / "src/compose_eos_cowling_tov_geometry.f90",
     _FORTRAN / "src/compose_eos_cowling_source_exact.f90",
+    _FORTRAN / "src/compose_eos_source_state.f90",
+    _FORTRAN / "src/compose_eos_source_sampling.f90",
     _FORTRAN / "src/compose_eos_cowling_sharp_root.f90",
     _FORTRAN / "src/compose_eos_cowling_sharp_source_root.f90",
     _FORTRAN / "src/compose_eos_cowling_source_scan.f90",
@@ -188,6 +190,20 @@ def _native_library():
         _DOUBLE_ARRAY,_DOUBLE_ARRAY,_INT_ARRAY,
         _DOUBLE_ARRAY,_DOUBLE_ARRAY,_INT_ARRAY,_INT_ARRAY,_INT_ARRAY,_INT_ARRAY]
     dll.cowling_native_sharp_source_sweep.restype = None
+    source_wire = [ct.c_int,_FORTRAN_ARRAY,ct.c_int,_FORTRAN_ARRAY,
+                   _DOUBLE_ARRAY,_DOUBLE_ARRAY,ct.c_int,ct.c_int]
+    dll.source_validate.argtypes = source_wire+[ct.POINTER(ct.c_int)]
+    dll.source_validate.restype = None
+    dll.source_state_batch.argtypes = source_wire+[ct.c_double,ct.c_int,_DOUBLE_ARRAY,
+        _INT_ARRAY,_FORTRAN_ARRAY,_INT_ARRAY,ct.POINTER(ct.c_int)]
+    dll.source_state_batch.restype = None
+    dll.source_density_h.argtypes = source_wire+[ct.c_double,ct.c_double,
+        ct.POINTER(ct.c_double),ct.POINTER(ct.c_int)]
+    dll.source_density_h.restype = None
+    dll.source_phase_grid.argtypes = [ct.c_double]*4+[ct.c_int,_DOUBLE_ARRAY,
+        ct.c_int,ct.c_int,ct.c_int,_DOUBLE_ARRAY,_DOUBLE_ARRAY,
+        ct.POINTER(ct.c_int),ct.POINTER(ct.c_int)]
+    dll.source_phase_grid.restype = None
     dll.cowling_native_source_eos_setup.argtypes = [
         ct.c_int,_FORTRAN_ARRAY,ct.c_int,_FORTRAN_ARRAY,
         _DOUBLE_ARRAY,_DOUBLE_ARRAY,ct.c_int,ct.POINTER(ct.c_int)]
@@ -269,7 +285,9 @@ class NativeCowlingDVODE:
         jump = bool(getattr(background, "sharp_interfaces", False))
         barotrope = getattr(getattr(background, "eos", None), "barotrope", None)
         jump = jump or bool(getattr(barotrope, "sharp_interfaces", False))
-        if jump:
+        from .native_source_state import NativeSourceEOS
+        native_source=isinstance(getattr(background,"eos",None),NativeSourceEOS)
+        if jump and not (native_source and hasattr(background,"interfaces") and not background.interfaces):
             raise ValueError("sharp Maxwell phase interfaces require separate jump matching")
         if samples < 33:
             raise ValueError("samples must be at least 33")
@@ -282,37 +300,56 @@ class NativeCowlingDVODE:
         self.surface_s = float(np.sqrt(background.h_start-settings.surface_h))
         self.match_s = float(np.sqrt(background.h_start
                                      -settings.match_h_fraction*background.h_c))
-        base_s = np.linspace(0, self.surface_s, samples)
-        # Log-enthalpy clustering resolves the near-surface sound-speed
-        # behavior without needing O(h_start/surface_h) uniform s knots.
-        if settings.surface_h > 0.:
-            hg=np.geomspace(settings.surface_h, background.h_start,
-                             max(1025, samples//2))
-            base_s=np.unique(np.r_[base_s,
-                                    np.sqrt(np.maximum(background.h_start-hg,0.))])
-        self.break_s = np.array([], dtype=float)
-        if hasattr(background, "break_h"):
-            break_h = np.asarray(background.break_h, dtype=float)
-            break_h = break_h[(break_h > settings.surface_h)
-                              & (break_h < background.h_start)]
-            self.break_s = np.sort(np.sqrt(background.h_start-break_h))
-        # EOS-polytrope boundaries are only C0 in sound speed. One-sided
-        # samples avoid smearing O(1) jumps across a global background cell.
-        ds = self.surface_s/(samples-1)
-        if len(self.break_s):
-            widths = np.minimum(0.01*ds,
-                                np.maximum(1e-10, 2e-12/np.maximum(self.break_s,1e-4)))
-            neighbors = np.r_[self.break_s-widths,self.break_s,
-                              self.break_s+widths]
-            neighbors = neighbors[(neighbors>0)&(neighbors<self.surface_s)]
-            self.s = np.unique(np.r_[base_s,neighbors])
+        if native_source:
+            self.s,hvalues,_=background.eos.phase_samples(background.h_start,settings.surface_h,
+                background.h_start,settings.surface_h,samples,extras=True)
+            cuts=background.eos.break_h
+            self.break_s=np.sort(np.sqrt(background.h_start-cuts[(cuts>settings.surface_h)&(cuts<background.h_start)]))
         else:
-            self.s = base_s
-        hvalues = background.h_start-self.s*self.s
-        hvalues[0] = background.h_start
-        hvalues[-1] = settings.surface_h
+            base_s = np.linspace(0, self.surface_s, samples)
+            # Log-enthalpy clustering resolves the near-surface sound-speed
+            # behavior without needing O(h_start/surface_h) uniform s knots.
+            if settings.surface_h > 0.:
+                hg=np.geomspace(settings.surface_h, background.h_start,
+                                 max(1025, samples//2))
+                base_s=np.unique(np.r_[base_s,
+                                        np.sqrt(np.maximum(background.h_start-hg,0.))])
+            self.break_s = np.array([], dtype=float)
+            if hasattr(background, "break_h"):
+                break_h = np.asarray(background.break_h, dtype=float)
+                break_h = break_h[(break_h > settings.surface_h)
+                                  & (break_h < background.h_start)]
+                self.break_s = np.sort(np.sqrt(background.h_start-break_h))
+            # EOS-polytrope boundaries are only C0 in sound speed. One-sided
+            # samples avoid smearing O(1) jumps across a global background cell.
+            ds = self.surface_s/(samples-1)
+            if len(self.break_s):
+                widths = np.minimum(0.01*ds,
+                                    np.maximum(1e-10, 2e-12/np.maximum(self.break_s,1e-4)))
+                neighbors = np.r_[self.break_s-widths,self.break_s,
+                                  self.break_s+widths]
+                neighbors = neighbors[(neighbors>0)&(neighbors<self.surface_s)]
+                self.s = np.unique(np.r_[base_s,neighbors])
+            else:
+                self.s = base_s
+            hvalues = background.h_start-self.s*self.s
+            hvalues[0] = background.h_start
+            hvalues[-1] = settings.surface_h
         records = []
-        if hasattr(background, "coefficients_on_s"):
+        if native_source and hasattr(background,"solution") and hasattr(background,"interfaces") and not background.interfaces:
+            rm=np.asfortranarray(background.solution.segments[0].sol(hvalues))
+            therm,_=background.eos.evaluate_many(hvalues,"high")
+            from .stellar_background import MEV_FM3_TO_GEOM_KM2
+            values=np.empty((5,len(self.s)),dtype=np.float64,order="F")
+            st=ct.c_int(-1)
+            with _LOCK:
+                _native_library().tov_native_geometry(len(self.s),np.ascontiguousarray(hvalues),
+                    background.surface_h,background.mass_geom_km,background.radius_km,rm,
+                    np.ascontiguousarray(therm[1]*MEV_FM3_TO_GEOM_KM2),
+                    np.ascontiguousarray(therm[4]),values,ct.byref(st))
+            if st.value: raise RuntimeError("native one-phase geometry failed")
+            vals=values.T
+        elif hasattr(background, "coefficients_on_s"):
             vals = np.asarray(background.coefficients_on_s(self.s), dtype=np.float64)
             if vals.shape != (len(self.s), 5):
                 raise ValueError("native background coefficient shape mismatch")

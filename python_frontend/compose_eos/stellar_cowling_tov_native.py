@@ -98,10 +98,12 @@ class NativeTOVBackground:
 def solve_background_native(eos, central_density_fm3, *, r0_km=0.001,
                             rtol=1e-9, atol=1e-11,surface_h=0.,
                             max_step_h=.005,native_samples=8193,
-                            method="adams"):
+                            method="adams",source_backend=None):
     """TOV numerical evolution exclusively with Fortran DVODE.
 
-    Source EOS evaluation & tabulation remain on the exact Python contract.
+    Declared contracts use native source evaluation and grid generation.
+    Generic legacy test EOS objects default to the labelled Python reference.
+    Explicit fortran_state never falls back to a Python EOS.
     The native profile uses s=sqrt(h_start-h) to regularize center sampling.
     """
     if method not in ("adams","bdf"):
@@ -116,6 +118,15 @@ def solve_background_native(eos, central_density_fm3, *, r0_km=0.001,
     if (bool(getattr(eos,"sharp_interfaces",False)) or
         bool(getattr(getattr(eos,"barotrope",None),"sharp_interfaces",False))):
         raise ValueError("native smooth TOV does not admit Maxwell jump interfaces")
+    from .stellar_background import ContractEnthalpyEOS
+    from .native_source_state import NativeSourceEOS
+    if source_backend is None:
+        source_backend="fortran_state" if isinstance(eos,ContractEnthalpyEOS) else "python_reference"
+    if source_backend=="fortran_state":
+        eos=NativeSourceEOS.wrap(eos)
+    elif source_backend!="python_reference":
+        raise ValueError("unsupported source backend")
+    native_source=isinstance(eos,NativeSourceEOS)
     hc=float(eos.enthalpy_at_density(central_density_fm3))
     center=eos.state_at_enthalpy(hc)
     pc=center["p"]*MEV_FM3_TO_GEOM_KM2
@@ -126,29 +137,33 @@ def solve_background_native(eos, central_density_fm3, *, r0_km=0.001,
     r0=float(r0_km)
     m0=float(4*np.pi*ec*r0**3/3)
     smax=float(np.sqrt(hstart-surface_h))
-    sgrid=np.linspace(0,smax,native_samples,dtype=np.float64)
-    if surface_h>0.:
-        hg=np.geomspace(surface_h,hstart,max(1025,native_samples//2))
-        sgrid=np.unique(np.r_[sgrid,np.sqrt(np.maximum(hstart-hg,0.))])
-    break_h=np.asarray(getattr(eos,"break_h",[]),dtype=float)
-    break_h=break_h[(break_h>surface_h)&(break_h<hstart)]
-    if len(break_h):
-        break_s=np.sqrt(hstart-break_h)
-        d=smax/(native_samples-1)
-        # Explicit two-sided EOS derivatives at each piece-join.
-        widths=np.minimum(0.01*d,np.maximum(1e-10,2e-12/np.maximum(break_s,1e-4)))
-        x=np.r_[break_s-widths,break_s,break_s+widths]
-        x=x[(x>0)&(x<smax)]
-        sgrid=np.unique(np.r_[sgrid,x])
-    hvalues=hstart-sgrid*sgrid
-    hvalues[0]=hstart
-    hvalues[-1]=surface_h
-    thermo=np.empty((len(sgrid),3),dtype=np.float64)
-    for i,h in enumerate(hvalues):
-        state=eos.state_at_enthalpy(float(h))
-        thermo[i,:]=[state["p"]*MEV_FM3_TO_GEOM_KM2,
-                     state["epsilon"]*MEV_FM3_TO_GEOM_KM2,
-                     state["cs2_over_c2"]]
+    if native_source:
+        sgrid,hvalues,source=eos.phase_samples(hstart,surface_h,hstart,surface_h,native_samples,extras=True)
+        thermo=np.column_stack((source[1]*MEV_FM3_TO_GEOM_KM2,source[2]*MEV_FM3_TO_GEOM_KM2,source[4]))
+    else:
+        sgrid=np.linspace(0,smax,native_samples,dtype=np.float64)
+        if surface_h>0.:
+            hg=np.geomspace(surface_h,hstart,max(1025,native_samples//2))
+            sgrid=np.unique(np.r_[sgrid,np.sqrt(np.maximum(hstart-hg,0.))])
+        break_h=np.asarray(getattr(eos,"break_h",[]),dtype=float)
+        break_h=break_h[(break_h>surface_h)&(break_h<hstart)]
+        if len(break_h):
+            break_s=np.sqrt(hstart-break_h)
+            d=smax/(native_samples-1)
+            # Explicit two-sided EOS derivatives at each piece-join.
+            widths=np.minimum(0.01*d,np.maximum(1e-10,2e-12/np.maximum(break_s,1e-4)))
+            x=np.r_[break_s-widths,break_s,break_s+widths]
+            x=x[(x>0)&(x<smax)]
+            sgrid=np.unique(np.r_[sgrid,x])
+        hvalues=hstart-sgrid*sgrid
+        hvalues[0]=hstart
+        hvalues[-1]=surface_h
+        thermo=np.empty((len(sgrid),3),dtype=np.float64)
+        for i,h in enumerate(hvalues):
+            state=eos.state_at_enthalpy(float(h))
+            thermo[i,:]=[state["p"]*MEV_FM3_TO_GEOM_KM2,
+                         state["epsilon"]*MEV_FM3_TO_GEOM_KM2,
+                         state["cs2_over_c2"]]
     if not np.all(np.isfinite(thermo)) or np.any(thermo[:,1]<0):
         raise ValueError("native smooth TOV source has nonfinite/invalid thermodynamics")
     thermo_spline=PchipInterpolator(sgrid,thermo[:,:2],axis=0,
@@ -179,7 +194,9 @@ def solve_background_native(eos, central_density_fm3, *, r0_km=0.001,
                 max_step_h=max_step_h,native_samples=native_samples,
                 actual_samples=n,method=method,
                 native_profile_coordinate="s=sqrt(h_start-h)",
-                original_eos_contract_evaluated_in_python=True)
+                original_eos_contract_evaluated_in_python=not native_source,
+                source_state_backend="fortran_state" if native_source else "python_reference",
+                source_grid_backend="fortran_state" if native_source else "python_reference")
     return NativeTOVBackground(eos,central_density_fm3,hc,hstart,surface_h,
                                float(radius),float(mass),sgrid,result.T.copy(),
                                thermo,int(nfev.value),config,

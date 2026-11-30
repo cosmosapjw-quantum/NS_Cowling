@@ -22,6 +22,7 @@ from .stellar_background import MEV_FM3_TO_GEOM_KM2
 from .stellar_cowling import CowlingSettings, C_KM_S
 from . import stellar_cowling_native as native
 from .stellar_sharp import SharpContractEnthalpyEOS, SharpStellarBackground, _PiecewiseSolution
+from .native_source_state import NativeSourceEOS, NativeSourceError
 
 
 def _one_phase_grid(hstart, surface_h, start, end, break_h, samples, *, extras=False):
@@ -125,11 +126,15 @@ class _NativePhase:
 
 def solve_sharp_background_native(eos,central_density_fm3, *,
          r0_km=.001,rtol=1e-9,atol=1e-11,surface_h=0.,
-         max_step_h=.005,native_samples=8193,method="adams"):
+         max_step_h=.005,native_samples=8193,method="adams",source_backend="fortran_state"):
     if not isinstance(eos,SharpContractEnthalpyEOS):
         raise TypeError("native sharp TOV requires SharpContractEnthalpyEOS")
-    if not eos.transitions:
-        raise ValueError("sharp native TOV requires at least one validated transition")
+    if source_backend=="fortran_state":
+        eos=NativeSourceEOS.wrap(eos)
+    elif source_backend!="python_reference" or isinstance(eos,NativeSourceEOS):
+        raise ValueError("explicit source backend required")
+    if len(eos.transitions)>1:
+        raise NativeSourceError("UNSUPPORTED_TOPOLOGY","at most one Maxwell jump")
     if method not in ("adams","bdf"):
         raise ValueError("method must be adams or bdf")
     if not isinstance(native_samples,int) or native_samples<129:
@@ -148,7 +153,9 @@ def solve_sharp_background_native(eos,central_density_fm3, *,
         raise ValueError("center expansion leaves physical support")
     trans=sorted([t["h"] for t in eos.transitions if surface_h<t["h"]<h0],
                  reverse=True)
-    if not trans:
+    if any(h0 <= t["h"] < hc for t in eos.transitions):
+        raise ValueError("center expansion crosses Maxwell interface")
+    if not trans and source_backend=="python_reference":
         raise ValueError("central pressure does not admit a resolved sharp interface")
     smax=np.sqrt(h0-surface_h)
     prev=[float(r0_km),4*pi*ec*r0_km**3/3]
@@ -157,18 +164,23 @@ def solve_sharp_background_native(eos,central_density_fm3, *,
     with native._LOCK:
         lib=native._native_library()
         for h_begin,h_end in zip(bounds[:-1],bounds[1:]):
-            grid=_one_phase_grid(h0,surface_h,h_begin,h_end,eos.break_h,
-                                 native_samples,extras=h_end==surface_h)
-            midpoint=(h_begin+h_end)/2.
-            therm=np.empty((len(grid),2),float)
-            for i,s in enumerate(grid):
-                h=h0-s*s
-                # Preserve the exact one-sided state at phase edges.
-                h = h_begin if i==0 else h_end if i==len(grid)-1 else h
-                side=eos.side_for_segment(h,midpoint)
-                st=eos.state_at_enthalpy(h,side=side)
-                therm[i,:]=[st["p"],st["epsilon"]]
-            if not np.all(np.isfinite(therm)) or np.any(therm<=0):
+            if isinstance(eos,NativeSourceEOS):
+                grid,hs,states=eos.phase_samples(h0,surface_h,h_begin,h_end,
+                       native_samples,extras=h_end==surface_h)
+                therm=states[1:3,:].T
+            else:
+                grid=_one_phase_grid(h0,surface_h,h_begin,h_end,eos.break_h,
+                                     native_samples,extras=h_end==surface_h)
+                midpoint=(h_begin+h_end)/2.
+                therm=np.empty((len(grid),2),float)
+                for i,s in enumerate(grid):
+                    h=h0-s*s
+                    h = h_begin if i==0 else h_end if i==len(grid)-1 else h
+                    side=eos.side_for_segment(h,midpoint)
+                    st=eos.state_at_enthalpy(h,side=side)
+                    therm[i,:]=[st["p"],st["epsilon"]]
+            if (not np.all(np.isfinite(therm)) or np.any(therm<0)
+                    or np.any(therm[:-1]<=0) or (h_end>0 and np.any(therm[-1]<=0))):
                 raise ValueError("one-sided sharp EOS contains invalid thermodynamics")
             phys=therm*MEV_FM3_TO_GEOM_KM2
             # Thermodynamic interpolation coefficients are computed in Fortran.
@@ -210,7 +222,8 @@ def solve_sharp_background_native(eos,central_density_fm3, *,
     solution=_PiecewiseSolution(pieces)
     cfg=dict(r0_km=r0_km,rtol=rtol,atol=atol,surface_h=surface_h,
              max_step_h=max_step_h,native_samples=native_samples,
-             native_fortran_tov=True,original_python_eos_source=True,method=method,
+             native_fortran_tov=True,original_python_eos_source=not isinstance(eos,NativeSourceEOS),
+             source_state_backend=source_backend,source_grid_backend=source_backend,method=method,
              no_phase_interpolation=True,tov_eos_slopes_backend="fortran_pchip",
              tov_dense_output_backend="fortran_pchip_2field")
     star=SharpStellarBackground(eos,float(central_density_fm3),hc,h0,
@@ -221,7 +234,7 @@ def solve_sharp_background_native(eos,central_density_fm3, *,
 
 
 def solve_sharp_background_native_sweep(eos,central_density_fm3,controls, *,
-        r0_km=.001,surface_h=0.,native_samples=8193):
+        r0_km=.001,surface_h=0.,native_samples=8193,source_backend="fortran_state"):
     """Thin source/geometry frontend for Fortran two-phase TOV control batch.
 
     The fixed original source EOS is sampled once per physical phase.
@@ -234,6 +247,10 @@ def solve_sharp_background_native_sweep(eos,central_density_fm3,controls, *,
     """
     if not isinstance(eos,SharpContractEnthalpyEOS):
         raise TypeError("native TOV sweep requires SharpContractEnthalpyEOS")
+    if source_backend=="fortran_state":
+        eos=NativeSourceEOS.wrap(eos)
+    elif source_backend!="python_reference" or isinstance(eos,NativeSourceEOS):
+        raise ValueError("explicit source backend required")
     if len(eos.transitions)!=1:
         raise ValueError("native TOV sweep requires exactly one Maxwell interface")
     if not isinstance(native_samples,int) or native_samples<129:
@@ -272,15 +289,20 @@ def solve_sharp_background_native_sweep(eos,central_density_fm3,controls, *,
     smax=float(np.sqrt(hstart-surface_h))
     data=[]
     for hbegin,hend in ((hstart,hjump),(hjump,surface_h)):
-        grid=_one_phase_grid(hstart,surface_h,hbegin,hend,eos.break_h,
-             native_samples,extras=hend==surface_h)
-        mid=(hbegin+hend)/2.
-        therm=np.empty((len(grid),2),dtype=np.float64)
-        for i,s in enumerate(grid):
-            h=hstart-s*s
-            h=hbegin if i==0 else hend if i==len(grid)-1 else h
-            st=eos.state_at_enthalpy(h,eos.side_for_segment(h,mid))
-            therm[i,:]=[st["p"],st["epsilon"]]
+        if isinstance(eos,NativeSourceEOS):
+            grid,hs,states=eos.phase_samples(hstart,surface_h,hbegin,hend,
+                native_samples,extras=hend==surface_h)
+            therm=states[1:3,:].T
+        else:
+            grid=_one_phase_grid(hstart,surface_h,hbegin,hend,eos.break_h,
+                 native_samples,extras=hend==surface_h)
+            mid=(hbegin+hend)/2.
+            therm=np.empty((len(grid),2),dtype=np.float64)
+            for i,s in enumerate(grid):
+                h=hstart-s*s
+                h=hbegin if i==0 else hend if i==len(grid)-1 else h
+                st=eos.state_at_enthalpy(h,eos.side_for_segment(h,mid))
+                therm[i,:]=[st["p"],st["epsilon"]]
         if not np.all(np.isfinite(therm)) or np.any(therm<=0):
             raise ValueError("invalid one-sided native TOV original EOS samples")
         phys=therm*MEV_FM3_TO_GEOM_KM2
@@ -334,7 +356,8 @@ def solve_sharp_background_native_sweep(eos,central_density_fm3,controls, *,
             surface_h=surface_h,max_step_h=float(max_step_h[k]),
             effective_max_step_s=float(dsmax[k]),
             native_samples=native_samples,method=c["method"],
-            native_fortran_tov=True,original_python_eos_source=True,
+            native_fortran_tov=True,original_python_eos_source=not isinstance(eos,NativeSourceEOS),
+            source_state_backend=source_backend,source_grid_backend=source_backend,
             no_phase_interpolation=True,tov_eos_slopes_backend="fortran_pchip",
             tov_dense_output_backend="fortran_pchip_2field",tov_batch_controls=nctrl,
             backend="Fortran DVODE native two-phase TOV sweep")
@@ -461,13 +484,17 @@ class NativeSharpCowlingDVODE:
                 # and for the immutable default PCHIP interface contract.
                 x=np.linspace(np.sqrt(max(h0-h_begin,0.)),
                               np.sqrt(max(h0-h_end,0.)),33)
+            elif isinstance(background.eos,NativeSourceEOS):
+                x,hs,source_states=background.eos.phase_samples(
+                    h0,hsurface,h_begin,h_end,samples,extras=h_end==hsurface)
             else:
                 x=_one_phase_grid(h0,hsurface,h_begin,h_end,background.eos.break_h,
                                   samples,extras=h_end==hsurface)
             if native_background:
                 # Preserve exact one-sided endpoints while batching dense queries.
-                hs=np.ascontiguousarray(h0-x*x)
-                hs[0]=h_begin;hs[-1]=h_end
+                if not isinstance(background.eos,NativeSourceEOS):
+                    hs=np.ascontiguousarray(h0-x*x)
+                    hs[0]=h_begin;hs[-1]=h_end
                 phase=next(p for p in background.solution.segments
                            if min(p.t)<mid<max(p.t))
                 radius_mass=np.asfortranarray(phase.sol(hs))
@@ -479,13 +506,17 @@ class NativeSharpCowlingDVODE:
                     key=lambda p: .5*(p.t[0]+p.t[-1]))
                 if endpoint_phase is not phase:
                     radius_mass[:,0]=endpoint_phase.sol(h_begin)
-                pressures=np.empty(len(x),dtype=np.float64)
-                cs_values=np.empty(len(x),dtype=np.float64)
-                for i,h in enumerate(hs):
-                    st=background.eos.state_at_enthalpy(
-                        float(h),background.eos.side_for_segment(float(h),mid))
-                    pressures[i]=st["p"]*MEV_FM3_TO_GEOM_KM2
-                    cs_values[i]=st["cs2_over_c2"]
+                if isinstance(background.eos,NativeSourceEOS):
+                    pressures=np.ascontiguousarray(source_states[1]*MEV_FM3_TO_GEOM_KM2)
+                    cs_values=np.ascontiguousarray(source_states[4])
+                else:
+                    pressures=np.empty(len(x),dtype=np.float64)
+                    cs_values=np.empty(len(x),dtype=np.float64)
+                    for i,h in enumerate(hs):
+                        st=background.eos.state_at_enthalpy(
+                            float(h),background.eos.side_for_segment(float(h),mid))
+                        pressures[i]=st["p"]*MEV_FM3_TO_GEOM_KM2
+                        cs_values[i]=st["cs2_over_c2"]
                 values_f=np.empty((5,len(x)),dtype=np.float64,order="F")
                 geometry_status=ct.c_int(-1)
                 with native._LOCK:

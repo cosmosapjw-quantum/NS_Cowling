@@ -30,7 +30,7 @@ module compose_eos_cowling_dvode
   public :: cowling_native_setup, cowling_native_shot, cowling_native_segment, &
             cowling_native_interface_transfer, cowling_native_set_source_callback, &
             cowling_native_segment_restarts, cowling_native_scan, &
-            cowling_native_root, cowling_native_source_callback_is_active, &
+            cowling_native_root, cowling_native_root_diagnostic, cowling_native_source_callback_is_active, &
             cowling_native_rhs_point
 contains
   logical function cowling_native_source_callback_is_active()
@@ -415,12 +415,47 @@ contains
     integer(c_int),value :: ell,mf
     real(c_double),intent(out) :: frequency_hz,residual
     integer(c_int),intent(out) :: iterations,total_nfev,status
+    real(c_double)::last_bracket(2),trial(2)
+    integer(c_int)::eval_count,trial_valid
+    call smooth_brent_impl(lo_hz,hi_hz,ell,rtol,atol,max_ds,mf, &
+        match_s,surface_s,xtol_hz,frequency_hz,residual,iterations,total_nfev,status, &
+        last_bracket,trial,eval_count,trial_valid)
+  end subroutine
+
+  subroutine cowling_native_root_diagnostic(lo_hz,hi_hz,ell,rtol,atol,max_ds,mf, &
+     match_s,surface_s,xtol_hz,frequency_hz,residual,iterations, &
+     total_nfev,status, &
+      last_bracket,trial,eval_count,trial_valid) bind(c)
+    real(c_double),value :: lo_hz,hi_hz,rtol,atol,max_ds
+    real(c_double),value :: match_s,surface_s,xtol_hz
+    integer(c_int),value :: ell,mf
+    real(c_double),intent(out) :: frequency_hz,residual
+    integer(c_int),intent(out) :: iterations,total_nfev,status
+    real(c_double),intent(out)::last_bracket(2),trial(2)
+    integer(c_int),intent(out)::eval_count,trial_valid
+    call smooth_brent_impl(lo_hz,hi_hz,ell,rtol,atol,max_ds,mf, &
+        match_s,surface_s,xtol_hz,frequency_hz,residual,iterations,total_nfev,status, &
+        last_bracket,trial,eval_count,trial_valid)
+  end subroutine
+
+  subroutine smooth_brent_impl(lo_hz,hi_hz,ell,rtol,atol,max_ds,mf, &
+     match_s,surface_s,xtol_hz,frequency_hz,residual,iterations, &
+     total_nfev,status, &
+      last_bracket,trial,eval_count,trial_valid)
+    real(c_double),value :: lo_hz,hi_hz,rtol,atol,max_ds
+    real(c_double),value :: match_s,surface_s,xtol_hz
+    integer(c_int),value :: ell,mf
+    real(c_double),intent(out) :: frequency_hz,residual
+    integer(c_int),intent(out) :: iterations,total_nfev,status
+    real(c_double),intent(out)::last_bracket(2),trial(2)
+    integer(c_int),intent(out)::eval_count,trial_valid
     integer,parameter :: max_iterations=128
     real(c_double) :: a,b,c,fa,fb,fc,d,e,s,p,q,r,tol,xmid
     real(c_double) :: si(2),so(2)
     integer(c_int) :: nfev,shot_status
     integer :: iteration
 
+    last_bracket=0;trial=0;eval_count=0;trial_valid=0
     frequency_hz=0._c_double
     residual=0._c_double
     iterations=0
@@ -446,13 +481,17 @@ contains
     so=[surface_s,match_s]
     a=lo_hz
     b=hi_hz
+    last_bracket=[a,b]
+    eval_count=eval_count+1
     call cowling_root_shot(a,ell,rtol,atol,max_ds,mf,si,so, &
                            fa,nfev,shot_status)
     if(shot_status/=0.or..not.ieee_is_finite(fa))then
       status=10+shot_status
       return
     endif
+    trial=[a,fa];trial_valid=1
     total_nfev=total_nfev+nfev
+    eval_count=eval_count+1
     call cowling_root_shot(b,ell,rtol,atol,max_ds,mf,si,so, &
                            fb,nfev,shot_status)
     if(shot_status/=0.or..not.ieee_is_finite(fb))then
@@ -460,16 +499,19 @@ contains
       status=10+shot_status
       return
     endif
+    trial=[b,fb];trial_valid=1
     total_nfev=total_nfev+nfev
     if(fa==0._c_double)then
       frequency_hz=a
       residual=fa
+      last_bracket=[a,a];trial=[a,fa]
       status=0
       return
     endif
     if(fb==0._c_double)then
       frequency_hz=b
       residual=fb
+      last_bracket=[b,b];trial=[b,fb]
       status=0
       return
     endif
@@ -489,6 +531,8 @@ contains
         fa=fb; fb=fc; fc=fa
       endif
       tol=2._c_double*epsilon(1._c_double)*abs(b)+0.5_c_double*xtol_hz
+      last_bracket=[min(b,c),max(b,c)]
+      trial=[b,fb];trial_valid=1
       xmid=0.5_c_double*(c-b)
       if(abs(xmid)<=tol.or.fb==0._c_double)then
         ! A sign flip of the normalized matching determinant alone is
@@ -541,6 +585,7 @@ contains
       else
         b=b+sign(tol,xmid)
       endif
+      eval_count=eval_count+1
       call cowling_root_shot(b,ell,rtol,atol,max_ds,mf,si,so, &
                              fb,nfev,shot_status)
       if(shot_status/=0.or..not.ieee_is_finite(fb))then
@@ -548,6 +593,7 @@ contains
         status=10+shot_status
         return
       endif
+      trial=[b,fb];trial_valid=1
       total_nfev=total_nfev+nfev
       if(sign(1._c_double,fb)==sign(1._c_double,fc))then
         c=a
@@ -555,6 +601,7 @@ contains
         d=b-a
         e=d
       endif
+      last_bracket=[min(b,c),max(b,c)]
     enddo
     total_nfev=0
     status=32

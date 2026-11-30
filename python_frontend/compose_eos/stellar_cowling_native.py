@@ -129,6 +129,10 @@ def _native_library():
         ct.POINTER(ct.c_double), ct.POINTER(ct.c_double),
         ct.POINTER(ct.c_int), ct.POINTER(ct.c_int), ct.POINTER(ct.c_int)]
     dll.cowling_native_root.restype = None
+    dll.cowling_native_root_diagnostic.argtypes = (
+        dll.cowling_native_root.argtypes+[
+            _DOUBLE_ARRAY,_DOUBLE_ARRAY,ct.POINTER(ct.c_int),ct.POINTER(ct.c_int)])
+    dll.cowling_native_root_diagnostic.restype = None
     dll.cowling_native_sharp_onejump_brent.argtypes = [
         ct.c_double,ct.c_double,ct.c_int,ct.c_double,ct.c_double,
         ct.c_double,ct.c_int,
@@ -149,6 +153,10 @@ def _native_library():
         ct.POINTER(ct.c_int),ct.POINTER(ct.c_int),
         ct.POINTER(ct.c_int),ct.POINTER(ct.c_int)]
     dll.cowling_native_sharp_source_brent.restype = None
+    dll.cowling_native_sharp_source_brent_diagnostic.argtypes = (
+        dll.cowling_native_sharp_source_brent.argtypes+[
+            _DOUBLE_ARRAY,_DOUBLE_ARRAY,ct.POINTER(ct.c_int),ct.POINTER(ct.c_int)])
+    dll.cowling_native_sharp_source_brent_diagnostic.restype = None
     dll.cowling_native_sharp_source_scan.argtypes = [
         ct.c_int,_DOUBLE_ARRAY,ct.c_int,ct.c_double,ct.c_double,
         ct.c_double,ct.c_int,
@@ -440,6 +448,45 @@ class NativeCowlingDVODE:
                  if crossings[i]],
                 [dict(frequency_hz=float(f),residual=float(v))
                  for f,v in zip(fs,residuals)])
+
+    def root_sample_diagnostics(self,frequencies_hz):
+        """Native shots; keep individual failures as None, never zero."""
+        fs=np.asarray(frequencies_hz,dtype=float)
+        if fs.ndim!=1 or not 1<=len(fs)<=512 or not np.all(np.isfinite(fs)) or fs[0]<=0 or np.any(np.diff(fs)<=0):
+            raise ValueError("strict positive native diagnostic frequencies required")
+        rows=[]
+        for f in fs:
+            si=np.array([0.,self.match_s]);so=np.array([self.surface_s,self.match_s])
+            ui=np.zeros((2,2),order="F");uo=np.zeros_like(ui,order="F")
+            d=ct.c_double();calls=ct.c_int();st=ct.c_int(-1)
+            with _LOCK:
+                self._setup()
+                self._lib.cowling_native_shot(float(f)*(2*np.pi/C_KM_S),self.settings.ell,
+                    self.settings.rtol,self.settings.atol,min(self.surface_s/200,self.settings.max_step_h/(2*self.surface_s)),
+                    self.mf,2,si,2,so,ui,uo,ct.byref(d),ct.byref(calls),ct.byref(st))
+            ok=st.value==0 and np.isfinite(d.value)
+            rows.append(dict(frequency_hz=float(f),determinant=float(d.value) if ok else None,
+                status=int(st.value) if st.value else (0 if ok else -2),native_rhs_evaluations=int(calls.value) if ok else None))
+        return rows
+
+    def root_polish_diagnostics(self,bracket_hz):
+        lo,hi=map(float,bracket_hz)
+        if not np.all(np.isfinite([lo,hi])) or not 0<lo<hi:raise ValueError("positive ordered bracket")
+        root,det=ct.c_double(),ct.c_double()
+        it,calls,st,neval,valid=[ct.c_int() for _ in range(5)]
+        last=np.zeros(2);trial=np.zeros(2)
+        with _LOCK:
+            self._setup()
+            self._lib.cowling_native_root_diagnostic(lo,hi,self.settings.ell,self.settings.rtol,self.settings.atol,
+               min(self.surface_s/200,self.settings.max_step_h/(2*self.surface_s)),self.mf,
+               self.match_s,self.surface_s,self.settings.root_xtol_hz,ct.byref(root),ct.byref(det),ct.byref(it),
+               ct.byref(calls),ct.byref(st),last,trial,ct.byref(neval),ct.byref(valid))
+        ok=st.value==0
+        return dict(status=int(st.value),frequency_hz=float(root.value) if ok else None,
+                    native_residual=float(det.value) if ok else None,last_bracket_hz=last.tolist() if neval.value else None,
+                    trial_frequency_hz=float(trial[0]) if valid.value else None,trial_residual=float(trial[1]) if valid.value else None,
+                    determinant_evaluations=int(neval.value),native_rhs_evaluations=int(calls.value) if ok else None,
+                    iterations=int(it.value) if ok else None)
 
     def solve_mode(self, bracket_hz, profile_points=1200, *,
                    root_backend="fortran"):

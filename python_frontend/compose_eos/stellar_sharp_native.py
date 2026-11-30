@@ -834,7 +834,7 @@ class NativeSharpCowlingDVODE:
                                +str(status.value))
         return np.asfortranarray(out[:,wanted_indices]),int(calls.value)
 
-    def _matched_shot(self,frequency_hz,conversion,profile_points=0):
+    def _matched_shot(self,frequency_hz,conversion,profile_points=0,*,match_fraction=.5,amplitudes=(1.,1.)):
         if conversion not in ("slow","rapid"):
             raise ValueError("conversion must be slow or rapid")
         if not np.isfinite(frequency_hz) or frequency_hz<=0:
@@ -845,7 +845,11 @@ class NativeSharpCowlingDVODE:
         omega=2*pi*float(frequency_hz)/C_KM_S
         # Keep match strictly inside the high-density phase. The mode
         # eigenvalue is independent of this arbitrary numerical separation.
-        smatch=0.5*self._phases[0]["s"][-1]
+        if not np.isfinite(match_fraction) or not 0<match_fraction<1:
+            raise ValueError("match fraction strictly inside high phase required")
+        if len(amplitudes)!=2 or not np.all(np.isfinite(amplitudes)) or any(x==0 for x in amplitudes):
+            raise ValueError("nonzero finite shooting amplitudes required")
+        smatch=match_fraction*self._phases[0]["s"][-1]
         count=max(2,profile_points//(len(self._phases)+1))
         traces=[];junctions=[];nfev=0
         with native._LOCK:
@@ -854,7 +858,7 @@ class NativeSharpCowlingDVODE:
                 self._native_exact_eos_setup(lib)
             phase=self._phases[0]
             x_inner=np.linspace(phase["s"][0],smatch,count)
-            inner,calls=self._integrate_phase(phase,x_inner,[1.,-1./self.settings.ell],omega,lib)
+            inner,calls=self._integrate_phase(phase,x_inner,[amplitudes[0],-amplitudes[0]/self.settings.ell],omega,lib)
             nfev+=calls
             ui=inner[:,-1].copy()
             # The surface starting state imposes DeltaP=0 exactly.
@@ -863,7 +867,7 @@ class NativeSharpCowlingDVODE:
             bsurf=sdata["dPhi_dr_km"]
             if asurf<=0 or bsurf<=0:
                 raise RuntimeError("nonpositive native surface coefficients")
-            y=np.ascontiguousarray([1.,-bsurf/asurf],dtype=float)
+            y=np.ascontiguousarray([amplitudes[1],(-bsurf/asurf)*amplitudes[1]],dtype=float)
             surface_bc=(asurf*y[1]+bsurf*y[0])/(
                 np.hypot(asurf,bsurf)*np.linalg.norm(y))
             # Outward -> inward: integrate each one-sided physical phase
@@ -973,7 +977,7 @@ class NativeSharpCowlingDVODE:
             raise RuntimeError("Fortran sharp root determinant outside acceptance threshold")
         return float(frequency.value),int(steps.value),int(calls.value)
 
-    def scan_source_brackets_native(self,frequencies_hz,*,conversion):
+    def scan_source_brackets_native(self,frequencies_hz,*,conversion,match_fraction=.5):
         """One Fortran original-source EOS determinant scan for mode candidates.
 
         The chosen frequency grid, original physical EOS laws, knot
@@ -991,11 +995,13 @@ class NativeSharpCowlingDVODE:
         if self.knot_waypoints or self.source_restart_relative_jump is None:
             raise ValueError("native scan requires native strong-knot restart configuration")
         freq=np.asarray(frequencies_hz,dtype=np.float64)
-        if (freq.ndim!=1 or not 2<=len(freq)<=512 or
+        if (freq.ndim!=1 or not 1<=len(freq)<=512 or
             np.any(~np.isfinite(freq)) or freq[0]<=0 or
             np.any(np.diff(freq)<=0)):
             raise ValueError("frequency scan must be strictly increasing and positive")
         freq=np.ascontiguousarray(freq)
+        if not np.isfinite(match_fraction) or not 0<match_fraction<1:
+            raise ValueError("match fraction strictly inside high phase required")
         high,low=self._phases
         ht=self.background.interfaces[0]["h"]
         slo,shi=_validated_onejump(self.background,self.settings.surface_h)
@@ -1021,7 +1027,7 @@ class NativeSharpCowlingDVODE:
                     {"adams":10,"bdf":22}[self.method],
                     len(high["s"]),high["s"],high["vals"],high["slopes"],
                     len(low["s"]),low["s"],low["vals"],low["slopes"],
-                    self.background.h_start,0.5*float(high["s"][-1]),
+                    self.background.h_start,match_fraction*float(high["s"][-1]),
                     geom,{"slow":1,"rapid":2}[conversion],
                     self.source_restart_relative_jump,
                     value,rhs,statuses,ct.byref(cuts),ct.byref(status))
@@ -1039,11 +1045,11 @@ class NativeSharpCowlingDVODE:
         for i in range(len(freq)-1):
             if statuses[i]!=0 or statuses[i+1]!=0:
                 continue
-            if value[i]*value[i+1]<0:
+            if value[i]!=0 and value[i+1]!=0 and np.signbit(value[i])!=np.signbit(value[i+1]):
                 brackets.append((float(freq[i]),float(freq[i+1])))
         return brackets,sample
 
-    def _native_source_exact_root(self,bracket_hz,*,conversion):
+    def _native_source_exact_root(self,bracket_hz,*,conversion,match_fraction=.5,diagnostic=False):
         """Thin frontend for original-source Fortran Brent and knot restarts.
 
         All determinant shots, analytic c_s² evaluations, selected derivative
@@ -1063,6 +1069,8 @@ class NativeSharpCowlingDVODE:
         lo,hi=map(float,bracket_hz)
         if not (np.isfinite(lo) and np.isfinite(hi) and 0<lo<hi):
             raise ValueError("ordered positive frequency bracket required")
+        if not np.isfinite(match_fraction) or not 0<match_fraction<1:
+            raise ValueError("match fraction strictly inside high phase required")
         high,low=self._phases
         ht=self.background.interfaces[0]["h"]
         state_low,state_high=_validated_onejump(self.background,self.settings.surface_h)
@@ -1079,23 +1087,34 @@ class NativeSharpCowlingDVODE:
                                     ct.c_int(0),ct.c_int(-1))
         max_ds=min(self._smax/200,
                    self.settings.max_step_h/(2*self._smax))
+        last=np.zeros(2);trial=np.zeros(2);neval=ct.c_int();valid=ct.c_int()
         with native._LOCK:
             lib=native._native_library()
             self._native_exact_eos_setup(lib)
             try:
-                lib.cowling_native_sharp_source_brent(
+                fn=(lib.cowling_native_sharp_source_brent_diagnostic if diagnostic else lib.cowling_native_sharp_source_brent)
+                tail=(last,trial,ct.byref(neval),ct.byref(valid)) if diagnostic else ()
+                fn(
                     lo,hi,self.settings.ell,self.settings.rtol,self.settings.atol,
                     max_ds,{"adams":10,"bdf":22}[self.method],
                     len(high["s"]),high["s"],high["vals"],high["slopes"],
                     len(low["s"]),low["s"],low["vals"],low["slopes"],
                     self.background.h_start,
-                    0.5*float(high["s"][-1]),iface,
+                    match_fraction*float(high["s"][-1]),iface,
                     {"slow":1,"rapid":2}[conversion],
                     self.settings.root_xtol_hz,self.source_restart_relative_jump,
                     ct.byref(root),ct.byref(det),ct.byref(iterations),
-                    ct.byref(calls),ct.byref(cuts),ct.byref(status))
+                    ct.byref(calls),ct.byref(cuts),ct.byref(status),*tail)
             finally:
                 native._ACTIVE=None
+        if diagnostic:
+            return dict(status=int(status.value),frequency_hz=float(root.value) if status.value==0 else None,
+                        native_residual=float(det.value) if status.value==0 else None,
+                        last_bracket_hz=last.tolist() if neval.value else None,
+                        trial_frequency_hz=float(trial[0]) if valid.value else None,
+                        trial_residual=float(trial[1]) if valid.value else None,
+                        determinant_evaluations=int(neval.value),native_rhs_evaluations=int(calls.value) if status.value==0 else None,
+                        source_restarts=int(cuts.value),iterations=int(iterations.value) if status.value==0 else None)
         if status.value==3:
             raise ValueError("Fortran source-exact root bracket lacks sign change")
         if status.value==33:

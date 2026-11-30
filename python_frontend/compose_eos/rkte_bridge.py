@@ -92,7 +92,8 @@ def background_record(star, model, source):
         metric_signature="(-,+,+,+)", radius_definition="areal",
         surface_model="finite_positive_pressure_cutoff",
         closure="Gamma1=Gamma_eq", rotation="nonrotating",
-        optical_contract="Schwarzschild exterior at listed gravitational mass and areal radius; emission supplied separately",
+        vacuum_matching=False,
+        optical_contract="conditional Schwarzschild exterior normalized at finite positive-pressure cutoff; no physical vacuum junction supplied; emission supplied separately",
     )
     result["background_id"] = _digest(json.dumps(result, sort_keys=True, allow_nan=False).encode())
     return result
@@ -221,12 +222,17 @@ def kinetic_overlap(profile_a, profile_b):
 
 
 def run_anchor(key, output, refined=False):
-    from .stellar_sharp_native import NativeSharpCowlingDVODE, solve_sharp_background_native
+    from .stellar_sharp_native import NativeSharpCowlingDVODE
+    from .stellar_cowling_tov_native import solve_tov_contract
     from .stellar_cowling import CowlingSettings
     cfg = MODELS[key]
     eos, source = load_source(key)
+    source.update(execution_commit=subprocess.check_output(["git", "-C", str(Path(__file__).resolve().parents[2]), "rev-parse", "HEAD"], text=True).strip(),
+                  bridge_sha256=_digest(Path(__file__).read_bytes()),
+                  native_source_commit="c87cb20c991e63f24503a7bfa2225d96af83a5a2",
+                  tov_contract_commit="85dcc8395398735523dfd60a914cf895e515af90")
     start = time.perf_counter()
-    star = solve_sharp_background_native(eos,cfg["nc"],surface_h=3e-8,
+    star = solve_tov_contract(eos,cfg["nc"],surface_h=3e-8,
         rtol=1e-10 if refined else 3e-10, atol=1e-11 if refined else 3e-11,
         max_step_h=.002 if refined else .004,native_samples=4097 if refined else 2049)
     settings = CowlingSettings(surface_h=3e-8,rtol=3e-10 if refined else 1e-9,
@@ -264,7 +270,7 @@ def run_anchor(key, output, refined=False):
 
 def run_campaign(output):
     from .stellar_cowling_native import _native_library
-    from .stellar_sharp_native import solve_sharp_background_native
+    from .stellar_cowling_tov_native import solve_tov_contract
     output=Path(output)
     output.mkdir(parents=True,exist_ok=False)
     started=time.perf_counter()
@@ -285,7 +291,7 @@ def run_campaign(output):
         comparisons.append(comparison)
         eos,source=load_source(key)
         for factor in (.55,.70,.85,1.0,1.10,1.15):
-            star=solve_sharp_background_native(eos,MODELS[key]["nc"]*factor,surface_h=3e-8,
+            star=solve_tov_contract(eos,MODELS[key]["nc"]*factor,surface_h=3e-8,
                 rtol=3e-10,atol=3e-11,max_step_h=.004,native_samples=2049)
             record=background_record(star,key,source)
             mr.append(dict(model=key,density_factor=factor,central_baryon_density_fm3=star.central_density_fm3,

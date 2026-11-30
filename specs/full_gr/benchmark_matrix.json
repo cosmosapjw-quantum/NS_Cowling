@@ -1,0 +1,355 @@
+{
+  "schema": "ns_cowling.full_gr.benchmark_plan.v1",
+  "status": "PROPOSED_NOT_RUN",
+  "count": 32,
+  "cases": [
+    {
+      "id": "B00",
+      "name": "단위·위상·외향 부호",
+      "owners": [
+        "G01"
+      ],
+      "fixture_contract": "analytic oscillator/outgoing wave; Hz,rad/s,GM/c^3",
+      "acceptance_focus": "단위/위상 검증만; stellar accuracy 아님",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B01",
+      "name": "복소 toy: 영점·극·중근·경계근",
+      "owners": [
+        "G11"
+      ],
+      "fixture_contract": "rational D with two known zeros and one pole; repeated and boundary-root variants",
+      "acceptance_focus": "winding=N_Z-N_P와 multiplicity",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B02",
+      "name": "exact spherical geometry",
+      "owners": [
+        "G03"
+      ],
+      "fixture_contract": "interior Schwarzschild at compactness 0.10,0.20; geometry-only incompressible fixture",
+      "acceptance_focus": "M,R,metric <=1e-6",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B03",
+      "name": "radial polytrope",
+      "owners": [
+        "G05",
+        "G14"
+      ],
+      "fixture_contract": "Kokkotas-Ruoff Table A.18 stable-row model; density convention, parameters and table precision fixed at G05 R2/C4, then reused by G14",
+      "acceptance_focus": "F,H1,H2 independent SL/shooting",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B04",
+      "name": "radial neutral/unstable branch",
+      "owners": [
+        "G05",
+        "G16"
+      ],
+      "fixture_contract": "same equilibrium-closure sequence across F^2=0; fixed conserved quantities",
+      "acceptance_focus": "omega^2<0 not discarded",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B05",
+      "name": "exceptional ell=1",
+      "owners": [
+        "G06"
+      ],
+      "fixture_contract": "COM translation plus physical dipole fluid solution with independent equations",
+      "acceptance_focus": "gauge/physical separation; no dipole GW",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B06",
+      "name": "smooth polar f/p",
+      "owners": [
+        "G07",
+        "G14"
+      ],
+      "fixture_contract": "same polytrope with vacuum surface; ell2,3,4 and p1-p5",
+      "acceptance_focus": "frequency target and independent formulation",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B07",
+      "name": "axial spacetime QNM",
+      "owners": [
+        "G08",
+        "G10"
+      ],
+      "fixture_contract": "smooth star and self-bound model; lowest two w branches in declared domains",
+      "acceptance_focus": "Re/Im <=1e-3; outgoing condition",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B08",
+      "name": "polar spacetime QNM",
+      "owners": [
+        "G07",
+        "G10"
+      ],
+      "fixture_contract": "same backgrounds as B07, polar w; no forced axial/polar isospectrality",
+      "acceptance_focus": "Re/Im <=1e-3; independent exterior",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B09",
+      "name": "trapped subclass",
+      "owners": [
+        "G08",
+        "G12"
+      ],
+      "fixture_contract": "analytic incompressible geometry C=0.20 versus C=0.36; geometry-only",
+      "acceptance_focus": "ordinary versus trapped family; no causal-EOS claim",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B10",
+      "name": "stratified g",
+      "owners": [
+        "G02",
+        "G07",
+        "G12"
+      ],
+      "fixture_contract": "G02 analytic two-parameter EOS with frozen derivatives; g1-g3 if present",
+      "acceptance_focus": "low-frequency target; closure/source identity",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B11",
+      "name": "barotropic/neutral limit",
+      "owners": [
+        "G02",
+        "G06",
+        "G12"
+      ],
+      "fixture_contract": "same B10 background response continuously approaching Gamma1=Gamma_eq",
+      "acceptance_focus": "zero-frequency subspace; not fake g roots",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B12",
+      "name": "ideal slow interface",
+      "owners": [
+        "G09",
+        "G14"
+      ],
+      "fixture_contract": "source-locked one-jump star with explicit vacuum completion; slow conversion",
+      "acceptance_focus": "traction/displacement/metric matching",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B13",
+      "name": "ideal rapid interface",
+      "owners": [
+        "G09",
+        "G14"
+      ],
+      "fixture_contract": "same B12 star and rapid boundary law",
+      "acceptance_focus": "correct interface-g zero limit where model applies",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B14",
+      "name": "two sharp interfaces",
+      "owners": [
+        "G03",
+        "G09"
+      ],
+      "fixture_contract": "analytic piecewise thermodynamic model, 0/1/2 crossed jumps",
+      "acceptance_focus": "phase order, tiny core, simultaneous-interface rejection",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B15",
+      "name": "self-bound surface",
+      "owners": [
+        "G03",
+        "G09",
+        "G10"
+      ],
+      "fixture_contract": "P=0 at finite energy density; zero surface-stress shell",
+      "acceptance_focus": "correct metric/material junction",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B16",
+      "name": "low/high chart overlap",
+      "owners": [
+        "G07",
+        "G12"
+      ],
+      "fixture_contract": "same physical model in overlapping frequency interval",
+      "acceptance_focus": "eigenpair/constraint equivalence, not variable equality",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B17",
+      "name": "finite harmonic/overtone sweep",
+      "owners": [
+        "G12",
+        "G18"
+      ],
+      "fixture_contract": "ell=2,3,4; p1-p5 and declared enlarged finite interval",
+      "acceptance_focus": "reported range only; phase-resolution convergence",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B18",
+      "name": "near-degenerate roots and tracking",
+      "owners": [
+        "G11",
+        "G13"
+      ],
+      "fixture_contract": "analytic nonselfadjoint 2x2 crossing plus physical continuation",
+      "acceptance_focus": "subspace/multiplicity and unresolved labels preserved",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B19",
+      "name": "independent IVP and tail",
+      "owners": [
+        "G15",
+        "G16"
+      ],
+      "fixture_contract": "constraint-compatible initial data, two extraction windows and outer domains",
+      "acceptance_focus": "frequency/decay/late-tail distinctions",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B20",
+      "name": "slow rotation background",
+      "owners": [
+        "G20"
+      ],
+      "fixture_contract": "Omega,Omega/2,Omega/4 at same declared sequence constraint",
+      "acceptance_focus": "spin parity and truncation order",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B21",
+      "name": "r/inertial hybrids",
+      "owners": [
+        "G21"
+      ],
+      "fixture_contract": "weak-field r-mode scaling plus relativistic barotropic benchmark",
+      "acceptance_focus": "angular truncation; sigma=omega-mOmega",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B22",
+      "name": "rapid rotation fluid frequency",
+      "owners": [
+        "G22",
+        "G23",
+        "G24"
+      ],
+      "fixture_contract": "Krueger-Kokkotas BU sequence with pinned EOS and rotation law",
+      "acceptance_focus": "self-convergence separate from reference 1-2% accuracy",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B23",
+      "name": "rapid complex spectrum",
+      "owners": [
+        "G23",
+        "G24"
+      ],
+      "fixture_contract": "Gao-Shibata 2611.03986v1 uniform cold model; data/formalism availability recorded",
+      "acceptance_focus": "QEP/ECS independent derivation; Im and spectrum coverage separately",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B24",
+      "name": "elastic crust",
+      "owners": [
+        "G25"
+      ],
+      "fixture_contract": "Samuelsson-Andersson axial benchmark and mu->0 reduction",
+      "acceptance_focus": "real frequency target; torsional damping may be unresolved",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B25",
+      "name": "two-fluid entrainment",
+      "owners": [
+        "G26"
+      ],
+      "fixture_contract": "Gualtieri et al model A/Table I with unit conversion and one-fluid limit",
+      "acceptance_focus": "ordinary/counter-moving identity and interfaces",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B26",
+      "name": "magnetic continuum",
+      "owners": [
+        "G27"
+      ],
+      "fixture_contract": "specified axisymmetric current law/exterior, B->0 and mu->0 tests",
+      "acceptance_focus": "discrete poles versus continuum edges; Cowling ref labelled",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B27",
+      "name": "thermal/reaction dispersion",
+      "owners": [
+        "G28"
+      ],
+      "fixture_contract": "analytic homogeneous causal dispersion plus finite-rate interface endpoints",
+      "acceptance_focus": "entropy/causality; frozen/equilibrated limits",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B28",
+      "name": "fixed mixed-physics combinations",
+      "owners": [
+        "G29",
+        "G30"
+      ],
+      "fixture_contract": "C01-C08 with data/closure requirements; each parameter-off reduction",
+      "acceptance_focus": "validated components do not validate combinations",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B29",
+      "name": "missing or invalid inputs",
+      "owners": [
+        "G17",
+        "G29"
+      ],
+      "fixture_contract": "missing derivative, unsupported combination, invalid ell/m, wrong sheet, missing compiler",
+      "acceptance_focus": "typed dispositions; no silent fallback",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B30",
+      "name": "installed and resume",
+      "owners": [
+        "G17",
+        "G19",
+        "G24",
+        "G31"
+      ],
+      "fixture_contract": "fresh installed candidate, exact repeat, changed closure/BC/source, interrupted marker",
+      "acceptance_focus": "source/build/data closure; immutable attempts",
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "id": "B31",
+      "name": "equal-accuracy performance",
+      "owners": [
+        "G18",
+        "G30"
+      ],
+      "fixture_contract": "prebuilt matched-accuracy cases, 1/2 process and complete failure accounting",
+      "acceptance_focus": "measured wall/CPU/RSS; no inherited Cowling speedup",
+      "execution_status": "NOT_RUN"
+    }
+  ]
+}

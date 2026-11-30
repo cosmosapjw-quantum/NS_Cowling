@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Verify the frozen full-GR plan and its separate execution overlay.
+
+The original planning validator is preserved byte-for-byte. The repository
+adapter binds it to the actual files and Git history; it does not certify
+stellar physics or reinterpret the closed production-v1 claims.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import shutil
+import subprocess
+import tempfile
+
+ROOT=Path(__file__).resolve().parents[1]
+PARENT="c78870f9127ef657a88f54751b6887bf5d3a5558"
+TREE="7bb1f7adbc0e3e8a8bf168a54df9b8781172e764"
+EPOCH="full-gr-general-modes-v1-20261201"
+TOPOLOGY="28afb6e37235163b4c44178b920c6b3777b1a0f678f0ca9b686d64d9c9c67de8"
+# Original archive member names and exact hashes observed in prior pack.
+PLAN_MEMBERS={
+    "docs/full_gr/PLAN.md":("PLAN.md","82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5"),
+    "docs/full_gr/SPEC.md":("SPEC.md","c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9"),
+    "specs/full_gr/baseline.json":("baseline.json","a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def"),
+    "specs/full_gr/dag_lock.json":("dag_lock.json","9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab"),
+    "specs/full_gr/benchmark_matrix.json":("benchmark_matrix.json","e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58"),
+    "specs/full_gr/capabilities.json":("mode_support_matrix.json","97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93"),
+    "specs/full_gr/source_registry.json":("source_registry.json","b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389"),
+    "specs/full_gr/validate_plan.py":("validate_plan.py","16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"),
+}
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+def sha(p):
+    with Path(p).open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+def read(p):
+    def unique(pairs):
+        d={}
+        for k,v in pairs:
+            require(k not in d,"duplicate JSON key "+k)
+            d[k]=v
+        return d
+    return json.loads(Path(p).read_bytes(),object_pairs_hook=unique)
+def git(root,*a):
+    return subprocess.check_output(["git","-C",str(root),*a],stderr=subprocess.PIPE).decode().strip()
+def blob(root,commit,path):
+    return subprocess.check_output(["git","-C",str(root),"show",commit+":"+path],stderr=subprocess.PIPE)
+def stage_plan(root,target):
+    for p,(name,_) in PLAN_MEMBERS.items():shutil.copyfile(root/p,target/name)
+def validate_original(root):
+    require(__debug__,"original planning validator requires assertions; do not run with -O")
+    return runpy.run_path(str(root/"validate_plan.py"))["validate"](root)
+def verify_plan(root=ROOT):
+    root=Path(root)
+    for p,(_,h) in PLAN_MEMBERS.items():require(sha(root/p)==h,"locked planning member differs: "+p)
+    with tempfile.TemporaryDirectory(prefix="ns_full_gr_plan_") as t:
+        tmp=Path(t);stage_plan(root,tmp);res=validate_original(tmp)
+    require(res["topology_sha256"]==TOPOLOGY,"topology identity")
+    require(res["scientific_acceptance_pass_count"]==0,"false science in immutable proposal")
+    return res
+
+def verify_baseline(root=ROOT,*,live=False):
+    """Check original Cowling bytes at their original revision, not new GR code."""
+    root=Path(root);base=read(root/"specs/full_gr/baseline.json")
+    require(base["commit"]==PARENT and base["tree"]==TREE,"baseline lock")
+    require(git(root,"rev-parse",PARENT+"^{tree}")==TREE,"source tree mismatch")
+    require(subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",PARENT,"HEAD"]).returncode==0,"baseline not ancestor")
+    old="specs/production/dag_status.json";release="artifacts/production/N13/release_manifest.json";identity="artifacts/production/N13/source_identity.json"
+    olds=json.loads(blob(root,PARENT,old));r=json.loads(blob(root,PARENT,release));s=json.loads(blob(root,PARENT,identity))
+    require(olds["nodes"]=={f"N{i:02d}":"PASS_SCOPED" for i in range(14)},"old node dispositions")
+    require(olds["acceptance_counts"]=={"PASS_SCOPED":59,"NOT_RUN":0} and olds["next_node"] is None,"old epoch not closed")
+    prior=dict(nodes=14,acceptance=59,next_node=None,verdict=r["release"],historical_compatibility=r["historical_compatibility"],redistribution=r["public_redistribution"])
+    require(prior==base["previous_epoch"] and r["final_acceptance"]==59,"old claim changed")
+    require(olds["release"]==prior["verdict"]=="PRODUCTION_READY_SCOPED","old scoped verdict")
+    require(prior["historical_compatibility"]=="FAILED_STRICT_MIGRATION" and prior["redistribution"]=="BLOCKED_LICENSE_CLEARANCE","known failure lost")
+    require(r["source_commit"]==s["solver_commit"] and r["source_tree"]==s["solver_tree"] and r["code_sha256"]==s["code_sha256"],"N13 release execution identity")
+    require(git(root,"rev-parse",s["solver_commit"]+"^{tree}")==s["solver_tree"],"N13 historical execution tree")
+    planned=base["source_files"]
+    require(len(planned)==len({x["path"] for x in planned})==10,"source list population")
+    for row in planned:
+        p,h=row["path"],row["sha256"]
+        require(digest(blob(root,PARENT,p))==h,"planned source mismatch: "+p)
+        if live:require(sha(root/p)==h,"current source differs: "+p)
+    require(len(s["files"])==98,"runtime population")
+    require(digest(json.dumps(s["files"],sort_keys=True,separators=(",",":"),ensure_ascii=False).encode())==s["code_sha256"],"runtime aggregate identity")
+    for p,h in s["files"].items():
+        require(digest(blob(root,PARENT,p))==h,"runtime baseline differs: "+p)
+        require(digest(blob(root,s["solver_commit"],p))==h,"runtime execution differs: "+p)
+        if live:require(sha(root/p)==h,"live runtime differs: "+p)
+    receipts={p:digest(blob(root,PARENT,p)) for p in (old,release,identity)}
+    if live:
+        for p,h in receipts.items():require(sha(root/p)==h,"prior evidence changed: "+p)
+    return dict(status="PASS_BASELINE_IDENTITY",baseline_commit=PARENT,baseline_tree=TREE,previous_epoch=prior,
+        prior_solver_commit=s["solver_commit"],prior_solver_tree=s["solver_tree"],prior_solver_code_sha256=s["code_sha256"],
+        planned_source_files_verified=10,runtime_files_verified=98,live_source_checked=live,
+        prior_receipt_sha256=receipts,
+        scope="byte identity and scoped prior claims; no new Cowling regression or GR science rerun")
+
+def initial_overlay(dag,complete_g00=False):
+    nodes={n["id"]:("PASS_SCOPED" if complete_g00 and n["id"]=="G00" else "READY" if n["id"]==("G01" if complete_g00 else "G00") else "BLOCKED_DEPENDENCY") for n in dag["nodes"]}
+    ac={a["id"]:("PASS_SCOPED" if complete_g00 and n["id"]=="G00" else "NOT_RUN") for n in dag["nodes"] for a in n["acceptance"]}
+    return dict(schema="ns_cowling.full_gr.execution_status.v1",epoch=EPOCH,topology_sha256=TOPOLOGY,nodes=nodes,acceptance=ac,
+        acceptance_counts={"PASS_SCOPED":4 if complete_g00 else 0,"NOT_RUN":124 if complete_g00 else 128},
+        scientific_solver_execution="NOT_RUN",scientific_acceptance_pass_count=0,
+        next_node="G01" if complete_g00 else "G00",release="NOT_CERTIFIED",
+        evidence="artifacts/full_gr/G00_node_record.json" if complete_g00 else None)
+def verify_g00_overlay(dag,state):
+    """G00-specific contract, deliberately not a future-stage release gate."""
+    require(state["nodes"].get("G00") in ("READY","PASS_SCOPED"),"invalid G00 phase")
+    complete=state["nodes"]["G00"]=="PASS_SCOPED"
+    require(state==initial_overlay(dag,complete),"G00 overlay invents a status, claim or dependency readiness")
+    return state
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root",type=Path,default=ROOT)
+    p.add_argument("--live",action="store_true",help="also compare unchanged Cowling runtime bytes (G00 only)")
+    p.add_argument("--next",action="store_true",help="read actual G00-stage execution overlay, not proposal")
+    p.add_argument("--output",type=Path)
+    a=p.parse_args();plan=verify_plan(a.root);baseline=verify_baseline(a.root,live=a.live)
+    dag=read(a.root/"specs/full_gr/dag_lock.json")
+    state=verify_g00_overlay(dag,read(a.root/"specs/full_gr/dag_status.json"))
+    res=dict(status="PASS_G00_CONTRACT",plan=plan,baseline=baseline,overlay=state,
+        scope="G00 structural/source verification only; no GR solver executed")
+    if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
+    print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
+if __name__=="__main__":main()

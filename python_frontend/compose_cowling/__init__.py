@@ -25,3 +25,7 @@ __all__ += [
     "shoot_maxwell_cowling",
     "scan_maxwell_cowling_modes",
 ]
+
+# Versioned qualified native execution; legacy functions retain their APIs.
+from .run_contract import run_request, run_file, resume_run, export_source_identity
+__all__ += ["run_request", "run_file", "resume_run", "export_source_identity"]

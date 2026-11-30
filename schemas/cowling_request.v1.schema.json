@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NS Cowling versioned run request",
+  "description": "Structural contract. Semantic validation checks finite ordered quantities, actual topology/source identity, supported controls and unique case IDs.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "ns_cowling.production.run.v1"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/case"
+      },
+      "minItems": 1,
+      "maxItems": 128
+    }
+  },
+  "required": [
+    "schema",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "request": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "ns_cowling.production.request.v1"
+        },
+        "central": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "baryon_density",
+                "pressure",
+                "enthalpy",
+                "total_energy_density"
+              ]
+            },
+            "quantity": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "enum": [
+                    "fm^-3",
+                    "Pa",
+                    "1",
+                    "J/m^3"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "quantity"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "baryon_density"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "quantity": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "unit": {
+                        "const": "fm^-3"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "pressure"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "quantity": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "unit": {
+                        "const": "Pa"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "enthalpy"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "quantity": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "unit": {
+                        "const": "1"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "total_energy_density"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "quantity": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "unit": {
+                        "const": "J/m^3"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "controls": {
+          "type": "object",
+          "properties": {
+            "tov_rtol": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "tov_atol": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mode_rtol": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mode_atol": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "root_xtol_hz": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "center_radius_km": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "tov_max_step_h": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mode_max_step_h": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source_restart_relative_jump": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "geometry_samples": {
+              "type": "integer",
+              "minimum": 129,
+              "maximum": 1000000
+            },
+            "source_samples": {
+              "type": "integer",
+              "minimum": 129,
+              "maximum": 1000000
+            },
+            "match_h_fraction": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "compiler_profile": {
+              "enum": [
+                "gfortran/O2",
+                "gfortran/checked-O0"
+              ]
+            },
+            "arithmetic_profile": {
+              "const": "binary64"
+            },
+            "requested_backend": {
+              "const": "fortran_native"
+            }
+          },
+          "required": [
+            "tov_rtol",
+            "tov_atol",
+            "mode_rtol",
+            "mode_atol",
+            "root_xtol_hz",
+            "center_radius_km",
+            "tov_max_step_h",
+            "mode_max_step_h",
+            "source_restart_relative_jump",
+            "geometry_samples",
+            "source_samples",
+            "match_h_fraction",
+            "compiler_profile",
+            "arithmetic_profile",
+            "requested_backend"
+          ],
+          "additionalProperties": false
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ell": {
+          "const": 2
+        },
+        "closure": {
+          "const": "Gamma1=Gamma_eq"
+        },
+        "source_jump_count": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "crossed_jump_count": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "conversion": {
+          "enum": [
+            "slow",
+            "rapid",
+            "not_applicable_no_jump_crossed"
+          ]
+        },
+        "surface": {
+          "type": "object",
+          "properties": {
+            "policy": {
+              "enum": [
+                "finite_enthalpy_cutoff",
+                "finite_pressure_cutoff"
+              ]
+            },
+            "cutoff": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "enum": [
+                    "1",
+                    "Pa"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "time_normalization": {
+              "const": "finite_cutoff_schwarzschild_time"
+            }
+          },
+          "required": [
+            "policy",
+            "cutoff",
+            "time_normalization"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "policy": {
+                    "const": "finite_enthalpy_cutoff"
+                  }
+                },
+                "required": [
+                  "policy"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "cutoff": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "unit": {
+                        "const": "1"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "policy": {
+                    "const": "finite_pressure_cutoff"
+                  }
+                },
+                "required": [
+                  "policy"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "cutoff": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "unit": {
+                        "const": "Pa"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "frequency_window": {
+          "type": "object",
+          "properties": {
+            "lower": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "upper": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "const": "Hz"
+            }
+          },
+          "required": [
+            "lower",
+            "upper",
+            "unit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "central",
+        "controls",
+        "source_sha256",
+        "ell",
+        "closure",
+        "source_jump_count",
+        "crossed_jump_count",
+        "conversion",
+        "surface",
+        "frequency_window"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_jump_count": {
+                "const": 0
+              }
+            },
+            "required": [
+              "source_jump_count"
+            ]
+          },
+          "then": {
+            "properties": {
+              "crossed_jump_count": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "crossed_jump_count": {
+                "const": 0
+              }
+            },
+            "required": [
+              "crossed_jump_count"
+            ]
+          },
+          "then": {
+            "properties": {
+              "conversion": {
+                "const": "not_applicable_no_jump_crossed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "crossed_jump_count": {
+                "const": 1
+              }
+            },
+            "required": [
+              "crossed_jump_count"
+            ]
+          },
+          "then": {
+            "properties": {
+              "conversion": {
+                "enum": [
+                  "slow",
+                  "rapid"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "representation",
+                "analytic_fixture"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "maxItems": 2
+            },
+            "fixture_id": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "B03_cut",
+                    "B04_cut",
+                    "B05",
+                    "B06"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "members",
+            "fixture_id"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "representation"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "fixture_id": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "analytic_fixture"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "fixture_id": {
+                    "enum": [
+                      "B03_cut",
+                      "B04_cut",
+                      "B05",
+                      "B06"
+                    ]
+                  },
+                  "members": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "request": {
+          "$ref": "#/$defs/request"
+        }
+      },
+      "required": [
+        "case_id",
+        "source",
+        "request"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

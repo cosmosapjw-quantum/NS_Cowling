@@ -1,0 +1,73 @@
+E
+==================================== ERRORS ====================================
+___ ERROR at setup of test_units[0.0-energy_density-Pa-geom_km^-2-1-factor0] ___
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f5929835a30>, _basetemp=PosixPath('/tmp/pytest-of-cosmosapjw/pytest-707'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def si_lib(tmp_path_factory):
+        d=tmp_path_factory.mktemp("n01_si")
+        s=ROOT/"oscillation_source/support/src"; sol=ROOT/"oscillation_source/solutions/src"
+        files=[s/f"{x}.f90" for x in ("ns_precision","ns_status","ns_physical_constants","ns_safe_math","ns_units",
+                                        "ns_numerics_types","ns_dopri_stages","ns_background_records","ns_surface_events","ns_background_access")]
+        files += [sol/x for x in ("eos/ns_eos_types.f90","numerics/ns_adaptive_rk.f90","structure/ns_tov.f90",
+                                  "modes/ns_center_state.f90","modes/ns_surface_residual.f90","modes/ns_cowling.f90",
+                                  "modes/ns_interface_transfer.f90")]
+        files += [Path(__file__).with_name("n01_si_probe.f90")]
+        cmd=["gfortran","-O2","-fcheck=all","-fPIC","-shared","-ffree-line-length-none","-J",str(d),"-I",str(d),*map(str,files),"-o",str(d/"si.so")]
+        subprocess.run(cmd,cwd=d,check=True,capture_output=True,text=True,timeout=90)
+>       lib=ct.CDLL(str(d/"si.so"))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/production/test_units_and_contract.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <CDLL '/tmp/pytest-of-cosmosapjw/pytest-707/n01_si0/si.so', handle 0 at 0x7f591df0d4f0>
+name = '/tmp/pytest-of-cosmosapjw/pytest-707/n01_si0/si.so', mode = 0
+handle = None, use_errno = False, use_last_error = False, winmode = None
+
+    def __init__(self, name, mode=DEFAULT_MODE, handle=None,
+                 use_errno=False,
+                 use_last_error=False,
+                 winmode=None):
+        if name:
+            name = _os.fspath(name)
+        self._name = name
+        flags = self._func_flags_
+        if use_errno:
+            flags |= _FUNCFLAG_USE_ERRNO
+        if use_last_error:
+            flags |= _FUNCFLAG_USE_LASTERROR
+        if _sys.platform.startswith("aix"):
+            """When the name contains ".a(" and ends with ")",
+               e.g., "libFOO.a(libFOO.so)" - this is taken to be an
+               archive(member) syntax for dlopen(), and the mode is adjusted.
+               Otherwise, name is presented to dlopen() as a file argument.
+            """
+            if name and name.endswith(")") and ".a(" in name:
+                mode |= ( _os.RTLD_MEMBER | _os.RTLD_NOW )
+        if _os.name == "nt":
+            if winmode is not None:
+                mode = winmode
+            else:
+                import nt
+                mode = nt._LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
+                if '/' in name or '\\' in name:
+                    self._name = nt._getfullpathname(self._name)
+                    mode |= nt._LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
+    
+        class _FuncPtr(_CFuncPtr):
+            _flags_ = flags
+            _restype_ = self._func_restype_
+        self._FuncPtr = _FuncPtr
+    
+        if handle is None:
+>           self._handle = _dlopen(self._name, mode)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           OSError: /tmp/pytest-of-cosmosapjw/pytest-707/n01_si0/si.so: undefined symbol: geom_km_to_mev_fm3_
+
+/usr/lib/python3.12/ctypes/__init__.py:379: OSError
+=========================== short test summary info ============================
+ERROR python_frontend/tests/production/test_units_and_contract.py::test_units[0.0-energy_density-Pa-geom_km^-2-1-factor0]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+6 deselected, 1 error in 2.00s

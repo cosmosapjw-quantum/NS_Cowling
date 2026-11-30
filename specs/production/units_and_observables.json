@@ -1,0 +1,71 @@
+{
+  "schema": "ns_cowling.units_and_observables.v1",
+  "constants_id": "SI2019_CODATA2022_IAU2015_v1",
+  "authority": "existing ns_physical_constants.f90 and compose_eos.stellar_background; no change to C20 arithmetic",
+  "constants": {
+    "c_m_s": 299792458.0,
+    "G_m3_kg_s2": 6.6743e-11,
+    "nominal_solar_GM_m3_s2": 1.3271244e+20,
+    "nominal_solar_mass_kg_given_pinned_G": 1.988409870698051e+30,
+    "MeV_fm3_to_Pa": 1.602176634e+32,
+    "G_nominal_solar_mass_over_c2_km": 1.476625038050125
+  },
+  "unit_factor_to_canonical": {
+    "energy_density": {
+      "Pa": 8.262717639698037e-39,
+      "J/m^3": 8.262717639698037e-39,
+      "MeV/fm^3": 1.3238333135663825e-06,
+      "geom_km^-2": 1.0
+    },
+    "gravitational_mass": {
+      "kg": 7.426160269118665e-31,
+      "M_sun_nominal": 1.476625038050125,
+      "geom_km": 1.0
+    },
+    "radius": {
+      "m": 0.001,
+      "km": 1.0
+    },
+    "frequency": {
+      "Hz": 2.0958450219516817e-05,
+      "rad/s": 3.3356409519815205e-06,
+      "omega_over_c_km^-1": 1.0
+    },
+    "baryon_number_density": {
+      "m^-3": 1e-45,
+      "fm^-3": 1.0
+    },
+    "dimensionless": {
+      "1": 1.0
+    }
+  },
+  "canonical_units": {
+    "energy_density": "geom_km^-2",
+    "gravitational_mass": "geom_km",
+    "radius": "km",
+    "frequency": "omega_over_c_km^-1",
+    "baryon_number_density": "fm^-3",
+    "dimensionless": "1"
+  },
+  "definitions": {
+    "metric": "ds^2=-exp(2Phi)c^2dt^2+exp(2Lambda)dr^2+r^2dOmega^2",
+    "epsilon": "total energy density including rest energy",
+    "mass": "gravitational mass",
+    "radius": "areal radius",
+    "frequency": "cyclic frequency f=omega/(2pi), positive Hz",
+    "time": "finite_cutoff_schwarzschild_time",
+    "h": "dimensionless pseudoenthalpy integral dP/(epsilon+P)",
+    "chi": "dP/d epsilon=c_s^2/c^2",
+    "closure": "Gamma1=Gamma_eq",
+    "compactness_GM_over_Rc2": "m_geom/R",
+    "two_GM_over_Rc2": "2*m_geom/R",
+    "W": "unscaled radial displacement function, length^3",
+    "V": "unscaled angular displacement function, length^2",
+    "profile_normalization": "W/max_abs_W;V/max_abs_W[km^-1]"
+  },
+  "domain": "conversion signed finite normal binary64 or zero; reject overflow, nonzero subnormal input/output, and invalid dimension or unit; separate positive physical admission",
+  "relative_conversion_tolerance": 5e-13,
+  "historical_compactness": "smooth summary C and C17 extended-density record 2C; neither historical field modified",
+  "implementation": "python_frontend/compose_eos/production_contract.py and oscillation_source/support/src/ns_units.f90",
+  "scope": "N01 unit and semantics only; N11 binds actual execution, N09 certifies numerical accuracy"
+}

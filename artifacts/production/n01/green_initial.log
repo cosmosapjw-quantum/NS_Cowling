@@ -1,0 +1,55 @@
+..........................................................F
+=================================== FAILURES ===================================
+__________________ test_si_geom_rhs[12000.0-1.4-5e+33-1800.0] __________________
+
+si_lib = <CDLL '/tmp/pytest-of-cosmosapjw/pytest-708/n01_si0/si.so', handle 34b236c0 at 0x75caa433d760>
+r = 12000.0, m = 1.4, p = 5e+33, f = 1800.0
+
+    @pytest.mark.parametrize("r,m,p,f",[(12000.,1.4,5e33,1800.),(6000.,.2,1e34,5000.),(12000.,.00008,1e26,5.)])
+    def test_si_geom_rhs(si_lib,r,m,p,f):
+        # Algebraic local analytic EOS states, not full stellar integrations.
+        M=pc.convert(m,"gravitational_mass","M_sun_nominal","kg")
+        rk=r/1000; mk=pc.convert(M,"gravitational_mass","kg","geom_km")
+        C=mk/rk;phi=.5*math.log1p(-2*C);lam=-phi
+        rho=math.sqrt(p/.01); e=rho*pc.C_SI**2+p
+        pg=pc.convert(p,"energy_density","Pa","geom_km^-2"); eg=pc.convert(e,"energy_density","J/m^3","geom_km^-2")
+        chi=2*p/(e+p);om=pc.convert(f,"frequency","Hz","omega_over_c_km^-1")
+        w,v=.9,-.31
+        si=point(si_lib,"n01_point",7,r,M,p,math.tau*f,phi,lam,w*r**3,v*r**2)
+        dll=_native_library(); vals=np.empty((5,1),order="F");st=ct.c_int(-1)
+        dll.tov_native_geometry(1,np.array([3e-8]),3e-8,mk,rk,np.asfortranarray([[rk],[mk]]),
+                               np.array([pg]),np.array([chi]),vals,ct.byref(st))
+        assert st.value==0
+        rr,ph,la,gp,cs=vals[:,0]
+        assert ph==pytest.approx(phi,rel=5e-13,abs=1e-15)
+        assert la==pytest.approx(lam,rel=5e-13,abs=1e-15)
+        assert gp==pytest.approx(si[2]*1000,rel=5e-13)
+        assert 4*math.pi*rk**2*eg==pytest.approx(si[0]*pc.G_SI/pc.C_SI**2,rel=5e-13)
+>       assert -(eg+pg)*gp==pytest.approx(pc.convert(si[1],"energy_density","Pa","geom_km^-2")*1000,rel=5e-13)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/production/test_units_and_contract.py:188: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_eos/production_contract.py:64: in convert
+    return _scale(value, group[source_unit]/group[target_unit])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_eos/production_contract.py:45: in _scale
+    x = _finite(x, "conversion input")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_eos/production_contract.py:36: in _finite
+    _require(type(x) in (int, float), f"{name}: real scalar required")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, detail = 'conversion input: real scalar required'
+code = 'INVALID_CONTRACT'
+
+    def _require(condition, detail, code="INVALID_CONTRACT"):
+        if not condition:
+>           raise ContractError(code, detail)
+E           compose_eos.production_contract.ContractError: INVALID_CONTRACT: conversion input: real scalar required
+
+python_frontend/compose_eos/production_contract.py:33: ContractError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_units_and_contract.py::test_si_geom_rhs[12000.0-1.4-5e+33-1800.0]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 58 passed in 2.03s

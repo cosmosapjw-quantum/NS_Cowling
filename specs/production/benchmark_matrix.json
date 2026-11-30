@@ -1,0 +1,624 @@
+{
+  "schema": "ns_cowling.benchmark_matrix.v1",
+  "status": "PLANNED_FIXED_INPUTS_NOT_EXECUTED",
+  "case_count": 16,
+  "constants": {
+    "c_m_s": 299792458.0,
+    "G_SI": 6.6743e-11,
+    "GM_sun_nominal_SI": 1.3271244e+20,
+    "MeV_fm3_to_Pa": 1.602176634e+32,
+    "source": "python_frontend/compose_eos/stellar_background.py @ C20"
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "family": "analytic_background",
+      "name": "constant-energy TOV C=0.1",
+      "parameters": {
+        "compactness": 0.1,
+        "R_m": 12000,
+        "epsilon_definition": "3*C*c^4/(4*pi*G*R^2)"
+      },
+      "observables": [
+        "M",
+        "R",
+        "P(r)",
+        "Phi(r)"
+      ],
+      "production_admissible": false,
+      "purpose": "test-only acausal background oracle"
+    },
+    {
+      "id": "B02",
+      "family": "analytic_limit",
+      "name": "incompressible Newtonian Cowling",
+      "parameters": {
+        "compactness": 1e-05,
+        "R_m": 12000,
+        "ell": 2,
+        "expected_omega_squared": "ell*G*M/R^3"
+      },
+      "observables": [
+        "f"
+      ],
+      "production_admissible": false,
+      "purpose": "test-only q=d epsilon/dP=0 limit; not full-gravity Kelvin formula"
+    },
+    {
+      "id": "B03",
+      "family": "energy_polytrope",
+      "name": "Yoshida-Kojima n=1 C=0.1",
+      "parameters": {
+        "n": 1,
+        "epsilon_scale_J_m3": 1e+35,
+        "P_definition": "epsilon^2/epsilon_scale",
+        "compactness": 0.1,
+        "ell": 2,
+        "central_epsilon_ratio_search": [
+          1e-05,
+          0.49
+        ],
+        "max_central_root_steps": 64
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1"
+      ],
+      "expected_sigma_bar": {
+        "f": 1.52,
+        "p1": 3.43
+      },
+      "published_rounding": 0.005,
+      "purpose": "rounded publication sanity + independent numerical oracle"
+    },
+    {
+      "id": "B04",
+      "family": "energy_polytrope",
+      "name": "Yoshida-Kojima n=1 C=0.2",
+      "parameters": {
+        "n": 1,
+        "epsilon_scale_J_m3": 1e+35,
+        "P_definition": "epsilon^2/epsilon_scale",
+        "compactness": 0.2,
+        "ell": 2,
+        "central_epsilon_ratio_search": [
+          1e-05,
+          0.49
+        ],
+        "max_central_root_steps": 64
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1"
+      ],
+      "expected_sigma_bar": {
+        "f": 1.35,
+        "p1": 2.99
+      },
+      "published_rounding": 0.005,
+      "purpose": "higher compactness; energy density not rest-mass density"
+    },
+    {
+      "id": "B05",
+      "family": "restmass_polytrope",
+      "name": "Gamma=2 rest-mass polytrope sigma=0.05",
+      "parameters": {
+        "Gamma": 2,
+        "K_SI": 0.01,
+        "K_unit": "m^5 kg^-1 s^-2",
+        "P_definition": "K*rho0^2",
+        "epsilon_definition": "rho0*c^2+P",
+        "sigma_Pc_over_rho0c2": 0.05,
+        "rho0_c_kg_m3": 4.493775893684088e+17,
+        "ell": 2
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1"
+      ],
+      "purpose": "explicitly distinct from energy-density polytrope"
+    },
+    {
+      "id": "B06",
+      "family": "restmass_polytrope",
+      "name": "Gamma=2 rest-mass polytrope sigma=0.15",
+      "parameters": {
+        "Gamma": 2,
+        "K_SI": 0.01,
+        "K_unit": "m^5 kg^-1 s^-2",
+        "P_definition": "K*rho0^2",
+        "epsilon_definition": "rho0*c^2+P",
+        "sigma_Pc_over_rho0c2": 0.15,
+        "rho0_c_kg_m3": 1.3481327681052265e+18,
+        "ell": 2
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1"
+      ],
+      "purpose": "explicitly distinct from energy-density polytrope"
+    },
+    {
+      "id": "B07",
+      "family": "source_no_core",
+      "name": "M2 below transition",
+      "parameters": {
+        "model": "M2",
+        "n_c_fm3": 0.008193789484422183,
+        "n_c_rule": "0.9*n_low_at_Maxwell",
+        "conversion": "not_applicable_no_jump_crossed",
+        "ell": 2,
+        "surface_h": 3e-08
+      },
+      "observables": [
+        "M",
+        "R",
+        "finite-window candidates/status"
+      ],
+      "purpose": "zero-crossed-jump routing on unchanged source; no full-spectrum completeness claim"
+    },
+    {
+      "id": "B08",
+      "family": "source_no_core",
+      "name": "M3 below transition",
+      "parameters": {
+        "model": "M3",
+        "n_c_fm3": 0.0730351450324059,
+        "n_c_rule": "0.9*n_low_at_Maxwell",
+        "conversion": "not_applicable_no_jump_crossed",
+        "ell": 2,
+        "surface_h": 3e-08
+      },
+      "observables": [
+        "M",
+        "R",
+        "finite-window candidates/status"
+      ],
+      "purpose": "zero-crossed-jump routing on unchanged source; no full-spectrum completeness claim"
+    },
+    {
+      "id": "B09",
+      "family": "source_one_jump",
+      "name": "M2 factor 1.0",
+      "parameters": {
+        "model": "M2",
+        "kind": "maxwell",
+        "conversion": "rapid",
+        "density_factor": 1.0,
+        "n_c_anchor_fm3": 0.30385128926615257,
+        "n_c_fm3": 0.30385128926615257,
+        "ell": 2,
+        "surface_h": 3e-08
+      },
+      "historical_record": {
+        "source_path": "data/cowling_c17_extended_branch_20261122/REAL_P2_INITIAL/M2.json",
+        "file_sha256": "59ec3b385a63e20504774b89d247fc6b75dd5d301de8529ba077aee5159ec8d1",
+        "classification": "NODE_LABELED_MODE_ORDER_PASS",
+        "modes": {
+          "f": {
+            "status": "LOCAL_NODE_CONTINUATION_ADMITTED",
+            "frequency_hz": 1842.3116593617328
+          },
+          "p1": {
+            "status": "LOCAL_NODE_CONTINUATION_ADMITTED",
+            "frequency_hz": 5143.71967334719
+          }
+        }
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1",
+        "raw candidates",
+        "identity/unresolved"
+      ],
+      "purpose": "anchor migration"
+    },
+    {
+      "id": "B10",
+      "family": "source_one_jump",
+      "name": "M3 factor 1.0",
+      "parameters": {
+        "model": "M3",
+        "kind": "css",
+        "conversion": "slow",
+        "density_factor": 1.0,
+        "n_c_anchor_fm3": 0.192510767556007,
+        "n_c_fm3": 0.192510767556007,
+        "ell": 2,
+        "surface_h": 3e-08
+      },
+      "historical_record": {
+        "source_path": "data/cowling_c17_extended_branch_20261122/REAL_P2_INITIAL/M3.json",
+        "file_sha256": "4223df35081232cfede77e7580a2ea780b75206e9071793d9a3dc2e1c76473d6",
+        "classification": "NODE_LABELED_MODE_ORDER_PASS",
+        "modes": {
+          "f": {
+            "status": "LOCAL_NODE_CONTINUATION_ADMITTED",
+            "frequency_hz": 1564.2448940763072
+          },
+          "p1": {
+            "status": "LOCAL_NODE_CONTINUATION_ADMITTED",
+            "frequency_hz": 3736.2106883570214
+          }
+        }
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1",
+        "raw candidates",
+        "identity/unresolved"
+      ],
+      "purpose": "anchor migration"
+    },
+    {
+      "id": "B11",
+      "family": "source_one_jump",
+      "name": "M2 factor 0.55",
+      "parameters": {
+        "model": "M2",
+        "kind": "maxwell",
+        "conversion": "rapid",
+        "density_factor": 0.55,
+        "n_c_anchor_fm3": 0.30385128926615257,
+        "n_c_fm3": 0.16711820909638392,
+        "ell": 2,
+        "surface_h": 3e-08
+      },
+      "historical_record": {
+        "source_path": "data/cowling_c17_extended_branch_20261122/REAL_P2_INITIAL/M2.json",
+        "file_sha256": "59ec3b385a63e20504774b89d247fc6b75dd5d301de8529ba077aee5159ec8d1",
+        "classification": "PARTIAL_OR_MISSING_BRANCH",
+        "modes": {
+          "f": {
+            "status": "OVERLAP_AND_NODE_CONTINUATION_ADMITTED",
+            "frequency_hz": 1453.7350778846337
+          },
+          "p1": {
+            "status": "NO_NODE_FREQUENCY_CANDIDATE",
+            "frequency_hz": null
+          }
+        }
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1",
+        "raw candidates",
+        "identity/unresolved"
+      ],
+      "purpose": "conditioning and preserved unresolved decisions; not required to manufacture accepted roots"
+    },
+    {
+      "id": "B12",
+      "family": "source_one_jump",
+      "name": "M3 factor 0.495",
+      "parameters": {
+        "model": "M3",
+        "kind": "css",
+        "conversion": "slow",
+        "density_factor": 0.495,
+        "n_c_anchor_fm3": 0.192510767556007,
+        "n_c_fm3": 0.09529282994022346,
+        "ell": 2,
+        "surface_h": 3e-08
+      },
+      "historical_record": {
+        "source_path": "data/cowling_c17_extended_branch_20261122/REAL_P2_INITIAL/M3.json",
+        "file_sha256": "4223df35081232cfede77e7580a2ea780b75206e9071793d9a3dc2e1c76473d6",
+        "classification": "PARTIAL_OR_MISSING_BRANCH",
+        "modes": {
+          "f": {
+            "status": "BLOCKED_PREVIOUS_NOT_PHYSICALLY_ADMITTED",
+            "frequency_hz": null
+          },
+          "p1": {
+            "status": "BLOCKED_PREVIOUS_NOT_PHYSICALLY_ADMITTED",
+            "frequency_hz": null
+          }
+        }
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1",
+        "raw candidates",
+        "identity/unresolved"
+      ],
+      "purpose": "conditioning and preserved unresolved decisions; not required to manufacture accepted roots"
+    },
+    {
+      "id": "B13",
+      "family": "source_one_jump",
+      "name": "M3 factor 0.75",
+      "parameters": {
+        "model": "M3",
+        "kind": "css",
+        "conversion": "slow",
+        "density_factor": 0.75,
+        "n_c_anchor_fm3": 0.192510767556007,
+        "n_c_fm3": 0.14438307566700526,
+        "ell": 2,
+        "surface_h": 3e-08
+      },
+      "historical_record": {
+        "source_path": "data/cowling_c17_extended_branch_20261122/REAL_P2_INITIAL/M3.json",
+        "file_sha256": "4223df35081232cfede77e7580a2ea780b75206e9071793d9a3dc2e1c76473d6",
+        "classification": "PARTIAL_OR_MISSING_BRANCH",
+        "modes": {
+          "f": {
+            "status": "OVERLAP_AND_NODE_CONTINUATION_ADMITTED",
+            "frequency_hz": 1398.2608813104648
+          },
+          "p1": {
+            "status": "BLOCKED_PREVIOUS_NOT_PHYSICALLY_ADMITTED",
+            "frequency_hz": null
+          }
+        }
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1",
+        "raw candidates",
+        "identity/unresolved"
+      ],
+      "purpose": "conditioning and preserved unresolved decisions; not required to manufacture accepted roots"
+    },
+    {
+      "id": "B14",
+      "family": "source_one_jump",
+      "name": "M3 factor 1.05",
+      "parameters": {
+        "model": "M3",
+        "kind": "css",
+        "conversion": "slow",
+        "density_factor": 1.05,
+        "n_c_anchor_fm3": 0.192510767556007,
+        "n_c_fm3": 0.20213630593380735,
+        "ell": 2,
+        "surface_h": 3e-08
+      },
+      "historical_record": {
+        "source_path": "data/cowling_c17_extended_branch_20261122/REAL_P2_INITIAL/M3.json",
+        "file_sha256": "4223df35081232cfede77e7580a2ea780b75206e9071793d9a3dc2e1c76473d6",
+        "classification": "PARTIAL_OR_MISSING_BRANCH",
+        "modes": {
+          "f": {
+            "status": "OVERLAP_AND_NODE_CONTINUATION_ADMITTED",
+            "frequency_hz": 1593.719307233167
+          },
+          "p1": {
+            "status": "PHASE_SHAPE_OVERLAP_BELOW_THRESHOLD",
+            "frequency_hz": null
+          }
+        }
+      },
+      "observables": [
+        "M",
+        "R",
+        "f",
+        "p1",
+        "raw candidates",
+        "identity/unresolved"
+      ],
+      "purpose": "conditioning and preserved unresolved decisions; not required to manufacture accepted roots"
+    },
+    {
+      "id": "B15",
+      "family": "negative_input",
+      "name": "invalid EOS/phase data",
+      "variants": [
+        "nonfinite energy",
+        "negative enthalpy density",
+        "duplicate same-side knots",
+        "undeclared density jump"
+      ],
+      "expected": "typed input/source rejection, no accepted frequency",
+      "purpose": "finite four-variant rejection case"
+    },
+    {
+      "id": "B16",
+      "family": "negative_scope",
+      "name": "unsupported physics request",
+      "variants": [
+        "Gamma1 differs from Gamma_eq",
+        "finite-rate phase conversion",
+        "two sharp jumps",
+        "ell=1 under v1 qualification"
+      ],
+      "expected": "typed unsupported_scope, no silent closure replacement",
+      "purpose": "finite four-variant scope case"
+    }
+  ],
+  "cohorts": {
+    "anchor_migration": [
+      "B09",
+      "B10"
+    ],
+    "conditioning": [
+      "B11",
+      "B12",
+      "B14"
+    ],
+    "accuracy": [
+      "B03",
+      "B04",
+      "B05",
+      "B09",
+      "B10",
+      "B13"
+    ],
+    "performance": [
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B09",
+      "B10",
+      "B11",
+      "B13"
+    ]
+  },
+  "frequency_windows": {
+    "source_one_jump": {
+      "unit": "Hz",
+      "lower": 500,
+      "upper": 6000,
+      "historical_step": 50,
+      "historical_shots_per_star": 111,
+      "max_shots_per_star": 2048
+    },
+    "analytic_and_source_no_core": {
+      "unit": "sigma_bar=omega/sqrt(GM/R^3)",
+      "lower": 0.2,
+      "upper": 8.0,
+      "initial_points": 129,
+      "max_shots_per_star": 2048,
+      "claim": "finite window only"
+    }
+  },
+  "accuracy_design": {
+    "job_definition": "one fixed star/control configuration attempting the declared f/p1 set; not one scalar root evaluation",
+    "max_jobs": 96,
+    "cases": 6,
+    "configurations_per_case": 16,
+    "allocation": "one middle-level baseline + two alternative levels for each of seven axes + one combined refined configuration = 16",
+    "axes": [
+      {
+        "control": "center_r0_km",
+        "levels": [
+          0.002,
+          0.001,
+          0.0005
+        ]
+      },
+      {
+        "control": "TOV_rtol_atol",
+        "levels": [
+          [
+            1.2e-09,
+            1.2e-10
+          ],
+          [
+            3e-10,
+            3e-11
+          ],
+          [
+            7.5e-11,
+            7.5e-12
+          ]
+        ],
+        "max_step_h": 0.004
+      },
+      {
+        "control": "TOV_geometry_samples",
+        "levels": [
+          1025,
+          2049,
+          4097
+        ],
+        "phase_knots": "always exact"
+      },
+      {
+        "control": "source_auxiliary_sampling",
+        "levels": [
+          2049,
+          4097,
+          8193
+        ],
+        "phase_knots": "always exact",
+        "meaning": "same piece laws; no physical EOS resmoothing; zero effect may be a valid result"
+      },
+      {
+        "control": "mode_rtol_atol",
+        "levels": [
+          [
+            4e-09,
+            4e-12
+          ],
+          [
+            1e-09,
+            1e-12
+          ],
+          [
+            2.5e-10,
+            2.5e-13
+          ]
+        ],
+        "max_step_h": 0.002
+      },
+      {
+        "control": "root_xtol_hz",
+        "levels": [
+          4e-05,
+          1e-05,
+          2.5e-06
+        ]
+      },
+      {
+        "control": "arithmetic_profile",
+        "levels": [
+          "checked_O0_no_fast_math",
+          "reference_O2_no_fast_math",
+          "O2_ffp_contract_off"
+        ],
+        "meaning": "fixed compiler from N10; build identities recorded; no unverified ABI change"
+      }
+    ],
+    "surface_model": "reuse N03's 3e-8,1e-8,3e-9 source-supported cutoff sensitivity; skip unsupported lower cutoff with explicit reason; not part of fixed-model numerical uncertainty",
+    "reference_limits": "same case model and surface; at least two reference resolutions; no reuse of production RHS/interpolator",
+    "no_cartesian_sweep": true
+  },
+  "final_historical_campaign": {
+    "owner": "N13",
+    "models": [
+      "M2",
+      "M3"
+    ],
+    "density_factors": [
+      0.495,
+      0.5,
+      0.52,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.98,
+      0.99,
+      1.0,
+      1.01,
+      1.02,
+      1.05,
+      1.1,
+      1.15
+    ],
+    "star_count": 40,
+    "initial_scan_shots": 4440,
+    "historical_candidates": 287,
+    "historical_tracked_decisions": 80,
+    "replays": 1,
+    "source_archive_sha256": "299de43bb4f0a87ebfc4f1139ab3c8b51c344937ec3637cdff644e9ca8ab2c04",
+    "historical_candidates_are_not_target_counts": true
+  },
+  "case_status_policy": "positive anchor and smooth oracle claims mandatory; pathological diagnostic cases may remain unresolved with measured reason; negative cases pass by correct rejection; no dropped rows"
+}

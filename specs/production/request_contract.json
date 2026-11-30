@@ -1,0 +1,108 @@
+{
+  "schema": "ns_cowling.production.request_contract.v1",
+  "wire_schema": "ns_cowling.production.request.v1",
+  "validator": "compose_eos.production_contract.validate_request",
+  "required_fields": [
+    "schema",
+    "source_sha256",
+    "central",
+    "ell",
+    "closure",
+    "source_jump_count",
+    "crossed_jump_count",
+    "conversion",
+    "surface",
+    "frequency_window",
+    "controls"
+  ],
+  "strict_fields": true,
+  "central_units": {
+    "baryon_density": "fm^-3",
+    "pressure": "Pa",
+    "enthalpy": "1",
+    "total_energy_density": "J/m^3"
+  },
+  "scope": {
+    "ell": 2,
+    "closure": "Gamma1=Gamma_eq",
+    "source_jump_count": [
+      0,
+      1
+    ],
+    "crossed_jump_count": [
+      0,
+      1
+    ],
+    "conversion_if_crossed": [
+      "slow",
+      "rapid"
+    ],
+    "conversion_if_not_crossed": "not_applicable_no_jump_crossed",
+    "backend": "fortran_native",
+    "arithmetic": "binary64"
+  },
+  "surface": {
+    "policies": {
+      "finite_enthalpy_cutoff": "1",
+      "finite_pressure_cutoff": "Pa"
+    },
+    "normalization": "finite_cutoff_schwarzschild_time",
+    "positive_cutoff": true
+  },
+  "frequency_window": "positive ordered finite cyclic Hz; no automatic frequency unit conversion at this boundary",
+  "controls": "explicit positive tolerances, radius and steps; match_h_fraction in (0,1); integer samples >=2; compiler profile explicit",
+  "error_codes": [
+    "INVALID_CONTRACT",
+    "UNSUPPORTED_SCOPE",
+    "RANGE_ERROR",
+    "NONFINITE_INPUT"
+  ],
+  "fixture_kind": "synthetic validation only; digests are placeholders, not execution evidence",
+  "valid_example": {
+    "schema": "ns_cowling.production.request.v1",
+    "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "central": {
+      "kind": "baryon_density",
+      "quantity": {
+        "value": 0.30385128926615257,
+        "unit": "fm^-3"
+      }
+    },
+    "ell": 2,
+    "closure": "Gamma1=Gamma_eq",
+    "source_jump_count": 1,
+    "crossed_jump_count": 1,
+    "conversion": "rapid",
+    "surface": {
+      "policy": "finite_enthalpy_cutoff",
+      "cutoff": {
+        "value": 3e-08,
+        "unit": "1"
+      },
+      "time_normalization": "finite_cutoff_schwarzschild_time"
+    },
+    "frequency_window": {
+      "lower": 500.0,
+      "upper": 6000.0,
+      "unit": "Hz"
+    },
+    "controls": {
+      "tov_rtol": 3e-10,
+      "tov_atol": 3e-11,
+      "mode_rtol": 1e-09,
+      "mode_atol": 1e-12,
+      "root_xtol_hz": 1e-05,
+      "center_radius_km": 0.001,
+      "tov_max_step_h": 0.004,
+      "mode_max_step_h": 0.002,
+      "geometry_samples": 2049,
+      "source_samples": 4097,
+      "match_h_fraction": 0.15,
+      "source_restart_relative_jump": 0.01,
+      "compiler_profile": "gfortran/O2",
+      "arithmetic_profile": "binary64",
+      "requested_backend": "fortran_native"
+    }
+  },
+  "nonclaim": "Not an executable request dispatcher or full public JSON Schema. Actual EOS admission and crossed-jump count checked in N02/N03; actual identity binding in N11."
+}

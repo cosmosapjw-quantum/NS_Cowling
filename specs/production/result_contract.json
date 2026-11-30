@@ -1,0 +1,1225 @@
+{
+  "schema": "ns_cowling.production.result_contract.v1",
+  "wire_schema": "ns_cowling.production.result.v1",
+  "validator": "compose_eos.production_contract.validate_result",
+  "required_fields": [
+    "schema",
+    "source_sha256",
+    "ell",
+    "closure",
+    "source_jump_count",
+    "crossed_jump_count",
+    "conversion",
+    "surface",
+    "frequency_window",
+    "solver_commit",
+    "solver_tree",
+    "input_sha256",
+    "config_sha256",
+    "build_sha256",
+    "environment_sha256",
+    "cache_identity",
+    "execution",
+    "background",
+    "modes",
+    "profile_normalization",
+    "check_status",
+    "receipt_artifact_sha256"
+  ],
+  "strict_fields": true,
+  "execution_status": [
+    "pending",
+    "running",
+    "completed",
+    "failed"
+  ],
+  "science_status": [
+    "accepted",
+    "unresolved",
+    "rejected",
+    "not_applicable",
+    "not_evaluated"
+  ],
+  "root_status": [
+    "found",
+    "not_found_in_window",
+    "numerical_failure",
+    "not_evaluated",
+    "not_applicable"
+  ],
+  "identity_status": [
+    "identified",
+    "ambiguous",
+    "rejected",
+    "not_evaluated",
+    "not_applicable"
+  ],
+  "admission": "only admitted quantities carry positive finite values and no rejection reason; unresolved quantities are null with reasons; accepted modes require found roots and identified labels within requested window",
+  "exit_semantics": {
+    "0": "completed accepted background and both modes",
+    "4": "completed partial/nonadmitted science or failure",
+    "2/3": "failed input/environment execution as applicable"
+  },
+  "uncertainty": {
+    "components": {
+      "source_law": "EOS/source law uncertainty",
+      "representation": "unit and numerical representation",
+      "center_start": "center start/truncation",
+      "tov_integration": "background TOV integration",
+      "geometry_interpolation": "geometry interpolation",
+      "mode_integration": "mode integration",
+      "root_polishing": "root polishing",
+      "roundoff": "roundoff",
+      "surface_model": "finite surface approximation",
+      "cowling_model": "Cowling versus full GR model discrepancy",
+      "closure_model": "closure model discrepancy",
+      "reference": "reference uncertainty"
+    },
+    "status": [
+      "ESTIMATED",
+      "UNKNOWN",
+      "NOT_EVALUATED",
+      "NOT_APPLICABLE"
+    ],
+    "rule": "ESTIMATED is finite nonnegative with method; all other statuses require null, never numerical zero, with explanation; no automatic RSS"
+  },
+  "units": {
+    "mass": "M_sun_nominal",
+    "radius": "km",
+    "frequency": "Hz",
+    "compactness": "1"
+  },
+  "provenance": "requires typed commit/tree and SHA-256 fields; validates format and consistency only, actual identity binding in N11",
+  "fixture_kind": "synthetic examples only; not real solver runs or measured uncertainties",
+  "valid_examples": {
+    "accepted": {
+      "schema": "ns_cowling.production.result.v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ell": 2,
+      "closure": "Gamma1=Gamma_eq",
+      "source_jump_count": 1,
+      "crossed_jump_count": 1,
+      "conversion": "rapid",
+      "surface": {
+        "policy": "finite_enthalpy_cutoff",
+        "cutoff": {
+          "value": 3e-08,
+          "unit": "1"
+        },
+        "time_normalization": "finite_cutoff_schwarzschild_time"
+      },
+      "frequency_window": {
+        "lower": 500.0,
+        "upper": 6000.0,
+        "unit": "Hz"
+      },
+      "solver_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "solver_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "input_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "config_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "build_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "environment_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "cache_identity": "fixture-cache",
+      "execution": {
+        "status": "completed",
+        "exit_code": 0,
+        "actual_backend": "fortran_native",
+        "command": "fixture only",
+        "stdout": "",
+        "stderr": "",
+        "reason": null
+      },
+      "background": {
+        "status": "accepted",
+        "mass": {
+          "value": 1.4,
+          "unit": "M_sun_nominal",
+          "reason": null,
+          "uncertainty": {
+            "source_law": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "representation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "center_start": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "tov_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "geometry_interpolation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "mode_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "root_polishing": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "roundoff": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "surface_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "cowling_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "closure_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "reference": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            }
+          }
+        },
+        "radius": {
+          "value": 14.42,
+          "unit": "km",
+          "reason": null,
+          "uncertainty": {
+            "source_law": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "representation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "center_start": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "tov_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "geometry_interpolation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "mode_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "root_polishing": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "roundoff": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "surface_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "cowling_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "closure_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "reference": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            }
+          }
+        },
+        "compactness_GM_over_Rc2": 0.1433616541796238,
+        "two_GM_over_Rc2": 0.2867233083592476
+      },
+      "modes": {
+        "f": {
+          "science_status": "accepted",
+          "root_status": "found",
+          "identity_status": "identified",
+          "frequency": {
+            "value": 1842.31,
+            "unit": "Hz",
+            "reason": null,
+            "uncertainty": {
+              "source_law": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "representation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "center_start": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "tov_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "geometry_interpolation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "mode_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "root_polishing": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "roundoff": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "surface_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "cowling_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "closure_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "reference": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              }
+            }
+          },
+          "reason": null
+        },
+        "p1": {
+          "science_status": "accepted",
+          "root_status": "found",
+          "identity_status": "identified",
+          "frequency": {
+            "value": 5143.72,
+            "unit": "Hz",
+            "reason": null,
+            "uncertainty": {
+              "source_law": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "representation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "center_start": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "tov_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "geometry_interpolation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "mode_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "root_polishing": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "roundoff": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "surface_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "cowling_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "closure_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "reference": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              }
+            }
+          },
+          "reason": null
+        }
+      },
+      "profile_normalization": "W/max_abs_W;V/max_abs_W[km^-1]",
+      "check_status": "NOT_EVALUATED",
+      "receipt_artifact_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "partial": {
+      "schema": "ns_cowling.production.result.v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ell": 2,
+      "closure": "Gamma1=Gamma_eq",
+      "source_jump_count": 1,
+      "crossed_jump_count": 1,
+      "conversion": "rapid",
+      "surface": {
+        "policy": "finite_enthalpy_cutoff",
+        "cutoff": {
+          "value": 3e-08,
+          "unit": "1"
+        },
+        "time_normalization": "finite_cutoff_schwarzschild_time"
+      },
+      "frequency_window": {
+        "lower": 500.0,
+        "upper": 6000.0,
+        "unit": "Hz"
+      },
+      "solver_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "solver_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "input_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "config_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "build_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "environment_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "cache_identity": "fixture-cache",
+      "execution": {
+        "status": "completed",
+        "exit_code": 4,
+        "actual_backend": "fortran_native",
+        "command": "fixture only",
+        "stdout": "",
+        "stderr": "",
+        "reason": null
+      },
+      "background": {
+        "status": "accepted",
+        "mass": {
+          "value": 1.4,
+          "unit": "M_sun_nominal",
+          "reason": null,
+          "uncertainty": {
+            "source_law": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "representation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "center_start": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "tov_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "geometry_interpolation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "mode_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "root_polishing": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "roundoff": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "surface_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "cowling_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "closure_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "reference": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            }
+          }
+        },
+        "radius": {
+          "value": 14.42,
+          "unit": "km",
+          "reason": null,
+          "uncertainty": {
+            "source_law": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "representation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "center_start": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "tov_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "geometry_interpolation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "mode_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "root_polishing": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "roundoff": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "surface_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "cowling_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "closure_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "reference": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            }
+          }
+        },
+        "compactness_GM_over_Rc2": 0.1433616541796238,
+        "two_GM_over_Rc2": 0.2867233083592476
+      },
+      "modes": {
+        "f": {
+          "science_status": "accepted",
+          "root_status": "found",
+          "identity_status": "identified",
+          "frequency": {
+            "value": 1842.31,
+            "unit": "Hz",
+            "reason": null,
+            "uncertainty": {
+              "source_law": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "representation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "center_start": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "tov_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "geometry_interpolation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "mode_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "root_polishing": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "roundoff": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "surface_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "cowling_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "closure_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "reference": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              }
+            }
+          },
+          "reason": null
+        },
+        "p1": {
+          "science_status": "unresolved",
+          "root_status": "not_found_in_window",
+          "identity_status": "not_evaluated",
+          "frequency": {
+            "value": null,
+            "unit": "Hz",
+            "reason": "not admitted",
+            "uncertainty": {
+              "source_law": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "representation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "center_start": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "tov_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "geometry_interpolation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "mode_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "root_polishing": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "roundoff": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "surface_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "cowling_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "closure_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "reference": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              }
+            }
+          },
+          "reason": "finite scan only"
+        }
+      },
+      "profile_normalization": "W/max_abs_W;V/max_abs_W[km^-1]",
+      "check_status": "NOT_EVALUATED",
+      "receipt_artifact_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "environment_failure": {
+      "schema": "ns_cowling.production.result.v1",
+      "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ell": 2,
+      "closure": "Gamma1=Gamma_eq",
+      "source_jump_count": 1,
+      "crossed_jump_count": 1,
+      "conversion": "rapid",
+      "surface": {
+        "policy": "finite_enthalpy_cutoff",
+        "cutoff": {
+          "value": 3e-08,
+          "unit": "1"
+        },
+        "time_normalization": "finite_cutoff_schwarzschild_time"
+      },
+      "frequency_window": {
+        "lower": 500.0,
+        "upper": 6000.0,
+        "unit": "Hz"
+      },
+      "solver_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "solver_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "input_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "config_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "build_sha256": null,
+      "environment_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "cache_identity": null,
+      "execution": {
+        "status": "failed",
+        "exit_code": 3,
+        "actual_backend": null,
+        "command": "fixture only",
+        "stdout": "",
+        "stderr": "",
+        "reason": "compiler missing"
+      },
+      "background": {
+        "status": "not_evaluated",
+        "mass": {
+          "value": null,
+          "unit": "M_sun_nominal",
+          "reason": "not admitted",
+          "uncertainty": {
+            "source_law": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "representation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "center_start": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "tov_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "geometry_interpolation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "mode_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "root_polishing": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "roundoff": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "surface_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "cowling_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "closure_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            },
+            "reference": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "M_sun_nominal",
+              "method_or_reason": "later scoped measurement"
+            }
+          }
+        },
+        "radius": {
+          "value": null,
+          "unit": "km",
+          "reason": "not admitted",
+          "uncertainty": {
+            "source_law": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "representation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "center_start": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "tov_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "geometry_interpolation": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "mode_integration": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "root_polishing": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "roundoff": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "surface_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "cowling_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "closure_model": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            },
+            "reference": {
+              "status": "NOT_EVALUATED",
+              "value": null,
+              "unit": "km",
+              "method_or_reason": "later scoped measurement"
+            }
+          }
+        },
+        "compactness_GM_over_Rc2": null,
+        "two_GM_over_Rc2": null
+      },
+      "modes": {
+        "f": {
+          "science_status": "not_evaluated",
+          "root_status": "not_evaluated",
+          "identity_status": "not_evaluated",
+          "frequency": {
+            "value": null,
+            "unit": "Hz",
+            "reason": "not admitted",
+            "uncertainty": {
+              "source_law": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "representation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "center_start": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "tov_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "geometry_interpolation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "mode_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "root_polishing": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "roundoff": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "surface_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "cowling_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "closure_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "reference": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              }
+            }
+          },
+          "reason": "environment failure"
+        },
+        "p1": {
+          "science_status": "not_evaluated",
+          "root_status": "not_evaluated",
+          "identity_status": "not_evaluated",
+          "frequency": {
+            "value": null,
+            "unit": "Hz",
+            "reason": "not admitted",
+            "uncertainty": {
+              "source_law": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "representation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "center_start": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "tov_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "geometry_interpolation": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "mode_integration": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "root_polishing": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "roundoff": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "surface_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "cowling_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "closure_model": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              },
+              "reference": {
+                "status": "NOT_EVALUATED",
+                "value": null,
+                "unit": "Hz",
+                "method_or_reason": "later scoped measurement"
+              }
+            }
+          },
+          "reason": "environment failure"
+        }
+      },
+      "profile_normalization": "W/max_abs_W;V/max_abs_W[km^-1]",
+      "check_status": "NOT_EVALUATED",
+      "receipt_artifact_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  },
+  "nonclaim": "No public JSON Schema or release accuracy claim; historical migration tolerance is not absolute model error."
+}

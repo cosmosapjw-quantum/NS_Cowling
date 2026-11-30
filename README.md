@@ -1,5 +1,9 @@
 # Integrated CompOSE EOS and relativistic Cowling pipeline v4
 
+## Scoped production-v1 research solver
+
+The finite production epoch is documented in [RESEARCH_SOLVER_USER_GUIDE](docs/production/RESEARCH_SOLVER_USER_GUIDE.md), [RELEASE_CLAIMS_AND_LIMITS](docs/production/RELEASE_CLAIMS_AND_LIMITS.md) and [REPRODUCE_RELEASE](docs/production/REPRODUCE_RELEASE.md). The versioned `compose-cowling run/resume` interface uses explicit source identity, finite cutoff, ideal one-jump conversion law and fail-closed mode identity. See [N13 final decision](artifacts/production/N13/release_manifest.json) for the actual qualification and separate historical compatibility disposition. The local candidate is not a public package release; no new redistribution rights are asserted. Earlier EOS390/generation and legacy release workflows below remain separate.
+
 The default numerical path is Fortran. The Python frontend exposes CompOSE reading/writing, EOS thermodynamic verification, normalized EOS export, TOV solves and relativistic Cowling f/p1 calculations. See docs/FORTRAN_PYTHON_FRONTEND_V4.md and docs/FORTRAN_EOS_FEATURE_PARITY.md.
 
 Current native EOS generation and matching work is documented in [the latest research report](docs/research_matching_20261117/REPORT_KO.md), [the 18-model closure matrix](data/research_matching_20261117/generator/RETAINED_COHORT_MATRIX.json), and [reproduction and handoff instructions](docs/research_matching_20261117/HANDOFF_KO.md). Production model evaluation, minimization and matching run in Fortran; Python validates requests, transports data and decodes reports. Independent research oracles and the legacy Python implementation remain explicitly separate. Original-source fidelity, independent physical validation, numerical support and CompOSE comparison are separate judgments; exact CompOSE agreement is not an unconditional pass criterion.

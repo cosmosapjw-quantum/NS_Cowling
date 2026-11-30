@@ -198,7 +198,17 @@ def profile_kinetic_product(star,profile,second=None):
     kw={k:np.array([q[k] for q in profile]) for k in ("W","V_km_inverse")}
     # Exact Maxwell radius may differ by roundoff in reconstructed geometry.
     # Use N03 physical common radius for event endpoints, preserve other mesh.
-    r=np.array([s.r_km for s in states])
+    radii=[]
+    for state in states:
+        radius=state.r_km
+        for event in getattr(star,"interfaces",[]):
+            if state.h==event["h"]:
+                event_radius=float(event["r_km"])
+                _require(abs(radius-event_radius)<=8*np.finfo(float).eps*max(1.,event_radius),
+                         "physical interface radius disagrees with N03 event","INVALID_INPUT")
+                radius=event_radius
+        radii.append(radius)
+    r=np.array(radii)
     a=kinetic_product(r,[s.epsilon_geom_km2+s.p_geom_km2 for s in states],
         [s.Phi for s in states],[s.Lambda for s in states],phase,kw["W"],kw["V_km_inverse"],
         [q["W"] for q in other],[q["V_km_inverse"] for q in other])

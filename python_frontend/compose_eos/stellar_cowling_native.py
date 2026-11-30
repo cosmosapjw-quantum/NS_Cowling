@@ -170,6 +170,16 @@ def _native_library():
         ct.c_int,_INT_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,ct.c_double,
         ct.POINTER(ct.c_int),ct.POINTER(ct.c_int),ct.POINTER(ct.c_int)]
     dll.cowling_native_phase_nodes.restype = None
+    dll.cowling_native_phase_signature.argtypes = [
+        ct.c_int,_INT_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,
+        ct.c_int,ct.c_double,_INT_ARRAY,_INT_ARRAY,ct.POINTER(ct.c_int)]
+    dll.cowling_native_phase_signature.restype = None
+    dll.cowling_native_kinetic_pair.argtypes = [
+        ct.c_int,_INT_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,
+        ct.c_int,_INT_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,
+        ct.c_int,ct.c_int,ct.c_int,_DOUBLE_ARRAY,ct.POINTER(ct.c_int)]
+    dll.cowling_native_kinetic_pair.restype = None
+
     dll.cowling_native_select_mode_branch.argtypes = [
         ct.c_int,_DOUBLE_ARRAY,_INT_ARRAY,_INT_ARRAY,_INT_ARRAY,
         ct.c_int,ct.c_double,ct.c_double,

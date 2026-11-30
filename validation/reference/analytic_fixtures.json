@@ -1,0 +1,94 @@
+{
+  "schema": "ns_cowling.n08.analytic_fixtures.v1",
+  "constants": {
+    "c_m_s": 299792458,
+    "G_m3_kg_s2": 6.6743e-11,
+    "nominal_solar_GM_m3_s2": 132712440000000000000
+  },
+  "metric": "(-,+,+,+); Phi and Lambda are half metric exponents; geometric length in km; cyclic f=omega/(2pi)",
+  "cases": [
+    {
+      "id": "B01",
+      "kind": "constant_energy",
+      "C": 0.1,
+      "R_km": 12,
+      "epsilon": "3*C*c^4/(4*pi*G*R^2)",
+      "surface_h": 0,
+      "pressure_over_epsilon": "(sqrt(1-2*C*x^2)-sqrt(1-2*C))/(3*sqrt(1-2*C)-sqrt(1-2*C*x^2))",
+      "mass_geom": "C*R*x^3",
+      "phi": "log((3*sqrt(1-2*C)-sqrt(1-2*C*x^2))/2)",
+      "test_only": true,
+      "source": "Schwarzschild interior solution; Lattimer lecture notes Eq.4.15; https://www.slac.stanford.edu/econf/C0507252/lec_notes/Lattimer/Lattimer.pdf"
+    },
+    {
+      "id": "B02",
+      "kind": "constant_energy",
+      "C": 0.00001,
+      "R_km": 12,
+      "ell": 2,
+      "surface_h": 0,
+      "q": 0,
+      "expected_omega_squared": "ell*G*M/R^3",
+      "test_only": true,
+      "finite_C_limit_tolerance": 0.001,
+      "not_full_gravity_kelvin": "2*ell*(ell-1)/(2*ell+1)*G*M/R^3"
+    },
+    {
+      "id": "LE1",
+      "kind": "Newtonian rest mass n=1",
+      "K_SI": 0.01,
+      "rho_c_kg_m3": 1000000000000000,
+      "theta": "sin(xi)/xi",
+      "xi_surface": "pi",
+      "a_m": "sqrt(K/(2*pi*G))",
+      "R_m": "pi*a",
+      "M_kg": "4*pi^2*a^3*rho_c",
+      "source": "Lane-Emden equation derived from Newtonian hydrostatic equilibrium, n=1 closed form"
+    },
+    {
+      "id": "B03",
+      "kind": "energy_n1",
+      "C": 0.1,
+      "epsilon_scale_J_m3": 1e+35,
+      "surface_h": 0,
+      "ell": 2
+    },
+    {
+      "id": "B04",
+      "kind": "energy_n1",
+      "C": 0.2,
+      "epsilon_scale_J_m3": 1e+35,
+      "surface_h": 0,
+      "ell": 2
+    },
+    {
+      "id": "B05",
+      "kind": "rest_mass_gamma2",
+      "K_SI": 0.01,
+      "sigma": 0.05,
+      "surface_h": 0.0001,
+      "ell": 2
+    },
+    {
+      "id": "B06",
+      "kind": "rest_mass_gamma2",
+      "K_SI": 0.01,
+      "sigma": 0.15,
+      "surface_h": 0.0001,
+      "ell": 2
+    }
+  ],
+  "finite_cutoff_comparators": {
+    "ids": [
+      "B03_cut",
+      "B04_cut",
+      "B05",
+      "B06"
+    ],
+    "hcut": 0.0001,
+    "convention": "B03_cut/B04_cut hold zero-surface central energy ratio fixed; recompute truncated M,R and time normalization; do not fit compactness again",
+    "target_reference_hz": "max(0.1,1e-4*abs(f))",
+    "target_comparison_hz": "max(0.3,3e-4*abs(f))"
+  },
+  "expected_origin": "analytical equations and primary published table only, not production numerical output"
+}

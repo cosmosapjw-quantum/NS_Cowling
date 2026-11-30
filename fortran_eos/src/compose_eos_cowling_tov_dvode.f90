@@ -75,7 +75,7 @@ contains
       rhs_bad=1;return
     endif
     r=y(1);m=y(2)
-    if(r<=0._c_double.or.m<=0._c_double.or.2._c_double*m>=r)then
+    if(r<=0._c_double.or.m<=0._c_double.or.r-2._c_double*m<=64*epsilon(r)*r)then
       rhs_bad=2;return
     endif
     call interp_eos(s,p,e,ok)
@@ -119,7 +119,7 @@ contains
        .or..not.all(ieee_is_finite(e)).or..not.all(ieee_is_finite(dp)) &
        .or..not.all(ieee_is_finite(de)))return
     if(.not.all(ieee_is_finite([r0,m0,rtol,atol_r,atol_m,ds_max])))return
-    if(r0<=0._c_double.or.m0<=0._c_double.or.2*m0>=r0)return
+    if(r0<=0._c_double.or.m0<=0._c_double.or.r0-2*m0<=64*epsilon(r0)*r0)return
     if(s(1)<0._c_double.or.any(s(2:n)<=s(1:n-1)))return
     if(any(p<0._c_double).or.any(e<0._c_double))return
     if(any(p(2:n)>=p(1:n-1)).or.any(e(2:n)>e(1:n-1)*(1._c_double+1.e-10_c_double)))return
@@ -146,21 +146,21 @@ contains
       call dvode(tov_rhs_native,neq,y,t,s(i),itol,rtol,atol,itask,istate, &
                  iopt,work,lrw,iwork,liw,dummy_jac,mf,rpar,ipar)
       if(rhs_bad/=0)then
-        status=20+rhs_bad;return
+        status=20+rhs_bad;profile=0._c_double;return
       endif
       if(istate/=2)then
-        status=40-istate;return
+        status=40-istate;profile=0._c_double;return
       endif
       if(.not.all(ieee_is_finite(y)))then
-        status=60;return
+        status=60;profile=0._c_double;return
       endif
       ! Near nearly coincident EOS knots, dense interpolation may round two
       ! positive increments to identical machine values. Reject meaningful
       ! nonmonotonicity while respecting floating-point resolution.
       if(y(1)<profile(1,i-1)-3.e-12_c_double*max(1._c_double,y(1)) &
          .or.y(2)<profile(2,i-1)-3.e-12_c_double*max(1._c_double,y(2)) &
-         .or.2._c_double*y(2)>=y(1))then
-        status=61;return
+         .or.y(1)-2._c_double*y(2)<=64*epsilon(y(1))*y(1))then
+        status=61;profile=0._c_double;return
       endif
       profile(:,i)=y
     enddo

@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_invalid_native_phase_near_boundary ____________________
+
+    def test_invalid_native_phase_near_boundary():
+        # Existing C20 helper accepted a one-ulp excursion via the s tolerance.
+        x=sharp._NativePhase(.2,.2,.11,np.array([0.,.1,.2,.3]),
+                             np.array([[1.,.1],[2.,.2],[3.,.3],[4.,.4]]),0)
+>       with pytest.raises(RuntimeError):x.sol(np.nextafter(.11,0))
+E       Failed: DID NOT RAISE RuntimeError
+
+python_frontend/tests/production/test_tov_contract.py:260: Failed
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_tov_contract.py::test_invalid_native_phase_near_boundary
+1 failed, 12 deselected in 0.66s

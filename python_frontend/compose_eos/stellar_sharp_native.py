@@ -110,6 +110,8 @@ class _NativePhase:
     def sol(self,h):
         query=np.asarray(h,dtype=np.float64)
         flat=np.ascontiguousarray(query.reshape(-1))
+        if (np.any(~np.isfinite(flat)) or np.any(flat<min(self.t)) or np.any(flat>max(self.t))):
+            raise RuntimeError("native TOV PCHIP query outside physical phase")
         out=np.empty((2,flat.size),dtype=np.float64,order="F")
         if flat.size:
             status=ct.c_int(-1)
@@ -151,6 +153,8 @@ def solve_sharp_background_native(eos,central_density_fm3, *,
     h0=hc-2*pi*(ec/3+pc)*r0_km**2
     if not surface_h<h0<hc:
         raise ValueError("center expansion leaves physical support")
+    if eos._transition(h0) is not None or eos._transition(surface_h) is not None:
+        raise ValueError("center start or surface lies in a Maxwell coexistence band")
     trans=sorted([t["h"] for t in eos.transitions if surface_h<t["h"]<h0],
                  reverse=True)
     if any(h0 <= t["h"] < hc for t in eos.transitions):
@@ -282,6 +286,8 @@ def solve_sharp_background_native_sweep(eos,central_density_fm3,controls, *,
     hstart=hc-2*pi*(ec/3+pc)*r0_km**2
     if not (surface_h<hstart<hc):
         raise ValueError("TOV center expansion leaves physical support")
+    if eos._transition(hstart) is not None or eos._transition(surface_h) is not None:
+        raise ValueError("center start or surface lies in a Maxwell coexistence band")
     transitions=[t["h"] for t in eos.transitions if surface_h<t["h"]<hstart]
     if len(transitions)!=1:
         raise ValueError("center configuration does not cross one Maxwell interface")

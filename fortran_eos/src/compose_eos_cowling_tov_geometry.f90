@@ -183,10 +183,10 @@ contains
     if(.not.all(ieee_is_finite([h_surface,m_total,r_surface])))return
     if(.not.all(ieee_is_finite(h)).or..not.all(ieee_is_finite(r_m)))return
     if(.not.all(ieee_is_finite(pressure_geom)).or..not.all(ieee_is_finite(cs2)))return
-    if(h_surface<0._c_double.or.r_surface<=0._c_double.or.m_total<0._c_double)return
-    if(m_total>=.5_c_double*r_surface)return
-    if(any(h<h_surface).or.any(r_m(1,:)<=0._c_double).or.any(r_m(2,:)<0._c_double))return
-    if(any(r_m(2,:)>=.5_c_double*r_m(1,:)))return
+    if(h_surface<0._c_double.or.r_surface<=0._c_double.or.m_total<=0._c_double)return
+    if(r_surface-2*m_total<=64*epsilon(r_surface)*r_surface)return
+    if(any(h<h_surface).or.any(r_m(1,:)<=0._c_double).or.any(r_m(2,:)<=0._c_double))return
+    if(any(r_m(1,:)-2*r_m(2,:)<=64*epsilon(r_surface)*r_m(1,:)))return
     if(any(pressure_geom<0._c_double).or.any(cs2<=0._c_double))return
     surface_phi=.5_c_double*c_log1p(-2._c_double*m_total/r_surface)
     pi=acos(-1._c_double)

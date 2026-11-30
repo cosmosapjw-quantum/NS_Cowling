@@ -10,11 +10,10 @@ from __future__ import annotations
 
 import ctypes as ct
 from dataclasses import asdict
-from hashlib import sha256
 from pathlib import Path
-import subprocess
-import tempfile
 import threading
+import os
+from .native import project_root,ensure_native,NativeExecutionError,build_support
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
@@ -22,7 +21,7 @@ from scipy.optimize import brentq
 
 from .stellar_cowling import C_KM_S, CowlingSettings
 
-_ROOT = Path(__file__).resolve().parents[2]
+_ROOT = project_root()
 _FORTRAN = _ROOT / "fortran_eos"
 _SOURCES = [
     _FORTRAN / "src/compose_eos_cowling_dvode.f90",
@@ -49,33 +48,49 @@ _SOURCES = [
 _LOCK = threading.RLock()
 _DLL = None
 _ACTIVE = None
+_OWNER_PID = os.getpid()
+_FORKED_WITH_NATIVE = False
+
+def _after_fork():
+    global _LOCK, _OWNER_PID, _FORKED_WITH_NATIVE
+    _LOCK = threading.RLock()
+    _FORKED_WITH_NATIVE = _DLL is not None
+    _OWNER_PID = os.getpid()
+
+if hasattr(os,"register_at_fork"):
+    os.register_at_fork(after_in_child=_after_fork)
+
 _DOUBLE_ARRAY = np.ctypeslib.ndpointer(dtype=np.float64, flags="C_CONTIGUOUS")
 _INT_ARRAY = np.ctypeslib.ndpointer(dtype=np.int32,flags="C_CONTIGUOUS")
 _FORTRAN_ARRAY = np.ctypeslib.ndpointer(dtype=np.float64, flags="F_CONTIGUOUS")
 
 
 def _native_library():
-    """Compile the independent native source once, keyed by byte identities."""
+    """Pin one verified native image for this interpreter lifetime.
+
+    New build requests run in fresh OS processes; do not replace live
+    DVODE COMMON state. A child forked after loading must use spawn/exec.
+    """
+    with _LOCK:
+        return _load_native_library()
+
+def _load_native_library():
     global _DLL
+    if _FORKED_WITH_NATIVE or _OWNER_PID != os.getpid():
+        raise NativeExecutionError("Inherited DVODE COMMON state: use spawn or exec",
+                                   category="UNSAFE_CONCURRENCY",operation="native_build")
     if _DLL is not None:
         return _DLL
-    missing = [str(p) for p in _SOURCES if not p.is_file()]
-    if missing:
-        raise RuntimeError("Fortran Cowling source unavailable: " + str(missing))
-    key = sha256(b"".join(p.read_bytes() for p in _SOURCES)
-                 + b"gfortran -O2 -fPIC -lblas").hexdigest()[:18]
-    directory = Path(tempfile.gettempdir()) / "ns_cowling_native_dvode"
-    directory.mkdir(parents=True, exist_ok=True)
-    target = directory / ("libcowling_" + key + ".so")
-    if not target.exists():
-        temporary = target.with_name(target.name + ".tmp")
-        cmd = ["gfortran", "-O2", "-fPIC", "-shared", "-ffree-line-length-none",
-               *map(str, _SOURCES), "-lblas", "-o", str(temporary)]
-        run = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-        if run.returncode:
-            raise RuntimeError("Fortran DVODE compiler failure: " + run.stderr[-3000:])
-        temporary.replace(target)
-    dll = ct.CDLL(str(target))
+    target=ensure_native("cowling")/"libcowling.so"
+    try:
+        dll = ct.CDLL(str(target))
+        helper=build_support()
+        try:helper.check_loaded(target)
+        except helper.BuildError as exc:
+            raise NativeExecutionError(str(exc),category=exc.category,operation="native_build") from exc
+    except OSError as exc:
+        raise NativeExecutionError("native ABI load failed: "+str(exc),
+                                   category="ABI_MISMATCH",operation="native_build") from exc
     dll.cowling_native_pchip_slopes.argtypes = [
         ct.c_int,_DOUBLE_ARRAY,_FORTRAN_ARRAY,_FORTRAN_ARRAY,
         ct.POINTER(ct.c_int)]

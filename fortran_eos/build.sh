@@ -13,16 +13,9 @@ FLAGS="${FFLAGS:--std=f2018 -O2 -ffree-line-length-none -fimplicit-none -fcheck=
 LEGACY_FLAGS="${SLSQP_FFLAGS:--std=legacy -O2 -ffixed-line-length-none}"
 LINK_FLAGS="${LDFLAGS:-}"
 NATIVE_LIBS="${NATIVE_LIBS:--llapack -lblas}"
-COMPILER="$(command -v "$FC")"
+BUILD_PYTHON="${COMPOSE_EOS_BUILD_PYTHON:-python3}"
 signature() {
-  {
-    printf '%s\n' "compiler=$COMPILER" "FFLAGS=$FLAGS" "SLSQP_FFLAGS=$LEGACY_FLAGS" "LDFLAGS=$LINK_FLAGS" "NATIVE_LIBS=$NATIVE_LIBS"
-    "$FC" --version
-    "$FC" -dumpmachine
-    sha256sum "$COMPILER" "$SRC/build.sh" "$SRC/run-generator.sh"
-    find "$SRC/src" "$SRC/app" "$SRC/vendor" -type f \( -name '*.f90' -o -name '*.f' -o -name 'PROVENANCE.json' -o -name '*LICENSE*' \) -print0 |
-      LC_ALL=C sort -z | xargs -0 sha256sum
-  } | sha256sum | cut -d' ' -f1
+  "$BUILD_PYTHON" "$SRC/build_support.py" signature eos --root "$ROOT"
 }
 if [[ "$MODE" == signature ]]; then
   signature
@@ -33,8 +26,7 @@ BUILD="$(cd "$BUILD" && pwd)"
 exec 9>"$BUILD/.build.lock"
 flock 9
 BEFORE="$(signature)"
-if [[ "$MODE" == ensure && -x "$BUILD/compose_eos_fortran" && -x "$BUILD/compose_eos_generate" &&
-      -f "$BUILD/.source-signature" && "$(cat "$BUILD/.source-signature")" == "$BEFORE" ]]; then
+if [[ "$MODE" == ensure ]] && "$BUILD_PYTHON" "$SRC/build_support.py" verify eos --root "$ROOT" --directory "$BUILD"; then
   printf '%s\n' "$BUILD/compose_eos_fortran" "$BUILD/compose_eos_generate"
   exit 0
 fi
@@ -87,12 +79,16 @@ if [[ "$BEFORE" != "$AFTER" ]]; then
   printf '%s\n' 'Fortran sources or build configuration changed during compilation; refusing to publish a stale build.' >&2
   exit 75
 fi
+# Verify complete staged output before changing the explicit build directory.
+"$BUILD_PYTHON" "$SRC/build_support.py" record eos --root "$ROOT" --directory "$STAGE" --expected "$AFTER"
 # Publish only after both executables have compiled successfully.
 mkdir -p "$BUILD/mod" "$BUILD/obj"
 cp "$STAGE/mod/"*.mod "$BUILD/mod/"
 cp "$STAGE/obj/"*.o "$BUILD/obj/"
 mv "$STAGE/compose_eos_fortran" "$BUILD/compose_eos_fortran"
 mv "$STAGE/compose_eos_generate" "$BUILD/compose_eos_generate"
-printf '%s\n' "$AFTER" > "$BUILD/.source-signature.tmp"
-mv "$BUILD/.source-signature.tmp" "$BUILD/.source-signature"
+# Commit-point is a complete manifest, not executable existence.
+printf '%s\n' "$AFTER" > "$STAGE/.source-signature"
+mv "$STAGE/.source-signature" "$BUILD/.source-signature"
+mv "$STAGE/build_manifest.json" "$BUILD/build_manifest.json"
 printf '%s\n' "$BUILD/compose_eos_fortran" "$BUILD/compose_eos_generate"

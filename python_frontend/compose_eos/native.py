@@ -26,45 +26,50 @@ class NativeFeatureUnavailable(NotImplementedError):
     pass
 
 def project_root() -> Path:
-    here = Path(__file__).resolve()
-    for parent in here.parents:
-        if (parent / "fortran_eos" / "build.sh").is_file():
-            return parent
+    # Explicit override is a deliberate user input; never search cwd or
+    # arbitrary checkout ancestors from an installed package.
     override = os.environ.get("COMPOSE_EOS_FORTRAN_ROOT")
-    if override and (Path(override) / "fortran_eos" / "build.sh").is_file():
-        return Path(override).resolve()
-    installed = Path(sys.prefix) / "share" / "compose-eos"
-    if (installed / "fortran_eos" / "build.sh").is_file():
-        return installed
-    raise NativeExecutionError(
-        "Fortran sources were not found. Set COMPOSE_EOS_FORTRAN_ROOT to the project root."
-    )
+    here = Path(__file__).resolve()
+    candidates = ([Path(override).expanduser().resolve()] if override else
+        ([here.parents[2]] if here.parent.parent.name == "python_frontend" else
+         [here.parents[1] / "share" / "compose-eos",
+          Path(sys.prefix) / "share" / "compose-eos"]))
+    for root in candidates:
+        if (root / "fortran_eos" / "build.sh").is_file():
+            return root
+    raise NativeExecutionError("Fortran source unavailable: no package source root",
+                               category="SOURCE_UNAVAILABLE",operation="native_build")
+
+def build_support(root=None):
+    import importlib.util
+    root=project_root() if root is None else Path(root)
+    path=root/"fortran_eos"/"build_support.py"
+    if not path.is_file():
+        raise NativeExecutionError("Fortran source unavailable: "+str(path),
+                                   category="SOURCE_UNAVAILABLE",operation="native_build")
+    spec=importlib.util.spec_from_file_location("_compose_native_build_support",path)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+def ensure_native(target):
+    root=project_root();helper=build_support(root)
+    try:
+        return helper.ensure(root,target)
+    except (helper.BuildError,OSError,ValueError) as exc:
+        raise NativeExecutionError(str(exc),category=getattr(exc,"category","BLOCKED_ENV"),
+                                   operation="native_build") from exc
 
 def executable() -> Path:
-    root = project_root()
+    # Explicit legacy override remains available; not a qualified cache hit.
     override = os.environ.get("COMPOSE_EOS_FORTRAN_EXE")
     if override:
         exe = Path(override).expanduser().resolve()
-        if exe.is_file():
+        if exe.is_file() and os.access(exe,os.X_OK):
             return exe
-        raise NativeExecutionError(f"COMPOSE_EOS_FORTRAN_EXE does not exist: {exe}")
-    exe = root / "build" / "compose_eos_fortran" / "compose_eos_fortran"
-    if exe.is_file():
-        return exe
-    if shutil.which("gfortran") is None:
-        raise NativeExecutionError(
-            "gfortran is required to build the Fortran EOS backend; no Python numerical fallback is enabled."
-        )
-    build = subprocess.run(
-        ["bash", str(root / "fortran_eos" / "build.sh"), str(exe.parent)],
-        cwd=root, capture_output=True, text=True,
-    )
-    if build.returncode or not exe.is_file():
-        raise NativeExecutionError(
-            "Fortran EOS backend build failed.\n"
-            f"stdout:\n{build.stdout}\nstderr:\n{build.stderr}"
-        )
-    return exe
+        raise NativeExecutionError(f"COMPOSE_EOS_FORTRAN_EXE is not executable: {exe}",
+                                   category="BLOCKED_ENV",operation="native_build")
+    return ensure_native("eos") / "compose_eos_fortran"
 
 def run_native(action: str, *args: str | os.PathLike[str]) -> dict[str, Any]:
     exe = executable()

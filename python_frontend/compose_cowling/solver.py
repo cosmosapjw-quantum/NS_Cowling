@@ -1,62 +1,16 @@
 """Python orchestration for the native Fortran TOV and Cowling executables."""
 from __future__ import annotations
-import csv,hashlib,json,re,shutil,subprocess,tempfile
+import csv,json,subprocess,tempfile
 from pathlib import Path
 import numpy as np
 from compose_eos import EOSData,write_compose,normalize_compose
-from compose_eos.native import project_root,NativeExecutionError
+from compose_eos.native import NativeExecutionError
 
 
 def _compile_solver():
-    root=project_root();source=root/'oscillation_source'
-    support=sorted((source/'support/src').rglob('*.f90'))
-    solutions=sorted((source/'solutions/src').rglob('*.f90'))
-    files=support+solutions
-    digest=hashlib.sha256()
-    for p in files:
-        digest.update(p.relative_to(source).as_posix().encode());digest.update(p.read_bytes())
-    for name in ('case_driver.f90','cell_solve.f90'):
-        digest.update((source/'solutions/app'/name).read_bytes())
-    key=digest.hexdigest()[:20]
-    build=Path.home()/'.cache'/'compose_eos_fortran'/'solver'/key
-    case_driver=build/'case_driver';cell_solve=build/'cell_solve'
-    if case_driver.is_file() and cell_solve.is_file():return case_driver,cell_solve
-    fc=shutil.which('gfortran')
-    if not fc:raise NativeExecutionError('gfortran is required for the TOV/Cowling backend')
-    mod=build/'mod';obj=build/'obj';mod.mkdir(parents=True,exist_ok=True);obj.mkdir(exist_ok=True)
-    module_owner={};uses={}
-    for p in files:
-        text=p.read_text(errors='replace')
-        names=re.findall(r'^\s*module\s+(?!procedure\b)([a-z][a-z0-9_]*)',text,re.I|re.M)
-        if names:
-            for name in names:module_owner[name.lower()]=p
-            uses[p]=set(x.lower() for x in re.findall(
-                r'^\s*use\s*(?:,\s*(?:intrinsic|non_intrinsic)\s*)?(?:::)?\s*([a-z][a-z0-9_]*)',
-                text,re.I|re.M))
-    remaining=set(uses);done=set();order=[]
-    while remaining:
-        for p in sorted(remaining):
-            deps={module_owner[x] for x in uses[p] if x in module_owner and module_owner[x]!=p}
-            if deps.issubset(done):
-                order.append(p);done.add(p);remaining.remove(p);break
-        else:
-            raise NativeExecutionError("Fortran module dependency cycle detected.")
-    flags=['-std=f2018','-O2','-ffree-line-length-none','-fimplicit-none','-fcheck=all']
-    objects=[]
-    for p in order:
-        o=obj/(p.stem+'.o')
-        cmd=[fc,*flags,'-J',str(mod),'-I',str(mod),'-c',str(p),'-o',str(o)]
-        r=subprocess.run(cmd,capture_output=True,text=True)
-        if r.returncode:raise NativeExecutionError(f"Compile failed at {p}:\n{r.stderr}")
-        objects.append(str(o))
-    for app_name,target in (('case_driver.f90',case_driver),('cell_solve.f90',cell_solve)):
-        appobj=obj/(target.name+'.o')
-        r=subprocess.run([fc,*flags,'-J',str(mod),'-I',str(mod),'-c',
-            str(source/'solutions/app'/app_name),'-o',str(appobj)],capture_output=True,text=True)
-        if r.returncode:raise NativeExecutionError(f"Application compile failed {app_name}:\n{r.stderr}")
-        r=subprocess.run([fc,*flags,*objects,str(appobj),'-o',str(target)],capture_output=True,text=True)
-        if r.returncode:raise NativeExecutionError(f"Application link failed {app_name}:\n{r.stderr}")
-    return case_driver,cell_solve
+    from compose_eos.native import ensure_native
+    build=ensure_native("solver")
+    return build/"case_driver", build/"cell_solve"
 
 
 def _normalised_file(eos:EOSData | str | Path,td:Path)->Path:

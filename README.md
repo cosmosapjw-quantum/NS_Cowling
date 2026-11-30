@@ -80,3 +80,16 @@ The public generator now runs core5, SPG5 and spatial TF8 physics in Fortran, wi
 ## RKTE source-locked bridge (2026-11-30)
 
 The additive `python -m compose_eos.rkte_bridge OUTPUT_DIRECTORY` consumer exports phase-aware SI profiles, twelve bounded mass-radius points, source-exact M2/M3 Cowling anchor/refinement runs, and same-background physical kinetic overlaps. See [implementation, equations and measured results](docs/RKTE_NS_BRIDGE_REACTIVE02_20261130.md). The existing production plan and its physical acceptance remain unchanged.
+
+
+## RKTE INTERNAL03: native contracts and chemical response
+
+The integration combines production N02/N03 with the source-locked RKTE bridge.
+`compose_eos.internal_response.passive_response` provides a separate passive
+internal-composition modulus and constrained DU limit with explicit lapse and
+units. Native nonradial Cowling remains barotropic. See
+[contract](docs/RKTE_INTERNAL03_20261130.md) and
+[measured results](docs/RKTE_INTERNAL03_RESULTS_20261130.md).
+The independent pinned Fortran reference and bounded CLI
+`python -m compose_eos.rkte_internal_validation OUTPUT --build-directory BUILD`
+validate two current anchors and same-cutoff static backgrounds.

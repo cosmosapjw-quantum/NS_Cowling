@@ -1,0 +1,85 @@
+{
+  "schema": "rkte.internal03.coding_loop.v1",
+  "stages": {
+    "C1": {
+      "status": "implementation-verified",
+      "baseline": [
+        "c87cb20c991e63f24503a7bfa2225d96af83a5a2",
+        "d4ae08ada3e29752985275c02ac92ed8cefe2fae"
+      ],
+      "late_completed_source": "85dcc8395398735523dfd60a914cf895e515af90",
+      "acceptance": {
+        "migration_modes_Hz": 0.005,
+        "migration_background_relative": 2e-07,
+        "independent_background_relative": 0.0005
+      }
+    },
+    "C2": {
+      "status": "derived / implementation-verified",
+      "mapping": "N03 solve_tov_contract -> rkte_bridge; d=-n e_nx, H=e_xx -> passive_response; s_local=s_infinity/lapse; geometric wrapper includes explicit c_km_s"
+    },
+    "C3": {
+      "status": "derived / numerically checked",
+      "method": "mobility-range factor L; symmetric L.T H L; positive residues; original-coordinate solve; explicit rank resolution; independent table and RK4 axes"
+    },
+    "C4": {
+      "status": "implementation-verified",
+      "worktree": "/home/cosmosapjw/research_runs/RKTE_INTERNAL03_20261130/ns_bridge",
+      "bounded_seconds_per_job": 600,
+      "threads": 1,
+      "production_cache": "untouched; task TMPDIR"
+    },
+    "C5": {
+      "status": "implementation-verified",
+      "execution_commit": "7216bb7e160df3cbf24611493d750fbfea9202c0",
+      "features": [
+        "N02/N03 + RKTE bridge",
+        "local passive internal response",
+        "pinned independent reference adapter",
+        "bounded integration validation CLI"
+      ]
+    },
+    "C6": {
+      "status": "implementation-verified",
+      "tests_passed": 22,
+      "local_response_red_green": "exact pole test initially failed due eigenvalue roundoff; 64-epsilon pole resolution fixed; local11 passed and remote22 passed"
+    },
+    "C7": {
+      "status": "numerically checked",
+      "anchors": "M2 rapid / M3 slow f,p1; original identity gates retained",
+      "external_stellar_points_per_temperature": 6075,
+      "temperatures_MeV": [
+        0.01,
+        0.1,
+        0.3
+      ],
+      "external_receipt_sha256": "84fe20aa2fb0970bbdabbdc7e316682d8b141308bba044ddb8b1ae603b921fe2"
+    },
+    "C8": {
+      "status": "numerically checked",
+      "native_joint_refinement_max_Hz": 0.0014485482415693696,
+      "independent_table_and_step_separate": true,
+      "wall_seconds_native_and_independent": 14.074916134006344
+    },
+    "C9": {
+      "status": "reviewed / numerically checked",
+      "independent_representations": [
+        "original-coordinate chemical response",
+        "symmetric spectral response",
+        "parent native C++ stellar caller",
+        "b21 standalone Fortran RK4 TOV/Love"
+      ],
+      "limitations": [
+        "same agent wrote adapter/tests; parent independently consumed chemical API",
+        "source-exact versus independent log-linear EOS representation differs",
+        "finite pressure endpoint is not a physical vacuum junction",
+        "native Cowling remains barotropic"
+      ]
+    },
+    "C10": {
+      "status": "implementation-verified; publication identity in external PUBLICATION_RECEIPT.json",
+      "task_branch": "research/rkte-internal03-20261130",
+      "cleanup": "not authorized yet; retain current task worktree until reports/backups saved"
+    }
+  }
+}

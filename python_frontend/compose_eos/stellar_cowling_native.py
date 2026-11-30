@@ -105,6 +105,9 @@ def _native_library():
         _FORTRAN_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,_FORTRAN_ARRAY,
         ct.POINTER(ct.c_int)]
     dll.tov_native_geometry.restype = None
+    dll.cowling_native_rhs_point.argtypes = [
+        ct.c_double,ct.c_int,_DOUBLE_ARRAY,_DOUBLE_ARRAY,_DOUBLE_ARRAY,ct.POINTER(ct.c_int)]
+    dll.cowling_native_rhs_point.restype = None
     dll.cowling_native_setup.argtypes = [
         ct.c_int, _DOUBLE_ARRAY, _FORTRAN_ARRAY, _FORTRAN_ARRAY,
         ct.POINTER(ct.c_int)]
@@ -479,16 +482,17 @@ class NativeCowlingDVODE:
             root, profile_points//2, profile_points//2)
         at_match = inner[:,-1]
         outer_match = outer[:,-1]
-        scale = np.dot(at_match,outer_match)/np.dot(outer_match,outer_match)
+        from .cowling_operator_contract import match_diagnostics,profile_scale
+        _,scale,join=match_diagnostics(at_match,outer_match)
+        if not np.isfinite(residual) or abs(residual)>1e-5 or join>1e-5 or scale==0:
+            raise RuntimeError("mode root not physically admitted: matching/join residual")
         s_path = np.r_[si,so[::-1][1:]]
         states = np.column_stack((inner,(outer*scale)[:,::-1][:,1:]))
         radius = self._pchip(s_path)[:,0]
         ell = self.settings.ell
         W = radius**(ell+1)*states[0]
         V = radius**ell*states[1]
-        norm = np.max(abs(W))
-        if not np.isfinite(norm) or norm <= 0:
-            raise RuntimeError("zero/nonfinite native eigenfunction")
+        norm=profile_scale(W,V)
         h_path = self.background.h_start-s_path*s_path
         profile = [dict(h=float(h),r_km=float(r),W=float(w/norm),
                         V_km_inverse=float(v/norm))
@@ -499,14 +503,16 @@ class NativeCowlingDVODE:
         omega = 2*np.pi*root/C_KM_S
         terms = np.array([omega**2*np.exp(lam-2*phi)*r*states[1,-1],
                           gp*states[0,-1]])
+        surface_den=sum(abs(terms))
+        if not np.all(np.isfinite(terms)) or not np.isfinite(surface_den) or surface_den<=np.finfo(float).tiny:
+            raise RuntimeError("unresolved native surface residual")
         return dict(
             frequency_hz=float(root), ell=ell, bracket_hz=[lo,hi],
             root_converged=root_converged,root_iterations=root_iterations,
             root_backend=("fortran_bracketed_brent" if root_backend == "fortran"
                           else "python_brentq"),
             matching_residual=float(residual),
-            relative_join_mismatch=float(np.linalg.norm(at_match-scale*outer_match)
-                                         /np.linalg.norm(at_match)),
+            relative_join_mismatch=join,
             surface_BC_relative=float(abs(sum(terms))/sum(abs(terms))),
             W_nodes=_nodes(W),V_nodes=_nodes(V),
             r_surface_mode_km=float(radius[-1]),

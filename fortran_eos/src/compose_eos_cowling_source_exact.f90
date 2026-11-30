@@ -25,7 +25,7 @@ module compose_eos_cowling_source_exact
   public :: cowling_native_source_eos_setup,cowling_native_source_cs2_eval
   public :: cowling_native_source_phase_setup,cowling_native_source_register
   public :: cowling_native_source_unregister
-  public :: cowling_native_source_select_restarts
+  public :: cowling_native_source_select_restarts, source_jump_matches
 contains
   pure real(c_double) function expm1_accurate(z) result(y)
     real(c_double),intent(in) :: z
@@ -132,6 +132,21 @@ contains
     i=lo
   end function
 
+  logical function source_jump_matches(h,geom) result(ok)
+    real(c_double),intent(in)::h,geom(7)
+    real(c_double)::htl,hth,band,actual(3)
+    ok=.false.
+    if(n_upper<4.or.jump_row<2.or.jump_row>=n_upper)return
+    if(.not.ieee_is_finite(h).or..not.all(ieee_is_finite(geom)))return
+    htl=log(upper_mu(jump_row)/mu_rest)
+    hth=log(upper_mu(jump_row+1)/mu_rest)
+    band=8*epsilon(h)*max(1._c_double,abs(htl))
+    if(h<min(htl,hth)-band.or.h>max(htl,hth)+band)return
+    actual=[upper(2,jump_row),upper(3,jump_row),upper(3,jump_row+1)]
+    if(any(abs(geom(5:7)-actual)>2.e-12_c_double*abs(actual)))return
+    ok=.true.
+  end function
+
   subroutine cowling_native_source_cs2_eval(h,side,cs2,sector,status) bind(c)
     real(c_double),value :: h
     integer(c_int),value :: side
@@ -148,7 +163,14 @@ contains
     if(.not.ieee_is_finite(mu))return
     if(mu<=mu_surface_anchor)then
       sector=1
-      cs2=(surface_gamma-1._c_double)*(mu-mu_rest)/mu
+      ! Near vacuum, mu_rest*exp(h) can round to mu_rest even for
+      ! positive h. Use the analytic h expression in the cancellation
+      ! regime, while retaining the locked C20 ordinary-cutoff arithmetic.
+      if(h<1.e-9_c_double)then
+        cs2=-(surface_gamma-1._c_double)*expm1_accurate(-h)
+      else
+        cs2=(surface_gamma-1._c_double)*(mu-mu_rest)/mu
+      endif
     else if(mu<=outer_mu(n_outer))then
       sector=2
       i=bracket_right(mu,outer_mu)
@@ -199,7 +221,7 @@ contains
       sector=0
       return
     endif
-    if(cs2<0._c_double.or.cs2>1._c_double+1.e-10_c_double)then
+    if(cs2<0._c_double.or.cs2>1._c_double+1.e-10_c_double.or.(h>0._c_double.and.cs2==0._c_double))then
       cs2=0._c_double
       sector=0
       return

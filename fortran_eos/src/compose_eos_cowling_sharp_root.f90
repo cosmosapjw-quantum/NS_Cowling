@@ -13,8 +13,23 @@ module compose_eos_cowling_sharp_root
   private
   real(c_double),parameter :: pi=3.1415926535897932384626433832795_c_double
   real(c_double),parameter :: c_km_s=299792.458_c_double
-  public :: cowling_native_sharp_onejump_brent
+  public :: cowling_native_sharp_onejump_brent, onejump_geometry_valid
 contains
+  logical function onejump_geometry_valid(nh,sh,vh,nl,sl,vl,geom) result(ok)
+    integer(c_int),intent(in)::nh,nl
+    real(c_double),intent(in)::sh(nh),vh(5,nh),sl(nl),vl(5,nl),geom(7)
+    ok=.false.
+    if(nh<4.or.nl<4)return
+    if(.not.all(ieee_is_finite(geom)))return
+    if(.not.all(ieee_is_finite([sh(nh),sl(1)])))return
+    if(abs(sh(nh)-sl(1))>1.e-12_c_double)return
+    if(geom(1)<=0.or.geom(4)<=0.or.geom(5)<=0.or.geom(6)<=0.or.geom(7)<=geom(6))return
+    if(.not.all(ieee_is_finite(vh(:,nh))).or..not.all(ieee_is_finite(vl(:,1))))return
+    if(any(abs(vh(1:4,nh)-geom(1:4))>1.e-8_c_double*max(1._c_double,abs(geom(1:4)))))return
+    if(any(abs(vl(1:4,1)-geom(1:4))>1.e-8_c_double*max(1._c_double,abs(geom(1:4)))))return
+    ok=.true.
+  end function
+
   ! The geometry is common to both sides of a phase jump, while the
   ! microphysical enthalpy density (epsilon+p) is discontinuous.
   ! geom=(r_km,Phi,lambda,PhiPrime,p,epsilon_low,epsilon_high).
@@ -148,6 +163,7 @@ contains
        1.e-8_c_double*max(1._c_double,abs(geom(1:4)))))return
     if(geom(1)<=0._c_double.or.geom(4)<=0._c_double.or.geom(5)<0._c_double)return
     if(geom(6)<=0._c_double.or.geom(7)<=geom(6))return
+    if(.not.onejump_geometry_valid(nh,sh,vh,nl,sl,vl,geom))return
     a=f_lo;b=f_hi
     call sharp_onejump_determinant(a,ell,rtol,atol,max_ds,mf, &
        nh,sh,vh,dh,nl,sl,vl,dl,smatch,geom,conversion,fa,nfev,shot_status)

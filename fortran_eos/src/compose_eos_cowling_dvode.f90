@@ -30,7 +30,8 @@ module compose_eos_cowling_dvode
   public :: cowling_native_setup, cowling_native_shot, cowling_native_segment, &
             cowling_native_interface_transfer, cowling_native_set_source_callback, &
             cowling_native_segment_restarts, cowling_native_scan, &
-            cowling_native_root, cowling_native_source_callback_is_active
+            cowling_native_root, cowling_native_source_callback_is_active, &
+            cowling_native_rhs_point
 contains
   logical function cowling_native_source_callback_is_active()
     cowling_native_source_callback_is_active=associated(active_source)
@@ -145,12 +146,66 @@ contains
        .and.v(4)>0._c_double.and.v(5)>0._c_double
   end subroutine
 
+  ! Reject zero or unresolvable homogeneous shooting states before squaring
+  ! their amplitudes in the historical determinant. No amplitude-dependent
+  ! change to valid ordinary trajectories.
+  pure logical function resolved_vector(y) result(ok)
+    real(c_double),intent(in)::y(2)
+    real(c_double)::scale
+    ok=.false.
+    if(.not.all(ieee_is_finite(y)))return
+    scale=maxval(abs(y))
+    ok=scale>=sqrt(tiny(scale)).and.scale<=sqrt(huge(scale)/2._c_double)
+  end function
+
+  pure logical function resolved_frequency(omega) result(ok)
+    real(c_double),intent(in)::omega
+    ok=.false.
+    if(.not.ieee_is_finite(omega))return
+    ok=omega>=sqrt(tiny(omega)).and.omega<=sqrt(huge(omega))
+  end function
+
+  ! Shared radial kernel: the C ABI point probe and DVODE use this exact
+  ! operation order. The large-chi incompressible fixture remains test-only.
+  subroutine radial_operator(v,y,om2,ell,dr,ok)
+    real(c_double),intent(in)::v(5),y(2),om2,ell
+    real(c_double),intent(out)::dr(2)
+    logical,intent(out)::ok
+    real(c_double)::r,phi,lam,gp,cs,el
+    dr=0._c_double;ok=.false.
+    if(.not.all(ieee_is_finite(v)).or..not.all(ieee_is_finite(y)))return
+    if(.not.ieee_is_finite(om2).or..not.ieee_is_finite(ell))return
+    r=v(1);phi=v(2);lam=v(3);gp=v(4);cs=v(5)
+    if(r<=0._c_double.or.gp<=0._c_double.or.cs<=0._c_double.or.om2<=0._c_double.or.ell<2)return
+    if(lam-2*phi>600._c_double.or.lam>600._c_double.or.-2*phi>600._c_double)return
+    if(lam-2*phi< -600._c_double.or.lam< -600._c_double.or.-2*phi< -600._c_double)return
+    el=exp(lam)
+    dr(1)=(om2*el*exp(-2*phi)*r*y(2)+gp*y(1))/cs &
+         -(ell+1._c_double)*(ell*el*y(2)+y(1))/r
+    dr(2)=(2*gp-ell/r)*y(2)-el*y(1)/r
+    ok=all(ieee_is_finite(dr))
+    if(.not.ok)dr=0._c_double
+  end subroutine
+
+  subroutine cowling_native_rhs_point(omega,ell,values,y,dr,status) bind(c)
+    real(c_double),value::omega
+    integer(c_int),value::ell
+    real(c_double),intent(in)::values(5),y(2)
+    real(c_double),intent(out)::dr(2)
+    integer(c_int),intent(out)::status
+    logical::ok
+    dr=0._c_double;status=1
+    if(.not.resolved_frequency(omega).or..not.resolved_vector(y))return
+    call radial_operator(values,y,omega*omega,real(ell,c_double),dr,ok)
+    if(ok)status=0
+  end subroutine
+
   subroutine ode_rhs(neq,s,y,yds,rpar,ipar)
     integer,intent(in)::neq
     real(c_double),intent(in)::s,y(neq),rpar(*)
     integer,intent(inout)::ipar(*)
     real(c_double),intent(out)::yds(neq)
-    real(c_double)::v(5),r,phi,lam,gp,cs,el,om2,ell,dr(2)
+    real(c_double)::v(5),dr(2)
     logical::ok
     yds=0._c_double
     if(neq/=2.or.rhs_failed/=0)return
@@ -158,16 +213,11 @@ contains
     if(.not.ok.or..not.all(ieee_is_finite(y)))then
       rhs_failed=1;return
     endif
-    r=v(1);phi=v(2);lam=v(3);gp=v(4);cs=v(5)
-    ell=real(ipar(1),c_double);om2=rpar(1)
-    if(lam-2*phi>600._c_double.or.lam>600._c_double)then
+    call radial_operator(v,y,rpar(1),real(ipar(1),c_double),dr,ok)
+    if(.not.ok)then
       rhs_failed=2;return
     endif
-    el=exp(lam)
-    dr(1)=(om2*el*exp(-2*phi)*r*y(2)+gp*y(1))/cs &
-         -(ell+1._c_double)*(ell*el*y(2)+y(1))/r
-    dr(2)=(2*gp-ell/r)*y(2)-el*y(1)/r
-    yds=2._c_double*s/gp*dr
+    yds=2._c_double*s/v(4)*dr
     if(.not.all(ieee_is_finite(yds)))then
       rhs_failed=2;yds=0._c_double
     endif
@@ -192,6 +242,9 @@ contains
     external::dvode
     status=3;nfev=0;output=0._c_double
     if(npts<2)return
+    if(.not.all(ieee_is_finite(targets)).or..not.ieee_is_finite(s0))return
+    if(.not.resolved_vector(y0))return
+    if(.not.ieee_is_finite(om2).or.om2<tiny(om2))return
     delta=targets(npts)-s0
     if(abs(delta)<=tiny(delta))return
     if(abs(targets(1)-s0)>1.e-12_c_double)return
@@ -208,10 +261,10 @@ contains
       call dvode(ode_rhs,neq,y,t,targets(i),itol,rtol,abs_tol,itask, &
                  istate,iopt,work,lrw,iwork,liw,ode_jac,mf,rpar,ipar)
       if(rhs_failed/=0.or.istate/=2)then
-        status=4;return
+        status=4;output=0._c_double;return
       endif
-      if(.not.all(ieee_is_finite(y)))then
-        status=5;return
+      if(.not.resolved_vector(y))then
+        status=5;output=0._c_double;return
       endif
       output(:,i)=y
     enddo
@@ -243,9 +296,10 @@ contains
     call sample_background(so(1),v,ok)
     if(.not.ok)return
     if(v(3)-2*v(2)>600._c_double)return
+    if(.not.resolved_frequency(omega))return
     om2=omega*omega
     ys=[1._c_double,-v(4)/(om2*exp(v(3)-2*v(2))*v(1))]
-    if(.not.all(ieee_is_finite(ys)))return
+    if(.not.resolved_vector(ys))return
     call integrate_shot(0._c_double,si,ni,[1._c_double,-1._c_double/real(ell,c_double)], &
                         om2,ell,rtol,atol,max_ds,mf,inner,i1,k1)
     if(k1/=0)then
@@ -515,13 +569,14 @@ contains
     real(c_double),intent(in) :: targets(npts),initial(2)
     real(c_double),intent(out) :: output(2,npts)
     integer(c_int),intent(out) :: nfev,status
-    status=1;nfev=0
+    status=1;nfev=0;output=0._c_double
     if(ntab<4.or.npts<2.or.ell<2)return
     if(mf/=10.and.mf/=22)return
     if(.not.all(ieee_is_finite([omega,rtol,atol,max_ds])))return
     if(omega<=0._c_double.or.rtol<=0._c_double.or.atol<=0._c_double.or.max_ds<=0._c_double)return
-    if(targets(1)<knots(1)-1.e-10_c_double.or.targets(npts)>knots(ntab)+1.e-10_c_double)return
-    if(.not.all(ieee_is_finite(initial)))return
+    if(.not.all(ieee_is_finite(targets)))return
+    if(minval(targets)<knots(1)-1.e-10_c_double.or.maxval(targets)>knots(ntab)+1.e-10_c_double)return
+    if(.not.resolved_vector(initial).or..not.resolved_frequency(omega))return
     call integrate_shot(targets(1),targets,npts,initial,omega*omega,ell, &
                         rtol,atol,max_ds,mf,output,nfev,status)
   end subroutine
@@ -545,7 +600,9 @@ contains
     if(mf/=10.and.mf/=22)return
     if(.not.all(ieee_is_finite([omega,rtol,atol,max_ds])))return
     if(omega<=0._c_double.or.rtol<=0._c_double.or.atol<=0._c_double.or.max_ds<=0._c_double)return
-    if(.not.all(ieee_is_finite(initial)).or..not.all(ieee_is_finite(targets)))return
+    if(.not.resolved_vector(initial).or..not.resolved_frequency(omega))return
+    if(.not.all(ieee_is_finite(targets)))return
+    if(minval(targets)<knots(1)-1.e-10_c_double.or.maxval(targets)>knots(ntab)+1.e-10_c_double)return
     if(any(cut_indices<2).or.any(cut_indices>npts-1))return
     if(ncuts>1)then
       if(any(cut_indices(2:ncuts)<=cut_indices(1:ncuts-1)))return
@@ -568,7 +625,7 @@ contains
                           scratch(:,1:nlocal),calls,local_status)
       source_restart_active=.false.
       if(local_status/=0)then
-        status=10+local_status;return
+        status=10+local_status;output=0._c_double;nfev=0;return
       endif
       output(:,first:last)=scratch(:,1:nlocal)
       nfev=nfev+calls
@@ -594,13 +651,20 @@ contains
     kinematic_relative=0._c_double
     if(conversion/=1.and.conversion/=2)return
     if(.not.all(ieee_is_finite([omega,r,phi,lambda,phi_prime,p,epsilon_in,epsilon_out])))return
-    if(.not.all(ieee_is_finite(y_before)))return
+    if(.not.resolved_vector(y_before).or..not.resolved_frequency(omega))return
     if(r<=0._c_double.or.omega<=0._c_double.or.phi_prime<=0._c_double.or.p<0._c_double)return
+    if(epsilon_in<=0._c_double.or.epsilon_out<=0._c_double)return
+    if(epsilon_in>huge(p)-p.or.epsilon_out>huge(p)-p)return
     h1=epsilon_in+p;h2=epsilon_out+p
     if(h1<=0._c_double.or.h2<=0._c_double)return
+    if(.not.ieee_is_finite(h1/h2).or.h1/h2<=tiny(h1))return
     if(lambda-2._c_double*phi>600._c_double.or.lambda>600._c_double)return
+    if(lambda-2._c_double*phi< -600._c_double.or.lambda< -600._c_double)return
     a=omega*omega*exp(lambda-2._c_double*phi)*r;b=phi_prime
-    if(a<=tiny(a))return
+    if(.not.ieee_is_finite(a).or.a<=tiny(a))return
+    if(epsilon_in==epsilon_out)then
+      y_after=y_before;status=0;return
+    endif
     q1=a*y_before(2)+b*y_before(1)
     q2=(h1/h2)*q1
     if(conversion==1)then
@@ -610,8 +674,17 @@ contains
       y_after(2)=y_before(2)
       y_after(1)=(q2-a*y_after(2))/b
     endif
-    if(.not.all(ieee_is_finite(y_after)))return
+    if(.not.resolved_vector(y_after))then
+      y_after=0._c_double;return
+    endif
     check1=h1*q1;check2=h2*(a*y_after(2)+b*y_after(1))
+    if(.not.all(ieee_is_finite([q1,q2,check1,check2])))then
+      y_after=0._c_double;return
+    endif
+    if((q1/=0._c_double.and.abs(check1)<tiny(check1)).or. &
+       (q2/=0._c_double.and.abs(check2)<tiny(check2)))then
+      y_after=0._c_double;status=2;return
+    endif
     traction_relative=abs(check1-check2)/max(abs(check1),abs(check2),tiny(1._c_double))
     if(conversion==1)then
       kinematic_relative=abs(y_after(1)-y_before(1))/ &
@@ -620,9 +693,11 @@ contains
       kinematic_relative=abs(y_after(2)-y_before(2))/ &
           max(abs(y_after(2)),abs(y_before(2)),tiny(1._c_double))
     endif
-    if(.not.all(ieee_is_finite([traction_relative,kinematic_relative])))return
+    if(.not.all(ieee_is_finite([traction_relative,kinematic_relative])))then
+      y_after=0._c_double;traction_relative=0._c_double;kinematic_relative=0._c_double;return
+    endif
     if(traction_relative>1.e-9_c_double.or.kinematic_relative>1.e-9_c_double)then
-      status=2;return
+      y_after=0._c_double;status=2;return
     endif
     status=0
   end subroutine

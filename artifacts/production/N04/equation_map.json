@@ -1,0 +1,143 @@
+{
+  "schema": "ns_cowling.n04.equation_map.v1",
+  "status": "PASS_SCOPED",
+  "closure": "Gamma1=Gamma_eq",
+  "ell": 2,
+  "source_sha256": {
+    "fortran_eos/src/compose_eos_cowling_dvode.f90": "8309389e647dfb4ff3f6a0609b2e04cb04cf6e26a18f41efef24e2060a71fd25",
+    "fortran_eos/src/compose_eos_cowling_source_exact.f90": "b8196f7e74512bb24c1fbb2a23d01ee67041c40bbd9272bbc6f57f118e3e63c4",
+    "python_frontend/compose_eos/stellar_cowling.py": "ab29258cc1277eb246bd7f1ea406ae35dc6342981795a3d8676cba691c84c87b",
+    "python_frontend/compose_eos/stellar_cowling_native.py": "897edc1064896db5528ead5a47a962fe1a2fc73ec62ad6e1d2d7bced7736c81e",
+    "python_frontend/compose_eos/stellar_sharp_native.py": "4bdef9cafd78576c0bf5824dd1140dec48ab3baef9c5fc9f3db2aed634dc2218",
+    "python_frontend/compose_eos/cowling_operator_contract.py": "fc76b5214d7aefb7eaf3c3fc119756bb6d63c34812587b6bfd67df164a6152e2",
+    "python_frontend/tests/production/test_cowling_operator_contract.py": "984c3bd018a767a228b458c88dc098e2ec20f59cc30f3cd31e4241efa2701302"
+  },
+  "conventions": {
+    "signature": "(-,+,+,+)",
+    "W": "km^3 physical; normalized output W dimensionless",
+    "V": "km^2 physical; normalized output V_km_inverse km^-1",
+    "w,v": "W/r^(ell+1), V/r^ell",
+    "frequency": "omega=2 pi f rad/s, k=omega/(c/1000) km^-1",
+    "q": "1/chi, chi=dP/d epsilon",
+    "DeltaP": "-H exp(-Lambda) Q/r^2",
+    "Q": "k^2 r^2 exp(Lambda-2Phi)V+Phi_prime W"
+  },
+  "mapping": [
+    {
+      "id": "RHS",
+      "formula": "scaled w,v radial equations; ds factor 2s/Phi_prime",
+      "implementation": [
+        "compose_eos_cowling_dvode.f90:radial_operator,ode_rhs,cowling_native_rhs_point",
+        "stellar_cowling.py:scaled_rhs_radius",
+        "ns_cowling.f90:cowling_rhs_point"
+      ],
+      "validation": "actual compiled SI/native/Python comparison at 3 points",
+      "results": {
+        "1800": {
+          "native": [
+            0.10097591637370654,
+            -0.06044403321498594
+          ],
+          "SI_scaled": [
+            0.1009759163737066,
+            -0.06044403321498595
+          ],
+          "max_abs": 6.938893903907228e-17,
+          "surface": {
+            "signed": 0.0,
+            "term_relative": 0.0,
+            "A_per_km": 0.03218333923727135,
+            "B_per_km": 0.03140725990177388
+          },
+          "SI_surface": [
+            5.551115123125783e-17,
+            5.551115123125783e-17
+          ]
+        },
+        "5000": {
+          "native": [
+            -0.17544149125581804,
+            -0.06456967446308322
+          ],
+          "SI_scaled": [
+            -0.17544149125581796,
+            -0.06456967446308325
+          ],
+          "max_abs": 8.326672684688674e-17,
+          "surface": {
+            "signed": 0.0,
+            "term_relative": 0.0,
+            "A_per_km": 0.07696953160842124,
+            "B_per_km": 0.01600940756588949
+          },
+          "SI_surface": [
+            2.7755575615628914e-17,
+            1.3877787807814457e-17
+          ]
+        },
+        "5": {
+          "native": [
+            -0.038649774571170546,
+            -0.02333458035931233
+          ],
+          "SI_scaled": [
+            -0.03864977457117058,
+            -0.023334580359312324
+          ],
+          "max_abs": 3.469446951953614e-17,
+          "surface": {
+            "signed": 0.0,
+            "term_relative": 0.0,
+            "A_per_km": 1.3178088248104558e-07,
+            "B_per_km": 8.204879962493337e-07
+          },
+          "SI_surface": [
+            5.551115123125783e-17,
+            1.6940658945086007e-21
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHI",
+      "formula": "chi equilibrium source; near vacuum -(gamma-1)expm1(-h)",
+      "implementation": [
+        "compose_eos_cowling_source_exact.f90:cowling_native_source_cs2_eval,native_source_full_callback"
+      ],
+      "validation": "near-vacuum red-green and original source regressions"
+    },
+    {
+      "id": "CENTER",
+      "formula": "w0=-ell*v0; 2x2 next coefficients in spec",
+      "implementation": [
+        "cowling_operator_contract.py:center_coefficients",
+        "compose_eos_cowling_dvode.f90:cowling_native_shot"
+      ],
+      "validation": "manufactured residual, paired same-path center experiment; leading retained"
+    },
+    {
+      "id": "BOUNDARY",
+      "formula": "A v+B w=0; signed normalized determinant and LS join",
+      "implementation": [
+        "cowling_operator_contract.py:surface_diagnostics,match_diagnostics",
+        "stellar_cowling_native.py:solve_mode",
+        "stellar_sharp_native.py:_matched_shot,solve_mode"
+      ],
+      "validation": "SI boundary probe, amplitude and shift tests, original 1e-5 gates"
+    },
+    {
+      "id": "KINETIC",
+      "formula": "sum phases integral H exp(Lambda-Phi) (W_a W_b/r^2+ell(ell+1)V_a V_b) dr in geom km",
+      "implementation": [
+        "cowling_operator_contract.py:kinetic_product,profile_kinetic_product",
+        "compose_eos_cowling_mode_overlap.f90:cowling_native_mode_shape_overlap (different W-only diagnostic; unchanged)"
+      ],
+      "validation": "flat and phasewise analytic integrals, actual same-background profiles, sign/scale and lapse shift"
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/html/1203.3963",
+    "https://ar5iv.labs.arxiv.org/html/2206.09407",
+    "https://arxiv.org/html/2409.20178v1"
+  ]
+}

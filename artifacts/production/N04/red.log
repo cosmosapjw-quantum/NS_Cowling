@@ -1,0 +1,28 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_amplitude_native_rejects_unresolvable_initial[initial0] _________
+
+initial = [0.0, 0.0]
+
+    @pytest.mark.parametrize("initial",[[0.,0.],[1e-200,-1e-200]])
+    def test_amplitude_native_rejects_unresolvable_initial(initial):
+        status,n,out=segment(initial)
+>       assert status!=0 and n==0
+E       assert (0 != 0)
+
+python_frontend/tests/production/test_cowling_operator_contract.py:30: AssertionError
+_________ test_amplitude_native_rejects_unresolvable_initial[initial1] _________
+
+initial = [1e-200, -1e-200]
+
+    @pytest.mark.parametrize("initial",[[0.,0.],[1e-200,-1e-200]])
+    def test_amplitude_native_rejects_unresolvable_initial(initial):
+        status,n,out=segment(initial)
+>       assert status!=0 and n==0
+E       assert (0 != 0)
+
+python_frontend/tests/production/test_cowling_operator_contract.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_cowling_operator_contract.py::test_amplitude_native_rejects_unresolvable_initial[initial0]
+FAILED python_frontend/tests/production/test_cowling_operator_contract.py::test_amplitude_native_rejects_unresolvable_initial[initial1]
+2 failed in 0.81s

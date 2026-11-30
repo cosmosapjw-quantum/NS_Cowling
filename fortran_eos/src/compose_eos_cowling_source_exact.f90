@@ -148,7 +148,14 @@ contains
     if(.not.ieee_is_finite(mu))return
     if(mu<=mu_surface_anchor)then
       sector=1
-      cs2=(surface_gamma-1._c_double)*(mu-mu_rest)/mu
+      ! Near vacuum, mu_rest*exp(h) can round to mu_rest even for
+      ! positive h. Use the analytic h expression in the cancellation
+      ! regime, while retaining the locked C20 ordinary-cutoff arithmetic.
+      if(h<1.e-9_c_double)then
+        cs2=-(surface_gamma-1._c_double)*expm1_accurate(-h)
+      else
+        cs2=(surface_gamma-1._c_double)*(mu-mu_rest)/mu
+      endif
     else if(mu<=outer_mu(n_outer))then
       sector=2
       i=bracket_right(mu,outer_mu)
@@ -199,7 +206,7 @@ contains
       sector=0
       return
     endif
-    if(cs2<0._c_double.or.cs2>1._c_double+1.e-10_c_double)then
+    if(cs2<0._c_double.or.cs2>1._c_double+1.e-10_c_double.or.(h>0._c_double.and.cs2==0._c_double))then
       cs2=0._c_double
       sector=0
       return

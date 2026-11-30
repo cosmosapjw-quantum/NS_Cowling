@@ -852,12 +852,10 @@ class NativeSharpCowlingDVODE:
                         diag["traction_relative_residual"],
                         diag["kinematic_relative_residual"])
             uo=y.copy()
-        den=np.linalg.norm(ui)*np.linalg.norm(uo)
-        if den==0 or not np.isfinite(den):
-            raise RuntimeError("singular matched native Cowling state")
-        determinant=(ui[0]*uo[1]-ui[1]*uo[0])/den
-        scale=float(np.dot(ui,uo)/np.dot(uo,uo))
-        reljoin=float(np.linalg.norm(ui-scale*uo)/np.linalg.norm(ui))
+        from .cowling_operator_contract import match_diagnostics
+        determinant,scale,reljoin=match_diagnostics(ui,uo)
+        if not np.isfinite(surface_bc):
+            raise RuntimeError("nonfinite native surface residual")
         return dict(residual=float(determinant),ui=ui,uo=uo,
             scale=scale,join_relative=reljoin,inside=(x_inner,inner,self._phases[0]["pchip"]),
             backwards=traces,junctions=junctions,nfev=nfev,
@@ -1176,7 +1174,8 @@ class NativeSharpCowlingDVODE:
             raise ValueError("unsupported sharp Cowling root_backend")
         shot=self._matched_shot(root,conversion,profile_points)
         residual=float(shot["residual"])
-        if abs(residual)>1e-5 or shot["join_relative"]>1e-5:
+        if (not np.all(np.isfinite([residual,shot["join_relative"],shot["surface_bc_relative"]]))
+                or abs(residual)>1e-5 or shot["join_relative"]>1e-5 or shot["scale"]==0):
             raise RuntimeError("mode root not physically admitted: "+
                 f"matching={residual} join={shot['join_relative']}")
         ell=self.settings.ell
@@ -1238,8 +1237,8 @@ class NativeSharpCowlingDVODE:
                 raise RuntimeError("Fortran physical mode node counter rejected: "+
                                    str(node_status.value))
             wcount,vcount=int(nw.value),int(nv.value)
-        if norm<=0 or not np.isfinite(norm):
-            raise RuntimeError("invalid native matched eigenfunction amplitude")
+        from .cowling_operator_contract import profile_scale
+        norm=profile_scale([q["W"] for q in profile],[q["V_km_inverse"] for q in profile])
         for row in profile:
             row["W"]/=norm;row["V_km_inverse"]/=norm
         return dict(frequency_hz=float(root),bracket_hz=[lo,hi],

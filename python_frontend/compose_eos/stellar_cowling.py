@@ -74,7 +74,8 @@ def matching_residual(background,frequency_hz,settings=CowlingSettings(), *,
         raise ValueError("unsupported Cowling backend")
     a,b=_integrations(background,frequency_hz,settings)
     u=a.y[:,-1]; v=b.y[:,-1]
-    return float((u[0]*v[1]-u[1]*v[0])/(np.linalg.norm(u)*np.linalg.norm(v)))
+    from .cowling_operator_contract import match_diagnostics
+    return match_diagnostics(u,v)[0]
 
 
 def scan_brackets(background,frequencies_hz,settings=CowlingSettings(), *,
@@ -117,7 +118,10 @@ def solve_mode(background,bracket_hz,settings=CowlingSettings(),profile_points=1
     inside,outside=_integrations(background,root,settings,dense=True)
     hm=settings.match_h_fraction*background.h_c
     ui=inside.y[:,-1]; uo=outside.y[:,-1]
-    scale=np.dot(ui,uo)/np.dot(uo,uo)
+    from .cowling_operator_contract import match_diagnostics,profile_scale
+    det,scale,reljoin=match_diagnostics(ui,uo)
+    if abs(det)>1e-5 or reljoin>1e-5 or scale==0:
+        raise RuntimeError("mode root not physically admitted: matching/join residual")
     hi_grid=np.linspace(background.h_start,hm,profile_points//2)
     ho_grid=np.geomspace(settings.surface_h,hm,profile_points//2)[::-1][1:]
     hs=np.r_[hi_grid,ho_grid]
@@ -125,14 +129,16 @@ def solve_mode(background,bracket_hz,settings=CowlingSettings(),profile_points=1
     states=[background.state_at_enthalpy(h) for h in hs]
     rs=np.array([s["r_km"] for s in states])
     W=rs**(settings.ell+1)*ys[0];V=rs**settings.ell*ys[1]
-    norm=np.max(abs(W))
+    norm=profile_scale(W,V)
     profile=[dict(h=float(h),r_km=float(r),W=float(w/norm),V_km_inverse=float(v/norm))
              for h,r,w,v in zip(hs,rs,W,V)]
     residual=matching_residual(background,root,settings)
-    reljoin=float(np.linalg.norm(ui-scale*uo)/np.linalg.norm(ui))
     st=states[-1];om=2*np.pi*root/C_KM_S
     terms=np.array([om**2*np.exp(st["lambda_metric"]-2*st["Phi"])*st["r_km"]*ys[1,-1],
                     st["dPhi_dr_km"]*ys[0,-1]])
+    surface_den=sum(abs(terms))
+    if not np.all(np.isfinite(terms)) or not np.isfinite(surface_den) or surface_den<=np.finfo(float).tiny:
+        raise RuntimeError("unresolved reference surface residual")
     return dict(frequency_hz=float(root),ell=settings.ell,bracket_hz=[lo,hi],
                 root_converged=bool(info.converged),root_iterations=int(info.iterations),
                 matching_residual=residual,relative_join_mismatch=reljoin,

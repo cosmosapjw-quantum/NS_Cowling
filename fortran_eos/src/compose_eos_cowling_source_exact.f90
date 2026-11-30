@@ -25,7 +25,7 @@ module compose_eos_cowling_source_exact
   public :: cowling_native_source_eos_setup,cowling_native_source_cs2_eval
   public :: cowling_native_source_phase_setup,cowling_native_source_register
   public :: cowling_native_source_unregister
-  public :: cowling_native_source_select_restarts
+  public :: cowling_native_source_select_restarts, source_jump_matches
 contains
   pure real(c_double) function expm1_accurate(z) result(y)
     real(c_double),intent(in) :: z
@@ -130,6 +130,21 @@ contains
       endif
     enddo
     i=lo
+  end function
+
+  logical function source_jump_matches(h,geom) result(ok)
+    real(c_double),intent(in)::h,geom(7)
+    real(c_double)::htl,hth,band,actual(3)
+    ok=.false.
+    if(n_upper<4.or.jump_row<2.or.jump_row>=n_upper)return
+    if(.not.ieee_is_finite(h).or..not.all(ieee_is_finite(geom)))return
+    htl=log(upper_mu(jump_row)/mu_rest)
+    hth=log(upper_mu(jump_row+1)/mu_rest)
+    band=8*epsilon(h)*max(1._c_double,abs(htl))
+    if(h<min(htl,hth)-band.or.h>max(htl,hth)+band)return
+    actual=[upper(2,jump_row),upper(3,jump_row),upper(3,jump_row+1)]
+    if(any(abs(geom(5:7)-actual)>2.e-12_c_double*abs(actual)))return
+    ok=.true.
   end function
 
   subroutine cowling_native_source_cs2_eval(h,side,cs2,sector,status) bind(c)

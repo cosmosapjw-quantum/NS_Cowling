@@ -433,6 +433,43 @@ def _nodes(values):
     return int(np.count_nonzero(a[:-1]*a[1:]<0))
 
 
+class MaxwellInterfaceError(ValueError):
+    """Typed N05 input/scope failure; never an admitted sharp frequency."""
+    def __init__(self,code,detail):
+        self.code=code
+        super().__init__(f"{code}: {detail}")
+
+
+def _validated_onejump(background, surface_h):
+    if len(background.interfaces)!=1 or len(background.eos.transitions)!=1:
+        raise MaxwellInterfaceError("UNSUPPORTED_TOPOLOGY","exactly one declared and crossed Maxwell interface required")
+    event=background.interfaces[0];t=background.eos.transitions[0];h=event["h"]
+    if h!=t["h"] or not background.surface_h<=surface_h<h<background.h_start:
+        raise MaxwellInterfaceError("INVALID_INTERFACE","interface location disagrees with source or integrated domain")
+    pieces=background.solution.segments
+    if len(pieces)!=2 or pieces[0].t[-1]!=h or pieces[1].t[0]!=h:
+        raise MaxwellInterfaceError("INVALID_INTERFACE","phase integration endpoints disagree with Maxwell event")
+    lo=background.state_at_enthalpy(h,"low");hi=background.state_at_enthalpy(h,"high")
+    # Verify both actual dense solutions, not the convenience state query
+    # which uses common geometry from the high side at the exact event.
+    a=pieces[0].sol(h);b=pieces[1].sol(h)
+    if not np.allclose(a,b,rtol=4e-12,atol=1e-14):
+        raise MaxwellInterfaceError("INVALID_INTERFACE","one-sided integrated geometry disagrees")
+    pairs=[("r_km",lo["r_km"]),("m_geom_km",lo["m_geom_km"]),
+           ("p_MeV_fm3",lo["p"]),("n_low_fm3",lo["n"]),("n_high_fm3",hi["n"]),
+           ("epsilon_low_MeV_fm3",lo["epsilon"]),("epsilon_high_MeV_fm3",hi["epsilon"])]
+    if any(not np.isclose(event[k],v,rtol=4e-12,atol=0.) for k,v in pairs):
+        raise MaxwellInterfaceError("INVALID_INTERFACE","interface metadata disagrees with actual source/geometry")
+    if not (hi["n"]>lo["n"]>0 and hi["epsilon"]>lo["epsilon"]>0 and lo["p"]>0):
+        raise MaxwellInterfaceError("INVALID_INTERFACE","nonphysical one-sided states")
+    if not np.isclose(lo["mu"],hi["mu"],rtol=2e-12,atol=0.):
+        raise MaxwellInterfaceError("INVALID_INTERFACE","Maxwell chemical potential mismatch")
+    for field in ("r_km","Phi","lambda_metric","dPhi_dr_km","p"):
+        if not np.isclose(lo[field],hi[field],rtol=4e-12,atol=1e-14):
+            raise MaxwellInterfaceError("INVALID_INTERFACE","interface geometry/pressure mismatch: "+field)
+    return lo,hi
+
+
 class NativeSharpCowlingDVODE:
     """One-sided native forward shooting through phase interfaces.
 
@@ -446,6 +483,7 @@ class NativeSharpCowlingDVODE:
         if not isinstance(background,SharpStellarBackground) or not background.interfaces:
             raise ValueError("native sharp Cowling needs a sharp stellar background")
         settings.validate(background)
+        _validated_onejump(background,settings.surface_h)
         if settings.surface_h<background.surface_h:
             raise ValueError("Cowling surface outside integrated TOV domain")
         if method not in ("adams","bdf"):
@@ -803,6 +841,7 @@ class NativeSharpCowlingDVODE:
             raise ValueError("finite positive frequency_hz required")
         if not self._phases:
             raise ValueError("empty native sharp background")
+        _validated_onejump(self.background,self.settings.surface_h)
         omega=2*pi*float(frequency_hz)/C_KM_S
         # Keep match strictly inside the high-density phase. The mode
         # eigenvalue is independent of this arbitrary numerical separation.
@@ -895,8 +934,7 @@ class NativeSharpCowlingDVODE:
             raise ValueError("positive ordered native root bracket required")
         high,low=self._phases
         ht=self.background.interfaces[0]["h"]
-        state_low=self.background.state_at_enthalpy(ht,"low")
-        state_high=self.background.state_at_enthalpy(ht,"high")
+        state_low,state_high=_validated_onejump(self.background,self.settings.surface_h)
         for field in ("r_km","Phi","lambda_metric","dPhi_dr_km","p"):
             if not np.isclose(state_low[field],state_high[field],rtol=4e-12,atol=1e-14):
                 raise ValueError("Maxwell interface source geometry is discontinuous: "+field)
@@ -960,8 +998,7 @@ class NativeSharpCowlingDVODE:
         freq=np.ascontiguousarray(freq)
         high,low=self._phases
         ht=self.background.interfaces[0]["h"]
-        slo=self.background.state_at_enthalpy(ht,"low")
-        shi=self.background.state_at_enthalpy(ht,"high")
+        slo,shi=_validated_onejump(self.background,self.settings.surface_h)
         for key in ("r_km","Phi","lambda_metric","dPhi_dr_km","p"):
             if not np.isclose(slo[key],shi[key],rtol=4e-12,atol=1e-14):
                 raise ValueError("Maxwell interface geometry discontinuity: "+key)
@@ -1028,8 +1065,7 @@ class NativeSharpCowlingDVODE:
             raise ValueError("ordered positive frequency bracket required")
         high,low=self._phases
         ht=self.background.interfaces[0]["h"]
-        state_low=self.background.state_at_enthalpy(ht,"low")
-        state_high=self.background.state_at_enthalpy(ht,"high")
+        state_low,state_high=_validated_onejump(self.background,self.settings.surface_h)
         for key in ("r_km","Phi","lambda_metric","dPhi_dr_km","p"):
             if not np.isclose(state_low[key],state_high[key],
                               rtol=4e-12,atol=1e-14):
@@ -1112,8 +1148,7 @@ class NativeSharpCowlingDVODE:
         status=np.full(count,-1,dtype=np.int32)
         high,low=self._phases
         ht=self.background.interfaces[0]["h"]
-        stlow=self.background.state_at_enthalpy(ht,"low")
-        sthigh=self.background.state_at_enthalpy(ht,"high")
+        stlow,sthigh=_validated_onejump(self.background,self.settings.surface_h)
         for key in ("r_km","Phi","lambda_metric","dPhi_dr_km","p"):
             if not np.isclose(stlow[key],sthigh[key],rtol=4e-12,atol=1e-14):
                 raise ValueError("Maxwell interface geometry mismatch in sweep: "+key)

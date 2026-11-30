@@ -651,13 +651,20 @@ contains
     kinematic_relative=0._c_double
     if(conversion/=1.and.conversion/=2)return
     if(.not.all(ieee_is_finite([omega,r,phi,lambda,phi_prime,p,epsilon_in,epsilon_out])))return
-    if(.not.all(ieee_is_finite(y_before)))return
+    if(.not.resolved_vector(y_before).or..not.resolved_frequency(omega))return
     if(r<=0._c_double.or.omega<=0._c_double.or.phi_prime<=0._c_double.or.p<0._c_double)return
+    if(epsilon_in<=0._c_double.or.epsilon_out<=0._c_double)return
+    if(epsilon_in>huge(p)-p.or.epsilon_out>huge(p)-p)return
     h1=epsilon_in+p;h2=epsilon_out+p
     if(h1<=0._c_double.or.h2<=0._c_double)return
+    if(.not.ieee_is_finite(h1/h2).or.h1/h2<=tiny(h1))return
     if(lambda-2._c_double*phi>600._c_double.or.lambda>600._c_double)return
+    if(lambda-2._c_double*phi< -600._c_double.or.lambda< -600._c_double)return
     a=omega*omega*exp(lambda-2._c_double*phi)*r;b=phi_prime
-    if(a<=tiny(a))return
+    if(.not.ieee_is_finite(a).or.a<=tiny(a))return
+    if(epsilon_in==epsilon_out)then
+      y_after=y_before;status=0;return
+    endif
     q1=a*y_before(2)+b*y_before(1)
     q2=(h1/h2)*q1
     if(conversion==1)then
@@ -667,8 +674,17 @@ contains
       y_after(2)=y_before(2)
       y_after(1)=(q2-a*y_after(2))/b
     endif
-    if(.not.all(ieee_is_finite(y_after)))return
+    if(.not.resolved_vector(y_after))then
+      y_after=0._c_double;return
+    endif
     check1=h1*q1;check2=h2*(a*y_after(2)+b*y_after(1))
+    if(.not.all(ieee_is_finite([q1,q2,check1,check2])))then
+      y_after=0._c_double;return
+    endif
+    if((q1/=0._c_double.and.abs(check1)<tiny(check1)).or. &
+       (q2/=0._c_double.and.abs(check2)<tiny(check2)))then
+      y_after=0._c_double;status=2;return
+    endif
     traction_relative=abs(check1-check2)/max(abs(check1),abs(check2),tiny(1._c_double))
     if(conversion==1)then
       kinematic_relative=abs(y_after(1)-y_before(1))/ &
@@ -677,9 +693,11 @@ contains
       kinematic_relative=abs(y_after(2)-y_before(2))/ &
           max(abs(y_after(2)),abs(y_before(2)),tiny(1._c_double))
     endif
-    if(.not.all(ieee_is_finite([traction_relative,kinematic_relative])))return
+    if(.not.all(ieee_is_finite([traction_relative,kinematic_relative])))then
+      y_after=0._c_double;traction_relative=0._c_double;kinematic_relative=0._c_double;return
+    endif
     if(traction_relative>1.e-9_c_double.or.kinematic_relative>1.e-9_c_double)then
-      status=2;return
+      y_after=0._c_double;status=2;return
     endif
     status=0
   end subroutine

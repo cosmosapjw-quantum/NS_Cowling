@@ -11,7 +11,9 @@ module compose_eos_cowling_sharp_source_root
         cowling_native_segment, cowling_native_segment_restarts, &
         cowling_native_interface_transfer, &
         cowling_native_source_callback_is_active
+  use compose_eos_cowling_sharp_root, only: onejump_geometry_valid
   use compose_eos_cowling_source_exact, only: &
+        source_jump_matches, &
         cowling_native_source_select_restarts, &
         cowling_native_source_phase_setup, &
         cowling_native_source_register,cowling_native_source_unregister
@@ -213,6 +215,8 @@ contains
       1.e-8_c_double*max(1._c_double,abs(geom(1:4)))))return
     if(geom(1)<=0._c_double.or.geom(4)<=0._c_double.or.geom(5)<0._c_double)return
     if(geom(6)<=0._c_double.or.geom(7)<=geom(6))return
+    if(.not.onejump_geometry_valid(nh,sh,vh,nl,sl,vl,geom))return
+    if(.not.source_jump_matches(hstart-sh(nh)**2,geom))return
     allocate(candidate_h(nh),candidate_l(nl))
     call cowling_native_source_select_restarts(nh,hstart, &
        hstart-sh(1)**2,hstart-sh(nh)**2,relative_jump,2_c_int, &

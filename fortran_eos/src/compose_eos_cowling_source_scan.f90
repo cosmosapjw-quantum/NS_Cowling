@@ -13,7 +13,8 @@ module compose_eos_cowling_source_scan
   use iso_c_binding, only:c_int,c_double
   use, intrinsic::ieee_arithmetic, only:ieee_is_finite
   use compose_eos_cowling_sharp_source_root,only:exact_onejump_det
-  use compose_eos_cowling_source_exact,only:cowling_native_source_select_restarts
+  use compose_eos_cowling_source_exact,only:cowling_native_source_select_restarts,source_jump_matches
+  use compose_eos_cowling_sharp_root,only:onejump_geometry_valid
   use compose_eos_cowling_dvode,only:cowling_native_source_callback_is_active
   implicit none
   private
@@ -59,6 +60,8 @@ contains
        1.e-8_c_double*max(1._c_double,abs(geom(1:4)))))return
     if(any(abs(vl(1:4,1)-geom(1:4))> &
        1.e-8_c_double*max(1._c_double,abs(geom(1:4)))))return
+    if(.not.onejump_geometry_valid(nh,sh,vh,nl,sl,vl,geom))return
+    if(.not.source_jump_matches(hstart-sh(nh)**2,geom))return
     allocate(cuts_h(nh),cuts_l(nl))
     call cowling_native_source_select_restarts(nh,hstart, &
         hstart-sh(1)**2,hstart-sh(nh)**2,relative_jump,2_c_int,cuts_h,nhc,shstat)

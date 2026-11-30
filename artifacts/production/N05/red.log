@@ -1,0 +1,139 @@
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+____________ test_transfer_invalid_native_clears_output[kwargs0-y0] ____________
+
+kwargs = {}, y = [0.0, 0.0]
+
+    @pytest.mark.parametrize("kwargs,y",[
+        ({},[0.,0.]),({},[1e-200,-1e-200]),({"e1":-.5},[1.,-.4]),
+        ({"e2":-.5},[1.,-.4]),({"omega":1e200,"law":2},[1.,0.])])
+    def test_transfer_invalid_native_clears_output(kwargs,y):
+        st,z,_,_=raw(y,**kwargs)
+>       assert st!=0
+E       assert 0 != 0
+
+python_frontend/tests/production/test_maxwell_interface_contract.py:30: AssertionError
+____________ test_transfer_invalid_native_clears_output[kwargs1-y1] ____________
+
+kwargs = {}, y = [1e-200, -1e-200]
+
+    @pytest.mark.parametrize("kwargs,y",[
+        ({},[0.,0.]),({},[1e-200,-1e-200]),({"e1":-.5},[1.,-.4]),
+        ({"e2":-.5},[1.,-.4]),({"omega":1e200,"law":2},[1.,0.])])
+    def test_transfer_invalid_native_clears_output(kwargs,y):
+        st,z,_,_=raw(y,**kwargs)
+>       assert st!=0
+E       assert 0 != 0
+
+python_frontend/tests/production/test_maxwell_interface_contract.py:30: AssertionError
+____________ test_transfer_invalid_native_clears_output[kwargs2-y2] ____________
+
+kwargs = {'e1': -0.5}, y = [1.0, -0.4]
+
+    @pytest.mark.parametrize("kwargs,y",[
+        ({},[0.,0.]),({},[1e-200,-1e-200]),({"e1":-.5},[1.,-.4]),
+        ({"e2":-.5},[1.,-.4]),({"omega":1e200,"law":2},[1.,0.])])
+    def test_transfer_invalid_native_clears_output(kwargs,y):
+        st,z,_,_=raw(y,**kwargs)
+>       assert st!=0
+E       assert 0 != 0
+
+python_frontend/tests/production/test_maxwell_interface_contract.py:30: AssertionError
+____________ test_transfer_invalid_native_clears_output[kwargs3-y3] ____________
+
+kwargs = {'e2': -0.5}, y = [1.0, -0.4]
+
+    @pytest.mark.parametrize("kwargs,y",[
+        ({},[0.,0.]),({},[1e-200,-1e-200]),({"e1":-.5},[1.,-.4]),
+        ({"e2":-.5},[1.,-.4]),({"omega":1e200,"law":2},[1.,0.])])
+    def test_transfer_invalid_native_clears_output(kwargs,y):
+        st,z,_,_=raw(y,**kwargs)
+>       assert st!=0
+E       assert 0 != 0
+
+python_frontend/tests/production/test_maxwell_interface_contract.py:30: AssertionError
+____________ test_transfer_invalid_native_clears_output[kwargs4-y4] ____________
+
+kwargs = {'omega': 1e+200, 'law': 2}, y = [1.0, 0.0]
+
+    @pytest.mark.parametrize("kwargs,y",[
+        ({},[0.,0.]),({},[1e-200,-1e-200]),({"e1":-.5},[1.,-.4]),
+        ({"e2":-.5},[1.,-.4]),({"omega":1e200,"law":2},[1.,0.])])
+    def test_transfer_invalid_native_clears_output(kwargs,y):
+        st,z,_,_=raw(y,**kwargs)
+        assert st!=0
+>       assert np.array_equal(z,np.zeros(2))
+E       assert False
+E        +  where False = <function array_equal at 0x7ce9de936ef0>(array([nan,  0.]), array([0., 0.]))
+E        +    where <function array_equal at 0x7ce9de936ef0> = np.array_equal
+E        +    and   array([0., 0.]) = <built-in function zeros>(2)
+E        +      where <built-in function zeros> = np.zeros
+
+python_frontend/tests/production/test_maxwell_interface_contract.py:31: AssertionError
+__________________ test_routing_source_mismatch_raw_scan[M2] ___________________
+
+model = ('M2', '59b7cb4671347c33c25133e6497e8be346b4e5b4f871eece9bcaf59155fd8765', SharpStellarBackground(eos=<compose_eos.nat...gh_MeV_fm3': 16.33826505200197}]), <compose_eos.stellar_sharp_native.NativeSharpCowlingDVODE object at 0x7ce9d0177410>)
+
+    def test_routing_source_mismatch_raw_scan(model):
+        _,_,star,solver=model
+        g=wire(star);s,st,_,_=raw_scan(solver,g)
+        assert s==0 and np.any(st==0)
+        g[-1]*=1.0001  # structurally positive but NOT the locked EOS row
+        s,st,det,ns=raw_scan(solver,g)
+>       assert s!=0 or np.all(st!=0)
+E       assert (0 != 0 or np.False_)
+E        +  where np.False_ = <function all at 0x7ce9de92e330>(array([0, 0, 0, 0, 0, 0, 0, 0], dtype=int32) != 0)
+E        +    where <function all at 0x7ce9de92e330> = np.all
+
+python_frontend/tests/production/test_maxwell_interface_contract.py:67: AssertionError
+_________________ test_routing_invalid_background_metadata[M2] _________________
+
+model = ('M2', '59b7cb4671347c33c25133e6497e8be346b4e5b4f871eece9bcaf59155fd8765', SharpStellarBackground(eos=<compose_eos.nat...gh_MeV_fm3': 16.33826505200197}]), <compose_eos.stellar_sharp_native.NativeSharpCowlingDVODE object at 0x7ce9d0177410>)
+
+    def test_routing_invalid_background_metadata(model):
+        _,_,star,solver=model
+        # Mismatched event metadata must fail at the actual solver boundary.
+        bad=replace(star,interfaces=[dict(star.interfaces[0],epsilon_high_MeV_fm3=1.0001*star.interfaces[0]["epsilon_high_MeV_fm3"])])
+>       with pytest.raises(ValueError,match="interface|Maxwell|source"):
+E       Failed: DID NOT RAISE ValueError
+
+python_frontend/tests/production/test_maxwell_interface_contract.py:74: Failed
+__________________ test_routing_source_mismatch_raw_scan[M3] ___________________
+
+model = ('M3', 'f23fb7020c9de1b65c99ac37690840f7a4d6611f3372409b015d8c3bd7e32f3b', SharpStellarBackground(eos=<compose_eos.nat...gh_MeV_fm3': 89.34565739599732}]), <compose_eos.stellar_sharp_native.NativeSharpCowlingDVODE object at 0x7ce9d0002f00>)
+
+    def test_routing_source_mismatch_raw_scan(model):
+        _,_,star,solver=model
+        g=wire(star);s,st,_,_=raw_scan(solver,g)
+        assert s==0 and np.any(st==0)
+        g[-1]*=1.0001  # structurally positive but NOT the locked EOS row
+        s,st,det,ns=raw_scan(solver,g)
+>       assert s!=0 or np.all(st!=0)
+E       assert (0 != 0 or np.False_)
+E        +  where np.False_ = <function all at 0x7ce9de92e330>(array([0, 0, 0, 0, 0, 0, 0, 0], dtype=int32) != 0)
+E        +    where <function all at 0x7ce9de92e330> = np.all
+
+python_frontend/tests/production/test_maxwell_interface_contract.py:67: AssertionError
+_________________ test_routing_invalid_background_metadata[M3] _________________
+
+model = ('M3', 'f23fb7020c9de1b65c99ac37690840f7a4d6611f3372409b015d8c3bd7e32f3b', SharpStellarBackground(eos=<compose_eos.nat...gh_MeV_fm3': 89.34565739599732}]), <compose_eos.stellar_sharp_native.NativeSharpCowlingDVODE object at 0x7ce9d0002f00>)
+
+    def test_routing_invalid_background_metadata(model):
+        _,_,star,solver=model
+        # Mismatched event metadata must fail at the actual solver boundary.
+        bad=replace(star,interfaces=[dict(star.interfaces[0],epsilon_high_MeV_fm3=1.0001*star.interfaces[0]["epsilon_high_MeV_fm3"])])
+>       with pytest.raises(ValueError,match="interface|Maxwell|source"):
+E       Failed: DID NOT RAISE ValueError
+
+python_frontend/tests/production/test_maxwell_interface_contract.py:74: Failed
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_maxwell_interface_contract.py::test_transfer_invalid_native_clears_output[kwargs0-y0]
+FAILED python_frontend/tests/production/test_maxwell_interface_contract.py::test_transfer_invalid_native_clears_output[kwargs1-y1]
+FAILED python_frontend/tests/production/test_maxwell_interface_contract.py::test_transfer_invalid_native_clears_output[kwargs2-y2]
+FAILED python_frontend/tests/production/test_maxwell_interface_contract.py::test_transfer_invalid_native_clears_output[kwargs3-y3]
+FAILED python_frontend/tests/production/test_maxwell_interface_contract.py::test_transfer_invalid_native_clears_output[kwargs4-y4]
+FAILED python_frontend/tests/production/test_maxwell_interface_contract.py::test_routing_source_mismatch_raw_scan[M2]
+FAILED python_frontend/tests/production/test_maxwell_interface_contract.py::test_routing_invalid_background_metadata[M2]
+FAILED python_frontend/tests/production/test_maxwell_interface_contract.py::test_routing_source_mismatch_raw_scan[M3]
+FAILED python_frontend/tests/production/test_maxwell_interface_contract.py::test_routing_invalid_background_metadata[M3]
+9 failed in 4.48s

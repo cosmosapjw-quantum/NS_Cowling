@@ -193,7 +193,7 @@ class SharpStellarBackground(StellarBackground):
 
     def summary(self):
         out=super().summary()
-        out.update(backend="Python piece-contract sharp enthalpy DOP853 reference",
+        out.update(backend=self.config.get("backend", "Python piece-contract sharp enthalpy DOP853 reference"),
                    interfaces=self.interfaces)
         return out
 

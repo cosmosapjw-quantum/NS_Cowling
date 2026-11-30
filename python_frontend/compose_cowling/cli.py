@@ -47,7 +47,24 @@ def main(argv=None) -> int:
     d.add_argument("--output-dir", type=Path, required=True)
     v = sub.add_parser("verify-existing", help="verify and reuse saved f/p1 results without rerunning")
     v.add_argument("--release", type=Path, default=Path(__file__).resolve().parents[2]/"oscillation_release_v1")
+    run = sub.add_parser("run", help="execute a versioned native Cowling request")
+    run.add_argument("--config", type=Path, required=True)
+    run.add_argument("--output-dir", type=Path, required=True)
+    run.add_argument("--source-receipt", type=Path)
+    resume = sub.add_parser("resume", help="resume only identity-matched committed cases")
+    resume.add_argument("--run-dir", type=Path, required=True)
+    resume.add_argument("--config", type=Path, help="explicit replacement config, prior generations retained")
+    resume.add_argument("--source-receipt", type=Path)
     args = parser.parse_args(argv)
+    if args.command in ("run","resume"):
+        from .run_contract import run_file, resume_run
+        try:
+            result = run_file(args.config,output_dir=args.output_dir,source_receipt=args.source_receipt) if args.command=="run" else resume_run(args.run_dir,config=args.config,source_receipt=args.source_receipt)
+        except (OSError,ValueError,TypeError) as exc:
+            print(json.dumps({"status":"error","exit_code":2,"reason":str(exc)},allow_nan=False))
+            return 2
+        print(json.dumps(result,indent=2,allow_nan=False))
+        return result["exit_code"]
     if args.command == "prepare":
         result = prepare_from_matched(args.matched_root,args.classifier,args.output_dir,args.generator_package)
         print(json.dumps({"counts":result["counts"],"prepared":len(result["entries"])},indent=2))

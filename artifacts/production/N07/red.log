@@ -1,0 +1,27 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_native_signature_rejects_zero_and_missing_phase _____________
+
+    def test_native_signature_rejects_zero_and_missing_phase():
+        dll=native._native_library()
+        # Existing legacy path intentionally retains its historical behavior.
+        # Qualified signature must explicitly know the expected topology.
+>       assert hasattr(dll,"cowling_native_phase_signature")
+E       AssertionError: assert False
+E        +  where False = hasattr(<CDLL '/tmp/ns_cowling_native_dvode/libcowling_26b57c86af598d447b.so', handle 3a3db4c0 at 0x74667c834290>, 'cowling_native_phase_signature')
+
+python_frontend/tests/production/test_mode_identity.py:12: AssertionError
+____________________ test_native_kinetic_product_available _____________________
+
+    def test_native_kinetic_product_available():
+>       assert hasattr(native._native_library(),"cowling_native_kinetic_pair")
+E       AssertionError: assert False
+E        +  where False = hasattr(<CDLL '/tmp/ns_cowling_native_dvode/libcowling_26b57c86af598d447b.so', handle 3a3db4c0 at 0x74667c834290>, 'cowling_native_kinetic_pair')
+E        +    where <CDLL '/tmp/ns_cowling_native_dvode/libcowling_26b57c86af598d447b.so', handle 3a3db4c0 at 0x74667c834290> = <function _native_library at 0x74667c830b80>()
+E        +      where <function _native_library at 0x74667c830b80> = native._native_library
+
+python_frontend/tests/production/test_mode_identity.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_mode_identity.py::test_native_signature_rejects_zero_and_missing_phase
+FAILED python_frontend/tests/production/test_mode_identity.py::test_native_kinetic_product_available
+2 failed in 0.49s

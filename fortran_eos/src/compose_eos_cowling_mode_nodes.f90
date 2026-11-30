@@ -7,7 +7,7 @@ module compose_eos_cowling_mode_nodes
   use,intrinsic::ieee_arithmetic,only:ieee_is_finite
   implicit none
   private
-  public::cowling_native_phase_nodes,cowling_native_select_mode_branch
+  public::cowling_native_phase_nodes,cowling_native_select_mode_branch,cowling_native_phase_signature
 contains
   pure integer function count_nodes(x,tolerance) result(n)
     real(c_double),intent(in)::x(:),tolerance
@@ -90,5 +90,57 @@ contains
     else
       index=which;status=0
     endif
+  end subroutine
+  ! Qualified diagnostic; historical aggregate counter remains unchanged.
+  subroutine cowling_native_phase_signature(n,phase,r,w,v,nph,tolerance,nw,nv,status) bind(c)
+    integer(c_int),value::n,nph
+    integer(c_int),intent(in)::phase(n)
+    real(c_double),intent(in)::r(n),w(n),v(n)
+    real(c_double),value::tolerance
+    integer(c_int),intent(out)::nw(2),nv(2),status
+    integer::p,a,b,j,dup
+    real(c_double)::sw,sv
+    nw=0;nv=0;status=1
+    if(n<3.or.n>100000.or.nph<1.or.nph>2)return
+    if(.not.ieee_is_finite(tolerance).or.tolerance<=0.or.tolerance>=1)return
+    if(.not.all(ieee_is_finite(r)).or..not.all(ieee_is_finite(w)).or..not.all(ieee_is_finite(v)))return
+    if(any(r<=0).or.any(r(2:n)<r(1:n-1)))return
+    if(phase(1)/=0.or.phase(n)/=nph-1.or.any(phase<0).or.any(phase>=nph))return
+    if(any(phase(2:n)<phase(1:n-1)).or.any(phase(2:n)>phase(1:n-1)+1))return
+    a=1
+    do p=1,nph
+      b=a+count(phase==p-1)-1
+      if(b-a<2.or.r(b)<=r(a))return
+      if(p>1)then
+        if(r(a)/=r(a-1))return
+      endif
+      sw=maxval(abs(w(a:b)));sv=maxval(abs(v(a:b)))
+      if(max(sw,sv)<=0)return
+      dup=0
+      do j=a,b-1
+        if(r(j)==r(j+1))then
+          dup=dup+1
+          if(dup>1)return
+          if(sw>0)then
+            if(abs(w(j)/sw-w(j+1)/sw)>1.e-5_c_double)return
+            if(abs(w(j)/sw)>tolerance.and.abs(w(j+1)/sw)>tolerance)then
+              if(sign(1._c_double,w(j))/=sign(1._c_double,w(j+1)))return
+            endif
+          endif
+          if(sv>0)then
+            if(abs(v(j)/sv-v(j+1)/sv)>1.e-5_c_double)return
+            if(abs(v(j)/sv)>tolerance.and.abs(v(j+1)/sv)>tolerance)then
+              if(sign(1._c_double,v(j))/=sign(1._c_double,v(j+1)))return
+            endif
+          endif
+        endif
+      enddo
+      ! Same locked cutoff and sign convention; the same-radius numerical
+      ! join is permitted only when both sampled components agree.
+      nw(p)=count_nodes(w(a:b),tolerance)
+      nv(p)=count_nodes(v(a:b),tolerance)
+      a=b+1
+    enddo
+    status=0
   end subroutine
 end module compose_eos_cowling_mode_nodes

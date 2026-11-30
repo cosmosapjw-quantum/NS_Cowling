@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_actual_midpoint_event_radius_canonicalization ______________
+
+    def test_actual_midpoint_event_radius_canonicalization():
+        e,d=load("M3")
+        star=solve_tov_contract(e,NCS["M3"]*1.0350000000000001,surface_h=3e-8,native_samples=2049,rtol=3e-10,atol=3e-11,max_step_h=.004)
+        solver=NativeSharpCowlingDVODE(star,CowlingSettings(surface_h=3e-8,rtol=1e-9,atol=1e-12,max_step_h=.002),samples=4097,coefficient_backend="native_source_cs2")
+        m=solver.solve_mode((3925.,3950.),conversion="slow",profile_points=360,root_backend="fortran_source_exact")
+>       q=prepare_profile(star,m["profile"],background_id="M3-mid-"+d)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/production/test_mode_identity.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_eos/mode_identity.py:91: in prepare_profile
+    return profile_arrays(pp,rr,ww,vv,weights,expected_phases=nph,background_id=background_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_eos/mode_identity.py:47: in profile_arrays
+    phase_signature(q)
+python_frontend/compose_eos/mode_identity.py:55: in phase_signature
+    require(status.value==0,"native strict phase signature rejected (missing/degenerate/invalid phase or unmatched duplicate)")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+detail = 'native strict phase signature rejected (missing/degenerate/invalid phase or unmatched duplicate)'
+
+    def require(condition,detail):
+>       if not condition:raise ModeIdentityError(detail)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_eos.mode_identity.ModeIdentityError: native strict phase signature rejected (missing/degenerate/invalid phase or unmatched duplicate)
+
+python_frontend/compose_eos/mode_identity.py:20: ModeIdentityError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_mode_identity.py::test_actual_midpoint_event_radius_canonicalization
+1 failed, 15 deselected in 2.31s

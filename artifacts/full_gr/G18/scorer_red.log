@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_actual_background_summary_reference_score ________________
+
+    def test_actual_background_summary_reference_score():
+        from pathlib import Path
+        import json,importlib.util
+        root=Path(__file__).resolve().parents[3]
+        sp=importlib.util.spec_from_file_location("g18_runner",root/"scripts/full_gr/run_campaign.py")
+        m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
+        c=next(x for x in json.loads((root/"specs/full_gr/campaign_matrix.json").read_text())["cases"] if x["id"]=="radial_F")
+        g=next(x["result"] for x in json.loads((root/"artifacts/full_gr/G17/campaign_result.json").read_text())["results"] if x["case_id"]=="radial_stable")
+        bg=g["provenance"]["background"]
+>       assert m.reference_score(c,g["modes"][0]["omega"],bg)["status"]=="REFERENCE_TARGET_MATCHED"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_g18_acceptance.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+c = {'id': 'radial_F', 'benchmarks': ['B03', 'B31'], 'route': 'public', 'source': {'path': 'artifacts/full_gr/G17/campaign_result.json', 'sha256': 'f2e0c7c27e29bcb58d2383ad64b237e531ebb48532bf7bbf261fd0be1882a41f', 'locator': 'radial_F'}, ...}
+value = {'real': 13429.117397624033, 'imag': 0.0, 'unit': 'rad/s'}
+bg = {'schema': 'ns_cowling.full_gr.background.v1', 'identity': 'b87645d943f96267cf5010406560713651bb2205b16f9f02d7137632c1...fca3dd15d3479107a70d1701b95517fb8b9b8395fed1e2f', 'K': 100.0, 'index': 1.0, ...}, 'central_h': 0.4022617741449562, ...}
+
+    def reference_score(c,value,bg):
+        ref=c["accuracy"];rr=ref.get("background");req=c["request"]
+        key=physical(req)
+        if rr:
+>           if bg["model"]["identity"]!=rr["eos_identity"] or bg["surface_h"]!=rr["surface_h"] or not bg["vacuum_matched"]:key="MISMATCH"
+                                                                                                      ^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'vacuum_matched'
+
+scripts/full_gr/run_campaign.py:24: KeyError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_g18_acceptance.py::test_actual_background_summary_reference_score
+1 failed, 4 deselected in 0.73s

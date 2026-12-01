@@ -1,0 +1,206 @@
+{
+  "schema": "fullgr.G14.fixed_campaign.v1",
+  "frozen_before_final": true,
+  "source_lock_sha256": "0558eee636d8806d6830b96a83da43dbc7f2a19d4f9b6e5f05be8bb81d80c9ad",
+  "source_predecessor_sha256": "20dd82e8806e4982dca7973653285ced0ea5a36469cebfeea0551e423760a777",
+  "radial": [
+    {
+      "rho_1e15_g_cm3": 3,
+      "R_km": 8.862,
+      "M_msun": 1.266,
+      "f_khz": [
+        2.141,
+        6.871,
+        10.319
+      ],
+      "tau_ms": null,
+      "n": 1,
+      "K": 100,
+      "table": "A.18"
+    },
+    {
+      "rho_1e15_g_cm3": 5.65,
+      "R_km": 7.535,
+      "M_msun": 1.351,
+      "f_khz": [
+        0.18,
+        7.576,
+        11.556
+      ],
+      "tau_ms": null,
+      "n": 1,
+      "K": 100,
+      "table": "A.18"
+    },
+    {
+      "rho_1e15_g_cm3": 5.7,
+      "R_km": 7.518,
+      "M_msun": 1.351,
+      "f_khz": [
+        null,
+        7.582,
+        11.569
+      ],
+      "tau_ms": 0.618,
+      "n": 1,
+      "K": 100,
+      "table": "A.18"
+    },
+    {
+      "n": 0.8,
+      "K": 700,
+      "table": "A.19",
+      "rho_1e15_g_cm3": 3.0,
+      "R_km": 8.778,
+      "M_msun": 1.539,
+      "f_khz": [
+        2.199,
+        7.501,
+        11.314
+      ],
+      "tau_ms": null
+    },
+    {
+      "n": 0.5,
+      "K": 200000.0,
+      "table": "A.20",
+      "rho_1e15_g_cm3": 1.0,
+      "R_km": 9.491,
+      "M_msun": 0.977,
+      "f_khz": [
+        3.87,
+        8.369,
+        12.334
+      ],
+      "tau_ms": null
+    }
+  ],
+  "published_tolerance": {
+    "radius_km_abs": 0.02,
+    "mass_msun_abs": 0.005,
+    "freq_khz_abs": 0.03,
+    "tau_rel": 0.12
+  },
+  "targets": {
+    "radial": {
+      "relative": 0.001,
+      "absolute": 1e-06
+    },
+    "complex": {
+      "relative": 0.001,
+      "absolute": 1e-09
+    },
+    "g_real": {
+      "relative": 2e-05,
+      "absolute": 1e-08
+    },
+    "dipole": {
+      "relative": 0.0002,
+      "absolute": 1e-08
+    },
+    "interface": {
+      "line_absolute": 2e-05
+    },
+    "background_relative": 1e-06
+  },
+  "spectral": [
+    {
+      "id": "fluid_A",
+      "sector": "polar",
+      "seed": [
+        0.11247297592062844,
+        -5.7583417274672823e-05
+      ],
+      "background": "KR3"
+    },
+    {
+      "id": "fluid_B",
+      "sector": "polar",
+      "seed": [
+        0.2566777135613404,
+        -1.0105284707268036e-05
+      ],
+      "background": "KR3"
+    },
+    {
+      "id": "spacetime_polar",
+      "sector": "polar",
+      "seed": [
+        0.5028648005597204,
+        -0.2644585095626003
+      ],
+      "background": "KR3"
+    },
+    {
+      "id": "spacetime_axial",
+      "sector": "axial",
+      "seed": [
+        0.7051305315622198,
+        -0.3339179338654745
+      ],
+      "background": "KR3"
+    },
+    {
+      "id": "stratified_g",
+      "sector": "polar",
+      "seed": [
+        0.005060154108940874,
+        -1.8967761135e-15
+      ],
+      "background": "G13_frozen"
+    }
+  ],
+  "controls": {
+    "ritz_degrees": [
+      8,
+      16,
+      24
+    ],
+    "ritz_quadrature": 192,
+    "FE_mesh": 256,
+    "GL_steps": [
+      48,
+      96,
+      144
+    ],
+    "center": 0.0015,
+    "surface": 0.0001,
+    "match": 0.45,
+    "rtol": 1e-08,
+    "max_evaluations": 200000,
+    "max_cases": 64,
+    "local_only": true
+  },
+  "blocked": [
+    {
+      "id": "AKS_model4",
+      "status": "BLOCKED_INPUT",
+      "reason": "acausal energy polytrope central sound speed squared >1"
+    },
+    {
+      "id": "AK98_realistic",
+      "status": "BLOCKED_INPUT",
+      "reason": "exact EOS and crust/closure not available"
+    },
+    {
+      "id": "KHA15_table_I",
+      "status": "BLOCKED_INPUT",
+      "reason": "exact composition and crust/thermal EOS not available"
+    },
+    {
+      "id": "TL20_published_interface",
+      "status": "BLOCKED_INPUT",
+      "reason": "exact hybrid EOS construction not available"
+    },
+    {
+      "id": "B12_B13_interface_QNM",
+      "status": "BLOCKED_VALIDATION",
+      "reason": "fixed-frequency boundary response is not an eigenmode"
+    },
+    {
+      "id": "B06_B07_B08_B10_full_coverage",
+      "status": "BLOCKED_VALIDATION",
+      "reason": "finite representatives only; no overtone count or source family assignment"
+    }
+  ]
+}

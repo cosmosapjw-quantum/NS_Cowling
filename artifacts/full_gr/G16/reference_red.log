@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_reference_compatibility_not_accuracy_or_statistical_independence _____
+
+    def test_reference_compatibility_not_accuracy_or_statistical_independence():
+        d=domain()
+        z=compare_reference(d,d,100-1j,100.1-1.1j,real_error=.2,imag_error=.3,real_target=.01,imag_target=.01)
+>       assert z["real_status"]=="COMPATIBLE_LOW_RESOLUTION"
+E       AssertionError: assert 'REFERENCE_DISAGREEMENT' == 'COMPATIBLE_LOW_RESOLUTION'
+E         
+E         - COMPATIBLE_LOW_RESOLUTION
+E         + REFERENCE_DISAGREEMENT
+
+python_frontend/tests/full_gr/test_error_budget.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_error_budget.py::test_reference_compatibility_not_accuracy_or_statistical_independence
+1 failed, 6 deselected in 0.64s

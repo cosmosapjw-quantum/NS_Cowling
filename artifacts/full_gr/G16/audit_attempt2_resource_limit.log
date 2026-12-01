@@ -1,0 +1,72 @@
+ROOT KR3_axial_local base (0.4115693162881203-0.21120257528665456j) LOCAL_ROOT_VALIDATED corr 1.644450544463872e-13 count 11992
+ROOT KR3_axial_local background (0.4115693162881855-0.21120257528657305j) LOCAL_ROOT_VALIDATED corr 3.3161062667487716e-13 count 14137
+ROOT KR3_axial_local center (0.4115693162880748-0.21120257528682487j) LOCAL_ROOT_VALIDATED corr 2.557802781031372e-13 count 16276
+ROOT KR3_axial_local interior (0.41156931628826815-0.21120257528673073j) LOCAL_ROOT_VALIDATED corr 8.607315136409374e-14 count 20635
+ROOT KR3_axial_local exterior_grid (0.4115693162884869-0.21120257528666478j) LOCAL_ROOT_VALIDATED corr 2.7915681669818563e-13 count 22924
+ROOT KR3_axial_local exterior_ray (0.4115693163051691-0.21120257527535594j) LOCAL_ROOT_VALIDATED corr 1.0425194624871593e-14 count 28624
+ROOT KR3_axial_local joint (0.41156931628905075-0.21120257528642342j) LOCAL_ROOT_VALIDATED corr 6.276385845530264e-13 count 33241
+MP axial (0.4115693162881203-0.21120257528665456j) [(16, 0j), (40, (3.9192233017254327e-13+1.6716397940628458e-13j)), (80, (3.9192233017254327e-13+1.6716397940628458e-13j))] count 33371
+BUDGET KR3_axial_local RESOLVED_EMPIRICALLY DAMPING_RESOLVED_EMPIRICAL known 3.00716518532413e-06 2.0980270054742966e-06 unknown ()
+ROOT KR3_fluid_A base (0.11247297592041426-5.758341722520315e-05j) LOCAL_ROOT_VALIDATED corr 9.278276979606356e-16 count 43925
+ROOT KR3_fluid_A background (0.11247297592041224-5.7583417226643074e-05j) LOCAL_ROOT_VALIDATED corr 1.1990801952645142e-15 count 49202
+ROOT KR3_fluid_A center (0.11247297592041379-5.758341722593651e-05j) LOCAL_ROOT_VALIDATED corr 6.437494347290932e-15 count 54839
+ROOT KR3_fluid_A surface (0.11247297622442709-5.7583417020646274e-05j) LOCAL_ROOT_VALIDATED corr 1.0355633719106986e-14 count 60224
+ROOT KR3_fluid_A interior (0.11247297592001881-5.758341722451324e-05j) LOCAL_ROOT_VALIDATED corr 1.3467304876088625e-16 count 70037
+ROOT KR3_fluid_A exterior_grid (0.11247297592041683-5.758341719651947e-05j) LOCAL_ROOT_VALIDATED corr 7.449971930552605e-16 count 75458
+ROOT KR3_fluid_A exterior_ray (0.1124729759200959-5.75834171522557e-05j) LOCAL_ROOT_VALIDATED corr 1.004052342148599e-16 count 84074
+ROOT KR3_fluid_A joint (0.11247297622400637-5.758341699139932e-05j) LOCAL_ROOT_VALIDATED corr 3.213799739630652e-14 count 94499
+BUDGET KR3_fluid_A RESOLVED_EMPIRICALLY DAMPING_RESOLVED_EMPIRICAL known 4.8865375472569507e-05 5.304363561351588e-08 unknown ()
+ROOT analytic_low_g base (0.005060154108940874-1.897029355981837e-15j) LOCAL_ROOT_VALIDATED corr 3.3654248590310944e-17 count 108293
+ROOT analytic_low_g surface (0.005060154095625311-1.9029140859808484e-15j) LOCAL_ROOT_VALIDATED corr 2.8251496980375514e-16 count 115190
+ROOT analytic_low_g exterior_grid (0.005060154108940841-1.896784217078046e-15j) LOCAL_ROOT_VALIDATED corr 2.3823109101428538e-17 count 122231
+MP polar (0.005060154108940874-1.897029355981837e-15j) [(16, 0j), (40, (3.242440444592103e-21-8.639811295844647e-22j)), (80, (3.242440444592103e-21-8.639811295844647e-22j))] count 122361
+BUDGET analytic_low_g NUMERICALLY_UNRESOLVED DAMPING_UNRESOLVED known 1.6820133456927516e-06 4.395862070118046e-11 unknown ('background', 'center', 'interior', 'interaction')
+ROOT analytic_high_p base (0.5556924691754836-6.679004862765204e-15j) LOCAL_ROOT_VALIDATED corr 1.1238476696659068e-12 count 141411
+ROOT analytic_high_p surface (0.555694534994588-1.6993185882898836e-12j) LOCAL_ROOT_VALIDATED corr 1.7583005114387438e-12 count 150720
+MP polar (0.5556924691754836-6.679004862765204e-15j) [(16, 0j), (40, (-1.8871283815028281e-25+3.546668289676688e-25j)), (80, (-1.8871283815028281e-25+3.546668289676688e-25j))] count 150850
+BUDGET analytic_high_p NUMERICALLY_UNRESOLVED DAMPING_UNRESOLVED known 0.26094579466184875 4.3669329003974845e-07 unknown ('background', 'center', 'interior', 'exterior', 'interaction')
+NEUTRAL 5.662802687529674 1.3589068921355802e-08 -1.0837673231291635e-14 5.4283312229575195e-08 NEUTRAL_UNRESOLVED count 190746
+RADIAL8 29.152327238251807 29071.702243371754 29055.25186093047 16.450382441282272 2.9071702243371753 count 193818
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/artifacts/full_gr/G16/finite_audit.py", line 415, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/artifacts/full_gr/G16/finite_audit.py", line 394, in main
+    out["interface"]=layered_audit()
+                     ^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/artifacts/full_gr/G16/finite_audit.py", line 359, in layered_audit
+    z=p.block(lam,budget=cap()+p.evaluations,**kw);tr=p.transfer(lam,budget=cap()+p.evaluations,**kw)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/python_frontend/compose_modes/interfaces.py", line 402, in transfer
+    _,y=self._solve(lam,hi,lo,hi,lo,y,rtol,step,budget)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/python_frontend/compose_modes/interfaces.py", line 354, in _solve
+    s=solve_ivp(f,(start,end),y.reshape(-1),method="DOP853",rtol=rtol,atol=rtol*.01,
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/ivp.py", line 657, in solve_ivp
+    message = solver.step()
+              ^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 201, in step
+    success, message = self._step_impl()
+                       ^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py", line 144, in _step_impl
+    y_new, f_new = rk_step(self.fun, t, y, self.f, h, self.A,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py", line 64, in rk_step
+    K[s] = fun(t + c * h, y + dy)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 158, in fun
+    return self.fun_single(t, y)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 24, in fun_wrapped
+    return np.asarray(fun(t, y), dtype=dtype)
+                      ^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/python_frontend/compose_modes/interfaces.py", line 353, in f
+    return rhs(h,z)
+           ^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/python_frontend/compose_modes/interfaces.py", line 342, in rhs
+    need(self.evaluations<=budget,"RESOURCE_LIMIT radial")
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/python_frontend/compose_modes/interfaces.py", line 23, in need
+    if not ok:raise JunctionError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+compose_modes.interfaces.JunctionError: RESOURCE_LIMIT radial

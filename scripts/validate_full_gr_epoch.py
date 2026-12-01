@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Verify the frozen full-GR plan and its separate execution overlay.
+
+The original planning validator is preserved byte-for-byte. The repository
+adapter binds it to the actual files and Git history; it does not certify
+stellar physics or reinterpret the closed production-v1 claims.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import shutil
+import subprocess
+import tempfile
+
+ROOT=Path(__file__).resolve().parents[1]
+PARENT="c78870f9127ef657a88f54751b6887bf5d3a5558"
+TREE="7bb1f7adbc0e3e8a8bf168a54df9b8781172e764"
+EPOCH="full-gr-general-modes-v1-20261201"
+TOPOLOGY="28afb6e37235163b4c44178b920c6b3777b1a0f678f0ca9b686d64d9c9c67de8"
+# Original archive member names and exact hashes observed in prior pack.
+PLAN_MEMBERS={
+    "docs/full_gr/PLAN.md":("PLAN.md","82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5"),
+    "docs/full_gr/SPEC.md":("SPEC.md","c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9"),
+    "specs/full_gr/baseline.json":("baseline.json","a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def"),
+    "specs/full_gr/dag_lock.json":("dag_lock.json","9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab"),
+    "specs/full_gr/benchmark_matrix.json":("benchmark_matrix.json","e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58"),
+    "specs/full_gr/capabilities.json":("mode_support_matrix.json","97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93"),
+    "specs/full_gr/source_registry.json":("source_registry.json","b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389"),
+    "specs/full_gr/validate_plan.py":("validate_plan.py","16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"),
+}
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+def sha(p):
+    with Path(p).open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+def read(p):
+    def unique(pairs):
+        d={}
+        for k,v in pairs:
+            require(k not in d,"duplicate JSON key "+k)
+            d[k]=v
+        return d
+    return json.loads(Path(p).read_bytes(),object_pairs_hook=unique)
+def git(root,*a):
+    return subprocess.check_output(["git","-C",str(root),*a],stderr=subprocess.PIPE).decode().strip()
+def blob(root,commit,path):
+    return subprocess.check_output(["git","-C",str(root),"show",commit+":"+path],stderr=subprocess.PIPE)
+def stage_plan(root,target):
+    for p,(name,_) in PLAN_MEMBERS.items():shutil.copyfile(root/p,target/name)
+def validate_original(root):
+    require(__debug__,"original planning validator requires assertions; do not run with -O")
+    return runpy.run_path(str(root/"validate_plan.py"))["validate"](root)
+def verify_plan(root=ROOT):
+    root=Path(root)
+    for p,(_,h) in PLAN_MEMBERS.items():require(sha(root/p)==h,"locked planning member differs: "+p)
+    with tempfile.TemporaryDirectory(prefix="ns_full_gr_plan_") as t:
+        tmp=Path(t);stage_plan(root,tmp);res=validate_original(tmp)
+    require(res["topology_sha256"]==TOPOLOGY,"topology identity")
+    require(res["scientific_acceptance_pass_count"]==0,"false science in immutable proposal")
+    return res
+
+def verify_baseline(root=ROOT,*,live=False):
+    """Check original Cowling bytes at their original revision, not new GR code."""
+    root=Path(root);base=read(root/"specs/full_gr/baseline.json")
+    require(base["commit"]==PARENT and base["tree"]==TREE,"baseline lock")
+    require(git(root,"rev-parse",PARENT+"^{tree}")==TREE,"source tree mismatch")
+    require(subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",PARENT,"HEAD"]).returncode==0,"baseline not ancestor")
+    old="specs/production/dag_status.json";release="artifacts/production/N13/release_manifest.json";identity="artifacts/production/N13/source_identity.json"
+    olds=json.loads(blob(root,PARENT,old));r=json.loads(blob(root,PARENT,release));s=json.loads(blob(root,PARENT,identity))
+    require(olds["nodes"]=={f"N{i:02d}":"PASS_SCOPED" for i in range(14)},"old node dispositions")
+    require(olds["acceptance_counts"]=={"PASS_SCOPED":59,"NOT_RUN":0} and olds["next_node"] is None,"old epoch not closed")
+    prior=dict(nodes=14,acceptance=59,next_node=None,verdict=r["release"],historical_compatibility=r["historical_compatibility"],redistribution=r["public_redistribution"])
+    require(prior==base["previous_epoch"] and r["final_acceptance"]==59,"old claim changed")
+    require(olds["release"]==prior["verdict"]=="PRODUCTION_READY_SCOPED","old scoped verdict")
+    require(prior["historical_compatibility"]=="FAILED_STRICT_MIGRATION" and prior["redistribution"]=="BLOCKED_LICENSE_CLEARANCE","known failure lost")
+    require(r["source_commit"]==s["solver_commit"] and r["source_tree"]==s["solver_tree"] and r["code_sha256"]==s["code_sha256"],"N13 release execution identity")
+    require(git(root,"rev-parse",s["solver_commit"]+"^{tree}")==s["solver_tree"],"N13 historical execution tree")
+    planned=base["source_files"]
+    require(len(planned)==len({x["path"] for x in planned})==10,"source list population")
+    for row in planned:
+        p,h=row["path"],row["sha256"]
+        require(digest(blob(root,PARENT,p))==h,"planned source mismatch: "+p)
+        if live:require(sha(root/p)==h,"current source differs: "+p)
+    require(len(s["files"])==98,"runtime population")
+    require(digest(json.dumps(s["files"],sort_keys=True,separators=(",",":"),ensure_ascii=False).encode())==s["code_sha256"],"runtime aggregate identity")
+    for p,h in s["files"].items():
+        require(digest(blob(root,PARENT,p))==h,"runtime baseline differs: "+p)
+        require(digest(blob(root,s["solver_commit"],p))==h,"runtime execution differs: "+p)
+        if live:require(sha(root/p)==h,"live runtime differs: "+p)
+    receipts={p:digest(blob(root,PARENT,p)) for p in (old,release,identity)}
+    if live:
+        for p,h in receipts.items():require(sha(root/p)==h,"prior evidence changed: "+p)
+    return dict(status="PASS_BASELINE_IDENTITY",baseline_commit=PARENT,baseline_tree=TREE,previous_epoch=prior,
+        prior_solver_commit=s["solver_commit"],prior_solver_tree=s["solver_tree"],prior_solver_code_sha256=s["code_sha256"],
+        planned_source_files_verified=10,runtime_files_verified=98,live_source_checked=live,
+        prior_receipt_sha256=receipts,
+        scope="byte identity and scoped prior claims; no new Cowling regression or GR science rerun")
+
+def initial_overlay(dag,complete_g00=False):
+    nodes={n["id"]:("PASS_SCOPED" if complete_g00 and n["id"]=="G00" else "READY" if n["id"]==("G01" if complete_g00 else "G00") else "BLOCKED_DEPENDENCY") for n in dag["nodes"]}
+    ac={a["id"]:("PASS_SCOPED" if complete_g00 and n["id"]=="G00" else "NOT_RUN") for n in dag["nodes"] for a in n["acceptance"]}
+    return dict(schema="ns_cowling.full_gr.execution_status.v1",epoch=EPOCH,topology_sha256=TOPOLOGY,nodes=nodes,acceptance=ac,
+        acceptance_counts={"PASS_SCOPED":4 if complete_g00 else 0,"NOT_RUN":124 if complete_g00 else 128},
+        scientific_solver_execution="NOT_RUN",scientific_acceptance_pass_count=0,
+        next_node="G01" if complete_g00 else "G00",release="NOT_CERTIFIED",
+        evidence="artifacts/full_gr/G00_node_record.json" if complete_g00 else None)
+def verify_g00_overlay(dag,state):
+    """G00-specific contract, deliberately not a future-stage release gate."""
+    require(state["nodes"].get("G00") in ("READY","PASS_SCOPED"),"invalid G00 phase")
+    complete=state["nodes"]["G00"]=="PASS_SCOPED"
+    require(state==initial_overlay(dag,complete),"G00 overlay invents a status, claim or dependency readiness")
+    return state
+def g01_overlay(dag,complete=False):
+    """Exact finite transition for G01; no future completion is implied."""
+    state=initial_overlay(dag,True)
+    if not complete:return state
+    completed={"G00","G01"}
+    for n in dag["nodes"]:
+        state["nodes"][n["id"]]=("PASS_SCOPED" if n["id"] in completed
+            else "READY" if set(n["depends_on"])<=completed else "BLOCKED_DEPENDENCY")
+        if n["id"]=="G01":
+            for a in n["acceptance"]:state["acceptance"][a["id"]]="PASS_SCOPED"
+    ready=[k for k,v in state["nodes"].items() if v=="READY"]
+    require(ready==["G02"],"G01 fixed successor changed")
+    state.update(acceptance_counts={"PASS_SCOPED":8,"NOT_RUN":120},next_node=ready[0],
+                 evidence="artifacts/full_gr/G01_node_record.json")
+    return state
+
+def g02_resource_blocked_overlay(dag):
+    """Retain G02 L evidence without passing the locked S campaign."""
+    state=g01_overlay(dag,True)
+    state["nodes"]["G02"]="BLOCKED_RESOURCE"
+    for node in dag["nodes"]:
+        if node["id"]=="G02":
+            for ac in node["acceptance"]:
+                state["acceptance"][ac["id"]]="BLOCKED_RESOURCE"
+    state.update(acceptance_counts={"PASS_SCOPED":8,"BLOCKED_RESOURCE":4,"NOT_RUN":116},
+                 next_node="G02",evidence="artifacts/full_gr/G02_node_record.json")
+    return state
+
+def g02_completed_overlay(dag):
+    """G02 completion after the explicit reduced-allocation campaign."""
+    state=g02_resource_blocked_overlay(dag)
+    completed={"G00","G01","G02"}
+    for n in dag["nodes"]:
+        state["nodes"][n["id"]]=("PASS_SCOPED" if n["id"] in completed else
+                "READY" if set(n["depends_on"])<=completed else "BLOCKED_DEPENDENCY")
+        if n["id"]=="G02":
+            for a in n["acceptance"]:state["acceptance"][a["id"]]="PASS_SCOPED"
+    ready=[k for k,v in state["nodes"].items() if v=="READY"]
+    require(ready==["G03"],"G02 fixed successor changed")
+    state.update(acceptance_counts={"PASS_SCOPED":12,"NOT_RUN":116},
+                 next_node=ready[0],evidence="artifacts/full_gr/G02_completion_record.json")
+    return state
+
+def g03_completed_overlay(dag):
+    """Background science completed; stellar perturbation spectrum not run."""
+    state=g02_completed_overlay(dag)
+    completed={"G00","G01","G02","G03"}
+    for n in dag["nodes"]:
+        state["nodes"][n["id"]]=("PASS_SCOPED" if n["id"] in completed else
+                "READY" if set(n["depends_on"])<=completed else "BLOCKED_DEPENDENCY")
+        if n["id"]=="G03":
+            for a in n["acceptance"]:state["acceptance"][a["id"]]="PASS_SCOPED"
+    ready=[k for k,v in state["nodes"].items() if v=="READY"]
+    require(ready==["G04"],"G03 fixed successor changed")
+    state.update(acceptance_counts={"PASS_SCOPED":16,"NOT_RUN":112},
+                 next_node=ready[0],evidence="artifacts/full_gr/G03_node_record.json",
+                 background_execution="EXECUTED_SCOPED",background_scientific_acceptance_pass_count=4)
+    return state
+
+def g04_completed_overlay(dag):
+    """G04 local tensor and radial reduced contract, not a spectrum result."""
+    state=g03_completed_overlay(dag)
+    completed={"G00","G01","G02","G03","G04"}
+    for n in dag["nodes"]:
+        state["nodes"][n["id"]]=("PASS_SCOPED" if n["id"] in completed else
+                "READY" if set(n["depends_on"])<=completed else "BLOCKED_DEPENDENCY")
+        if n["id"]=="G04":
+            for a in n["acceptance"]:state["acceptance"][a["id"]]="PASS_SCOPED"
+    ready=[k for k,v in state["nodes"].items() if v=="READY"]
+    require(ready==["G05","G06","G07","G08","G09","G10","G20"],"G04 fixed ready set changed")
+    state.update(acceptance_counts={"PASS_SCOPED":20,"NOT_RUN":108},
+        next_node=ready[0],evidence="artifacts/full_gr/G04_node_record.json",
+        linearized_operator_execution="EXECUTED_SCOPED",
+        linearized_operator_acceptance_pass_count=4)
+    return state
+
+def g05_completed_overlay(dag):
+    """G05 smooth radial spectral campaign; no other sector certified."""
+    state=g04_completed_overlay(dag)
+    completed={"G00","G01","G02","G03","G04","G05"}
+    for n in dag["nodes"]:
+        state["nodes"][n["id"]]=("PASS_SCOPED" if n["id"] in completed else
+                "READY" if set(n["depends_on"])<=completed else "BLOCKED_DEPENDENCY")
+        if n["id"]=="G05":
+            for a in n["acceptance"]:state["acceptance"][a["id"]]="PASS_SCOPED"
+    ready=[k for k,v in state["nodes"].items() if v=="READY"]
+    require(ready==["G06","G07","G08","G09","G10","G20"],"G05 fixed ready set changed")
+    state.update(acceptance_counts={"PASS_SCOPED":24,"NOT_RUN":104},
+        next_node=ready[0],evidence="artifacts/full_gr/G05_node_record.json",
+        scientific_solver_execution="EXECUTED_SCOPED",scientific_acceptance_pass_count=4,
+        radial_solver_execution="EXECUTED_SCOPED",radial_scientific_acceptance_pass_count=4)
+    return state
+
+def g06_completed_overlay(dag):
+    """G06 scoped exceptional dipole and stationary-current campaign."""
+    state=g05_completed_overlay(dag)
+    completed={"G00","G01","G02","G03","G04","G05","G06"}
+    for n in dag["nodes"]:
+        state["nodes"][n["id"]]=("PASS_SCOPED" if n["id"] in completed else
+            "READY" if set(n["depends_on"])<=completed else "BLOCKED_DEPENDENCY")
+        if n["id"]=="G06":
+            for a in n["acceptance"]:state["acceptance"][a["id"]]="PASS_SCOPED"
+    ready=[k for k,v in state["nodes"].items() if v=="READY"]
+    require(ready==["G07","G08","G09","G10","G20"],"G06 fixed ready set changed")
+    state.update(acceptance_counts={"PASS_SCOPED":28,"NOT_RUN":100},
+        next_node=ready[0],evidence="artifacts/full_gr/G06_node_record.json",
+        scientific_acceptance_pass_count=8,
+        dipole_solver_execution="EXECUTED_SCOPED",dipole_scientific_acceptance_pass_count=4,
+        stationary_global_nullspace="UNRESOLVED_NULLSPACE")
+    return state
+
+def verify_current_overlay(dag,state):
+    """Supports the executed G00-G06 prefix, including the historical G02 block."""
+    if state["nodes"].get("G06")=="PASS_SCOPED":
+        require(state==g06_completed_overlay(dag),"G06 overlay invents status, claim or dependency readiness")
+        return state
+    if state["nodes"].get("G05")=="PASS_SCOPED":
+        require(state==g05_completed_overlay(dag),"G05 overlay invents status, claim or dependency readiness")
+        return state
+    if state["nodes"].get("G04")=="PASS_SCOPED":
+        require(state==g04_completed_overlay(dag),"G04 overlay invents status, claim or dependency readiness")
+        return state
+    if state["nodes"].get("G03")=="PASS_SCOPED":
+        require(state==g03_completed_overlay(dag),"G03 overlay invents status, claim or dependency readiness")
+        return state
+    if state["nodes"].get("G02")=="PASS_SCOPED":
+        require(state==g02_completed_overlay(dag),"G02 overlay invents status, claim or dependency readiness")
+        return state
+    if state["nodes"].get("G02")=="BLOCKED_RESOURCE":
+        require(state==g02_resource_blocked_overlay(dag),"G02 checkpoint invents status, claim or dependency readiness")
+        return state
+    if state["nodes"].get("G01")=="PASS_SCOPED":
+        require(state==g01_overlay(dag,True),"G01 overlay invents status, claim or dependency readiness")
+        return state
+    return verify_g00_overlay(dag,state)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root",type=Path,default=ROOT)
+    p.add_argument("--live",action="store_true",help="also compare unchanged Cowling runtime bytes (G00 only)")
+    p.add_argument("--next",action="store_true",help="read current execution/resume node, not proposal")
+    p.add_argument("--output",type=Path)
+    a=p.parse_args();plan=verify_plan(a.root);baseline=verify_baseline(a.root,live=a.live)
+    dag=read(a.root/"specs/full_gr/dag_lock.json")
+    state=verify_current_overlay(dag,read(a.root/"specs/full_gr/dag_status.json"))
+    status=("PASS_G06_DIPOLE_SCOPED" if state["nodes"]["G06"]=="PASS_SCOPED"
+            else "PASS_G05_RADIAL_SCOPED" if state["nodes"]["G05"]=="PASS_SCOPED"
+            else "PASS_G04_LINEARIZED_CONTRACT" if state["nodes"]["G04"]=="PASS_SCOPED"
+            else "PASS_G03_BACKGROUND" if state["nodes"]["G03"]=="PASS_SCOPED"
+            else "PASS_G02_CONTRACT" if state["nodes"]["G02"]=="PASS_SCOPED"
+            else "VERIFIED_G02_RESOURCE_BLOCKED_CHECKPOINT" if state["nodes"]["G02"]=="BLOCKED_RESOURCE"
+            else "PASS_G01_CONTRACT" if state["nodes"]["G01"]=="PASS_SCOPED" else "PASS_G00_CONTRACT")
+    res=dict(status=status,plan=plan,baseline=baseline,overlay=state,
+        scope=("structural/source and execution-state verification; G05 smooth radial and G06 exceptional dipole spectra and stationary-current fixtures executed; global null-space unresolved" if state["nodes"]["G06"]=="PASS_SCOPED" else "structural/source and execution-state verification; G05 scoped smooth radial spectrum executed; no other spectrum certified" if state["nodes"]["G05"]=="PASS_SCOPED" else "structural/source/convention, material, G03 background and G04 local linearized operator execution-state verification; stellar perturbation spectrum not executed"))
+    if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
+    print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
+if __name__=="__main__":main()

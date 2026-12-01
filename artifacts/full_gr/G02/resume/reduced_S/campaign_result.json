@@ -1,0 +1,126 @@
+{
+  "status": "PASS_S_CAMPAIGN_REDUCED_ALLOCATION",
+  "profile": "S",
+  "allocation": {
+    "requested": "S",
+    "required_node_profile": "S",
+    "mem_available_bytes": 12992368640,
+    "required_half_available_bytes": 4294967296,
+    "profile_limits": {
+      "wall_seconds": 7200,
+      "max_cases": 64,
+      "operator_evaluations": 200000,
+      "max_processes": 2,
+      "memory_gib": 8
+    },
+    "effective_limits": {
+      "wall_seconds": 600,
+      "max_cases": 64,
+      "operator_evaluations": 200000,
+      "max_processes": 1,
+      "memory_gib": 2
+    },
+    "allocation_policy": "G02_REDUCED_S_2GIB",
+    "preflight": "PASS",
+    "source_commit": "dca3e62d0bd94881138fde665237bcad81ca3745",
+    "dag_sha256": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "scope": "one serial worker; per-process RLIMIT_AS; no stellar solve; L result does not admit G02 S",
+    "allocation_policy_sha256": "1e06acfc0b421d3d323dbe75a43cd740ddc9f8b49013d3d18a8d8a4b0902ae41"
+  },
+  "executed_commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "gfortran",
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/fortran_modes/src/material_contract.f90",
+        "-o",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/native/libmaterial_contract.so"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/native",
+      "exit_code": 0,
+      "wall_s": 0.1703697380144149,
+      "log": "compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "child_maxrss_kib": 27776,
+      "inherited_RLIMIT_AS_bytes": 2147483648
+    },
+    {
+      "name": "pytest",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs",
+        "--basetemp",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/pytest",
+        "python_frontend/tests/full_gr/test_material.py",
+        "python_frontend/tests/full_gr/test_conventions.py",
+        "python_frontend/tests/full_gr/test_g00_acceptance.py",
+        "python_frontend/tests/production/test_units_and_contract.py"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201",
+      "exit_code": 0,
+      "wall_s": 19.518140000058338,
+      "log": "pytest.log",
+      "sha256": "32ca9d5efdbd295dc7b93a5787c976d5fd4e9645167ac55d3e97636b6fb3edd5",
+      "child_maxrss_kib": 119844,
+      "inherited_RLIMIT_AS_bytes": 2147483648
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/finite_audit.py",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/finite_audit.json"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201",
+      "exit_code": 0,
+      "wall_s": 8.84755381604191,
+      "log": "audit.log",
+      "sha256": "6747945e6ee110d1b83252b3b8e77965b611fed077b131df2efe31a15e977e1b",
+      "child_maxrss_kib": 147104,
+      "inherited_RLIMIT_AS_bytes": 2147483648
+    }
+  ],
+  "binaries": [
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/native/libmaterial_contract.so",
+      "sha256": "9416d353e4b0731a4fe460da55b3626cec71bebe36cb831e265dde2ae02bc1b5",
+      "bytes": 15480
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/cache/cowling/725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc/libcowling.so",
+      "sha256": "4b119c3830c2f265430317df7b56a575e7ba338387afd9af8ef3887badcb9381",
+      "bytes": 166208
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/cache/cowling/725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc/build_manifest.json",
+      "sha256": "c02135581c2fac1bf161ec829920b61a722241ca0b46799db0fc634adaf5ca7b",
+      "bytes": 42354
+    }
+  ],
+  "wall_s": 28.53940196800977,
+  "scope": "one serial worker; per-process RLIMIT_AS; no stellar solve; L result does not admit G02 S",
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "source_files": {
+    "fortran_modes/src/material_contract.f90": "6376d2883dc24ac644d9c940323d2fcf4c7b6a6c472725796c0a59ccf53a45c0",
+    "python_frontend/compose_modes/material.py": "a9287da9adc60a52396cfed59bd0f2f86c13f733b60bfaefb7177b789440277e",
+    "python_frontend/compose_modes/conventions.py": "5ff95e99ee445375bae04d4a3946a1226e3862d54f0661fb8fe8c3f6cb0a2f22",
+    "python_frontend/tests/full_gr/test_material.py": "5b293b6853fca2b8305a52bbc246f02859f0f05da69f69dc7ab0f8aab06b307b",
+    "specs/full_gr/material.schema.json": "c7b7894c0169b08111d772732c2c5c6332321ca279218d13b5b094fa98163bba",
+    "artifacts/full_gr/G02/finite_audit.py": "74ee0f366b0ebac34b7b8d880aa663bc82df66998613569648dbadc539d09a66",
+    "artifacts/full_gr/G02/run_material_validation.py": "7d1821cd62ff0c521c55e90f6b75a517bdbed6af4575e17de895e7d31959e2ed"
+  },
+  "audit_sha256": "d20a95680e55f62ba6cfbd03e29ec8f0f30b3893b21747935d8e253c56b78628"
+}

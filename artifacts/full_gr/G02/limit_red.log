@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_barotropic_limit_exact_for_entire_fixture_grid ______________
+
+    def test_barotropic_limit_exact_for_entire_fixture_grid():
+        m=MaterialModel.analytic(x_slope=0.,x_curvature=0.)
+        for n in np.linspace(.04,.64,65):
+            q=m.equilibrium_state(float(n),0.)
+            r=m.perturbation_response(q,"frozen_composition",0j)
+>           assert q.bulk_eq==q.bulk_frozen
+E           AssertionError: assert 6.0105160759389396 == 6.01051607593894
+E            +  where 6.0105160759389396 = MaterialState(model_identity='5b4fc0cf92fc4536150eb41499845b0e1fb3b85614e028e65b08eb24214fec33', n=0.0775, entropy=0.0...02727890015, epsilon_x=0.0, epsilon_nx=0.0, epsilon_xx=23.25, P_n=77.55504614114761, P_x=-0.0, x_eq=0.1, dx_eq_dn=0.0)).bulk_eq
+E            +  and   6.01051607593894 = MaterialState(model_identity='5b4fc0cf92fc4536150eb41499845b0e1fb3b85614e028e65b08eb24214fec33', n=0.0775, entropy=0.0...02727890015, epsilon_x=0.0, epsilon_nx=0.0, epsilon_xx=23.25, P_n=77.55504614114761, P_x=-0.0, x_eq=0.1, dx_eq_dn=0.0)).bulk_frozen
+
+python_frontend/tests/full_gr/test_material.py:234: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_material.py::test_barotropic_limit_exact_for_entire_fixture_grid
+1 failed, 30 deselected in 0.81s

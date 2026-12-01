@@ -1,0 +1,27 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_corotation_rounded_product_does_not_create_false_zero __________
+
+    def test_corotation_rounded_product_does_not_create_false_zero():
+        # In exact binary64-input arithmetic, 3*(1+2^-52) - (3+2^-50)
+        # is -2^-52, not zero. Multiplying 3*Omega first rounds to 3+2^-50.
+        a=replace(S,frame=Frame.COROTATING,rotation_rad_s=1+2**-52)
+        x=mode(ell=3,m=3,omega_real=-(3+2**-50))
+        y=convert_mode_convention(x,a,S)
+>       assert y.omega_real==-2**-52
+E       AssertionError: assert 0.0 == -(2 ** -52)
+E        +  where 0.0 = ModePhase(ell=3, m=3, omega_real=0.0, omega_imag=-0.125, rate_evidence=<RateEvidence.ESTIMATED: 'ESTIMATED'>, imag_uncertainty=0.001, execution=<Execution.COMPUTED: 'COMPUTED'>, reason=None, amplitude=(1+2j)).omega_real
+
+python_frontend/tests/full_gr/test_conventions.py:226: AssertionError
+___________________ test_json_tiny_literal_not_silently_zero ___________________
+
+    def test_json_tiny_literal_not_silently_zero():
+        raw=mode_to_json(mode(),S)
+>       with pytest.raises(ConventionError,match="underflow"):
+E       Failed: DID NOT RAISE ConventionError
+
+python_frontend/tests/full_gr/test_conventions.py:231: Failed
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_conventions.py::test_corotation_rounded_product_does_not_create_false_zero
+FAILED python_frontend/tests/full_gr/test_conventions.py::test_json_tiny_literal_not_silently_zero
+2 failed, 134 deselected in 0.42s

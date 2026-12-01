@@ -1,0 +1,58 @@
+[
+  {
+    "name": "compile",
+    "argv": [
+      "gfortran",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fcheck=all",
+      "-ffpe-trap=invalid,zero,overflow",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/fortran_modes/src/material_contract.f90",
+      "-o",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/native/libmaterial_contract.so"
+    ],
+    "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/native",
+    "exit_code": 0,
+    "wall_s": 0.11661331192590296,
+    "log": "compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "pytest",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "-rs",
+      "--basetemp",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/pytest",
+      "python_frontend/tests/full_gr/test_material.py",
+      "python_frontend/tests/full_gr/test_conventions.py",
+      "python_frontend/tests/full_gr/test_g00_acceptance.py",
+      "python_frontend/tests/production/test_units_and_contract.py"
+    ],
+    "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201",
+    "exit_code": 0,
+    "wall_s": 18.350234013050795,
+    "log": "pytest.log",
+    "sha256": "e90ab443ca01d7efa6e03fee9f405dce8d23a5a540f80145c0141921e317330d"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "/usr/bin/python3",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/finite_audit.py",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/finite_audit.json"
+    ],
+    "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201",
+    "exit_code": 0,
+    "wall_s": 6.525950907031074,
+    "log": "audit.log",
+    "sha256": "958bc3c6b67c7b4a5ee38144b53d82efe0b6502c66cd5e9227793578a71f6a22"
+  }
+]

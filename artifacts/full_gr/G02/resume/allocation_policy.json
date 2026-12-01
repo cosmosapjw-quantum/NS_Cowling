@@ -1,0 +1,31 @@
+{
+  "schema": "ns_cowling.full_gr.g02.execution_allocation_revision.v1",
+  "node": "G02",
+  "original_dag_sha256": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+  "prior_checkpoint": "dca3e62d0bd94881138fde665237bcad81ca3745",
+  "prior_evidence": {
+    "receipt": "artifacts/full_gr/G02/L_campaign_result.json",
+    "measurement": "artifacts/full_gr/G02/final_L.resources",
+    "peak_rss_kib": 146780,
+    "elapsed_s": 25.06,
+    "actual_memory_cap_gib": 2,
+    "tests": 270,
+    "derivatives": 1188
+  },
+  "observed_defect": "The L and S branches of the previous runner execute the identical compile, pytest and finite audit command population. The 8 GiB proposed maximum was interpreted as a mandatory allocation; this creates an administrative blocker without a missing G02 scientific test.",
+  "revision_scope": "G02 only, explicit opt-in; not a global resource rule or host-policy change. Retain the original DAG and default S preflight byte identities. This revises the resource allocation, not the scientific acceptance. User requested continued node execution; this is the agent's disclosed in-scope policy repair, not an explicit user-approved new physical target.",
+  "original_max_memory_gib": 8,
+  "effective_memory_gib": 2,
+  "effective_wall_seconds": 600,
+  "serial_science_worker_count": 1,
+  "half_available_required_bytes": 4294967296,
+  "unmodified": [
+    "32 nodes, 95 edges, 128 AC criteria",
+    "S maximum 64 cases, 200000 operator evaluations",
+    "EOS sources, derivatives, interpolation grids and exact test population",
+    "scientific tolerances and no new stellar spectrum claim",
+    "all other nodes' resource rules"
+  ],
+  "admission": "Actual observed MemAvailable must be at least twice effective allocation, enforced per process via RLIMIT_AS. No host setting, killing unrelated processes or synthetic available-memory input. Reexecute full existing compile, pytest and audit; independently compare physical evidence and source identities. If any required evidence fails, do not promote G02.",
+  "historical_disposition": "Previous default S preflight stays BLOCKED_RESOURCE; no retroactive PASS or claim the original 8 GiB preflight ran."
+}

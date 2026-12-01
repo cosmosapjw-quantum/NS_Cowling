@@ -1,0 +1,53 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_sector_counts_and_stationary_exception __________________
+
+    def test_sector_counts_and_stationary_exception():
+>       from compose_modes.operators import sector_dimensions
+E       ImportError: cannot import name 'sector_dimensions' from 'compose_modes.operators' (/home/cosmosapjw/ns_cowling_wt/full_gr_g04_20261201/python_frontend/compose_modes/operators.py)
+
+python_frontend/tests/full_gr/test_equation_contract.py:120: ImportError
+____________ test_generic_tensor_residual_is_not_artificially_zero _____________
+
+native = <compose_modes.operators.NativeOperator object at 0x732166526840>
+
+    def test_generic_tensor_residual_is_not_artificially_zero(native):
+>       from compose_modes.operators import tensor_residual
+E       ImportError: cannot import name 'tensor_residual' from 'compose_modes.operators' (/home/cosmosapjw/ns_cowling_wt/full_gr_g04_20261201/python_frontend/compose_modes/operators.py)
+
+python_frontend/tests/full_gr/test_equation_contract.py:131: ImportError
+_______________ test_exact_interface_does_not_become_smooth_bulk _______________
+
+    def test_exact_interface_does_not_become_smooth_bulk():
+        b=solve_background(BackgroundEOS.piecewise_css(),central_h=.35)
+        r=b.interface_states()[0]["inner"]["r_km"]
+        c=EquationContract(b,"equilibrated",0,0,"polar")
+        with pytest.raises(EquationError,match="INTERFACE_REQUIRED"):
+>           c.constraint_residual(RadialData(.01,1e-7),1000.,r)
+
+python_frontend/tests/full_gr/test_equation_contract.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/operators.py:241: in constraint_residual
+    q=self.background.state_at_radius(r);z=radial_reduced(q,self.closure,state,omega)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_modes/background.py:348: in state_at_radius
+    if r==q.r_km:return self.state_at_enthalpy(h,side=side)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_modes/background.py:323: in state_at_enthalpy
+    need(side in ("low","high"),"explicit one-sided interface state","INTERFACE_REQUIRED")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, msg = 'explicit one-sided interface state'
+code = 'INTERFACE_REQUIRED'
+
+    def need(ok,msg,code="INVALID_INPUT"):
+>       if not ok:raise BackgroundError(code,msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.background.BackgroundError: INTERFACE_REQUIRED: explicit one-sided interface state
+
+python_frontend/compose_modes/background.py:28: BackgroundError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_equation_contract.py::test_sector_counts_and_stationary_exception
+FAILED python_frontend/tests/full_gr/test_equation_contract.py::test_generic_tensor_residual_is_not_artificially_zero
+FAILED python_frontend/tests/full_gr/test_equation_contract.py::test_exact_interface_does_not_become_smooth_bulk
+3 failed, 18 deselected in 0.58s

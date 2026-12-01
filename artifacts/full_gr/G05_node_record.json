@@ -1,0 +1,382 @@
+{
+  "schema": "ns_cowling.full_gr.node_execution.v1",
+  "epoch": "full-gr-general-modes-v1-20261201",
+  "node_id": "G05",
+  "source_commit": "0b4ec8a0b5e5d3076b0951b986a5bb4a5ff4b39c",
+  "source_tree": "0fbc3bcf774c9e6e6f827289daaf1dd446f7cd11",
+  "state": "PASS_SCOPED",
+  "scope": "Smooth analytic single-phase, vacuum-completed radial spectral problem. KR A18 selected rows and G02 analytic fixture. No full GR release, interface, nonradial, or Cowling migration claim.",
+  "input_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e",
+    "artifacts/full_gr/G04_node_record.json": "5f60d42bea2b6a5a29850c9c473fea2631c99571aad984dc9923b75e04fae3f2",
+    "artifacts/full_gr/G03_node_record.json": "e98ad8d59beb57fdf4244af8717d0a879f070ca57c002169e8c6ce6cd86b40de",
+    "artifacts/full_gr/G02_completion_record.json": "1ef68074667d89e3f0fb118268a9e587494318a1b3f793821970355f463d5c77",
+    "theory/fullgr/linearized_einstein.md": "c38560dda86dd7ce03598ace41e875c8aae405b75ee65a5a16939aa200e0699f",
+    "python_frontend/compose_modes/background.py": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075",
+    "python_frontend/compose_modes/material.py": "a9287da9adc60a52396cfed59bd0f2f86c13f733b60bfaefb7177b789440277e",
+    "python_frontend/compose_modes/conventions.py": "5ff95e99ee445375bae04d4a3946a1226e3862d54f0661fb8fe8c3f6cb0a2f22"
+  },
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "predecessor_modified_input_hashes": {
+    "scripts/validate_full_gr_epoch.py": "f9d98ce7d32d67d9f289cd2372f3a08481779d45972cca44cb0453a32b07d91a",
+    "specs/full_gr/dag_status.json": "34ed995cfee60d60fe6296bbc6f9becc26d058ce615238fbfbba38c41169af19"
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "instruction": "ell=0의 spherically symmetric first-order perturbation과 보존량을 고정하고 GW damping이 없는 adiabatic 범위를 선언한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Static spherical nonrotating adiabatic domain; no GW damping; canonical asymptotic time.",
+      "artifact": "theory/fullgr/radial.md"
+    },
+    {
+      "stage": "R2",
+      "instruction": "Chandrasekhar와 Kokkotas–Ruoff의 radial master equation·boundary form·표의 polytrope 정의를 잠근다. B03 입력의 density convention, 모형 상수, 단위와 table rounding을 이 노드에서 전사·고정하고 G14가 재사용하도록 source identity를 보존한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Primary source equations and selected A.18 fixture; source receipt preserves screenshot/PDF-hash limitations.",
+      "artifact": "theory/fullgr/radial.md"
+    },
+    {
+      "stage": "R3",
+      "instruction": "self-adjointness, real ω², node theorem은 smooth/지정 계면 domain별로 어떤 전제를 필요로 하는지 명시한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Positive weight, separated physical endpoints, regular branch and finite-domain oscillation theorem; interfaces excluded.",
+      "artifact": "theory/fullgr/radial.md"
+    },
+    {
+      "stage": "R4",
+      "instruction": "displacement first-order shooting과 ζ Sturm–Liouville discretization을 비교하여 서로 다른 수치 경로로 채택한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Pruefer, direct displacement shooting, symmetric conforming FE.",
+      "artifact": "theory/fullgr/radial.md"
+    },
+    {
+      "stage": "R5",
+      "instruction": "P,Q,W를 G,c가 남는 단위로 유도하고 center ζ~r³, surface Δp=0와 boundary bilinear form을 계산한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Explicit first-order to SL derivation, flux boundary form, SI G,c and dimensions.",
+      "artifact": "theory/fullgr/radial.md"
+    },
+    {
+      "stage": "R6",
+      "instruction": "Rayleigh quotient 및 독립 first-order system에서 같은 ω²를 도출하여 Q 부호와 weight positivity를 확인한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Rayleigh quotient and cancellation of D term; positive P,W, Q not sign-constrained.",
+      "artifact": "theory/fullgr/radial.md"
+    },
+    {
+      "stage": "R7",
+      "instruction": "stable·near-neutral·unstable polytropic 모델을 선택하여 ω² 부호·overtone node 수가 물리를 판별하는지 검산한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Numerically checked stable, unstable, near-neutral and n-node counts.",
+      "artifact": "theory/fullgr/radial.md"
+    },
+    {
+      "stage": "R8",
+      "instruction": "turning-point mismatch는 equilibrium closure와 interface rate를 먼저 확인하고 해당 정리가 부적용이면 구현 실패로 분류하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Equilibrium turning-point restriction and frozen/phase-transition nonpromotion.",
+      "artifact": "theory/fullgr/radial.md"
+    },
+    {
+      "stage": "R9",
+      "instruction": "signed omega2, growth_rate, node_count, background/closure identity를 output schema로 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "RadialMode signed omega2, uncertainty, growth rate, node count, background identity, explicit closure.",
+      "artifact": "theory/fullgr/radial.md"
+    },
+    {
+      "stage": "R10",
+      "instruction": "radial theorem의 domain과 instability test evidence를 G12·G14로 전달하고 임의 EOS 안정성 일반화를 남기지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Scoped handoff to G12/G14, G06 remains next; not a global full-GR release.",
+      "artifact": "theory/fullgr/radial.md"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "instruction": "기존 TOV geometry의 center·surface cutoff와 Γeq 계산을 읽고 radial-only 새 경로의 baseline을 기록한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Read and consumed G03 regular center, vacuum-completed background, explicit chi; prior G04 exact source identity preserved.",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    },
+    {
+      "stage": "C2",
+      "instruction": "EOS derivative, gravity, boundary series와 eigenvalue accounting 함수의 의존성을 매핑한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Mapped coefficients and endpoint series into radial.py and native point ABI.",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    },
+    {
+      "stage": "C3",
+      "instruction": "signed ω² bracketing과 self-adjoint matrix oracle을 선택하고 ω 대신 ω²를 일차 search variable로 둔다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Signed lambda root bracket and independent symmetric generalized FE eigenproblem.",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    },
+    {
+      "stage": "C4",
+      "instruction": "R2에서 복원한 B03 원전 표와 density·EOS 상수를 실행 fixture로 고정하고 stable/neutral/unstable 모델 및 n_max를 정한다. G05의 비교 입력을 후행 G14에 의존시키지 않는다. 계면 확장은 G09 산출물 없이는 실행하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Selected source fixture and tolerances; no G14 prerequisite; no interface extension.",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    },
+    {
+      "stage": "C5",
+      "instruction": "regular center initialization, surface residual, signed eigenvalue solver와 instability result를 구현한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Compiled Fortran point kernels; real signed shooting and residual outputs.",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    },
+    {
+      "stage": "C6",
+      "instruction": "negative eigenvalue 필터·wrong pressure boundary·wrong Γ1를 주입하여 분류가 실패를 검출하는지 확인한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Recorded TDD failures and repairs; positive-only bracket rejects negative fundamental, wrong Dirichlet detected and frozen response differs.",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    },
+    {
+      "stage": "C7",
+      "instruction": "SL oracle, polytrope table, Newtonian radial limit를 각기 독립한 physics check로 수행한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "KR, direct shoot, FE and analytical Lane-Emden Newtonian coefficient oracle executed.",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    },
+    {
+      "stage": "C8",
+      "instruction": "N,2N,4N과 center radius·surface extrapolation·precision의 단독 refinement로 오차 원천을 분리한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Mesh 48/96/192, center/surface/rtol ladders; high precision fixed matrix only; cap repair preserved.",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    },
+    {
+      "stage": "C9",
+      "instruction": "fresh review는 near-zero eigenvalue를 양의 root로 둔갑시키는 경계와 Sturm count 적용 범위를 확인한다.",
+      "status": "PARTIAL_INDEPENDENT_REVIEW_NOT_RUN",
+      "scope": "Same-context manual review: near-zero sign uncertainty, endpoint regularity and count scope reviewed. Native fresh-context subagent NOT_RUN (host capability unavailable).",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    },
+    {
+      "stage": "C10",
+      "instruction": "상태·signed eigenvalues·convergence·비교 입력을 저장하여 다른 mode sector에 radial sorting을 강요하지 않고 인계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Committed scoped evidence, original lock unchanged; next G06; user requested normal push and safe cleanup.",
+      "artifact": "artifacts/full_gr/G05/radial_audit.json"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-G05-01",
+      "criterion": "smooth analytic polytrope에서 shooting과 독립 self-adjoint discretization이 합의한 signed ω²와 n-node ordering을 반환한다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G05/radial_audit.json",
+      "sha256": "80ad0ec6eae651c153997636dec2102e15ca369fbec0f1c839eb275b2878806d",
+      "scope": "Three KR equilibria and one actual G02 analytic background: Pruefer signed roots, P1 generalized eigenvalues, and displacement zero events agree; tested F/H1/H2 only."
+    },
+    {
+      "id": "AC-G05-02",
+      "criterion": "Kokkotas–Ruoff Table A.18–20 중 입력 정의가 복원된 fixture의 M,R 및 radial frequencies가 표 rounding과 사전 고정 tolerance 이내에 든다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G05/radial_audit.json",
+      "sha256": "80ad0ec6eae651c153997636dec2102e15ca369fbec0f1c839eb275b2878806d",
+      "scope": "Three A.18 rows pass predeclared comparison tolerances; discrepancy exceeds rounding alone; no A.19/A.20 full-table reproduction claimed."
+    },
+    {
+      "id": "AC-G05-03",
+      "criterion": "동일 equilibrium Γ1인 smooth sequence에서 fundamental ω²의 zero crossing이 mass turning point와 수렴 오차 내에서 일치하고 negative ω²를 누락하지 않는다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G05/radial_audit.json",
+      "sha256": "80ad0ec6eae651c153997636dec2102e15ca369fbec0f1c839eb275b2878806d",
+      "scope": "Two independent equilibrium optimization/root-search levels agree within observed density resolution; unstable root retained and near-neutral status not rounded to stable."
+    },
+    {
+      "id": "AC-G05-04",
+      "criterion": "center radius·surface treatment·mesh/precision 변화에 따른 ω² uncertainty가 기록되며 계면·frozen composition에서는 turning-point 동치 주장을 자동 적용하지 않는다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G05/radial_audit.json",
+      "sha256": "80ad0ec6eae651c153997636dec2102e15ca369fbec0f1c839eb275b2878806d",
+      "scope": "48/96/192 FE, independently varied center and surface cuts and rtol, 40/80-digit fixed-matrix eigensolve; wrong Dirichlet, distinct frozen closure, negative-root exclusion tests. Not an 80-digit full continuum solve."
+    }
+  ],
+  "commands": [
+    {
+      "command": "focused radial tests; absent module",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G05/red.log",
+      "sha256": "2894705a6963dfa49911f5f2abc322a4f75c5efc41dd3a15f637a8a95a4dc586"
+    },
+    {
+      "command": "focused radial tests; numpy scalar contract failure",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G05/green.log",
+      "sha256": "92b9d5296cc997e583ddd6820c392185eb670c7c31aaad98a7d748084196c4fa"
+    },
+    {
+      "command": "focused radial tests after explicit float conversion",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G05/green2.log",
+      "sha256": "a8479a512b8d6abee5aaedac36dc995e6dd7aee6a223d11c4e1eb557880809f2"
+    },
+    {
+      "command": "focused native test; missing ABI",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G05/native_red.log",
+      "sha256": "4f1185bee3cacf3ecfb9a00723d5c6c5e8dd08f8b80a504d14c84f5586a1e496"
+    },
+    {
+      "command": "gfortran -O2 -Wall -Wextra -Werror -fcheck=all -fPIC -shared fortran_modes/src/gr_radial_sl.f90 -o libgr_radial.so",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G05/native_build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "python3 -m pytest -q python_frontend/tests/full_gr/test_radial.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G05/native_green.log",
+      "sha256": "01942658f4303df2335222846c96bccb02aaab8748257abe1ec514e100d1fa0c"
+    },
+    {
+      "command": "python3 artifacts/full_gr/G05/audit_initial.py",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G05/audit_initial.log",
+      "sha256": "753b295d0b60e6e39977a2e1bc27ed027f0c4fe1451abe4e58f4f3aaa19d26fe"
+    },
+    {
+      "command": "python3 artifacts/full_gr/G05/radial_audit.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G05/audit.log",
+      "sha256": "872d5f9b9fcc80a0476139c25ce211ca8eebd7c2a28d38cd273a923ccaf26367"
+    },
+    {
+      "command": "python3 -m pytest -q python_frontend/tests/full_gr/test_radial.py python_frontend/tests/full_gr/test_g00_acceptance.py python_frontend/tests/full_gr/test_conventions.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G05/final_tests.log",
+      "sha256": "e6b71ba17d7c947af44a0c12d43cd3f18243ee949e43cb455605e4567d1407d2"
+    },
+    {
+      "command": "python3 scripts/validate_full_gr_epoch.py --output artifacts/full_gr/G05/validation_summary.json",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G05/validator.log",
+      "sha256": "b45098de35737f5000020b6539d063dd87496989ce46402a174803f90742db1a"
+    }
+  ],
+  "failures": [
+    {
+      "kind": "IMPLEMENTATION",
+      "evidence": "artifacts/full_gr/G05/green.log",
+      "disposition": "fixed explicit scalar conversion at G03 API boundary; targeted regression passed"
+    },
+    {
+      "kind": "RESOURCE_ACCOUNTING",
+      "evidence": "artifacts/full_gr/G05/audit_initial.log",
+      "disposition": "first campaign halted by post-case 200000 cap at 200994 (994 overshoot). Repair used coarser controlled TOV max step and per-call remaining-budget checks; final 164160, same tolerances."
+    },
+    {
+      "kind": "HOST_CAPABILITY",
+      "disposition": "Native fresh-context subagent review NOT_RUN; same-context manual review only."
+    },
+    {
+      "kind": "SOURCE_ACCESS",
+      "disposition": "Some primary PDF rendered-page retrieval unavailable; selected table verified in primary text; no PDF byte identity claim."
+    }
+  ],
+  "validation_summary": {
+    "checks": {
+      "AC-G05-01": true,
+      "AC-G05-02": true,
+      "AC-G05-04": true,
+      "newtonian": true,
+      "AC-G05-03": true
+    },
+    "tests_passed": 170,
+    "resource_use": {
+      "counts": {
+        "background_rhs": 41292,
+        "radial_rhs": 117332,
+        "quadrature_points": 5536,
+        "cases": 32
+      },
+      "total_operator_and_quadrature_evaluations": 164160,
+      "seconds": 7.91519644705113
+    },
+    "turning_point_density_gap": 3.5652768026750437e-07,
+    "status": "PASS_G05_RADIAL_SCOPED"
+  },
+  "preserved_outputs": {
+    "python_frontend/compose_modes/radial.py": "dbc2b9c96af3042ba6a6c2900f745f303585b5b74032cae777508ab780e6b429",
+    "fortran_modes/src/gr_radial_sl.f90": "7761df8f4164691826eabe02c595e068e2eed28c634b743efcf6264d5f7131c6",
+    "python_frontend/tests/full_gr/test_radial.py": "03f83931e78e757fc147856db0096956451a0ee208c41e40baa694ec3900274f",
+    "theory/fullgr/radial.md": "180544d142d70fa4446c767476845e744c4b32a52db30fecba17a479788b846d",
+    "scripts/validate_full_gr_epoch.py": "45839bd08d2562ea84d4e234f491e83f7cb87bf9f79ed92312956ca8309957e6",
+    "specs/full_gr/dag_status.json": "61ad0cf11cfce4c83421fbec83959f2fb698848d896bdb95218b1399d02a3af7",
+    "artifacts/full_gr/G05/allocation.json": "9ca15ed8e1345cf287a65b9960f204cd099758a05f33683d936d36264c2b5d1a",
+    "artifacts/full_gr/G05/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G05/audit.log": "872d5f9b9fcc80a0476139c25ce211ca8eebd7c2a28d38cd273a923ccaf26367",
+    "artifacts/full_gr/G05/audit.resources": "76b8f4d3b3ede7c2e381d6d01ca70b6ef0129a5614592f282d5f0973837f397c",
+    "artifacts/full_gr/G05/audit_initial.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G05/audit_initial.log": "753b295d0b60e6e39977a2e1bc27ed027f0c4fe1451abe4e58f4f3aaa19d26fe",
+    "artifacts/full_gr/G05/audit_initial.py": "ec7d7149a33ef086f6cb64fa791f2741f5040a8a030e4f11bd382ca1704bdddb",
+    "artifacts/full_gr/G05/audit_initial.resources": "e62ec17ea3de1703e353fa9e9aea081728db059babfc10015cf349c3537ec9cd",
+    "artifacts/full_gr/G05/final_tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G05/final_tests.log": "e6b71ba17d7c947af44a0c12d43cd3f18243ee949e43cb455605e4567d1407d2",
+    "artifacts/full_gr/G05/final_tests.resources": "cef10c645d002c3fed6edaba920116289a5013ff63ed845e3cabc9c410b90b83",
+    "artifacts/full_gr/G05/green.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G05/green.log": "92b9d5296cc997e583ddd6820c392185eb670c7c31aaad98a7d748084196c4fa",
+    "artifacts/full_gr/G05/green2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G05/green2.log": "a8479a512b8d6abee5aaedac36dc995e6dd7aee6a223d11c4e1eb557880809f2",
+    "artifacts/full_gr/G05/kr_a18_fixture.json": "20dd82e8806e4982dca7973653285ced0ea5a36469cebfeea0551e423760a777",
+    "artifacts/full_gr/G05/native_build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G05/native_build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G05/native_build_receipt.json": "7374c00bb4cbea0092aa4420fb6b2db17271cbc906b39ad204ea02bce53cc897",
+    "artifacts/full_gr/G05/native_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G05/native_green.log": "01942658f4303df2335222846c96bccb02aaab8748257abe1ec514e100d1fa0c",
+    "artifacts/full_gr/G05/native_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G05/native_red.log": "4f1185bee3cacf3ecfb9a00723d5c6c5e8dd08f8b80a504d14c84f5586a1e496",
+    "artifacts/full_gr/G05/preflight_memory.txt": "7ff1d0d00e194f03012e7cd73e5dd8c7129e8133fdf8aef193b23678c371d32e",
+    "artifacts/full_gr/G05/radial_audit.json": "80ad0ec6eae651c153997636dec2102e15ca369fbec0f1c839eb275b2878806d",
+    "artifacts/full_gr/G05/radial_audit.py": "4856a65e0a3f51c95f3889c90b6ce2b7f3c526e75e5536848ec180dfd4fcc27c",
+    "artifacts/full_gr/G05/red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G05/red.log": "2894705a6963dfa49911f5f2abc322a4f75c5efc41dd3a15f637a8a95a4dc586",
+    "artifacts/full_gr/G05/source_receipt.json": "dd041226dc876b530e86a489e4dc169b813158241ac78610e47d25f8c1129baf",
+    "artifacts/full_gr/G05/validation_summary.json": "b45098de35737f5000020b6539d063dd87496989ce46402a174803f90742db1a",
+    "artifacts/full_gr/G05/validator.log": "b45098de35737f5000020b6539d063dd87496989ce46402a174803f90742db1a"
+  },
+  "next": "G06",
+  "background_execution": "EXECUTED_SCOPED",
+  "linearized_operator_execution": "EXECUTED_SCOPED",
+  "scientific_solver_execution": "EXECUTED_SCOPED",
+  "release": "NOT_CERTIFIED",
+  "usage": {
+    "allocation": {
+      "profile": "S",
+      "default_memory_gib": 8,
+      "default_preflight": "BLOCKED_RESOURCE",
+      "allocated_memory_gib": 2,
+      "mem_available_bytes": 11977441280,
+      "allocation_preflight": "PASS",
+      "reason": "Serial small dense mesh/IVP; lower actual RLIMIT_AS does not modify science thresholds or locked plan; original S 64 cases/200000 operator-evaluation ceilings retained.",
+      "max_processes": 1,
+      "BLAS_OpenMP_threads": 1,
+      "final_command_timeout_s": 600
+    },
+    "audit_resources": "9.41 8.86 0.31 88896 0",
+    "tests_resources": "9.30 5.80 1.47 97776 0"
+  }
+}

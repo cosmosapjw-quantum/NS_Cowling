@@ -1,0 +1,349 @@
+{
+  "schema": "ns_cowling.full_gr.G20.background_handoff.v1",
+  "source_commit": "83a41445b85213b67b4ab59263f21fa2d956ce91",
+  "source_tree": "b9f9b84097f429948a31fcc356c3f460b592b5b6",
+  "source_hashes": {
+    "python_frontend/compose_modes/slow_rotation.py": "3c9c43fa9530b2fe563dee4046d340ee7f55693e2fb5cdb42577722996914aed",
+    "fortran_modes/src/background/slow_rotation.f90": "68f86b9149f9ab00ed956f28013581745921ffc23752b3ad59eb0d0d70b7ad7a",
+    "python_frontend/compose_modes/background.py": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075",
+    "python_frontend/compose_modes/radial.py": "dbc2b9c96af3042ba6a6c2900f745f303585b5b74032cae777508ab780e6b429",
+    "specs/full_gr/slow_rotation_matrix.json": "a700260fc8716e65d1d42e890c3178686941cf8a1f5e093b678a817ba49af491"
+  },
+  "native_sha256": "f3a5569ebc021ea0316988de5e40e8e54d40435405f90d6d97bbd1887cc29138",
+  "profile_source": {
+    "path": "artifacts/full_gr/G20/finite_audit.json",
+    "sha256": "6b1d463c4b33b00316a5cbc3b20039ebf2d1bca263a7390f1c0f7fc2b3e23bf4",
+    "locator": "refinements[-1].field_samples",
+    "samples": 65
+  },
+  "coefficient_identity": "3e69ff80a7e1eb7249fb248185a9d6e4035ab79a815dc63f1f0b75df41af4f8b",
+  "tov_id": "216575cd1bf124320e06374911a8f5ec1bbb2f2009e2284f38397af23d5cb0d5",
+  "tov_input": {
+    "kind": "kr_energy_polytrope",
+    "K_km2": 100.0,
+    "index": 1.0,
+    "central_h": 0.4022617741449562,
+    "controls": {
+      "surface_policy": "vacuum",
+      "requested_r0_km": 0.001,
+      "center_order": 4,
+      "rtol": 1e-11,
+      "atol": 1e-12,
+      "max_step_h": 0.003,
+      "method": "DOP853",
+      "backend": "python_point",
+      "native_sha256": null,
+      "max_evaluations": 200000,
+      "source_knot_policy": "all_declared_knots",
+      "split_source_knots": false
+    }
+  },
+  "solve_controls": {
+    "center_fraction": 0.0005,
+    "rtol": 2e-12,
+    "step": 0.0125,
+    "backend": "fortran_point",
+    "native_sha256": "f3a5569ebc021ea0316988de5e40e8e54d40435405f90d6d97bbd1887cc29138",
+    "ivp_evaluations": 3638,
+    "integral_evaluations": 63,
+    "quadrature_indicator": 8.309145961041764e-16,
+    "equation_source_sha256": "3c9c43fa9530b2fe563dee4046d340ee7f55693e2fb5cdb42577722996914aed"
+  },
+  "normalization": {
+    "coordinate": "x=r/R",
+    "spin": "alpha=Omega*R/c",
+    "time": "exp(i m phi-i omega t); asymptotic t",
+    "frame_dragging": "omega_fd=Omega*(1-w); dbar_omega/dr=Omega*d/R",
+    "coefficient_units": "m_l/R, xi_l/R per alpha^2; h_l,k_l,p_l dimensionless per alpha^2"
+  },
+  "invariant_observables": {
+    "M0_geom_km": 1.8699866703141352,
+    "R0_km": 8.861494818033416,
+    "I_geom_km3": 52.079537855980185,
+    "dM_alpha2_geom_km": 2.1439720321630604,
+    "Q_alpha2_geom_km3": 58.34917262401252,
+    "xi0_per_eta": 0.08836473391359033,
+    "xi2_per_eta": -0.3329875996233778
+  },
+  "gauge": "hartle_eulerian_areal_monopole_asymptotic_time",
+  "sequence": "fixed_central_density",
+  "expansion_order": 2,
+  "spin_domain": {
+    "eta_max": 0.04,
+    "scope": "engineering screen with structural correction and omission indicator; not measured 2D accuracy",
+    "samples": [
+      {
+        "identity": "11b3be8ed42730ef89521ba87447a0d6f4dba499c7f4282fb5e3e285c89633b9",
+        "omega_rad_s": 3108.2036936972468,
+        "eta": 0.04,
+        "alpha": 0.09187466258771085,
+        "mass_geom_km": 1.8880838388122192,
+        "J_geom_km2": 0.5399529161270735,
+        "Q_oblate_geom_km3": 0.49252266021175223,
+        "surface": {
+          "xi0_km": 0.0313217452668873,
+          "xi2_km": -0.11803071554127796,
+          "polar_coordinate_km": 8.774785847759025,
+          "equatorial_coordinate_km": 8.951831921070942,
+          "equatorial_circumference_radius_km": 8.95734453630331,
+          "meridional_circumference_radius_km": 8.860552576798801
+        },
+        "error_budget": {
+          "truncation": {
+            "eta": 0.04000000000000001,
+            "estimated_relative_omission": 0.000407773653960447,
+            "largest_surface_or_mass_correction": 0.010194341349011173,
+            "status": "HEURISTIC_SMALL_SPIN_SCREEN_NOT_2D_CERTIFIED",
+            "requested_tolerance": 0.002,
+            "relative_odd_next_order_indicator": 0.04000000000000001
+          },
+          "discretization": {
+            "status": "SINGLE_SOLVE_NOT_REFINED",
+            "surface_matching": {
+              "w": 1.1102230246251565e-16,
+              "derivative": -5.551115123125783e-17,
+              "h2": 2.7755575615628914e-17,
+              "v2": -3.122502256758253e-17,
+              "h0": -5.551115123125783e-17,
+              "m0": 0.0
+            },
+            "inertia_integral_relative": 0.0
+          },
+          "unmeasured": [
+            "nonlinear_2D_equilibrium_difference",
+            "higher_rotation_coefficients"
+          ]
+        },
+        "negative": {
+          "identity": "2269027239ecbc5c7a7a383b0235daf5fe6339ceea5b4a2e6660009cc5a40192",
+          "omega_rad_s": -3108.2036936972468,
+          "eta": 0.04,
+          "alpha": -0.09187466258771085,
+          "mass_geom_km": 1.8880838388122192,
+          "J_geom_km2": -0.5399529161270735,
+          "Q_oblate_geom_km3": 0.49252266021175223,
+          "surface": {
+            "xi0_km": 0.0313217452668873,
+            "xi2_km": -0.11803071554127796,
+            "polar_coordinate_km": 8.774785847759025,
+            "equatorial_coordinate_km": 8.951831921070942,
+            "equatorial_circumference_radius_km": 8.95734453630331,
+            "meridional_circumference_radius_km": 8.860552576798801
+          },
+          "error_budget": {
+            "truncation": {
+              "eta": 0.04000000000000001,
+              "estimated_relative_omission": 0.000407773653960447,
+              "largest_surface_or_mass_correction": 0.010194341349011173,
+              "status": "HEURISTIC_SMALL_SPIN_SCREEN_NOT_2D_CERTIFIED",
+              "requested_tolerance": 0.002,
+              "relative_odd_next_order_indicator": 0.04000000000000001
+            },
+            "discretization": {
+              "status": "SINGLE_SOLVE_NOT_REFINED",
+              "surface_matching": {
+                "w": 1.1102230246251565e-16,
+                "derivative": -5.551115123125783e-17,
+                "h2": 2.7755575615628914e-17,
+                "v2": -3.122502256758253e-17,
+                "h0": -5.551115123125783e-17,
+                "m0": 0.0
+              },
+              "inertia_integral_relative": 0.0
+            },
+            "unmeasured": [
+              "nonlinear_2D_equilibrium_difference",
+              "higher_rotation_coefficients"
+            ]
+          }
+        }
+      },
+      {
+        "identity": "13a035a22b1ce8ca0fb1c121c20ef604917abeb78116ebc3459b3ede7be60091",
+        "omega_rad_s": 1554.1018468486234,
+        "eta": 0.01,
+        "alpha": 0.045937331293855424,
+        "mass_geom_km": 1.8745109624386562,
+        "J_geom_km2": 0.26997645806353676,
+        "Q_oblate_geom_km3": 0.12313066505293806,
+        "surface": {
+          "xi0_km": 0.007830436316721825,
+          "xi2_km": -0.02950767888531949,
+          "polar_coordinate_km": 8.839817575464817,
+          "equatorial_coordinate_km": 8.884079093792796,
+          "equatorial_circumference_radius_km": 8.885457247600888,
+          "meridional_circumference_radius_km": 8.861259257724761
+        },
+        "error_budget": {
+          "truncation": {
+            "eta": 0.010000000000000002,
+            "estimated_relative_omission": 2.5485853372527937e-05,
+            "largest_surface_or_mass_correction": 0.0025485853372527933,
+            "status": "HEURISTIC_SMALL_SPIN_SCREEN_NOT_2D_CERTIFIED",
+            "requested_tolerance": 0.002,
+            "relative_odd_next_order_indicator": 0.010000000000000002
+          },
+          "discretization": {
+            "status": "SINGLE_SOLVE_NOT_REFINED",
+            "surface_matching": {
+              "w": 1.1102230246251565e-16,
+              "derivative": -5.551115123125783e-17,
+              "h2": 2.7755575615628914e-17,
+              "v2": -3.122502256758253e-17,
+              "h0": -5.551115123125783e-17,
+              "m0": 0.0
+            },
+            "inertia_integral_relative": 0.0
+          },
+          "unmeasured": [
+            "nonlinear_2D_equilibrium_difference",
+            "higher_rotation_coefficients"
+          ]
+        },
+        "negative": {
+          "identity": "64728abee441835d47c5754e8852ef625df33cfc8aebe48668f53b5d4ebe5a60",
+          "omega_rad_s": -1554.1018468486234,
+          "eta": 0.01,
+          "alpha": -0.045937331293855424,
+          "mass_geom_km": 1.8745109624386562,
+          "J_geom_km2": -0.26997645806353676,
+          "Q_oblate_geom_km3": 0.12313066505293806,
+          "surface": {
+            "xi0_km": 0.007830436316721825,
+            "xi2_km": -0.02950767888531949,
+            "polar_coordinate_km": 8.839817575464817,
+            "equatorial_coordinate_km": 8.884079093792796,
+            "equatorial_circumference_radius_km": 8.885457247600888,
+            "meridional_circumference_radius_km": 8.861259257724761
+          },
+          "error_budget": {
+            "truncation": {
+              "eta": 0.010000000000000002,
+              "estimated_relative_omission": 2.5485853372527937e-05,
+              "largest_surface_or_mass_correction": 0.0025485853372527933,
+              "status": "HEURISTIC_SMALL_SPIN_SCREEN_NOT_2D_CERTIFIED",
+              "requested_tolerance": 0.002,
+              "relative_odd_next_order_indicator": 0.010000000000000002
+            },
+            "discretization": {
+              "status": "SINGLE_SOLVE_NOT_REFINED",
+              "surface_matching": {
+                "w": 1.1102230246251565e-16,
+                "derivative": -5.551115123125783e-17,
+                "h2": 2.7755575615628914e-17,
+                "v2": -3.122502256758253e-17,
+                "h0": -5.551115123125783e-17,
+                "m0": 0.0
+              },
+              "inertia_integral_relative": 0.0
+            },
+            "unmeasured": [
+              "nonlinear_2D_equilibrium_difference",
+              "higher_rotation_coefficients"
+            ]
+          }
+        }
+      },
+      {
+        "identity": "e9be39346a72e2020afa3faccde4ef9336dfd9107fa7c06f2e9a1407aea21e0c",
+        "omega_rad_s": 777.0509234243117,
+        "eta": 0.0025,
+        "alpha": 0.022968665646927712,
+        "mass_geom_km": 1.8711177433452655,
+        "J_geom_km2": 0.13498822903176838,
+        "Q_oblate_geom_km3": 0.030782666263234514,
+        "surface": {
+          "xi0_km": 0.0019576090791804564,
+          "xi2_km": -0.007376919721329873,
+          "polar_coordinate_km": 8.856075507391267,
+          "equatorial_coordinate_km": 8.867140886973262,
+          "equatorial_circumference_radius_km": 8.867485425425285,
+          "meridional_circumference_radius_km": 8.861435927956252
+        },
+        "error_budget": {
+          "truncation": {
+            "eta": 0.0025000000000000005,
+            "estimated_relative_omission": 1.592865835782996e-06,
+            "largest_surface_or_mass_correction": 0.0006371463343131983,
+            "status": "HEURISTIC_SMALL_SPIN_SCREEN_NOT_2D_CERTIFIED",
+            "requested_tolerance": 0.002,
+            "relative_odd_next_order_indicator": 0.0025000000000000005
+          },
+          "discretization": {
+            "status": "SINGLE_SOLVE_NOT_REFINED",
+            "surface_matching": {
+              "w": 1.1102230246251565e-16,
+              "derivative": -5.551115123125783e-17,
+              "h2": 2.7755575615628914e-17,
+              "v2": -3.122502256758253e-17,
+              "h0": -5.551115123125783e-17,
+              "m0": 0.0
+            },
+            "inertia_integral_relative": 0.0
+          },
+          "unmeasured": [
+            "nonlinear_2D_equilibrium_difference",
+            "higher_rotation_coefficients"
+          ]
+        },
+        "negative": {
+          "identity": "ed939bc6fb25397883b4f36287bfb3e79723b28968b1c71dc5af4f58f547eafb",
+          "omega_rad_s": -777.0509234243117,
+          "eta": 0.0025,
+          "alpha": -0.022968665646927712,
+          "mass_geom_km": 1.8711177433452655,
+          "J_geom_km2": -0.13498822903176838,
+          "Q_oblate_geom_km3": 0.030782666263234514,
+          "surface": {
+            "xi0_km": 0.0019576090791804564,
+            "xi2_km": -0.007376919721329873,
+            "polar_coordinate_km": 8.856075507391267,
+            "equatorial_coordinate_km": 8.867140886973262,
+            "equatorial_circumference_radius_km": 8.867485425425285,
+            "meridional_circumference_radius_km": 8.861435927956252
+          },
+          "error_budget": {
+            "truncation": {
+              "eta": 0.0025000000000000005,
+              "estimated_relative_omission": 1.592865835782996e-06,
+              "largest_surface_or_mass_correction": 0.0006371463343131983,
+              "status": "HEURISTIC_SMALL_SPIN_SCREEN_NOT_2D_CERTIFIED",
+              "requested_tolerance": 0.002,
+              "relative_odd_next_order_indicator": 0.0025000000000000005
+            },
+            "discretization": {
+              "status": "SINGLE_SOLVE_NOT_REFINED",
+              "surface_matching": {
+                "w": 1.1102230246251565e-16,
+                "derivative": -5.551115123125783e-17,
+                "h2": 2.7755575615628914e-17,
+                "v2": -3.122502256758253e-17,
+                "h0": -5.551115123125783e-17,
+                "m0": 0.0
+              },
+              "inertia_integral_relative": 0.0
+            },
+            "unmeasured": [
+              "nonlinear_2D_equilibrium_difference",
+              "higher_rotation_coefficients"
+            ]
+          }
+        }
+      }
+    ],
+    "odd_omission_indicator": "eta",
+    "even_omission_indicator": "eta times largest surface/mass correction"
+  },
+  "consumers": {
+    "G21": "Use O(Omega) w,d consistently; do not insert O(Omega^2) terms into a first-order coupling operator, no r-mode claim yet.",
+    "G22": "Independent 2D same EOS, central energy density and asymptotic time comparison, gauge-aware circumferential equator and mass multipole sign."
+  },
+  "unmeasured": [
+    "finite-C independent nonlinear equilibrium",
+    "higher-order rotation coefficients",
+    "rotating interfaces/self-bound surface",
+    "fixed-baryon-number sequence",
+    "coupled spectra"
+  ],
+  "release": "NOT_CERTIFIED"
+}

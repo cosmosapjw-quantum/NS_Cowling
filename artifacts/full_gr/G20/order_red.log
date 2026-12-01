@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_order_ledger_and_finite_high_spin ____________________
+
+star = <compose_modes.background.Background object at 0x79f3c9ea6a80>
+coeff = RotationCoefficients(tov=<compose_modes.background.Background object at 0x79f3c9ea6a80>, dense=<scipy.integrate._ivp.c...9058bc558401788d40c05697afe2c08c38d5470'}, identity='2ec39de94e5f9b88fe896135ff6853f3f77d1856a5e3533b0aabf32053787a89')
+
+    def test_order_ledger_and_finite_high_spin(star,coeff):
+        a=coeff.at_spin(2*math.pi*10,expansion_order=1)
+        q=star.state_at_radius(.5*star.radius_km)
+        v=a.evaluate(.5*star.radius_km,1.)
+>       assert not v["order_ledger"]["second_order"]
+E       AssertionError: assert not ['diagonal_metric', 'mass', 'Q', 'surface_displacement', 'matter']
+
+python_frontend/tests/full_gr/test_slow_rotation_background.py:56: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_slow_rotation_background.py::test_order_ledger_and_finite_high_spin
+1 failed, 5 deselected in 1.77s

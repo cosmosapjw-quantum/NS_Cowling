@@ -1,0 +1,77 @@
+{
+  "primary": [
+    {
+      "title": "Slowly Rotating Relativistic Stars I. Equations of Structure",
+      "authors": "J. B. Hartle",
+      "year": 1967,
+      "doi": "10.1086/149400",
+      "url": "https://articles.adsabs.harvard.edu/pdf/1967ApJ...150.1005H",
+      "locators": [
+        "eqs.46–49, 97–100, 120, 125–126",
+        "rendered pages 15,16,19 (zero-based)"
+      ],
+      "status": "PRIMARY_TEXT_AND_SELECTED_RENDERED_PAGES_CHECKED_NOT_BYTE_LOCKED",
+      "note": "center coefficient derived from eqs.125–126; printed eq.130 differs; weak-field and independent Einstein residual verification"
+    },
+    {
+      "title": "Slowly Rotating Relativistic Stars II. Models for Neutron Stars and Supermassive Stars",
+      "authors": "J. B. Hartle and K. S. Thorne",
+      "year": 1968,
+      "url": "https://blackholes.tecnico.ulisboa.pt/gritting/pdf/gravity_and_general_relativity/Hartle-Thorne_Slowly-Rotating-Relativistic-Stars-Part-II.pdf",
+      "locators": [
+        "eqs.22–26",
+        "quadrupole coefficient footnote to eq.26"
+      ],
+      "status": "PRIMARY_TEXT_CHECKED_RENDERED_PAGE_CACHE_MISS_NOT_BYTE_LOCKED"
+    },
+    {
+      "title": "Slowly rotating supercompact Schwarzschild stars",
+      "url": "https://academic.oup.com/mnras/article/468/2/2128/3059158",
+      "locators": [
+        "eqs.22–41"
+      ],
+      "status": "PUBLISHER_TEXT_CHECKED"
+    },
+    {
+      "title": "Slowly rotating homogeneous masses revisited",
+      "url": "https://academic.oup.com/mnras/article/455/4/4512/1271095",
+      "status": "PUBLISHER_TEXT_AND_EXA_EXCERPT_CHECKED",
+      "scope": "finite surface density mass correction; not admitted in G20"
+    },
+    {
+      "title": "The rotational modes of relativistic stars: Analytic results",
+      "url": "https://arxiv.org/abs/gr-qc/0008019",
+      "status": "ABSTRACT_CHECKED",
+      "scope": "future coupling scope only"
+    },
+    {
+      "title": "Hydro_RNSID",
+      "url": "https://einsteintoolkit.org/thornguide/EinsteinInitialData/Hydro_RNSID/documentation.html",
+      "status": "OFFICIAL_TEXT_CHECKED",
+      "scope": "G22 independent KEH comparison; EOS/sequence not equated"
+    }
+  ],
+  "providers": {
+    "Exa": "Reina publisher excerpts",
+    "SciSpace": "Reina and Vera records and abstract discovery",
+    "Parallel": "search_433d2df6db7f6a6d231a417382a4ec30; Hartle primary excerpts",
+    "Wolfram": {
+      "context": "No relevant results",
+      "direct_evaluation": [
+        "2/3-4/Pi^2",
+        "2/3-2/Pi^2",
+        "SphericalBesselJ[2,Pi]",
+        "0"
+      ],
+      "scope": "inertia/mass integral and homogeneous exterior differential identity; no full solver proof"
+    }
+  },
+  "native": {
+    "source": "fortran_modes/src/background/slow_rotation.f90",
+    "source_sha256": "68f86b9149f9ab00ed956f28013581745921ffc23752b3ad59eb0d0d70b7ad7a",
+    "binary_sha256": "f3a5569ebc021ea0316988de5e40e8e54d40435405f90d6d97bbd1887cc29138",
+    "command": "gfortran -O2 -Wall -Wextra -Werror -fcheck=all -fPIC -shared -J SCRATCH -o SCRATCH/libgr_slow_rotation.so fortran_modes/src/background/slow_rotation.f90",
+    "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "review": "native_subagent NOT_RUN; same-context independent numerical routes; no independent human or agent review claim"
+}

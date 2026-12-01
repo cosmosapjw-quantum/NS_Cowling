@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_native_complex_and_interface _______________________
+
+star = <compose_modes.background.Background object at 0x7e81d44376e0>
+
+    def test_native_complex_and_interface(star):
+        import os
+        from compose_modes.axial import AxialOperator,NativeAxialKernel
+>       k=NativeAxialKernel(os.environ["G08_NATIVE_KERNEL"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_axial_operator.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/axial.py:35: in __init__
+    p=Path(path).resolve();need(p.is_file(),"BLOCKED_ENV native axial library")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, msg = 'BLOCKED_ENV native axial library'
+
+    def need(ok,msg):
+>       if not ok:raise AxialError(msg)
+                  ^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.axial.AxialError: BLOCKED_ENV native axial library
+
+python_frontend/compose_modes/axial.py:22: AxialError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_axial_operator.py::test_native_complex_and_interface
+1 failed, 2 deselected in 1.83s

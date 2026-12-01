@@ -1,0 +1,416 @@
+{
+  "schema": "ns_cowling.full_gr.node_execution.v1",
+  "epoch": "full-gr-general-modes-v1-20261201",
+  "node_id": "G06",
+  "source_commit": "7d4fed93c8b1f2a30c86e9c96eb61d5640ebfae0",
+  "source_tree": "8cc6cb8015782a254d3ef42263e320e818a5f379",
+  "state": "PASS_SCOPED",
+  "scope": "Smooth isolated spherical n=1-like vacuum surface: exceptional finite-positive-frequency polar and stationary current sectors. Not all EOS, unstable/near-zero roots, global null rank, or full-GR release.",
+  "input_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e",
+    "artifacts/full_gr/G05_node_record.json": "e7a81b593fcbe74688cabb9aad3e71715cd112c8e7811832336a44d413dcaf55",
+    "artifacts/full_gr/G04_node_record.json": "5f60d42bea2b6a5a29850c9c473fea2631c99571aad984dc9923b75e04fae3f2",
+    "artifacts/full_gr/G03_node_record.json": "e98ad8d59beb57fdf4244af8717d0a879f070ca57c002169e8c6ce6cd86b40de",
+    "artifacts/full_gr/G02_completion_record.json": "1ef68074667d89e3f0fb118268a9e587494318a1b3f793821970355f463d5c77",
+    "theory/fullgr/linearized_einstein.md": "c38560dda86dd7ce03598ace41e875c8aae405b75ee65a5a16939aa200e0699f",
+    "python_frontend/compose_modes/background.py": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075",
+    "python_frontend/compose_modes/material.py": "a9287da9adc60a52396cfed59bd0f2f86c13f733b60bfaefb7177b789440277e",
+    "python_frontend/compose_modes/conventions.py": "5ff95e99ee445375bae04d4a3946a1226e3862d54f0661fb8fe8c3f6cb0a2f22",
+    "python_frontend/compose_modes/operators.py": "4a7f7a72fb071a68881c440301e56fabde67d3092fd0d38b8b18572c02bf5688",
+    "fortran_modes/src/gr_operator_contract.f90": "51d5e637e49fcbfb95b03f55d764b4c000627dc6e09e5acefe0e5a3f21b95abd"
+  },
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "predecessor_modified_input_hashes": {
+    "scripts/validate_full_gr_epoch.py": "45839bd08d2562ea84d4e234f491e83f7cb87bf9f79ed92312956ca8309957e6",
+    "specs/full_gr/dag_status.json": "61ad0cf11cfce4c83421fbec83959f2fb698848d896bdb95218b1399d02a3af7"
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "instruction": "ell=1을 단순 gauge로 삭제하지 않는 목표와 허용되는 내부 pulsation·stationary rotation 범위를 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Static smooth spherical perfect fluid; finite polar and stationary current sectors separate.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    },
+    {
+      "stage": "R2",
+      "instruction": "Campolattaro–Thorne 1970 Sec.II–III와 zero-frequency/inertial-mode 원전의 가정을 기록한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "CT and LAF primary text extracts, exact direct reduction instead of OCR coefficient import; abstract-only secondary formulations.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    },
+    {
+      "stage": "R3",
+      "instruction": "COM translation, physical polar dipole, axial angular-momentum perturbation을 서로 다른 equivalence class로 정의한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Gauge translation quotient, COM-fixed physical modes, stationary axial angular momentum and stationary polar currents distinguished.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    },
+    {
+      "stage": "R4",
+      "instruction": "ell>=2 식의 l→1 극한과 직접 dipole harmonic reduction을 비교하고 후자를 기본 유도로 선택한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Direct exceptional chart; trace-free harmonic degeneracy checked analytically and numerically with l=2 negative comparison.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    },
+    {
+      "stage": "R5",
+      "instruction": "vanishing tensor harmonics를 이용해 field constraints를 줄이고 central displacement의 regularity 및 COM condition을 유도한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Symbolic component expansion, exact on-shell constraints, center and surface expansions.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    },
+    {
+      "stage": "R6",
+      "instruction": "외부 metric의 pure-gauge/charge 변화와 radiative freedom 부재를 독립 gauge 또는 invariant 변수로 확인한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Exterior pure gauge/charge, spin-2 harmonic vanishing, independent native tensor residual and frame-drag integral.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    },
+    {
+      "stage": "R7",
+      "instruction": "translation과 internal dipole initial data를 구성하여 projection이 둘을 구별하고 physical solution을 지우지 않는지 계산한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Translation fixtures and three actual finite-frequency COM-fixed eigenfunctions retained; gauge mixture invariance.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    },
+    {
+      "stage": "R8",
+      "instruction": "null vector가 발견되면 gauge, conserved charge, stationary fluid current, numerical rank loss를 구분한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Sampled closure constraint and finite-basis ranks; global nullspace unresolved, no invented eigenfrequencies.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    },
+    {
+      "stage": "R9",
+      "instruction": "zero-frequency sector와 positive-frequency eigenvalue API를 분리하고 physical degeneracy metadata를 전달한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Typed mode and zero-current API; native kernels; signed finite positive branch only, no w=0 division in stationary chart.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    },
+    {
+      "stage": "R10",
+      "instruction": "회전 extension의 Ω→0 기준 상태를 저장하되 spherical zero mode를 곧바로 r-mode frequency로 명명하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Scope handoff G07 and G12/G20/G21; no r-mode label or global certification.",
+      "artifact": "theory/fullgr/dipole_zero_modes.md"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "instruction": "기존 l=2 하드코딩과 center displacement convention을 찾아 새 ell=1 route가 재사용하면 안 되는 부분을 표시한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Read G03/G04/G05, immutable plan and old Cowling contracts; no legacy runtime mutation.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    },
+    {
+      "stage": "C2",
+      "instruction": "harmonic coefficients, gauge projection, COM integral 및 exterior constraints의 의존성을 기록한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Map direct equations, harmonic derivatives, closure, pressure, translation and exterior.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    },
+    {
+      "stage": "C3",
+      "instruction": "direct dipole equations와 rank-revealing null-space analysis를 선택하며 omega division을 제거한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Finite-frequency 3-state two-sided matching quotient, stationary independent currents, sampled SVD.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    },
+    {
+      "stage": "C4",
+      "instruction": "두 gauge fixture와 두 closure fixture를 고정하고 rank tolerance·precision ladder를 유한하게 둔다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Selected smooth n=1-like analytic model, translation and mixed gauge fixture, both closures; rank/precision ladder and finite frequency brackets.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    },
+    {
+      "stage": "C5",
+      "instruction": "dipole operator, COM gauge constraint, zero-mode registry와 explicit nonradiative result를 구현한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual Python and Fortran implementation, explicit zero-frequency registry and nonradiative result.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    },
+    {
+      "stage": "C6",
+      "instruction": "l>=2 formula injection, translation-as-mode counting, physical dipole deletion을 negative tests로 검출한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Red/green tests for absent implementation/ABI/current, harmonic l=2 contrast, gauge deletion negative controls, zero-frequency and frozen buoyancy rejection.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    },
+    {
+      "stage": "C7",
+      "instruction": "원전의 no dipole GW, finite central displacement, stationary differential rotation을 discrete residual로 확인한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Three physical roots, G04 tensor probes, stationary differential rotation angular momentum integral and actual stationary polar current profiles.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    },
+    {
+      "stage": "C8",
+      "instruction": "mesh·gauge parameter·SVD tolerance·precision 변화에 null-space rank와 physical frequency가 안정적인지 확인한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Center/surface/rtol/gauge/match refinements for first root, mesh axial sequence, SVD thresholds and fixed matrix 40/80-digit checks. Tight exploratory full solve reached cap.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    },
+    {
+      "stage": "C9",
+      "instruction": "fresh reviewer에게 physical/gauge basis를 이름 없이 제공하여 equations와 conserved quantities로 분류하게 한다.",
+      "status": "PARTIAL_INDEPENDENT_REVIEW_NOT_RUN",
+      "scope": "Same-context review and independent symbolic/tensor checks. Fresh native reviewer NOT_RUN.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    },
+    {
+      "stage": "C10",
+      "instruction": "분류 근거와 null-space basis를 export하여 G12의 저주파 처리와 회전 node의 degeneracy lifting에 인계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Persist actual profiles, source receipts, failed attempts and scoped state. Commit/push and local cleanup after record.",
+      "artifact": "artifacts/full_gr/G06/finite_audit.json"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-G06-01",
+      "criterion": "pure translation fixture는 gauge sector로 분리되지만 COM-fixed internal polar dipole eigenfunctions는 물리적 상태로 유지된다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G06/finite_audit.json",
+      "sha256": "bcbaed81f367bbbdbbe6f73dbb7a95643a20f487fb78a0cb3c2e3ff2ef680516",
+      "scope": "Five pure translations annihilated by local quotient with independent G04 tensor and gauge-RHS checks; three nonzero COM-fixed polar eigenfunctions and gauge mixing invariance."
+    },
+    {
+      "id": "AC-G06-02",
+      "criterion": "ell=1 fluid center regularity가 유도된 finite central motion과 일치하고 ell>=2 center power law를 잘못 적용하는 fixture를 검출한다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G06/finite_audit.json",
+      "sha256": "bcbaed81f367bbbdbbe6f73dbb7a95643a20f487fb78a0cb3c2e3ff2ef680516",
+      "scope": "Central u=v finite Cartesian motion, three nonzero central values, wrong angular/radial relation rejected; endpoint refinement on first root."
+    },
+    {
+      "id": "AC-G06-03",
+      "criterion": "isolated nondissipative dipole exterior의 radiative flux와 GW damping이 0이며 stationary axial rotation과 oscillatory polar sector가 구분된다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G06/finite_audit.json",
+      "sha256": "bcbaed81f367bbbdbbe6f73dbb7a95643a20f487fb78a0cb3c2e3ff2ef680516",
+      "scope": "Exact l=1 STF identity, l=2 nonzero norm, CT isolated vacuum exterior; three stationary axial rotation profiles with exterior J/independent interior integral and G04 tensor residual; polar roots distinct from zero-frequency currents."
+    },
+    {
+      "id": "AC-G06-04",
+      "criterion": "barotropic/nonbarotropic zero-frequency degeneracy가 closure identity에 의존하며 unresolved null-space rank를 finite-frequency mode 발견으로 보고하지 않는다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G06/finite_audit.json",
+      "sha256": "bcbaed81f367bbbdbbe6f73dbb7a95643a20f487fb78a0cb3c2e3ff2ef680516",
+      "scope": "Two closure cases, three sample meshes, three tolerances and finite three-polynomial basis; fixed matrix 40/80 digit checks and actual stationary polar velocity fields with G04 tensor/baryon probes. Global null-space dimension remains unresolved."
+    }
+  ],
+  "commands": [
+    {
+      "command": "python3 artifacts/full_gr/G06/derive_polar.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G06/derive_polar.log",
+      "sha256": "4818cbe6d556c74d4cc0e60acb418c7c20c2c18fb7eb306bfa5766b7f97b9f34"
+    },
+    {
+      "command": "python3 artifacts/full_gr/G06/symbolic_audit.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G06/symbolic_audit.log",
+      "sha256": "b1f90c05736d9c4554d2bd9b77243c0a630f37da8655e59936373da1ad0fbca8"
+    },
+    {
+      "command": "pytest test_dipole.py initial",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G06/red.log",
+      "sha256": "ae3a98d0727ea9026b70b437203b96c04c76cfe0660e213eb6daf69d638a569a"
+    },
+    {
+      "command": "pytest test_dipole.py initial green",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G06/green.log",
+      "sha256": "2f5cb7a6e9f62dcab0e26e9c9ca3fcb454f0ae81366435270f2974692918f948"
+    },
+    {
+      "command": "pytest test_dipole.py -k native_and_real",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G06/native_red.log",
+      "sha256": "199c6451ff5c0599de1467fa80da3de8c9bbcbebef34a38723e0d8c921ebbd26"
+    },
+    {
+      "command": "gfortran -O2 -Wall -Wextra -Werror -fcheck=all -fPIC -shared gr_dipole.f90 gr_zero_frequency.f90 -o libgr_dipole.so",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G06/native_build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pytest test_dipole.py with native kernel",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G06/native_green.log",
+      "sha256": "fd073ce3c94ba47644c095e7ddf5269b4803e00f94768ad44267f97ac66a9e1f"
+    },
+    {
+      "command": "pytest test_dipole.py -k stationary_polar_velocity",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G06/current_red.log",
+      "sha256": "9835add8f579d52baac75ad6c020917d5ff2a11b3dee2f56ea02df7b143853e6"
+    },
+    {
+      "command": "pytest test_dipole.py native current regression",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G06/current_green.log",
+      "sha256": "4202754df05c0c8df4f8537971d348274f15cfa58af64cabe189287ea34c157a"
+    },
+    {
+      "command": "python3 artifacts/full_gr/G06/finite_audit.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G06/audit.log",
+      "sha256": "39d30f574d9d24744c07c5a46096518fcf4f4056bb7010054ccbda755b1b15f2"
+    },
+    {
+      "command": "pytest test_dipole.py test_radial.py test_equation_contract.py test_g00_acceptance.py test_conventions.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G06/final_tests.log",
+      "sha256": "104a98d5faef52793abd4e24f80c24af4f2ce391479afc5de29e839d1eec9f68"
+    },
+    {
+      "command": "python3 scripts/validate_full_gr_epoch.py --output artifacts/full_gr/G06/validation_summary.json",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G06/validator.log",
+      "sha256": "3097d37ea3e53a0f337ddeb60e14b7a83a64027978fa91bb982bdd497b1bb684"
+    }
+  ],
+  "failures": [
+    {
+      "kind": "RESOURCE_LIMIT",
+      "disposition": "Three exploratory joint smaller cuts and rtol=1e-10 hit 200000 per-problem cap. Independent cutoff/rtol refinements completed within final campaign; high precision continuum BVP not claimed."
+    },
+    {
+      "kind": "SOURCE_ACCESS",
+      "disposition": "ADS/arXiv screenshots failed; primary text excerpts used, own symbolic direct derivation, no PDF byte identity claim."
+    },
+    {
+      "kind": "HOST_CAPABILITY",
+      "disposition": "Native fresh-context subagent unavailable; NOT_RUN."
+    },
+    {
+      "kind": "NUMERICAL_SCOPE",
+      "disposition": "Only three positive-frequency brackets and smooth n=1-like surface; finite-basis rank only. First-root convergence, not all modes. Full global nullspace unresolved."
+    }
+  ],
+  "validation_summary": {
+    "checks": {
+      "AC-G06-01": true,
+      "AC-G06-02": true,
+      "AC-G06-03": true,
+      "AC-G06-04": true
+    },
+    "tests_passed": 196,
+    "resource_use": {
+      "counts": {
+        "background_rhs": 736,
+        "polar_rhs": 96767,
+        "axial_rhs": 19806,
+        "stationary_and_tensor_probes": 1056,
+        "cases": 21
+      },
+      "remaining": 81635,
+      "seconds": 20.553614781005308,
+      "scope": "actual audited RHS and counted probes; exploratory runs outside final campaign"
+    },
+    "root_frequencies_khz": [
+      1.7452223550189752,
+      2.987611371610289,
+      4.144660246124357
+    ],
+    "max_refinement_delta_khz": 1.2274436942405487e-06,
+    "status": "PASS_G06_DIPOLE_SCOPED"
+  },
+  "preserved_outputs": {
+    "python_frontend/compose_modes/dipole.py": "cbfaf8b90442d2f11239c56d1a21b65225413df838d7e8d5ffc54748e7fdafce",
+    "python_frontend/compose_modes/zero_frequency.py": "8471feb4d16d4b54bc4f79461e64571f936f248276041cad6edc47e65540c5a1",
+    "fortran_modes/src/gr_dipole.f90": "fe008b6a132737cfe17c6b8c094dcacf91302a366006f5a3e4b89f27f2f1c2ad",
+    "fortran_modes/src/gr_zero_frequency.f90": "ed021820a600d60acc9d1e08c23057ea1fc974b74e5c98b982c45e1ef7591243",
+    "python_frontend/tests/full_gr/test_dipole.py": "8e34d19e4dd6fc9316275b45590dbe454369363af14df2db236d2c6fa4de07e2",
+    "theory/fullgr/dipole_zero_modes.md": "5f9ec7e9f201d00d62329e9b1bc9d88c3674c9ca1e950bcc4998e76ff3163115",
+    "scripts/validate_full_gr_epoch.py": "c2a97ec96b33d619d58bb27b976ac2495b3799c482d85302ddcc8ecab25a039c",
+    "specs/full_gr/dag_status.json": "ac61fdc0888285cc6959fdcdfe7cab92969b1fa6b022c1d7ac3a249aa23cb749",
+    "artifacts/full_gr/G06/allocation.json": "d74a47b6b665dda47918cc2a1d98fd0889011f2d745e196165fd17fdd05c9272",
+    "artifacts/full_gr/G06/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G06/audit.log": "39d30f574d9d24744c07c5a46096518fcf4f4056bb7010054ccbda755b1b15f2",
+    "artifacts/full_gr/G06/audit.resources": "db2895290fc2bdb2b9d3cec7303822b75ba222b1ab60a2cf359bfa4a50c2bdc3",
+    "artifacts/full_gr/G06/current_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G06/current_green.log": "4202754df05c0c8df4f8537971d348274f15cfa58af64cabe189287ea34c157a",
+    "artifacts/full_gr/G06/current_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G06/current_red.log": "9835add8f579d52baac75ad6c020917d5ff2a11b3dee2f56ea02df7b143853e6",
+    "artifacts/full_gr/G06/derive_polar.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G06/derive_polar.log": "4818cbe6d556c74d4cc0e60acb418c7c20c2c18fb7eb306bfa5766b7f97b9f34",
+    "artifacts/full_gr/G06/derive_polar.py": "abbf3f9a4de5299fc9cc5054f2221df17b7eb6020576fba252658f2f501fc702",
+    "artifacts/full_gr/G06/final_tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G06/final_tests.log": "104a98d5faef52793abd4e24f80c24af4f2ce391479afc5de29e839d1eec9f68",
+    "artifacts/full_gr/G06/final_tests.resources": "9d3466ef3d4c1707bcf3349d121fe0762159a20fce654da3af33294f5147665f",
+    "artifacts/full_gr/G06/finite_audit.json": "bcbaed81f367bbbdbbe6f73dbb7a95643a20f487fb78a0cb3c2e3ff2ef680516",
+    "artifacts/full_gr/G06/finite_audit.py": "0ebe0a7ba5da9948c63b1e9a01b544d0efba0e0f7e68d2be058a0d9573389ba3",
+    "artifacts/full_gr/G06/green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G06/green.log": "2f5cb7a6e9f62dcab0e26e9c9ca3fcb454f0ae81366435270f2974692918f948",
+    "artifacts/full_gr/G06/native_build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G06/native_build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G06/native_build_receipt.json": "4b79509be340209381e8534b7ed76e5e13d9f783541843d22e76c05c5a1d815e",
+    "artifacts/full_gr/G06/native_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G06/native_green.log": "fd073ce3c94ba47644c095e7ddf5269b4803e00f94768ad44267f97ac66a9e1f",
+    "artifacts/full_gr/G06/native_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G06/native_red.log": "199c6451ff5c0599de1467fa80da3de8c9bbcbebef34a38723e0d8c921ebbd26",
+    "artifacts/full_gr/G06/preflight_memory.txt": "2177dd7ffdf411c4281b7654cfbde469a5dcec9b88cb1bb5d2027f4fe018a15b",
+    "artifacts/full_gr/G06/red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G06/red.log": "ae3a98d0727ea9026b70b437203b96c04c76cfe0660e213eb6daf69d638a569a",
+    "artifacts/full_gr/G06/source_receipt.json": "a80b176034573389596b3ef3c3095acc23ee725314a979a18a5eb9b239c56084",
+    "artifacts/full_gr/G06/symbolic_audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G06/symbolic_audit.log": "b1f90c05736d9c4554d2bd9b77243c0a630f37da8655e59936373da1ad0fbca8",
+    "artifacts/full_gr/G06/symbolic_audit.py": "bfd22b0f58e3e610696c60fe7d992e14bd9e29ea370c90a4d6edeac1fc2e56b9",
+    "artifacts/full_gr/G06/validation_summary.json": "3097d37ea3e53a0f337ddeb60e14b7a83a64027978fa91bb982bdd497b1bb684",
+    "artifacts/full_gr/G06/validator.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G06/validator.log": "3097d37ea3e53a0f337ddeb60e14b7a83a64027978fa91bb982bdd497b1bb684"
+  },
+  "next": "G07",
+  "background_execution": "EXECUTED_SCOPED",
+  "linearized_operator_execution": "EXECUTED_SCOPED",
+  "scientific_solver_execution": "EXECUTED_SCOPED",
+  "stationary_global_nullspace": "UNRESOLVED_NULLSPACE",
+  "release": "NOT_CERTIFIED",
+  "usage": {
+    "allocation": {
+      "profile": "S",
+      "default_memory_gib": 8,
+      "default_preflight": "BLOCKED_RESOURCE",
+      "allocated_memory_gib": 2,
+      "mem_available_bytes": 10835800064,
+      "allocation_preflight": "PASS",
+      "reason": "Serial 1D integration and finite matrices; reduced RLIMIT_AS preserves locked science and final campaign bounds.",
+      "max_processes": 1,
+      "blas_threads": 1,
+      "final_campaign_counted_probes": {
+        "background_rhs": 736,
+        "polar_rhs": 96767,
+        "axial_rhs": 19806,
+        "stationary_and_tensor_probes": 1056,
+        "cases": 21
+      },
+      "counting_scope": "actual audited RHS and counted probes; exploratory runs outside final campaign",
+      "note": "Polar integration count excludes short gauge-transport IVP and profile postprocessing; axial count excludes auxiliary quadrature. Exploration outside final campaign; three tightened solves stopped at per-problem cap."
+    },
+    "audit_resources": "22.48 18.68 0.27 88172 0",
+    "tests_resources": "14.33 11.73 1.89 98388 0"
+  }
+}

@@ -1,0 +1,19 @@
+....F..                                                                  [100%]
+=================================== FAILURES ===================================
+__________ test_polar_bad_boundary_even_if_constraint_interior_small ___________
+
+    def test_polar_bad_boundary_even_if_constraint_interior_small():
+        from reference.fullgr.time_domain.stellar import grid,ConstrainedPolarAAKS
+        from compose_modes.radial import KRPolytrope
+        from compose_modes.background import solve_background
+        from dataclasses import replace
+        eos=KRPolytrope(100.,1.);g=grid(solve_background(eos,central_h=eos.central_h_from_density(3.)),48,40.)
+        p=ConstrainedPolarAAKS(g);a=p.initial("fluid")
+        metric=a.metric.copy();metric[0,0]=1e-4
+>       with pytest.raises(ResponseError,match="boundary"):
+E       Failed: DID NOT RAISE ResponseError
+
+python_frontend/tests/full_gr/test_time_domain.py:55: Failed
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_time_domain.py::test_polar_bad_boundary_even_if_constraint_interior_small
+1 failed, 6 passed in 0.79s

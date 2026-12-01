@@ -129,8 +129,23 @@ def g01_overlay(dag,complete=False):
                  evidence="artifacts/full_gr/G01_node_record.json")
     return state
 
+def g02_resource_blocked_overlay(dag):
+    """Retain G02 L evidence without passing the locked S campaign."""
+    state=g01_overlay(dag,True)
+    state["nodes"]["G02"]="BLOCKED_RESOURCE"
+    for node in dag["nodes"]:
+        if node["id"]=="G02":
+            for ac in node["acceptance"]:
+                state["acceptance"][ac["id"]]="BLOCKED_RESOURCE"
+    state.update(acceptance_counts={"PASS_SCOPED":8,"BLOCKED_RESOURCE":4,"NOT_RUN":116},
+                 next_node="G02",evidence="artifacts/full_gr/G02_node_record.json")
+    return state
+
 def verify_current_overlay(dag,state):
-    """Supports exactly the executed G00/G01 prefix. Later nodes extend this."""
+    """Supports the executed G00/G01 prefix and the bounded G02 checkpoint."""
+    if state["nodes"].get("G02")=="BLOCKED_RESOURCE":
+        require(state==g02_resource_blocked_overlay(dag),"G02 checkpoint invents status, claim or dependency readiness")
+        return state
     if state["nodes"].get("G01")=="PASS_SCOPED":
         require(state==g01_overlay(dag,True),"G01 overlay invents status, claim or dependency readiness")
         return state
@@ -140,13 +155,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--live",action="store_true",help="also compare unchanged Cowling runtime bytes (G00 only)")
-    p.add_argument("--next",action="store_true",help="read actual G00/G01-stage execution overlay, not proposal")
+    p.add_argument("--next",action="store_true",help="read current execution/resume node, not proposal")
     p.add_argument("--output",type=Path)
     a=p.parse_args();plan=verify_plan(a.root);baseline=verify_baseline(a.root,live=a.live)
     dag=read(a.root/"specs/full_gr/dag_lock.json")
     state=verify_current_overlay(dag,read(a.root/"specs/full_gr/dag_status.json"))
-    res=dict(status="PASS_G01_CONTRACT" if state["nodes"]["G01"]=="PASS_SCOPED" else "PASS_G00_CONTRACT",plan=plan,baseline=baseline,overlay=state,
-        scope="G00/G01 structural/source/convention status only; no GR stellar solver executed")
+    status=("VERIFIED_G02_RESOURCE_BLOCKED_CHECKPOINT" if state["nodes"]["G02"]=="BLOCKED_RESOURCE"
+            else "PASS_G01_CONTRACT" if state["nodes"]["G01"]=="PASS_SCOPED" else "PASS_G00_CONTRACT")
+    res=dict(status=status,plan=plan,baseline=baseline,overlay=state,
+        scope="structural/source/convention and G02 checkpoint verification only; no GR stellar solver executed")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

@@ -22,6 +22,8 @@ python validation/rkte_internal12/run_hydro_bulk_bridge.py --output /tmp/rkte12_
 python validation/rkte_internal12/plot_hydro_comparators.py --data /tmp/rkte12_bridge --output /tmp/rkte12_figures
 ```
 
+To reproduce the material and mechanical figure pairs, run `python validation/rkte_internal12/material/plot_certificate.py --output /tmp/material_figures` and `python validation/rkte_internal12/plot_memory_response.py --results memory_results.json --output /tmp/memory_figures`.
+
 For the four bounded upstream stellar runs add `--evolve`; this is required before plotting both stellar and constitutive figures. The adapter saves the maximum difference of individually normalized central-density curves on 2001 common times over 0--4 ms. For optional LP construction use `material/certify_continuum.py`, then `--certify`, preserving the original checked certificate before replacing it.
 
 Dependencies are Python >=3.10, NumPy, SciPy and mpmath >=1.3. Install the optional certificate dependency with `pip install -e '.[certificate]'`. Matplotlib is only needed to remake figures. The upstream bridge additionally needs a C99 compiler (`gcc`) and libm. Run the fixed certificate verifier without Python's `-O` flag; it rejects optimized mode because its proof obligations use assertions. No optimizer is needed for fixed verification.

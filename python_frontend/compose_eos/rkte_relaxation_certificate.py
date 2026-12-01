@@ -83,4 +83,3 @@ def verify(data_path,certificate_path,partition_path,output_path=None,precision=
        'runtime_s':time.perf_counter()-start}
     if output_path:Path(output_path).write_text(json.dumps(record,indent=2))
     return record
-

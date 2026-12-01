@@ -1,0 +1,37 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_ordinary_locked_knots_do_not_force_every_restart _____________
+
+kernel = <compose_modes.background.NativeKernel object at 0x713e44eca0c0>
+
+    def test_ordinary_locked_knots_do_not_force_every_restart(kernel):
+        mat=MaterialModel.from_locked_representation(*source_bytes("M3"))
+        e=BackgroundEOS.from_material(mat)
+        b=solve_background(e,central_density_fm3=.192510767556007,native_kernel=kernel)
+>       assert len(b.segments)<20 and len(e.breaks)>100
+E       assert (1399 < 20)
+E        +  where 1399 = len(((0.08754954974490962, 0.08746628125581538,   message: The solver successfully reached the end of the integration inte...OdeSolution object at 0x713e44e97e00>\n t_events: None\n y_events: None\n     nfev: 17\n     njev: 0\n      nlu: 0, 1), ...))
+E        +    where ((0.08754954974490962, 0.08746628125581538,   message: The solver successfully reached the end of the integration inte...OdeSolution object at 0x713e44e97e00>\n t_events: None\n y_events: None\n     nfev: 17\n     njev: 0\n      nlu: 0, 1), ...) = <compose_modes.background.Background object at 0x713e45241fd0>.segments
+
+python_frontend/tests/full_gr/test_background_surface.py:156: AssertionError
+_____________ test_background_eos_exact_jump_needs_explicit_phase ______________
+
+    def test_background_eos_exact_jump_needs_explicit_phase():
+        e=BackgroundEOS.piecewise_css()
+>       with pytest.raises(BackgroundError,match="INTERFACE_REQUIRED"):e.point(.1)
+E       Failed: DID NOT RAISE BackgroundError
+
+python_frontend/tests/full_gr/test_background_surface.py:162: Failed
+___________________ test_wrong_surface_side_and_center_side ____________________
+
+    def test_wrong_surface_side_and_center_side():
+        b=solve_background(poly(),central_h=.15)
+>       with pytest.raises(BackgroundError):b.state_at_radius(0.,side="high")
+E       Failed: DID NOT RAISE BackgroundError
+
+python_frontend/tests/full_gr/test_background_surface.py:168: Failed
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_background_surface.py::test_ordinary_locked_knots_do_not_force_every_restart
+FAILED python_frontend/tests/full_gr/test_background_surface.py::test_background_eos_exact_jump_needs_explicit_phase
+FAILED python_frontend/tests/full_gr/test_background_surface.py::test_wrong_surface_side_and_center_side
+3 failed, 16 deselected in 5.47s

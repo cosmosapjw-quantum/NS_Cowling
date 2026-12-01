@@ -156,8 +156,27 @@ def g02_completed_overlay(dag):
                  next_node=ready[0],evidence="artifacts/full_gr/G02_completion_record.json")
     return state
 
+def g03_completed_overlay(dag):
+    """Background science completed; stellar perturbation spectrum not run."""
+    state=g02_completed_overlay(dag)
+    completed={"G00","G01","G02","G03"}
+    for n in dag["nodes"]:
+        state["nodes"][n["id"]]=("PASS_SCOPED" if n["id"] in completed else
+                "READY" if set(n["depends_on"])<=completed else "BLOCKED_DEPENDENCY")
+        if n["id"]=="G03":
+            for a in n["acceptance"]:state["acceptance"][a["id"]]="PASS_SCOPED"
+    ready=[k for k,v in state["nodes"].items() if v=="READY"]
+    require(ready==["G04"],"G03 fixed successor changed")
+    state.update(acceptance_counts={"PASS_SCOPED":16,"NOT_RUN":112},
+                 next_node=ready[0],evidence="artifacts/full_gr/G03_node_record.json",
+                 background_execution="EXECUTED_SCOPED",background_scientific_acceptance_pass_count=4)
+    return state
+
 def verify_current_overlay(dag,state):
-    """Supports the executed G00-G02 prefix, including the historical block."""
+    """Supports the executed G00-G03 prefix, including the historical G02 block."""
+    if state["nodes"].get("G03")=="PASS_SCOPED":
+        require(state==g03_completed_overlay(dag),"G03 overlay invents status, claim or dependency readiness")
+        return state
     if state["nodes"].get("G02")=="PASS_SCOPED":
         require(state==g02_completed_overlay(dag),"G02 overlay invents status, claim or dependency readiness")
         return state
@@ -178,11 +197,12 @@ def main():
     a=p.parse_args();plan=verify_plan(a.root);baseline=verify_baseline(a.root,live=a.live)
     dag=read(a.root/"specs/full_gr/dag_lock.json")
     state=verify_current_overlay(dag,read(a.root/"specs/full_gr/dag_status.json"))
-    status=("PASS_G02_CONTRACT" if state["nodes"]["G02"]=="PASS_SCOPED"
+    status=("PASS_G03_BACKGROUND" if state["nodes"]["G03"]=="PASS_SCOPED"
+            else "PASS_G02_CONTRACT" if state["nodes"]["G02"]=="PASS_SCOPED"
             else "VERIFIED_G02_RESOURCE_BLOCKED_CHECKPOINT" if state["nodes"]["G02"]=="BLOCKED_RESOURCE"
             else "PASS_G01_CONTRACT" if state["nodes"]["G01"]=="PASS_SCOPED" else "PASS_G00_CONTRACT")
     res=dict(status=status,plan=plan,baseline=baseline,overlay=state,
-        scope="structural/source/convention and G02 material execution-state verification only; no GR stellar solver executed")
+        scope="structural/source/convention, material and actual G03 background execution-state verification; stellar perturbation spectrum not executed")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

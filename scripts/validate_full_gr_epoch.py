@@ -279,8 +279,30 @@ def g09_completed_overlay(dag):
         interface_polar_qnm_spectrum="NOT_RUN")
     return state
 
+def g10_completed_overlay(dag):
+    """G10 fixed-frequency outgoing exterior, not a stellar root search."""
+    state=g09_completed_overlay(dag)
+    completed={f"G{i:02d}" for i in range(11)}
+    for n in dag["nodes"]:
+        state["nodes"][n["id"]]=("PASS_SCOPED" if n["id"] in completed else
+            "READY" if set(n["depends_on"])<=completed else "BLOCKED_DEPENDENCY")
+        if n["id"]=="G10":
+            for a in n["acceptance"]:state["acceptance"][a["id"]]="PASS_SCOPED"
+    ready=[k for k,v in state["nodes"].items() if v=="READY"]
+    require(ready==["G11","G15","G20"],"G10 fixed ready set changed")
+    state.update(acceptance_counts={"PASS_SCOPED":44,"NOT_RUN":84},
+        next_node=ready[0],evidence="artifacts/full_gr/G10_node_record.json",
+        scientific_acceptance_pass_count=24,
+        outgoing_exterior_execution="EXECUTED_SCOPED",outgoing_exterior_acceptance_pass_count=4,
+        outgoing_cut_lateral_limits="UNRESOLVED_OUTGOING",
+        outgoing_global_frequency_domain="NOT_CERTIFIED",stellar_complex_root_search="NOT_RUN")
+    return state
+
 def verify_current_overlay(dag,state):
-    """Supports the executed G00-G09 prefix, including the historical G02 block."""
+    """Supports the executed G00-G10 prefix, including the historical G02 block."""
+    if state["nodes"].get("G10")=="PASS_SCOPED":
+        require(state==g10_completed_overlay(dag),"G10 overlay invents status, claim or dependency readiness")
+        return state
     if state["nodes"].get("G09")=="PASS_SCOPED":
         require(state==g09_completed_overlay(dag),"G09 overlay invents status, claim or dependency readiness")
         return state
@@ -322,7 +344,8 @@ def main():
     a=p.parse_args();plan=verify_plan(a.root);baseline=verify_baseline(a.root,live=a.live)
     dag=read(a.root/"specs/full_gr/dag_lock.json")
     state=verify_current_overlay(dag,read(a.root/"specs/full_gr/dag_status.json"))
-    status=("PASS_G09_IDEAL_JUNCTION_SCOPED" if state["nodes"]["G09"]=="PASS_SCOPED"
+    status=("PASS_G10_OUTGOING_EXTERIOR_SCOPED" if state["nodes"]["G10"]=="PASS_SCOPED"
+            else "PASS_G09_IDEAL_JUNCTION_SCOPED" if state["nodes"]["G09"]=="PASS_SCOPED"
             else "PASS_G08_AXIAL_OPERATOR_SCOPED" if state["nodes"]["G08"]=="PASS_SCOPED"
             else "PASS_G07_POLAR_OPERATOR_SCOPED" if state["nodes"]["G07"]=="PASS_SCOPED"
             else "PASS_G06_DIPOLE_SCOPED" if state["nodes"]["G06"]=="PASS_SCOPED"
@@ -333,7 +356,7 @@ def main():
             else "VERIFIED_G02_RESOURCE_BLOCKED_CHECKPOINT" if state["nodes"]["G02"]=="BLOCKED_RESOURCE"
             else "PASS_G01_CONTRACT" if state["nodes"]["G01"]=="PASS_SCOPED" else "PASS_G00_CONTRACT")
     res=dict(status=status,plan=plan,baseline=baseline,overlay=state,
-        scope=("structural/source and execution-state verification; G09 ideal sheet-free interfaces, layered polar interior and scoped radial roots; finite-rate and shell input blocked, no interface polar QNM spectrum" if state["nodes"]["G09"]=="PASS_SCOPED" else "structural/source and execution-state verification; G08 finite-frequency axial and stationary source operator executed; no outgoing axial QNM spectrum or global stationary rank" if state["nodes"]["G08"]=="PASS_SCOPED" else "structural/source and execution-state verification; G07 fixed-frequency polar interior and master handoff executed; no outgoing polar QNM spectrum, low-frequency conditioning unresolved" if state["nodes"]["G07"]=="PASS_SCOPED" else "structural/source and execution-state verification; G05 smooth radial and G06 exceptional dipole spectra and stationary-current fixtures executed; global null-space unresolved" if state["nodes"]["G06"]=="PASS_SCOPED" else "structural/source and execution-state verification; G05 scoped smooth radial spectrum executed; no other spectrum certified" if state["nodes"]["G05"]=="PASS_SCOPED" else "structural/source/convention, material, G03 background and G04 local linearized operator execution-state verification; stellar perturbation spectrum not executed"))
+        scope=("structural/source and execution-state verification; G10 fixed-frequency dual-method Schwarzschild outgoing exterior and chart pole; no stellar complex roots, no on-cut prescription" if state["nodes"]["G10"]=="PASS_SCOPED" else "structural/source and execution-state verification; G09 ideal sheet-free interfaces, layered polar interior and scoped radial roots; finite-rate and shell input blocked, no interface polar QNM spectrum" if state["nodes"]["G09"]=="PASS_SCOPED" else "structural/source and execution-state verification; G08 finite-frequency axial and stationary source operator executed; no outgoing axial QNM spectrum or global stationary rank" if state["nodes"]["G08"]=="PASS_SCOPED" else "structural/source and execution-state verification; G07 fixed-frequency polar interior and master handoff executed; no outgoing polar QNM spectrum, low-frequency conditioning unresolved" if state["nodes"]["G07"]=="PASS_SCOPED" else "structural/source and execution-state verification; G05 smooth radial and G06 exceptional dipole spectra and stationary-current fixtures executed; global null-space unresolved" if state["nodes"]["G06"]=="PASS_SCOPED" else "structural/source and execution-state verification; G05 scoped smooth radial spectrum executed; no other spectrum certified" if state["nodes"]["G05"]=="PASS_SCOPED" else "structural/source/convention, material, G03 background and G04 local linearized operator execution-state verification; stellar perturbation spectrum not executed"))
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

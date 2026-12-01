@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Full GR request v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "ns_cowling.full_gr.run.v1"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "operation",
+          "background",
+          "perturbation",
+          "spectral_domain",
+          "accuracy"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "operation": {
+            "enum": [
+              "spectrum",
+              "response",
+              "track"
+            ]
+          },
+          "background": {
+            "type": "object"
+          },
+          "perturbation": {
+            "type": "object"
+          },
+          "spectral_domain": {
+            "type": "object"
+          },
+          "accuracy": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

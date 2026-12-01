@@ -16,13 +16,14 @@ plot = ["matplotlib>=3.6"]
 [project.scripts]
 compose-eos = "compose_eos.cli:main"
 compose-cowling = "compose_cowling.cli:main"
+compose-modes = "compose_modes.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "python_frontend"}
 
 [tool.setuptools.packages.find]
 where = ["python_frontend"]
-include = ["compose_eos*", "compose_cowling*"]
+include = ["compose_eos*", "compose_cowling*", "compose_modes*"]
 
 [tool.setuptools.data-files]
 "share/compose-eos/fortran_eos" = ["fortran_eos/build.sh", "fortran_eos/run-generator.sh", "fortran_eos/build_support.py"]
@@ -40,3 +41,6 @@ include = ["compose_eos*", "compose_cowling*"]
 "share/compose-eos/oscillation_source/solutions/src/numerics" = ["oscillation_source/solutions/src/numerics/*.f90"]
 "share/compose-eos/oscillation_source/solutions/src/production" = ["oscillation_source/solutions/src/production/*.f90"]
 "share/compose-eos/oscillation_source/solutions/src/structure" = ["oscillation_source/solutions/src/structure/*.f90"]
+
+"share/compose-modes/fortran_modes/src" = ["fortran_modes/src/*.f90"]
+"share/compose-modes/schemas" = ["schemas/full_gr_request.v1.schema.json", "schemas/full_gr_result.v1.schema.json"]

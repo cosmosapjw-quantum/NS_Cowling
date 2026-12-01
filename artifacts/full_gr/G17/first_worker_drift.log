@@ -1,0 +1,16 @@
+..F..                                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_radial_actual_and_cache_interruption ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-788/test_radial_actual_and_cache_i0')
+
+    def test_radial_actual_and_cache_interruption(tmp_path):
+        c=fixture();a=run_request(config(c),tmp_path/"run")
+>       assert a["counts"]["executed"]==1 and a["results"][0]["result"]["modes"][0]["omega"]["real"]>0
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+python_frontend/tests/full_gr/test_public_contract.py:41: IndexError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_public_contract.py::test_radial_actual_and_cache_interruption
+1 failed, 4 passed in 2.38s

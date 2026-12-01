@@ -1,0 +1,38 @@
+{
+  "schema": "ns_cowling.full_gr.run.v1",
+  "cases": [
+    {
+      "case_id": "direct",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "radial",
+        "ell": 0,
+        "m": 0,
+        "closure": "equilibrated",
+        "boundary": "free_surface"
+      },
+      "spectral_domain": {
+        "kind": "radial_interval",
+        "lower": -1000000000.0,
+        "upper": 10000000000.0,
+        "unit": "rad2/s2",
+        "n_max": 0
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 9000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 128
+      }
+    }
+  ]
+}

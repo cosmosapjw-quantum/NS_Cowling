@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Full GR result v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "modes",
+    "regions",
+    "zero_subspaces",
+    "continua",
+    "response",
+    "execution",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "ns_cowling.full_gr.result.v1"
+    },
+    "modes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "mode_id",
+          "sector",
+          "ell",
+          "m",
+          "omega",
+          "root_status",
+          "identity_status",
+          "accuracy_status",
+          "rate_status",
+          "imag_error_rad_s",
+          "multiplicity",
+          "family",
+          "overtone",
+          "signed_omega2",
+          "evidence",
+          "observables"
+        ],
+        "properties": {
+          "omega": {
+            "$ref": "#/$defs/omega"
+          }
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "zero_subspaces": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "continua": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "response": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "execution": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "omega": {
+      "type": "object",
+      "required": [
+        "real",
+        "imag",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "real": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "imag": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "const": "rad/s"
+        }
+      }
+    }
+  }
+}

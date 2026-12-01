@@ -448,8 +448,36 @@ def g16_completed_overlay(dag):
         new_root_counts_G16=0,release="NOT_CERTIFIED")
     return state
 
+def g17_completed_overlay(dag):
+    """Scoped public API, actual installed execution and transactional restart."""
+    state=g16_completed_overlay(dag)
+    completed={f"G{i:02d}" for i in range(18)}
+    for n in dag["nodes"]:
+        state["nodes"][n["id"]]=("PASS_SCOPED" if n["id"] in completed else
+            "READY" if set(n["depends_on"])<=completed else "BLOCKED_DEPENDENCY")
+        if n["id"]=="G17":
+            for a in n["acceptance"]:state["acceptance"][a["id"]]="PASS_SCOPED"
+    ready=[k for k,v in state["nodes"].items() if v=="READY"]
+    require(ready==["G18","G20","G25","G26"],"G17 fixed ready set changed")
+    state.update(acceptance_counts={"PASS_SCOPED":72,"NOT_RUN":56},
+        next_node=ready[0],evidence="artifacts/full_gr/G17_node_record.json",
+        scientific_acceptance_pass_count=48,
+        public_api_execution="EXECUTED_SCOPED",public_api_acceptance_pass_count=4,
+        public_api_installed="PASS_SCOPED_LOCAL_WHEEL",
+        public_api_restart="VERIFIED_CASE_LEVEL",
+        public_api_generic_material="UNSUPPORTED_MODEL",
+        public_api_continuum="NOT_EVALUATED",
+        public_api_branch_tracking="SCOPED_SUPPLIED_PROFILES",
+        public_api_accuracy_inheritance="NOT_AUTOMATIC",
+        public_api_redistribution="BLOCKED_LICENSE_CLEARANCE",
+        release="NOT_CERTIFIED")
+    return state
+
 def verify_current_overlay(dag,state):
-    """Supports the executed G00-G16 prefix, including historical blockers."""
+    """Supports the executed G00-G17 prefix, including historical blockers."""
+    if state["nodes"].get("G17")=="PASS_SCOPED":
+        require(state==g17_completed_overlay(dag),"G17 overlay invents status, claim or dependency readiness")
+        return state
     if state["nodes"].get("G16")=="PASS_SCOPED":
         require(state==g16_completed_overlay(dag),"G16 overlay invents status, claim or dependency readiness")
         return state
@@ -512,7 +540,8 @@ def main():
     a=p.parse_args();plan=verify_plan(a.root);baseline=verify_baseline(a.root,live=a.live)
     dag=read(a.root/"specs/full_gr/dag_lock.json")
     state=verify_current_overlay(dag,read(a.root/"specs/full_gr/dag_status.json"))
-    status=("PASS_G16_ERROR_BUDGET_SCOPED" if state["nodes"]["G16"]=="PASS_SCOPED"
+    status=("PASS_G17_PUBLIC_CONTRACT_SCOPED" if state["nodes"]["G17"]=="PASS_SCOPED"
+            else "PASS_G16_ERROR_BUDGET_SCOPED" if state["nodes"]["G16"]=="PASS_SCOPED"
             else "PASS_G15_TIME_DOMAIN_RESPONSE_SCOPED" if state["nodes"]["G15"]=="PASS_SCOPED"
             else "PASS_G14_BENCHMARK_ORACLES_SCOPED" if state["nodes"]["G14"]=="PASS_SCOPED"
             else "PASS_G13_MODE_IDENTITY_SCOPED" if state["nodes"]["G13"]=="PASS_SCOPED"
@@ -530,7 +559,7 @@ def main():
             else "VERIFIED_G02_RESOURCE_BLOCKED_CHECKPOINT" if state["nodes"]["G02"]=="BLOCKED_RESOURCE"
             else "PASS_G01_CONTRACT" if state["nodes"]["G01"]=="PASS_SCOPED" else "PASS_G00_CONTRACT")
     res=dict(status=status,plan=plan,baseline=baseline,overlay=state,
-        scope=("structural/source and execution-state verification; G16 finite componentwise budgets; two KR3 local empirical Re/Im decisions, low-g/high-p damping and n8 FE target unresolved, no general accuracy or release certification" if state["nodes"]["G16"]=="PASS_SCOPED" else "structural/source and execution-state verification; G15 smooth KR3 axial complex response, polar real response, constraints and finite tail; weak damping and general IVP unresolved" if state["nodes"]["G15"]=="PASS_SCOPED" else "structural/source and execution-state verification; G14 finite sector references, published A19/A20 discrepancy and source/family blockers retained; no general certification" if state["nodes"]["G14"]=="PASS_SCOPED" else "structural/source and execution-state verification; G13 five local profile branches, broad axial w family and radial n8 receipt, polar labels unresolved; no new root counts or global identity" if state["nodes"]["G13"]=="PASS_SCOPED" else "structural/source and execution-state verification; G12 scoped smooth V chart, local high frequency and radial n8 conditioning, empirical damping and unresolved high polar candidate; no new count or family identity" if state["nodes"]["G12"]=="PASS_SCOPED" else "structural/source and execution-state verification; G11 two small off-cut smooth-star ell=2 polar/axial windows counted numerically; no global spectrum or on-cut prescription" if state["nodes"]["G11"]=="PASS_SCOPED" else "structural/source and execution-state verification; G10 fixed-frequency dual-method Schwarzschild outgoing exterior and chart pole; no stellar complex roots, no on-cut prescription" if state["nodes"]["G10"]=="PASS_SCOPED" else "structural/source and execution-state verification; G09 ideal sheet-free interfaces, layered polar interior and scoped radial roots; finite-rate and shell input blocked, no interface polar QNM spectrum" if state["nodes"]["G09"]=="PASS_SCOPED" else "structural/source and execution-state verification; G08 finite-frequency axial and stationary source operator executed; no outgoing axial QNM spectrum or global stationary rank" if state["nodes"]["G08"]=="PASS_SCOPED" else "structural/source and execution-state verification; G07 fixed-frequency polar interior and master handoff executed; no outgoing polar QNM spectrum, low-frequency conditioning unresolved" if state["nodes"]["G07"]=="PASS_SCOPED" else "structural/source and execution-state verification; G05 smooth radial and G06 exceptional dipole spectra and stationary-current fixtures executed; global null-space unresolved" if state["nodes"]["G06"]=="PASS_SCOPED" else "structural/source and execution-state verification; G05 scoped smooth radial spectrum executed; no other spectrum certified" if state["nodes"]["G05"]=="PASS_SCOPED" else "structural/source/convention, material, G03 background and G04 local linearized operator execution-state verification; stellar perturbation spectrum not executed"))
+        scope=("structural/source and execution-state verification; G17 installed local public API and case-level restart, unsupported models and prior accuracy blockers retained" if state["nodes"]["G17"]=="PASS_SCOPED" else "structural/source and execution-state verification; G16 finite componentwise budgets; two KR3 local empirical Re/Im decisions, low-g/high-p damping and n8 FE target unresolved, no general accuracy or release certification" if state["nodes"]["G16"]=="PASS_SCOPED" else "structural/source and execution-state verification; G15 smooth KR3 axial complex response, polar real response, constraints and finite tail; weak damping and general IVP unresolved" if state["nodes"]["G15"]=="PASS_SCOPED" else "structural/source and execution-state verification; G14 finite sector references, published A19/A20 discrepancy and source/family blockers retained; no general certification" if state["nodes"]["G14"]=="PASS_SCOPED" else "structural/source and execution-state verification; G13 five local profile branches, broad axial w family and radial n8 receipt, polar labels unresolved; no new root counts or global identity" if state["nodes"]["G13"]=="PASS_SCOPED" else "structural/source and execution-state verification; G12 scoped smooth V chart, local high frequency and radial n8 conditioning, empirical damping and unresolved high polar candidate; no new count or family identity" if state["nodes"]["G12"]=="PASS_SCOPED" else "structural/source and execution-state verification; G11 two small off-cut smooth-star ell=2 polar/axial windows counted numerically; no global spectrum or on-cut prescription" if state["nodes"]["G11"]=="PASS_SCOPED" else "structural/source and execution-state verification; G10 fixed-frequency dual-method Schwarzschild outgoing exterior and chart pole; no stellar complex roots, no on-cut prescription" if state["nodes"]["G10"]=="PASS_SCOPED" else "structural/source and execution-state verification; G09 ideal sheet-free interfaces, layered polar interior and scoped radial roots; finite-rate and shell input blocked, no interface polar QNM spectrum" if state["nodes"]["G09"]=="PASS_SCOPED" else "structural/source and execution-state verification; G08 finite-frequency axial and stationary source operator executed; no outgoing axial QNM spectrum or global stationary rank" if state["nodes"]["G08"]=="PASS_SCOPED" else "structural/source and execution-state verification; G07 fixed-frequency polar interior and master handoff executed; no outgoing polar QNM spectrum, low-frequency conditioning unresolved" if state["nodes"]["G07"]=="PASS_SCOPED" else "structural/source and execution-state verification; G05 smooth radial and G06 exceptional dipole spectra and stationary-current fixtures executed; global null-space unresolved" if state["nodes"]["G06"]=="PASS_SCOPED" else "structural/source and execution-state verification; G05 scoped smooth radial spectrum executed; no other spectrum certified" if state["nodes"]["G05"]=="PASS_SCOPED" else "structural/source/convention, material, G03 background and G04 local linearized operator execution-state verification; stellar perturbation spectrum not executed"))
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

@@ -100,7 +100,7 @@ def scatter(f,K,G):
     gain=G@f;loss=K@(1-f)
     return (1-f)*gain-f*loss
 
-def solve(A,V,alpha,E,w,j,chi,K,g,nmu,mode='iso',tol=2e-11,initial=None,old=None,dt=None):
+def solve(A,V,alpha,E,w,j,chi,K,g,nmu,mode='iso',tol=2e-11,initial=None,old=None,dt=None,angular_blocks=None):
     """Nonlinear stationary solve using exact analytic Jacobian and damped Newton.
     j,chi proper per-state rates, shape (N,ne). K (N,ne,ne).
     Final residual/flux/occupation checks independent of line search.
@@ -108,7 +108,8 @@ def solve(A,V,alpha,E,w,j,chi,K,g,nmu,mode='iso',tol=2e-11,initial=None,old=None
     N,ne=j.shape;d=ne*nmu;S,mu=streaming(A,V,nmu,ne)
     W=w*phase_density(E);Wa=np.repeat(W,nmu)
     J=np.repeat(j,nmu,axis=1);X=np.repeat(chi,nmu,axis=1)
-    KB=[angular_matrix(k,z,nmu,mode) for k,z in zip(K,g)]
+    KB=[angular_matrix(k,z,nmu,mode) for k,z in zip(K,g)] if angular_blocks is None else [np.asarray(b,float) for b in angular_blocks]
+    if len(KB)!=N or any(b.shape!=(d,d) or not np.all(np.isfinite(b)) or np.any(b<0) for b in KB):raise ValueError("angular blocks")
     GB=[k.T*Wa[None,:]/Wa[:,None] for k in KB]
     transient=old is not None
     if transient:

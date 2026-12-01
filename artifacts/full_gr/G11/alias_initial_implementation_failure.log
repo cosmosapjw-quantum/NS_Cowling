@@ -1,0 +1,274 @@
+F.FF.F.                                                                  [100%]
+=================================== FAILURES ===================================
+__________________________ test_double_and_pole_count __________________________
+
+    def test_double_and_pole_count():
+        from compose_modes.contours import SpectralWindow, Pole, root_count
+        c=SpectralWindow(0j,1.,sheet="entire_fixture")
+        f=lambda z:(z-.2)**2/(z+.3)
+>       r=root_count(f,c,[Pole(-.3,1)],n=16)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_complex_spectrum.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fun = <function test_double_and_pole_count.<locals>.<lambda> at 0x7bf75cdcbba0>
+window = SpectralWindow(center=0j, radius=1.0, ell=2, parity='axial', sheet='entire_fixture', exclusions=())
+pole_registry = [Pole(position=-0.3, order=1)], n = 16, analytic = True
+budget = 512, phase_limit = 2.5, boundary_tol = 1e-09
+
+    def root_count(fun,window,pole_registry=(),*,n=8,analytic=True,budget=512,phase_limit=2.5,boundary_tol=1e-9):
+        """Winding of raw determinant, known actual net poles corrected.
+        Pole registry must be complete on the disk; caller's analytic contract.
+        Discrete phase steps can alias; this is a numerical stability test only.
+        """
+        need(analytic is True,"analytic determinant contract required")
+        need(type(n) is int and n>=4 and n<=256 and n&(n-1)==0,"dyadic count resolution")
+        need(0<phase_limit<math.pi and 0<boundary_tol<1e-3,"count controls")
+        poles=tuple(pole_registry)
+        need(all(isinstance(p,Pole) for p in poles),"typed net pole registry")
+        need(len({p.position for p in poles})==len(poles),"duplicate pole registry")
+        if any(abs(abs(p.position-window.center)-window.radius)<=boundary_tol*window.radius for p in poles):
+            return dict(status="BOUNDARY_OR_UNRESOLVED",reason="pole on contour",window=window.record(),levels=[])
+        inside=sum(p.order for p in poles if window.contains(p.position))
+        ev=fun if isinstance(fun,Evaluator) else Evaluator(fun,budget)
+        levels=[]
+        try:
+            for N in (n,2*n,4*n):
+                z=nodes(window,N);v=np.array([ev(t) for t in z])
+                scale=max(abs(v))
+                if scale==0 or min(abs(v))<=boundary_tol*scale:
+                    return dict(status="BOUNDARY_OR_UNRESOLVED",reason="small sampled determinant",window=window.record(),levels=levels,points=z,values=v)
+                u=v/abs(v);ph=np.angle(np.roll(u,-1)*u.conj());w=float(sum(ph)/(2*np.pi))
+                levels.append(dict(N=N,winding=w,nearest=int(round(w)),max_phase=float(max(abs(ph))),
+                    boundary_ratio=float(min(abs(v))/scale),points=z,values=v))
+            counts=[a["nearest"] for a in levels]
+            stable=len(set(counts))==1 and all(abs(a["winding"]-a["nearest"])<1e-8 and a["max_phase"]<phase_limit for a in levels)
+            # A perfectly aliased z^m can be constant on all dyadic grids.
+            # Probe non-dyadic interior locations of two intervals on the
+            # finest contour. This detects specific aliases, not all possible
+            # hidden windings of arbitrary holomorphic functions.
+            N=levels[-1]["N"];v=levels[-1]["values"];u=v/abs(v)
+            ph=np.angle(np.roll(u,-1)*u.conj())
+            j0=int(np.argmax(abs(ph)));j1=int(np.argmin(abs(v)))
+            if j1==j0:j1=(j0+N//2)%N
+            guards=[];frac=(3-math.sqrt(5))/2
+            for j in (j0,j1):
+                z=window.center+window.radius*np.exp(2j*np.pi*(j+frac)/N)
+                y=ev(z)
+                if abs(y)<=boundary_tol*max(abs(v)):
+                    return dict(status="BOUNDARY_OR_UNRESOLVED",reason="small off-grid determinant",window=window.record(),levels=levels,points=[z],values=[y])
+                first=float(np.angle((y/abs(y))*u[j].conj()))
+>               second=float(np.angle(u[(j+1)%N]*(y/abs(y)).conj()))
+                                                 ^^^^^^^^^^^^^^^
+E               AttributeError: 'complex' object has no attribute 'conj'
+
+python_frontend/compose_modes/contours.py:100: AttributeError
+___________________________ test_count_and_duplicate ___________________________
+
+    def test_count_and_duplicate():
+        from compose_modes.contours import SpectralWindow
+        from compose_modes.spectrum import solve_window
+        c=SpectralWindow(0j,1.,sheet="entire_fixture")
+>       a=solve_window(lambda z:(z-.2)*(z+.4j),c,seeds=[.18,.21,-.39j],n=16)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_complex_spectrum.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/spectrum.py:45: in solve_window
+    count=root_count(ev,window,pole_registry,n=n)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fun = <compose_modes.contours.Evaluator object at 0x7bf7518316d0>
+window = SpectralWindow(center=0j, radius=1.0, ell=2, parity='axial', sheet='entire_fixture', exclusions=())
+pole_registry = (), n = 16, analytic = True, budget = 512, phase_limit = 2.5
+boundary_tol = 1e-09
+
+    def root_count(fun,window,pole_registry=(),*,n=8,analytic=True,budget=512,phase_limit=2.5,boundary_tol=1e-9):
+        """Winding of raw determinant, known actual net poles corrected.
+        Pole registry must be complete on the disk; caller's analytic contract.
+        Discrete phase steps can alias; this is a numerical stability test only.
+        """
+        need(analytic is True,"analytic determinant contract required")
+        need(type(n) is int and n>=4 and n<=256 and n&(n-1)==0,"dyadic count resolution")
+        need(0<phase_limit<math.pi and 0<boundary_tol<1e-3,"count controls")
+        poles=tuple(pole_registry)
+        need(all(isinstance(p,Pole) for p in poles),"typed net pole registry")
+        need(len({p.position for p in poles})==len(poles),"duplicate pole registry")
+        if any(abs(abs(p.position-window.center)-window.radius)<=boundary_tol*window.radius for p in poles):
+            return dict(status="BOUNDARY_OR_UNRESOLVED",reason="pole on contour",window=window.record(),levels=[])
+        inside=sum(p.order for p in poles if window.contains(p.position))
+        ev=fun if isinstance(fun,Evaluator) else Evaluator(fun,budget)
+        levels=[]
+        try:
+            for N in (n,2*n,4*n):
+                z=nodes(window,N);v=np.array([ev(t) for t in z])
+                scale=max(abs(v))
+                if scale==0 or min(abs(v))<=boundary_tol*scale:
+                    return dict(status="BOUNDARY_OR_UNRESOLVED",reason="small sampled determinant",window=window.record(),levels=levels,points=z,values=v)
+                u=v/abs(v);ph=np.angle(np.roll(u,-1)*u.conj());w=float(sum(ph)/(2*np.pi))
+                levels.append(dict(N=N,winding=w,nearest=int(round(w)),max_phase=float(max(abs(ph))),
+                    boundary_ratio=float(min(abs(v))/scale),points=z,values=v))
+            counts=[a["nearest"] for a in levels]
+            stable=len(set(counts))==1 and all(abs(a["winding"]-a["nearest"])<1e-8 and a["max_phase"]<phase_limit for a in levels)
+            # A perfectly aliased z^m can be constant on all dyadic grids.
+            # Probe non-dyadic interior locations of two intervals on the
+            # finest contour. This detects specific aliases, not all possible
+            # hidden windings of arbitrary holomorphic functions.
+            N=levels[-1]["N"];v=levels[-1]["values"];u=v/abs(v)
+            ph=np.angle(np.roll(u,-1)*u.conj())
+            j0=int(np.argmax(abs(ph)));j1=int(np.argmin(abs(v)))
+            if j1==j0:j1=(j0+N//2)%N
+            guards=[];frac=(3-math.sqrt(5))/2
+            for j in (j0,j1):
+                z=window.center+window.radius*np.exp(2j*np.pi*(j+frac)/N)
+                y=ev(z)
+                if abs(y)<=boundary_tol*max(abs(v)):
+                    return dict(status="BOUNDARY_OR_UNRESOLVED",reason="small off-grid determinant",window=window.record(),levels=levels,points=[z],values=[y])
+                first=float(np.angle((y/abs(y))*u[j].conj()))
+>               second=float(np.angle(u[(j+1)%N]*(y/abs(y)).conj()))
+                                                 ^^^^^^^^^^^^^^^
+E               AttributeError: 'complex' object has no attribute 'conj'
+
+python_frontend/compose_modes/contours.py:100: AttributeError
+_________________ test_cluster_does_not_promote_one_candidate __________________
+
+    def test_cluster_does_not_promote_one_candidate():
+        from compose_modes.contours import SpectralWindow
+        from compose_modes.spectrum import solve_window
+        c=SpectralWindow(0j,1.,sheet="entire_fixture")
+        # Two distinct zeros in same tile; finding one does not account for two.
+        tile=SpectralWindow(.2,.1,sheet="entire_fixture")
+>       a=solve_window(lambda z:(z-.2)*(z-.21),c,seeds=[.2],subdisks=[tile],n=16)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_complex_spectrum.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/spectrum.py:45: in solve_window
+    count=root_count(ev,window,pole_registry,n=n)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fun = <compose_modes.contours.Evaluator object at 0x7bf7518cdee0>
+window = SpectralWindow(center=0j, radius=1.0, ell=2, parity='axial', sheet='entire_fixture', exclusions=())
+pole_registry = (), n = 16, analytic = True, budget = 512, phase_limit = 2.5
+boundary_tol = 1e-09
+
+    def root_count(fun,window,pole_registry=(),*,n=8,analytic=True,budget=512,phase_limit=2.5,boundary_tol=1e-9):
+        """Winding of raw determinant, known actual net poles corrected.
+        Pole registry must be complete on the disk; caller's analytic contract.
+        Discrete phase steps can alias; this is a numerical stability test only.
+        """
+        need(analytic is True,"analytic determinant contract required")
+        need(type(n) is int and n>=4 and n<=256 and n&(n-1)==0,"dyadic count resolution")
+        need(0<phase_limit<math.pi and 0<boundary_tol<1e-3,"count controls")
+        poles=tuple(pole_registry)
+        need(all(isinstance(p,Pole) for p in poles),"typed net pole registry")
+        need(len({p.position for p in poles})==len(poles),"duplicate pole registry")
+        if any(abs(abs(p.position-window.center)-window.radius)<=boundary_tol*window.radius for p in poles):
+            return dict(status="BOUNDARY_OR_UNRESOLVED",reason="pole on contour",window=window.record(),levels=[])
+        inside=sum(p.order for p in poles if window.contains(p.position))
+        ev=fun if isinstance(fun,Evaluator) else Evaluator(fun,budget)
+        levels=[]
+        try:
+            for N in (n,2*n,4*n):
+                z=nodes(window,N);v=np.array([ev(t) for t in z])
+                scale=max(abs(v))
+                if scale==0 or min(abs(v))<=boundary_tol*scale:
+                    return dict(status="BOUNDARY_OR_UNRESOLVED",reason="small sampled determinant",window=window.record(),levels=levels,points=z,values=v)
+                u=v/abs(v);ph=np.angle(np.roll(u,-1)*u.conj());w=float(sum(ph)/(2*np.pi))
+                levels.append(dict(N=N,winding=w,nearest=int(round(w)),max_phase=float(max(abs(ph))),
+                    boundary_ratio=float(min(abs(v))/scale),points=z,values=v))
+            counts=[a["nearest"] for a in levels]
+            stable=len(set(counts))==1 and all(abs(a["winding"]-a["nearest"])<1e-8 and a["max_phase"]<phase_limit for a in levels)
+            # A perfectly aliased z^m can be constant on all dyadic grids.
+            # Probe non-dyadic interior locations of two intervals on the
+            # finest contour. This detects specific aliases, not all possible
+            # hidden windings of arbitrary holomorphic functions.
+            N=levels[-1]["N"];v=levels[-1]["values"];u=v/abs(v)
+            ph=np.angle(np.roll(u,-1)*u.conj())
+            j0=int(np.argmax(abs(ph)));j1=int(np.argmin(abs(v)))
+            if j1==j0:j1=(j0+N//2)%N
+            guards=[];frac=(3-math.sqrt(5))/2
+            for j in (j0,j1):
+                z=window.center+window.radius*np.exp(2j*np.pi*(j+frac)/N)
+                y=ev(z)
+                if abs(y)<=boundary_tol*max(abs(v)):
+                    return dict(status="BOUNDARY_OR_UNRESOLVED",reason="small off-grid determinant",window=window.record(),levels=levels,points=[z],values=[y])
+                first=float(np.angle((y/abs(y))*u[j].conj()))
+>               second=float(np.angle(u[(j+1)%N]*(y/abs(y)).conj()))
+                                                 ^^^^^^^^^^^^^^^
+E               AttributeError: 'complex' object has no attribute 'conj'
+
+python_frontend/compose_modes/contours.py:100: AttributeError
+____________________________ test_phase_alias_guard ____________________________
+
+    def test_phase_alias_guard():
+        from compose_modes.contours import SpectralWindow,root_count
+        c=SpectralWindow(0j,1.,sheet="entire_fixture")
+        # All dyadic samples alone alias z^64 to a constant.
+>       r=root_count(lambda z:z**64,c,n=4)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_complex_spectrum.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fun = <function test_phase_alias_guard.<locals>.<lambda> at 0x7bf7515023e0>
+window = SpectralWindow(center=0j, radius=1.0, ell=2, parity='axial', sheet='entire_fixture', exclusions=())
+pole_registry = (), n = 4, analytic = True, budget = 512, phase_limit = 2.5
+boundary_tol = 1e-09
+
+    def root_count(fun,window,pole_registry=(),*,n=8,analytic=True,budget=512,phase_limit=2.5,boundary_tol=1e-9):
+        """Winding of raw determinant, known actual net poles corrected.
+        Pole registry must be complete on the disk; caller's analytic contract.
+        Discrete phase steps can alias; this is a numerical stability test only.
+        """
+        need(analytic is True,"analytic determinant contract required")
+        need(type(n) is int and n>=4 and n<=256 and n&(n-1)==0,"dyadic count resolution")
+        need(0<phase_limit<math.pi and 0<boundary_tol<1e-3,"count controls")
+        poles=tuple(pole_registry)
+        need(all(isinstance(p,Pole) for p in poles),"typed net pole registry")
+        need(len({p.position for p in poles})==len(poles),"duplicate pole registry")
+        if any(abs(abs(p.position-window.center)-window.radius)<=boundary_tol*window.radius for p in poles):
+            return dict(status="BOUNDARY_OR_UNRESOLVED",reason="pole on contour",window=window.record(),levels=[])
+        inside=sum(p.order for p in poles if window.contains(p.position))
+        ev=fun if isinstance(fun,Evaluator) else Evaluator(fun,budget)
+        levels=[]
+        try:
+            for N in (n,2*n,4*n):
+                z=nodes(window,N);v=np.array([ev(t) for t in z])
+                scale=max(abs(v))
+                if scale==0 or min(abs(v))<=boundary_tol*scale:
+                    return dict(status="BOUNDARY_OR_UNRESOLVED",reason="small sampled determinant",window=window.record(),levels=levels,points=z,values=v)
+                u=v/abs(v);ph=np.angle(np.roll(u,-1)*u.conj());w=float(sum(ph)/(2*np.pi))
+                levels.append(dict(N=N,winding=w,nearest=int(round(w)),max_phase=float(max(abs(ph))),
+                    boundary_ratio=float(min(abs(v))/scale),points=z,values=v))
+            counts=[a["nearest"] for a in levels]
+            stable=len(set(counts))==1 and all(abs(a["winding"]-a["nearest"])<1e-8 and a["max_phase"]<phase_limit for a in levels)
+            # A perfectly aliased z^m can be constant on all dyadic grids.
+            # Probe non-dyadic interior locations of two intervals on the
+            # finest contour. This detects specific aliases, not all possible
+            # hidden windings of arbitrary holomorphic functions.
+            N=levels[-1]["N"];v=levels[-1]["values"];u=v/abs(v)
+            ph=np.angle(np.roll(u,-1)*u.conj())
+            j0=int(np.argmax(abs(ph)));j1=int(np.argmin(abs(v)))
+            if j1==j0:j1=(j0+N//2)%N
+            guards=[];frac=(3-math.sqrt(5))/2
+            for j in (j0,j1):
+                z=window.center+window.radius*np.exp(2j*np.pi*(j+frac)/N)
+                y=ev(z)
+                if abs(y)<=boundary_tol*max(abs(v)):
+                    return dict(status="BOUNDARY_OR_UNRESOLVED",reason="small off-grid determinant",window=window.record(),levels=levels,points=[z],values=[y])
+                first=float(np.angle((y/abs(y))*u[j].conj()))
+>               second=float(np.angle(u[(j+1)%N]*(y/abs(y)).conj()))
+                                                 ^^^^^^^^^^^^^^^
+E               AttributeError: 'complex' object has no attribute 'conj'
+
+python_frontend/compose_modes/contours.py:100: AttributeError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_complex_spectrum.py::test_double_and_pole_count
+FAILED python_frontend/tests/full_gr/test_complex_spectrum.py::test_count_and_duplicate
+FAILED python_frontend/tests/full_gr/test_complex_spectrum.py::test_cluster_does_not_promote_one_candidate
+FAILED python_frontend/tests/full_gr/test_complex_spectrum.py::test_phase_alias_guard
+4 failed, 3 passed in 0.57s

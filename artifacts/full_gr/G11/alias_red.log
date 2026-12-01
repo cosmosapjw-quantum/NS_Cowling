@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_phase_alias_guard ____________________________
+
+    def test_phase_alias_guard():
+        from compose_modes.contours import SpectralWindow,root_count
+        c=SpectralWindow(0j,1.,sheet="entire_fixture")
+        # All dyadic samples alone alias z^64 to a constant.
+        r=root_count(lambda z:z**64,c,n=4)
+>       assert r["status"]=="INCOMPLETE_WINDOW"
+E       AssertionError: assert 'COUNT_STABLE_NUMERICALLY' == 'INCOMPLETE_WINDOW'
+E         
+E         - INCOMPLETE_WINDOW
+E         + COUNT_STABLE_NUMERICALLY
+
+python_frontend/tests/full_gr/test_complex_spectrum.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_complex_spectrum.py::test_phase_alias_guard
+1 failed, 6 deselected in 0.44s

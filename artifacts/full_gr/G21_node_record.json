@@ -1,0 +1,433 @@
+{
+  "schema": "ns_cowling.full_gr.node_execution.v1",
+  "epoch": "full-gr-general-modes-v1-20261201",
+  "node_id": "G21",
+  "source_commit": "bbae87b699ac533ecd33b2c985382913934c2731",
+  "source_tree": "d59259b20069f03adfbd05cabd048d6e8f0c8b6a",
+  "state": "PARTIAL_SCOPED",
+  "scope": "LFA leading-order barotropic axial-led m=±2 GR near-zone hybrid candidates, weak and C=.165, formal singular axial diagnostic, no full rotating radiative spectrum.",
+  "input_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e",
+    "artifacts/full_gr/G12_node_record.json": "ba3e3745d4a2c22e28ede2c3fe072facfa24db64962e9386c37bc0598995ccbc",
+    "artifacts/full_gr/G13_node_record.json": "524d02edd364c77fe0f20b9a66b101d183346ac9c5cdbbb52b6bfe8181c57e1c",
+    "artifacts/full_gr/G20_node_record.json": "1ecdcd7cac3cab34558a49897afa776e39730e0d61b5686ba1f361ebf7497b9d",
+    "artifacts/full_gr/G20/background_handoff.json": "24fce013b46795d5a0ecf67c4d13745e1e661bac0b0aa09db8718f41c4ebd1b2",
+    "artifacts/full_gr/G20/finite_audit.json": "6b1d463c4b33b00316a5cbc3b20039ebf2d1bca263a7390f1c0f7fc2b3e23bf4",
+    "artifacts/full_gr/G19/release_manifest.json": "967366128af376fe7cf683ae84248ce62cee8b002a457ecf4d1abca548831a5d",
+    "python_frontend/compose_modes/background.py": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075",
+    "python_frontend/compose_modes/zero_frequency.py": "8471feb4d16d4b54bc4f79461e64571f936f248276041cad6edc47e65540c5a1"
+  },
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "predecessor_modified_input_hashes": {
+    "python_frontend/compose_modes/slow_rotation.py": "3c9c43fa9530b2fe563dee4046d340ee7f55693e2fb5cdb42577722996914aed",
+    "scripts/validate_full_gr_epoch.py": "428269d85791e2b29306caee0c457cfe5b6ba029a8d189bb8f0f14586afa7e5b",
+    "specs/full_gr/dag_status.json": "047f59113ee49c38a3c89c8ea6ee7aaf2d20ce80612c4d5b794169c0f4f159dc"
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "instruction": "m, equatorial/parity family, Ω expansion order, finite frequency window와 성장/감쇠 부호를 정의한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Fix kappa, inertial/corotating frame, asymptotic time, m/Omega reversals and O1 near-zone scope.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    },
+    {
+      "stage": "R2",
+      "instruction": "Lockitch–Andersson–Friedman 및 nonbarotropic regularization 원전에서 barotropic hybrid와 singular slow-rotation 가정을 구별한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Check LFA primary text Eq.5,19-22,27-34,41-42, App A, Tables II/IV; screenshots failed, numerical same-model profiles unavailable.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    },
+    {
+      "stage": "R3",
+      "instruction": "정적 axial zero subspace와 g-mode degeneracy를 출발점으로 쓰고 일반 GR barotrope에서 순수 r-mode eigenvector를 가정하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Use G06/G12 degenerate current subspaces; global dimension and finite-frequency ancestor identity unresolved.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    },
+    {
+      "stage": "R4",
+      "instruction": "coupled harmonic spectral method와 time evolution을 비교하여 주해법/독립 판독 역할을 정하고 단일 Kojima 방정식의 적용범위를 제한한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Coupled projected rectangular spectral pencil vs singular axial reduction; no new 2D time evolution.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    },
+    {
+      "stage": "R5",
+      "instruction": "회전 섭동 연산자의 l↔l±1 및 요구 차수의 추가 coupling과 constraint를 유도하여 배경 order와 맞춘다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Derive dimensionless metric/continuity and vorticity rows, regular basis, Robin and normalization; no O3 operator.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    },
+    {
+      "stage": "R6",
+      "instruction": "ω_co=ω−mΩ 및 weak-field r-branch 부호를 재유도하고 stationary mode와 rigid-rotation perturbation을 물리 진동과 구별한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Exact Newtonian r branch including omitted harmonic and sign; reject Omega=0 finite eigenproblem.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    },
+    {
+      "stage": "R7",
+      "instruction": "compactness와 Ω를 각각 줄이는 두 경로에서 frequency ratio와 harmonic weights가 어떻게 수렴하는지 계산한다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Two compactness, three spins and finite cutoff/degree studies; no claim of convergence when adding absent O3 terms.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    },
+    {
+      "stage": "R8",
+      "instruction": "continuous/singular feature, numerical spurious root 및 unresolved damping을 별도 결과로 분류하고 frequency ordering만으로 branch를 교체하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual formal axial FE singular-band diagnostic; no discrete approval; Im unknown.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    },
+    {
+      "stage": "R9",
+      "instruction": "operator block, l cutoff, truncation evidence, frame metadata 및 canonical energy/flux 출력 계약을 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Typed frame, harmonic weight, normalized leading canonical energy, flux condition and null Im fields.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    },
+    {
+      "stage": "R10",
+      "instruction": "r/inertial fixture와 아직 미해결인 nonbarotropic singular 구간을 G23/G24에 그대로 인계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Emit branch/background/profile identities, target miss and unresolved pieces; G22 independent next.",
+      "artifact": "docs/full_gr/theory/rotating_modes.md"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "instruction": "G12/G13의 spherical fluid·spacetime 및 zero-mode 기록과 G20 배경 order를 확인한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Read prior G12/G13/G20 records; actual G20 point kernel reused and verified.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    },
+    {
+      "stage": "C2",
+      "instruction": "ell별 독립 solver 가정을 쓰는 코드를 찾아 coupled harmonic block에 필요한 sparse layout과 mode metadata를 분리한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "New separate axial-led module and explicit LFA rest-mass EOS guard addition; old runtime untouched.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    },
+    {
+      "stage": "C3",
+      "instruction": "degenerate subspace initialization, sparse generalized/NEP solve 및 continuation을 선택하고 gauge/null vectors를 명시적으로 투영한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Constraint maps, normalized local least-squares pencil with bounded scan; dense finite block solve, not general sparse eigensolver.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    },
+    {
+      "stage": "C4",
+      "instruction": "2개 compactness, 3개 spin, 3개 l cutoff의 제한된 acceptance matrix를 정하고 전체 Cartesian scan은 실행하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Fixed 33-case matrix two C, three spins and three l cutoffs, subset not Cartesian.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    },
+    {
+      "stage": "C5",
+      "instruction": "axial/polar coupling blocks, regular-axis conditions, corotating transform, continuation weights와 energy diagnostics를 구현한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Implement actual hybrid pencil plus independent Fortran point residual, frame and energy diagnostics.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    },
+    {
+      "stage": "C6",
+      "instruction": "m reversal, Ω=0 rank 변화, l cutoff 경계, duplicate eigenpairs, gauge nullspace 및 잘못된 spin-order 조합을 검사한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Five focused tests; actual sign flips, zero frequency, invalid layout/order, Robin and singular diagnostic; initial missing module red not behavioral.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    },
+    {
+      "stage": "C7",
+      "instruction": "Newtonian r-limit, GR barotrope reference 및 spherical ancestor recovery를 각각 독립 물리 검증으로 수행한다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Weak r and second inertial reference, Table IV r meets target, second misses, same-model published profile and spherical finite-frequency ancestor continuation not run.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    },
+    {
+      "stage": "C8",
+      "instruction": "radial grid/l cutoff/spin-order/외부 radiation error를 분리하고 매우 작은 Imω의 유효자리수를 추정한다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Finite radial/cutoff/weighting changes and omitted angular residual; no O3, outgoing or Im error bound.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    },
+    {
+      "stage": "C9",
+      "instruction": "원전 모델과 EOS/rotation/gauge가 일치하는지 및 CFS sign이 곧 measured growth로 오표기되지 않았는지 검토한다.",
+      "status": "PARTIAL_INDEPENDENT_REVIEW_NOT_RUN",
+      "scope": "Same-context review; independent native reviewer unavailable; distinct EOS and null rate verified.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    },
+    {
+      "stage": "C10",
+      "instruction": "검증된 angular sectors·spin 구간·branch ancestry와 unresolved spectral pieces를 release registry에 기록한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Preserve raw audit, pilots, native and manifest; no promotion of G19/G21 partial release.",
+      "artifact": "artifacts/full_gr/G21/finite_audit.json"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-G21-01",
+      "criterion": "Newtonian weak-field r-mode branch가 ω_co=−2mΩ/[l(l+1)]의 채택 컨벤션으로 수렴하고 m/Ω sign 변환이 일관된다.",
+      "status": "PASS_SCOPED",
+      "scope": "Weak kappa .6665546541 and exact Newtonian 2/3 identity, m/Omega reversal.",
+      "evidence": "artifacts/full_gr/G21/finite_audit.json",
+      "sha256": "7b95dfd9e64e8f55755b3fb4744866a42daff6bd7c72f6f94d6af5b3270eabf5"
+    },
+    {
+      "id": "AC-G21-02",
+      "criterion": "동일 barotropic reference 모델에서 GR hybrid eigenfunctions와 frequency를 Lockitch et al.의 지정 표/모델과 비교하며 pure-axial ansatz로 강제하지 않는다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Actual mixed profile and Table IV r comparison within 1e-3; second target missed; same-model independent profile comparison blocked.",
+      "evidence": "artifacts/full_gr/G21/finite_audit.json",
+      "sha256": "7b95dfd9e64e8f55755b3fb4744866a42daff6bd7c72f6f94d6af5b3270eabf5"
+    },
+    {
+      "id": "AC-G21-03",
+      "criterion": "l truncation 및 Ω-order 증가에 대한 변화가 오차예산 이내이고, lowest-order singular operator의 격자의존 roots를 resolved discrete mode로 승인하지 않는다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Finite cutoff/radial changes satisfy targets; all formal singular-band roots withheld; higher-spin-order and radiation estimates not run.",
+      "evidence": "artifacts/full_gr/G21/finite_audit.json",
+      "sha256": "7b95dfd9e64e8f55755b3fb4744866a42daff6bd7c72f6f94d6af5b3270eabf5"
+    },
+    {
+      "id": "AC-G21-04",
+      "criterion": "CFS 후보의 inertial/corotating pattern speed, canonical-energy/flux sign 및 Imω를 구분 저장하며, 순성장률을 보고할 경우 독립 energy-flux 또는 outgoing 계산과 합의한다.",
+      "status": "PASS_SCOPED",
+      "scope": "Actual opposite pattern signs, leading canonical energy negative, flux sign conditional and measured flux/Im null; no growth-rate claim.",
+      "evidence": "artifacts/full_gr/G21/finite_audit.json",
+      "sha256": "7b95dfd9e64e8f55755b3fb4744866a42daff6bd7c72f6f94d6af5b3270eabf5"
+    }
+  ],
+  "commands": [
+    {
+      "command": "red",
+      "exit_code": 2,
+      "log": "artifacts/full_gr/G21/red.log",
+      "sha256": "d5c4a2656edac77277105c00d2bcadf1c216ff221eed1b34a4af4d6eb3e6c30e"
+    },
+    {
+      "command": "green",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G21/green.log",
+      "sha256": "f26c7cabab869047e35292657118ac214a5c637a07d8d2b2f23f2a62b77cb7d5"
+    },
+    {
+      "command": "projected_green",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G21/projected_green.log",
+      "sha256": "17feda5895d98a605722f3dd9aae47864274f86f7259833489b540335156f5c3"
+    },
+    {
+      "command": "build",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G21/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "native_green",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G21/native_green.log",
+      "sha256": "d9d33fa6f0d3d2f665211b4daaca7a420ee8c9812a7e07084fcabe20033c38be"
+    },
+    {
+      "command": "focused",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G21/focused.log",
+      "sha256": "1325a0f72cdd42f97f3c8930fd6c71dffe58bb38021eb829f2a3131a98ef5332"
+    },
+    {
+      "command": "audit",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G21/audit.log",
+      "sha256": "edbc6bb999df040adb58cfefe1d1499d896e6512e93ee53fbfdcdda78da94675"
+    },
+    {
+      "command": "regression",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G21/regression.log",
+      "sha256": "e94fc2bb8295962ad77f6d5d18d26f7efa89f34fd9164335c28c8ef6f9bfa16d"
+    },
+    {
+      "command": "validator",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G21/validator.log",
+      "sha256": "c76c2c30557d82362bca22c876e3afe0e434cb0d96494dd594d0450e8a2331d7"
+    }
+  ],
+  "failures": [
+    "Initial missing module red only; no behavioral TDD claim.",
+    "Pilot direct fit radial/row weighting sensitivity; changed to projected constraints, pilot results retained.",
+    "Second finite-C branch relative mismatch .0048752213 > .001 target; cause not isolated.",
+    "Published profiles different compactness and unavailable numerical arrays; screenshots failed.",
+    "No O3 operator, nonbarotropic regularization, global kernel/ancestor or radiative rate calculation.",
+    "native_subagent NOT_RUN; no independent reviewer."
+  ],
+  "validation_summary": {
+    "checks": {
+      "newtonian_limit": true,
+      "sign_mirror": true,
+      "weak_profile_L2": 0.00011919476391511587,
+      "same_model_geometry": true,
+      "table_r_reference_target": true,
+      "table_secondary_reference_target": false,
+      "hybrid_nonzero": true,
+      "native_residual": true,
+      "finite_r_rows": true,
+      "finite_cutoff_and_radial": true,
+      "singular_disposition": true,
+      "canonical_sign_and_unmeasured_rate": true,
+      "higher_order_comparison": false,
+      "same_model_independent_eigenfunction_comparison": false,
+      "spherical_finite_frequency_ancestor_continuation": false
+    },
+    "regression_passed": 420,
+    "focused_passed": 5,
+    "usage": {
+      "cases": 33,
+      "counts": {
+        "TOV": 3904,
+        "Hartle": 4975,
+        "mode_samples_and_fits": 8214,
+        "overlap_samples": 1560,
+        "singular_FE_samples": 454,
+        "rest_mass_quadrature": 42,
+        "zero_constraints": 64
+      },
+      "total_counted": 19213,
+      "seconds": 7.70608671894297,
+      "scope": "TOV/Hartle point and quadrature, actual sampled mode grids, native points, fits, overlap/FE points; not scalar linear algebra operations; pilot runs separate"
+    },
+    "reference": {
+      "model": "LAF rest-mass n1; scale K chosen using reported R; C matched",
+      "geometry_relative": {
+        "R": 0.0,
+        "C": 1.949551631241775e-13,
+        "M": 0.00030053886206216074,
+        "Mb": 0.00019835106487020582
+      },
+      "kappa_r_reference": 0.5796,
+      "kappa_r_relative": 0.0008521382444387493,
+      "kappa_i_reference": 0.4206,
+      "kappa_i_relative": 0.004875221304372124,
+      "eigenfunction_reference": "BLOCKED_REFERENCE: Table IV frequency only; Fig3/4 profiles are at C=.15, not C=.165; PDF screenshot cache miss, no numerical same-model arrays acquired",
+      "reference_rounding_halfwidth": 5e-05,
+      "scope": "compare published values without claiming printed-digit agreement or full independent profile validation"
+    },
+    "accuracy": {
+      "weak": {
+        "radial_kappa_relative": 1.648250425034803e-10,
+        "angular_kappa_relative": 9.881940821188095e-10,
+        "alternate_weighting_relative": 1.662569482085985e-08,
+        "spin_ratio_variation": 0.0,
+        "omitted_angular_residual": 5.4242837116795145e-09,
+        "next_spin_order": null,
+        "radiation_error": null,
+        "scope": "finite discretization indicators only; O3 and radiative errors unmeasured"
+      },
+      "table": {
+        "radial_kappa_relative": 1.376259965990556e-07,
+        "angular_kappa_relative": 2.114868391256408e-05,
+        "alternate_weighting_relative": 4.651341784400742e-06,
+        "spin_ratio_variation": 0.0,
+        "omitted_angular_residual": 0.0004286895837092706,
+        "next_spin_order": null,
+        "radiation_error": null,
+        "scope": "finite discretization indicators only; O3 and radiative errors unmeasured"
+      }
+    },
+    "native_sha256": "30367fa323d2365baf191972756105378cff956fedf47dd6912ce7a2be5df10a",
+    "branch_handoff_sha256": "ffad670673bd8a20785b8fd433bc2059344175981199e805919b5b368fc1678c",
+    "raw_evidence_files": 20
+  },
+  "next": "G22",
+  "release": "NOT_CERTIFIED",
+  "usage": {
+    "profile": "S",
+    "final": {
+      "cases": 33,
+      "counts": {
+        "TOV": 3904,
+        "Hartle": 4975,
+        "mode_samples_and_fits": 8214,
+        "overlap_samples": 1560,
+        "singular_FE_samples": 454,
+        "rest_mass_quadrature": 42,
+        "zero_constraints": 64
+      },
+      "total_counted": 19213,
+      "seconds": 7.70608671894297,
+      "scope": "TOV/Hartle point and quadrature, actual sampled mode grids, native points, fits, overlap/FE points; not scalar linear algebra operations; pilot runs separate"
+    },
+    "workers": 1,
+    "worker_limit_gib": 2,
+    "campaign_resources": "8.17 7.97 0.18 110620 0",
+    "regression_resources": "46.99 41.78 2.44 145188 0",
+    "scope": "final campaign; pilot and regression separately retained; no aggregate pilot work count"
+  },
+  "preserved_outputs": {
+    "python_frontend/compose_modes/rotating_modes.py": "b3389529e12eac1e8725a97486d978643d35404f653c5e2704aa2ecaa0abdee7",
+    "python_frontend/compose_modes/slow_rotation.py": "9caf7604b019c7beeb83fce13a526e7c502dd66e3ddac94823dcad638643da45",
+    "fortran_modes/src/perturbations/slow_rotation_blocks.f90": "198f0fc96e47e60210700bd41a0b3069e23af4755f53fb8ee62ac9739dabcf90",
+    "python_frontend/tests/full_gr/test_inertial_modes.py": "f1d35a0932ecbf199de939a2882590b58504a76a013454d1ccd8b93aeac4207d",
+    "docs/full_gr/theory/rotating_modes.md": "4d481184a89a6a546ce45b6c3b380e68db9446e67d4df29c11869a28402b067b",
+    "specs/full_gr/rotating_mode_matrix.json": "73fdb587746d3354c6003216f66b9d4e773feaa71ffe3ce35227a1725146138c",
+    "scripts/validate_full_gr_epoch.py": "6ad79b34e3d4c5c86208a76ff078f949bf433efacae7c42589e641890bda773e",
+    "specs/full_gr/dag_status.json": "56345c0dac7bbe939d343ca8933548990c4e0482c2e203b0d08ab9d2d3833fd6",
+    "artifacts/full_gr/G21/G20_backup_verify.log": "01e7ec762ed34fe8caced55f39116ec16be7f370feafe8a24c4300c1718ac885",
+    "artifacts/full_gr/G21/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G21/audit.log": "edbc6bb999df040adb58cfefe1d1499d896e6512e93ee53fbfdcdda78da94675",
+    "artifacts/full_gr/G21/audit.resources": "2805f2f89445d414f600b11ee7f8074c0676287ccbaefb1c6fa3c55377ed8fee",
+    "artifacts/full_gr/G21/branch_handoff.json": "ffad670673bd8a20785b8fd433bc2059344175981199e805919b5b368fc1678c",
+    "artifacts/full_gr/G21/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G21/build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G21/finite_audit.json": "7b95dfd9e64e8f55755b3fb4744866a42daff6bd7c72f6f94d6af5b3270eabf5",
+    "artifacts/full_gr/G21/finite_audit.py": "1a92edb927114a0a2469a8a665859c71f29043e94a89bca2bacfb49a3a6b8d9d",
+    "artifacts/full_gr/G21/focused.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G21/focused.log": "1325a0f72cdd42f97f3c8930fd6c71dffe58bb38021eb829f2a3131a98ef5332",
+    "artifacts/full_gr/G21/green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G21/green.log": "f26c7cabab869047e35292657118ac214a5c637a07d8d2b2f23f2a62b77cb7d5",
+    "artifacts/full_gr/G21/matrix.sha256": "1cc0ed338cda1b8432212b2666bcd1cce05372e5a45b8570efd2a9296c806cf4",
+    "artifacts/full_gr/G21/native_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G21/native_green.log": "d9d33fa6f0d3d2f665211b4daaca7a420ee8c9812a7e07084fcabe20033c38be",
+    "artifacts/full_gr/G21/native_reuse_verify.log": "855b96d7a7c52708d638c13e2e909c08d6221719aabce3c9ea60f98dab2506f4",
+    "artifacts/full_gr/G21/physical_weight_operator.py": "08d49f139d2af45dfa61babbd2b7655f908130a40f2f7258a9273929019249a7",
+    "artifacts/full_gr/G21/physical_weight_pilot.json": "b4ffa93143ea41e651d2e6fd6023fdc306c7e6b2a37b38cd3d589f85071c8ac0",
+    "artifacts/full_gr/G21/pilot.json": "ca1c254a4f5fa21082fd3dcd7dae77f49af83e3070148395aa2da4bd8e45d133",
+    "artifacts/full_gr/G21/pilot.log": "aa2b97c88d9fbdd742abccb0ac0142069e7afe5ea051451690522e479d193837",
+    "artifacts/full_gr/G21/pilot.py": "ac88cb7abe3020dc14c9bced71d8ebee0b1fb56b92e199539113a12df618a0b9",
+    "artifacts/full_gr/G21/pilot_operator.py": "ca43d14f12197b52c94a8c4e1863ffdb803ec816c49986dc7a6010d4b94b9cbd",
+    "artifacts/full_gr/G21/preflight_memory.txt": "c16970bb3de60560623f1c345d7ce1ef67074753c2948292b89acc1886610028",
+    "artifacts/full_gr/G21/projected_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G21/projected_green.log": "17feda5895d98a605722f3dd9aae47864274f86f7259833489b540335156f5c3",
+    "artifacts/full_gr/G21/projected_pilot.json": "50ad99d8c38882844c932faaeb43868472cb379d9c94c972d220b9a5aefa77a1",
+    "artifacts/full_gr/G21/raw_evidence_index.json": "614f2a2ce78c93b5ad2f27e49925257b8873ca0fd38e2db8f8299fc3f2558ae4",
+    "artifacts/full_gr/G21/red.exit": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "artifacts/full_gr/G21/red.log": "d5c4a2656edac77277105c00d2bcadf1c216ff221eed1b34a4af4d6eb3e6c30e",
+    "artifacts/full_gr/G21/regression.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G21/regression.log": "e94fc2bb8295962ad77f6d5d18d26f7efa89f34fd9164335c28c8ef6f9bfa16d",
+    "artifacts/full_gr/G21/regression.resources": "dd1647ca8543edb263dd3eb91ff348f246c262aaa7d924f184d808a5957dc335",
+    "artifacts/full_gr/G21/source_receipt.json": "7ddf1feccf7e3abfe5a34b3372eb8e4fdd3404a122f4e3ee424322504678ecac",
+    "artifacts/full_gr/G21/validation_summary.json": "c76c2c30557d82362bca22c876e3afe0e434cb0d96494dd594d0450e8a2331d7",
+    "artifacts/full_gr/G21/validator.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G21/validator.log": "c76c2c30557d82362bca22c876e3afe0e434cb0d96494dd594d0450e8a2331d7"
+  }
+}

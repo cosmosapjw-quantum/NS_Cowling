@@ -121,7 +121,7 @@ class SlowRotationBackground:
     @staticmethod
     def solve(tov,*,center_fraction=.001,rtol=2e-10,step=.025,native=None,max_evaluations=200000):
         need(isinstance(tov,Background) and tov.vacuum_matched and not tov.crossings and tov.surface_h==0.,"SURFACE_OR_INTERFACE explicit smooth vacuum model required")
-        need(tov.eos.kind in ("kr_energy_polytrope","analytic"),"SURFACE_OR_INTERFACE unsupported EOS")
+        need(tov.eos.kind in ("kr_energy_polytrope","analytic","laf_rest_mass_polytrope"),"SURFACE_OR_INTERFACE unsupported EOS")
         s=tov.state_at_enthalpy(0.);need(s.epsilon==0. and s.pressure==0. and tov.eos.point(0.).de_dh is not None,"SURFACE_OR_INTERFACE finite density/derivative")
         need(1e-5<=center_fraction<=.02 and 1e-13<=rtol<=1e-5 and .001<=step<=.1 and type(max_evaluations) is int and 0<max_evaluations<=200000,"controls")
         need(native is None or isinstance(native,NativeRotationKernel),"explicit native kernel")

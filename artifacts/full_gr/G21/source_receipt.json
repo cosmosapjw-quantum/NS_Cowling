@@ -1,0 +1,55 @@
+{
+  "primary": [
+    {
+      "title": "Rotational modes of relativistic stars: Analytic results",
+      "authors": "Lockitch, Andersson and Friedman",
+      "doi": "10.1103/PhysRevD.63.024019",
+      "url": "https://arxiv.org/abs/gr-qc/0008019v1",
+      "scope": "isentropic zero-frequency degeneracy and hybrid character",
+      "status": "PRIMARY_TEXT_CHECKED"
+    },
+    {
+      "title": "The rotational modes of relativistic stars: Numerical results",
+      "authors": "Lockitch, Friedman and Andersson",
+      "url": "https://arxiv.org/pdf/gr-qc/0210102v1",
+      "locators": [
+        "Eq.5 EOS",
+        "Eqs.19-22,27-34,41-42",
+        "Appendix A",
+        "Tables II/IV model 9 and N1",
+        "Figs.3/4 C=.15 (not .165)"
+      ],
+      "status": "PRIMARY_EXTRACTED_TEXT_CHECKED",
+      "limitations": "PDF screenshot requests returned cache misses; no PDF byte lock or same-model numerical profile arrays acquired."
+    },
+    {
+      "title": "Regularizing the r-mode problem for nonbarotropic relativistic stars",
+      "url": "https://arxiv.org/pdf/gr-qc/0106088v2",
+      "scope": "singular axial approximation and limitations; not a regularized numerical implementation",
+      "status": "PRIMARY_EXTRACTED_TEXT_CHECKED"
+    }
+  ],
+  "providers": {
+    "Exa": "primary analytic paper abstract and discovery",
+    "SciSpace": "analytic hybrid/nonanalytic Cowling context",
+    "Parallel": "search_453ab9ead7daa7944af06f6c98be233b",
+    "Wolfram": {
+      "context": "No usable context result",
+      "exact_result": [
+        0,
+        0,
+        0,
+        "-8/9"
+      ],
+      "scope": "Newtonian l=m=2 retained vorticity rows, omitted l=4 row and frequency-product sign"
+    }
+  },
+  "native": {
+    "source": "fortran_modes/src/perturbations/slow_rotation_blocks.f90",
+    "source_sha256": "198f0fc96e47e60210700bd41a0b3069e23af4755f53fb8ee62ac9739dabcf90",
+    "binary_sha256": "30367fa323d2365baf191972756105378cff956fedf47dd6912ce7a2be5df10a",
+    "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "command": "gfortran -O2 -Wall -Wextra -Werror -fcheck=all -fPIC -shared -J SCRATCH -o SCRATCH/libgr_laf_rotation.so fortran_modes/src/perturbations/slow_rotation_blocks.f90"
+  },
+  "review": "native_subagent NOT_RUN; same-context review only; scientific partial state not promoted"
+}

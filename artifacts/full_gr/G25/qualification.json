@@ -1,0 +1,589 @@
+{
+  "schema": "ns_cowling.full_gr.G25.qualification.v1",
+  "source_results": {
+    "matrix_primary_partial.json": "4d334380cfbbf0a5479ce9aec63d5f12e405727045e141fc4bdda36843b2acd9",
+    "completion_attempt1_partial.json": "54cc02036a4f0d063667fa94091c09176d87c1fb80d3857bbcf65449052ab327",
+    "completion_results.json": "8b24a23eda37c5b0512f0fae9d4bffa53f721ebe2c7da4eb9f742178b9614af3"
+  },
+  "checks": {
+    "fluid_chart_dimension": true,
+    "fluid_reduction_line": true,
+    "fluid_local_spectrum_overlap": true,
+    "finite_mu_w_trend": true,
+    "local_dispersion": true,
+    "thin_shell": true,
+    "rigid_zero": true,
+    "shear_scaling": true,
+    "axial_candidate_residuals": true,
+    "axial_traction": true,
+    "native_parity": true,
+    "local_normal_traction": true,
+    "t0_damping_unresolved": true,
+    "polar_cowling_acoustic": true,
+    "full_gr_polar": false,
+    "exact_DH_reference": false,
+    "A2a_w_reference": false,
+    "global_complex_count": false,
+    "resource_cap_complete": false
+  },
+  "acceptance": {
+    "AC-G25-01": "PARTIAL_SCOPED",
+    "AC-G25-02": "PASS_SCOPED",
+    "AC-G25-03": "PARTIAL_SCOPED",
+    "AC-G25-04": "PASS_SCOPED"
+  },
+  "scope": "AC04 axial core-solid/ocean/vacuum slip/traction and unresolved damping only; no full-GR polar traction pass",
+  "local_acoustic_eigenvalues": [
+    0.00999999999999999,
+    0.010000000000000014,
+    0.3133333333333333
+  ],
+  "local_dispersion_error": 1.3877787807814457e-17,
+  "axial_max": {
+    "offgrid": 5.7163662087234045e-05,
+    "traction": 6.520215904124398e-07,
+    "metric": 1.5339514023442518e-10,
+    "svd": 4.4408885755040663e-16,
+    "native": 4.508385044128472e-16
+  },
+  "local_candidate_count": 16,
+  "zero_shear_root_delta_k": 1.220915333347662e-10,
+  "finite_mu_w_delta_k": [
+    2.7184169820779983e-05,
+    6.796071628396247e-06,
+    6.796031334507173e-06
+  ],
+  "torsion_FE_pairs": [
+    {
+      "case": "axial_02",
+      "cowling": 44.07069212965997,
+      "full_gr": 44.419238770387,
+      "relative": 0.007908807960210318,
+      "d_shape_overlap": 0.9999999994731283
+    },
+    {
+      "case": "axial_05",
+      "cowling": 330.2636094311829,
+      "full_gr": 330.50946795399966,
+      "relative": 0.0007444311628526101,
+      "d_shape_overlap": 0.9999991318887623
+    },
+    {
+      "case": "axial_06",
+      "cowling": 88.14138425931993,
+      "full_gr": 88.83827946421891,
+      "relative": 0.007906560700801535,
+      "d_shape_overlap": 0.9999999994517043
+    },
+    {
+      "case": "axial_07",
+      "cowling": 41.553275460020956,
+      "full_gr": 41.64017218096061,
+      "relative": 0.0020912123046294973,
+      "d_shape_overlap": 0.9999999999997519
+    },
+    {
+      "case": "axial_08",
+      "cowling": 717.4278851604228,
+      "full_gr": 717.4739290242072,
+      "relative": 6.417908299471975e-05,
+      "d_shape_overlap": 0.9999999878787942
+    },
+    {
+      "case": "axial_11",
+      "cowling": 133.31880909886073,
+      "full_gr": 137.60059851650354,
+      "relative": 0.03211691918480697,
+      "d_shape_overlap": 0.9999999981564809
+    },
+    {
+      "case": "axial_12",
+      "cowling": 1083.349206725178,
+      "full_gr": 1086.5571348107478,
+      "relative": 0.002961120999263933,
+      "d_shape_overlap": 0.9999927668573128
+    }
+  ],
+  "t0_real_grid_change": 1.6153012261099775e-10,
+  "css_t0_real_grid_change": 4.775668749346096e-11,
+  "t0_damping": {
+    "value": 2.570962311083191e-10,
+    "bound": 1.2541021404901665e-07,
+    "status": "DAMPING_UNRESOLVED",
+    "time_seconds": null,
+    "sign_interval": [
+      -6.267939740139749e-07,
+      6.273081664761915e-07
+    ],
+    "time_interval": null,
+    "contributions": {
+      "radial_background_change": 4.08640103086278e-10,
+      "independent_exterior": 4.5387722626281345e-10,
+      "coarse_to_fine_Im": 1.2426860241126935e-07,
+      "binary64_empirical_floor": 2.7909430839819735e-10
+    },
+    "reason": "abs(Im omega)<=5*u; sign not promoted",
+    "scope": "empirical u=sum indicators; sign/time intervals use 5u, not rigorous bounds"
+  },
+  "w_damping": {
+    "value": -29620.399833819767,
+    "bound": 1.494863109613205e-06,
+    "status": "DAMPING_RESOLVED_EMPIRICAL",
+    "time_seconds": 3.3760516590266524e-05,
+    "sign_interval": [
+      -29620.399841294082,
+      -29620.399826345452
+    ],
+    "time_interval": [
+      3.376051658174751e-05,
+      3.376051659878554e-05
+    ],
+    "contributions": {
+      "grid_exterior_change": 1.4652432582806796e-06,
+      "binary64_empirical_floor": 2.9619851332525348e-08
+    },
+    "reason": "resolved against supplied error indicators",
+    "scope": "empirical u=sum indicators; sign/time intervals use 5u, not rigorous bounds"
+  },
+  "polar": [
+    {
+      "mesh": 64,
+      "zero_shear_nullity": 64,
+      "scalar_w": [
+        0.5028311937248199,
+        1.1137657926935984
+      ],
+      "displacement_w": [
+        0.5032039182964237,
+        1.1186214165191717
+      ],
+      "relative_acoustic": [
+        0.0007412518878211483,
+        0.0043596453198926355
+      ],
+      "two_branch": [
+        {
+          "ratio": 0.00028,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.47198346156769505,
+            0.5044125516287089
+          ],
+          "shear_fraction": [
+            0.9882602493440276,
+            0.0075359826827675
+          ]
+        },
+        {
+          "ratio": 0.00032,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.5034641802215126,
+            0.5054186039344037
+          ],
+          "shear_fraction": [
+            0.5947470262838629,
+            0.40335295042734143
+          ],
+          "previous_peak_index": [
+            3,
+            4
+          ],
+          "previous_peak_overlap": [
+            0.7908007891948634,
+            0.7907878939754746
+          ]
+        },
+        {
+          "ratio": 0.00036,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.504853453289314,
+            0.5345763527110137
+          ],
+          "shear_fraction": [
+            0.010344658902681249,
+            0.9899467709735601
+          ],
+          "previous_peak_index": [
+            4,
+            3
+          ],
+          "previous_peak_overlap": [
+            0.7513661235448602,
+            0.7513803343709992
+          ]
+        },
+        {
+          "ratio": 0.0004,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.5051344445743933,
+            0.5632197602154437
+          ],
+          "shear_fraction": [
+            0.011082713554174194,
+            0.9913821627151764
+          ],
+          "previous_peak_index": [
+            3,
+            4
+          ],
+          "previous_peak_overlap": [
+            0.9998543170083728,
+            0.9998756608301438
+          ]
+        },
+        {
+          "ratio": 0.00044,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.5054192023354478,
+            0.5904771573248678
+          ],
+          "shear_fraction": [
+            0.01266187054608738,
+            0.9920415481722221
+          ],
+          "previous_peak_index": [
+            3,
+            4
+          ],
+          "previous_peak_overlap": [
+            0.999960083275472,
+            0.9999857790374194
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 128,
+      "zero_shear_nullity": 128,
+      "scalar_w": [
+        0.5028182798594801,
+        1.113306790748769
+      ],
+      "displacement_w": [
+        0.5029145043960424,
+        1.1146558128588806
+      ],
+      "relative_acoustic": [
+        0.0001913704024227858,
+        0.0012117253944030626
+      ],
+      "two_branch": [
+        {
+          "ratio": 0.00028,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.46652005943089914,
+            0.5043166041043775
+          ],
+          "shear_fraction": [
+            0.9958265976911888,
+            0.007311096910199337
+          ]
+        },
+        {
+          "ratio": 0.00032,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.49849686630146994,
+            0.504681609628491
+          ],
+          "shear_fraction": [
+            0.974298112122537,
+            0.030220298312879545
+          ],
+          "previous_peak_index": [
+            3,
+            4
+          ],
+          "previous_peak_overlap": [
+            0.9919249424860282,
+            0.9919071950269591
+          ]
+        },
+        {
+          "ratio": 0.00036,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.5047593622756543,
+            0.5288172265395276
+          ],
+          "shear_fraction": [
+            0.0107833363641808,
+            0.99520746621004
+          ],
+          "previous_peak_index": [
+            4,
+            3
+          ],
+          "previous_peak_overlap": [
+            0.9819527104500693,
+            0.9819710358169121
+          ]
+        },
+        {
+          "ratio": 0.0004,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.5050440179447749,
+            0.557306613465187
+          ],
+          "shear_fraction": [
+            0.011104279242095061,
+            0.9964803882733925
+          ],
+          "previous_peak_index": [
+            3,
+            4
+          ],
+          "previous_peak_overlap": [
+            0.999763952782142,
+            0.9997851137057897
+          ]
+        },
+        {
+          "ratio": 0.00044,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.5053285681736143,
+            0.5844138171892223
+          ],
+          "shear_fraction": [
+            0.012635196589023522,
+            0.9967078408484129
+          ],
+          "previous_peak_index": [
+            3,
+            4
+          ],
+          "previous_peak_overlap": [
+            0.9999562925048835,
+            0.9999816119957207
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 256,
+      "zero_shear_nullity": 256,
+      "scalar_w": [
+        0.5028150424615528,
+        1.1131907174533486
+      ],
+      "displacement_w": [
+        0.5028394948346242,
+        1.1135470634081934
+      ],
+      "relative_acoustic": [
+        4.8630949765593456e-05,
+        0.0003201122226925701
+      ],
+      "two_branch": [
+        {
+          "ratio": 0.00028,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.4649851596860524,
+            0.5042640323649248
+          ],
+          "shear_fraction": [
+            0.9979697199450811,
+            0.007272950007735256
+          ]
+        },
+        {
+          "ratio": 0.00032,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.4969505780670463,
+            0.5046000287093724
+          ],
+          "shear_fraction": [
+            0.9843400787872444,
+            0.0220157061528181
+          ],
+          "previous_peak_index": [
+            3,
+            4
+          ],
+          "previous_peak_overlap": [
+            0.9952847960432591,
+            0.9952666720017767
+          ]
+        },
+        {
+          "ratio": 0.00036,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.5047071561416965,
+            0.5271999548981771
+          ],
+          "shear_fraction": [
+            0.01096382389255556,
+            0.9966571113101573
+          ],
+          "previous_peak_index": [
+            4,
+            3
+          ],
+          "previous_peak_overlap": [
+            0.9870284999582633,
+            0.9870469420986077
+          ]
+        },
+        {
+          "ratio": 0.0004,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.5049933181002322,
+            0.5556457644353162
+          ],
+          "shear_fraction": [
+            0.0111186416073976,
+            0.9979298953396688
+          ],
+          "previous_peak_index": [
+            3,
+            4
+          ],
+          "previous_peak_overlap": [
+            0.9997243406897153,
+            0.9997454520335092
+          ]
+        },
+        {
+          "ratio": 0.00044,
+          "indices": [
+            3,
+            4
+          ],
+          "w": [
+            0.5052779884900451,
+            0.5827107317654724
+          ],
+          "shear_fraction": [
+            0.012635956547042172,
+            0.9980338174609431
+          ],
+          "previous_peak_index": [
+            3,
+            4
+          ],
+          "previous_peak_overlap": [
+            0.9999549644925123,
+            0.9999801868463934
+          ]
+        }
+      ]
+    }
+  ],
+  "reference_probe": {
+    "A1a_RW_513": {
+      "w": [
+        2.027639894889612,
+        -1.5294092526830068
+      ],
+      "k": [
+        0.3178361316854237,
+        -0.2397375992955227
+      ],
+      "frequency_Hz": 9783.870194211777,
+      "tau_s": 2.1566345766514263e-05,
+      "published_f_Hz": 9781.128,
+      "published_tau_s": 2.1574377999999998e-05,
+      "relative_f": 0.0002803556207193747,
+      "relative_tau": 0.00037230429010437494,
+      "matching_wedge": 3.5377353427499294e-09,
+      "root_status": "LOCAL_COMPLEX_CANDIDATE",
+      "scope": "TABLE2(a) reconstructed pressure table; historical interpolation/completion not established"
+    },
+    "A1a_RW_1025": {
+      "w": [
+        2.0276394575471666,
+        -1.5294092014161889
+      ],
+      "k": [
+        0.3178360631312236,
+        -0.23973759125935853
+      ],
+      "frequency_Hz": 9783.868083924972,
+      "tau_s": 2.1566346489432577e-05,
+      "published_f_Hz": 9781.128,
+      "published_tau_s": 2.1574377999999998e-05,
+      "relative_f": 0.00028013986985664374,
+      "relative_tau": 0.00037227078191637286,
+      "matching_wedge": 8.818656618775551e-09,
+      "root_status": "LOCAL_COMPLEX_CANDIDATE",
+      "scope": "TABLE2(a) reconstructed pressure table; historical interpolation/completion not established"
+    }
+  },
+  "source_background_errors": {
+    "A1a_TOV": {
+      "relative_M": 0.00010018207898609965,
+      "relative_R": 0.0003634181546889881
+    },
+    "A2a_TOV": {
+      "relative_M": 0.0007283057933127335,
+      "relative_R": 0.0003598861779612328
+    }
+  },
+  "resource": {
+    "primary_recorded_cases": 31,
+    "primary_recorded_evaluations": 151656,
+    "primary_terminal": "RESOURCE_LIMIT during A1a direct G08; exact terminal counter not persisted; cap not passed",
+    "continuation_first_attempt_recorded_evaluations": 1508,
+    "continuation_first_attempt_terminal": "matrix shape mismatch in overlap; fixed transpose",
+    "continuation_cases": 27,
+    "continuation_counter": 65001,
+    "continuation_terminal": "RESOURCE_LIMIT A2a; final rejected call included in counter, 65001 vs 65000; A2a second grid not run",
+    "aggregate": "NOT_S_CAP_PASS; pilot and regressions separate, no exact aggregate count claimed"
+  },
+  "regression_passed": 434,
+  "focused_passed": 8,
+  "release": "NOT_CERTIFIED"
+}

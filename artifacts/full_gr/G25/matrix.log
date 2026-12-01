@@ -1,0 +1,110 @@
+analytic_TOV 736 736
+css_TOV 662 1398
+zero_shear_reduction 5715 7113
+zero_shear_root 11212 18325
+cowling_analytic_32 128 18453
+cowling_analytic_64 256 18709
+cowling_analytic_128 512 19221
+cowling_css_32 128 19349
+cowling_css_64 256 19605
+cowling_css_128 512 20117
+cowling_variant_0.8_0.0004 512 20629
+cowling_variant_0.9_0.0001 512 21141
+thin_shell 129 21270
+rigid_rotation 128 21398
+axial_00 4572 25970
+ROOT axial_00 (0.0200504172416985-8.909111961303324e-12j) 44.41923877756204 LOCAL_COMPLEX_CANDIDATE 7.775036809858373e-13 2.300619587340021e-06
+axial_01 4972 30942
+ROOT axial_01 (0.0200504172389036-1.0887064951373369e-14j) 44.41923877137028 LOCAL_COMPLEX_CANDIDATE 1.7139379886108164e-12 2.7042831717234666e-08
+axial_02 5708 36650
+ROOT axial_02 (0.020050417238459753+1.8470053129147113e-14j) 44.419238770387 LOCAL_COMPLEX_CANDIDATE 1.115940564689308e-11 9.340586270923546e-08
+axial_03 13862 50512
+ROOT axial_03 (0.020050417238458632-1.4136945608427255e-14j) 44.41923877038452 LOCAL_COMPLEX_CANDIDATE 3.2435086545911244e-12 2.793228926465638e-07
+axial_04 4972 55484
+ROOT axial_04 (0.14918879560250228-1.382118233309927e-11j) 330.50946795374904 LOCAL_COMPLEX_CANDIDATE 2.032287663078584e-12 1.6746841357525821e-09
+axial_05 5708 61192
+ROOT axial_05 (0.14918879560261544-1.3821182363442397e-11j) 330.50946795399966 LOCAL_COMPLEX_CANDIDATE 3.568612500465018e-12 6.6405929584825244e-09
+axial_06 7034 68226
+ROOT axial_06 (0.040100745067067275-1.0961897316257462e-12j) 88.83827946421891 LOCAL_COMPLEX_CANDIDATE 1.7830169101457111e-12 2.541736652801328e-07
+axial_07 8248 76474
+ROOT axial_07 (0.018795973303940772-1.0020842205206442e-13j) 41.64017218096061 LOCAL_COMPLEX_CANDIDATE 7.618013914612285e-12 4.0693653223352824e-07
+axial_08 6778 83252
+ROOT axial_08 (0.3238608322176585-1.0723718212749757e-10j) 717.4739290242072 LOCAL_COMPLEX_CANDIDATE 1.1186037599331267e-12 2.114617198587833e-09
+axial_09 4200 87452
+ROOT axial_09 (0.03472845664122868-1.2655312980665024e-12j) 137.6005985230749 LOCAL_COMPLEX_CANDIDATE 4.713707154719681e-13 1.5615920177187857e-09
+axial_10 4672 92124
+ROOT axial_10 (0.034728456639607976-1.816809419869757e-12j) 137.60059851665335 LOCAL_COMPLEX_CANDIDATE 2.490951342564065e-12 3.071168220522982e-08
+axial_11 5552 97676
+ROOT axial_11 (0.034728456639570165-1.879096118487682e-12j) 137.60059851650354 LOCAL_COMPLEX_CANDIDATE 1.7354779672074657e-11 1.0707280975183273e-07
+axial_12 8100 105776
+ROOT axial_12 (0.27423174571558895-2.372074114639307e-09j) 1086.5571348107478 LOCAL_COMPLEX_CANDIDATE 1.720726371782317e-12 4.61877814345963e-09
+w_branch_0 10166 115942
+ROOT w_branch_0 (2.1280229264076267-2.128113250776894j) 4714.373638850986 LOCAL_COMPLEX_CANDIDATE 6.079672518807258e-08 2.7079246809073367e-06
+w_branch_1 10678 126620
+ROOT w_branch_1 (2.127920061529302-2.127959466017204j) 4714.1457543368115 LOCAL_COMPLEX_CANDIDATE 6.520215904124398e-07 5.7163662087234045e-05
+w_branch_2 22274 148894
+ROOT w_branch_2 (2.127920061024495-2.1279594659119394j) 4714.145753218472 LOCAL_COMPLEX_CANDIDATE 5.029957072837667e-07 3.50426977488032e-05
+A1a_TOV 2762 151656
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_matrix.py", line 64, in fluid_root
+    sol=root(f2,[seed.real,seed.imag],tol=1e-10,options={"maxfev":18});w=complex(*sol.x);res=abs(f(w))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/optimize/_root.py", line 254, in root
+    sol = _root_hybr(_wrapped_fun, x0, args=args, jac=jac, **options)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/optimize/_minpack_py.py", line 250, in _root_hybr
+    retval = _minpack._hybrd(func, x0, args, 1, xtol, maxfev,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/optimize/_root.py", line 216, in _wrapped_fun
+    return fun(*fargs)
+           ^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_matrix.py", line 62, in f2
+    z=f(complex(*v));return [z.real,z.imag]
+      ^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_matrix.py", line 57, in f
+    v=independent.propagate_regular(w*C_KM/b.radius_km,rtol=2e-9,mesh=mesh,profile_points=5,max_evaluations=max(1,M["operator_cap"]-used-p.used()-independent.evaluations-independent.background_samples))["surface_state"]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/python_frontend/compose_modes/axial.py", line 151, in propagate_regular
+    s=solve_ivp(fun,(lo,hi),y,method="DOP853",rtol=rtol,atol=rtol*1e-3,
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/ivp.py", line 657, in solve_ivp
+    message = solver.step()
+              ^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 201, in step
+    success, message = self._step_impl()
+                       ^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py", line 144, in _step_impl
+    y_new, f_new = rk_step(self.fun, t, y, self.f, h, self.A,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py", line 64, in rk_step
+    K[s] = fun(t + c * h, y + dy)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 158, in fun
+    return self.fun_single(t, y)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 24, in fun_wrapped
+    return np.asarray(fun(t, y), dtype=dtype)
+                      ^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/python_frontend/compose_modes/axial.py", line 149, in fun
+    need(self.evaluations-used<max_evaluations,"RESOURCE_LIMIT axial IVP")
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/python_frontend/compose_modes/axial.py", line 22, in need
+    if not ok:raise AxialError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+compose_modes.axial.AxialError: RESOURCE_LIMIT axial IVP
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_matrix.py", line 118, in <module>
+    z=fluid_root(label+"_RW",b,seed,32,112,"compactified_collocation",1.6,direct=True)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_matrix.py", line 67, in fluid_root
+    except Exception as e:failure(k,e,p.used()+(independent.evaluations+independent.background_samples if direct else 0))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_matrix.py", line 38, in failure
+    charge(k,n);failures.append(dict(case=k,reason=repr(e)));write();print("FAIL",k,repr(e),used,flush=True)
+    ^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_matrix.py", line 33, in charge
+    if used>M["operator_cap"] or cases>M["case_cap"]:raise RuntimeError("RESOURCE_LIMIT")
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: RESOURCE_LIMIT

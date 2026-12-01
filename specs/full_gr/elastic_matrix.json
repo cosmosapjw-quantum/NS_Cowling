@@ -1,0 +1,26 @@
+{
+ "schema":"ns_cowling.full_gr.G25.matrix.v1",
+ "scope":"finite local axial full-GR candidates; polar Cowling only; no tuned DH proxy",
+ "operator_cap":200000,"case_cap":64,"worker_address_limit_gib":2,
+ "backgrounds":{"analytic":{"central_h":0.15,"max_step_h":0.01,"shell":[0.8,0.98],"ratio":0.0001},"css":{"central_h":0.15,"max_step_h":0.01,"surface_energy_MeV_fm3":200,"surface_density_fm3":0.2,"chi":0.5,"shell":[0.85,1.0],"ratio":0.0004}},
+ "torsion_FE_mesh":[32,64,128],"solid_radial_points":[24,40,64],
+ "axial_cases":[
+ ["analytic",0.8,0.98,0.0001,0,24,16,96,"compactified_collocation",0.9],
+ ["analytic",0.8,0.98,0.0001,0,40,24,112,"compactified_collocation",0.9],
+ ["analytic",0.8,0.98,0.0001,0,64,32,128,"compactified_collocation",0.9],
+ ["analytic",0.8,0.98,0.0001,0,64,32,96,"complex_contour",0.9],
+ ["analytic",0.8,0.98,0.0001,1,40,24,112,"compactified_collocation",0.9],
+ ["analytic",0.8,0.98,0.0001,1,64,32,128,"compactified_collocation",0.9],
+ ["analytic",0.8,0.98,0.0004,0,64,24,112,"compactified_collocation",0.9],
+ ["analytic",0.9,0.98,0.0001,0,40,24,112,"compactified_collocation",0.9],
+ ["analytic",0.9,0.98,0.0001,1,40,24,112,"compactified_collocation",0.9],
+ ["css",0.85,1.0,0.0004,0,24,16,96,"compactified_collocation",0.9],
+ ["css",0.85,1.0,0.0004,0,40,24,112,"compactified_collocation",0.9],
+ ["css",0.85,1.0,0.0004,0,64,32,128,"compactified_collocation",0.9],
+ ["css",0.85,1.0,0.0004,1,64,24,112,"compactified_collocation",0.9]
+ ],
+ "w_branches":[[0.0004,64,24,112,"compactified_collocation"],[0.0001,96,24,112,"compactified_collocation"],[0.0001,112,32,128,"complex_contour"]],
+ "polar_mesh":[64,128,256],"polar_ratio":[0,0.00028,0.00032,0.00036,0.0004,0.00044],
+ "thresholds":{"point_native_rel":1e-12,"offgrid_relative":0.002,"metric_join":1e-6,"traction_relative":1e-5,"root_svd":1e-7,"thin_shell_relative":0.001,"fluid_reduction_line":1e-7},
+ "reference":{"table_A_sha256":"1fd515a5d8c3c39f678c27fc76b5762a30c15e56fbc4b2ddfccfdef2ea0fef86","table_B_sha256":"cc4c559d9f384481b78021ce2c16d847241b82d476bc63631367aa5b8ec69d04","source_commit":"87ea68246ee990256f94aa91a0506f54d78dd8d0","A1a":[1.259e15,1.04959,9.89188,9.781128,21.574378],"A2a":[4.110e15,1.65241,8.37048,9.107043,72.028558],"A1b_t_Hz":[31.097,881.15,1449.2],"A2b_t_Hz":[27.169,1794.2,2962.9],"A2b_w":[9.11913825,0.0715778249,9.11913834,0.0715778266],"exact_DH_material":"BLOCKED_REFERENCE"}
+}

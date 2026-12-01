@@ -1,0 +1,43 @@
+{
+  "schema": "ns_cowling.full_gr.G25.elastic_handoff.v1",
+  "source_commit": "300e1d912ff82311b75c8b4fb03b807123c76cd1",
+  "source_tree": "fdb88d478431359eb8a223693efaae37fd773659",
+  "scope": "relaxed isotropic single-current, one smooth finite-modulus shell, free tangential slip, exact axial fluid rank reduction",
+  "source_sha256": "5b66d386faeef8d9768eca4400131d82339626452aece9f23c42ad93a8e77686",
+  "native_sha256": "d6068025b2bb0238f127d6115ddd02af277d3d9cfce619c032ee7d663676f301",
+  "qualification_sha256": "57fc0a83dbf6067f157a9eb091de352ad2da986520dad3a78a9faab240a02b1c",
+  "fields": {
+    "axial": "x,a,b,d,T with exp(-i omega t), w=omega R/c, a,b continuous, T=0; mu=0 two-state RW",
+    "polar": "Cowling weak form only, no full GR",
+    "material": "mu=s H; positive modulus endpoints, sampled causality; no prestrain"
+  },
+  "cases": {
+    "axial_local_candidates": 16,
+    "validated_backgrounds": [
+      "analytic",
+      "finite_surface_css"
+    ],
+    "source_A1a": "approximate",
+    "source_A2a": "TOV only",
+    "exact_DH": "BLOCKED_REFERENCE"
+  },
+  "diagnostics": {
+    "physical_full_GR_energies": null,
+    "chart_dependent_proxies": true,
+    "t0_damping": "DAMPING_UNRESOLVED",
+    "w_damping": "EMPIRICAL_FOR_ONE_LOCAL_CANDIDATE",
+    "global_count": "NOT_CERTIFIED"
+  },
+  "unresolved": [
+    "full GR polar metric/stress/traction chart",
+    "exact SA DH splice and composition",
+    "A2a complex root",
+    "arbitrary precision and all-mode completeness",
+    "native full BVP",
+    "typed ElasticModeCharacter",
+    "cumulative S budget"
+  ],
+  "next_node": "G26",
+  "dependent_G27_G29": "BLOCKED_DEPENDENCY",
+  "release": "NOT_CERTIFIED"
+}

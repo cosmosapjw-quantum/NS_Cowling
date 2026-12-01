@@ -1,0 +1,374 @@
+{
+  "schema": "ns_cowling.full_gr.node_execution.v1",
+  "epoch": "full-gr-general-modes-v1-20261201",
+  "node_id": "G22",
+  "source_commit": "35125ecba1e65794b75e155a2208b7ab725f5eb1",
+  "source_tree": "1474326f44402f9fef573f15cff6502799fe1dba",
+  "state": "PARTIAL_SCOPED",
+  "scope": "actual external KEH axisymmetric equilibrium, four families and three resolutions; qualified local parity-even derivatives, not general rotating PDE or mode certification",
+  "input_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e",
+    "artifacts/full_gr/G20_node_record.json": "1ecdcd7cac3cab34558a49897afa776e39730e0d61b5686ba1f361ebf7497b9d",
+    "artifacts/full_gr/G21_node_record.json": "2a4f0be609a79ec81f16ffcf0c43fefddc849a3e58a43cee94f4928a74bf3ef0",
+    "artifacts/full_gr/G19/release_manifest.json": "967366128af376fe7cf683ae84248ce62cee8b002a457ecf4d1abca548831a5d",
+    "python_frontend/compose_modes/background.py": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075",
+    "python_frontend/compose_modes/slow_rotation.py": "9caf7604b019c7beeb83fce13a526e7c502dd66e3ddac94823dcad638643da45",
+    "python_frontend/compose_modes/rotating_modes.py": "b3389529e12eac1e8725a97486d978643d35404f653c5e2704aa2ecaa0abdee7"
+  },
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "predecessor_modified_input_hashes": {
+    "scripts/validate_full_gr_epoch.py": "6ad79b34e3d4c5c86208a76ff078f949bf433efacae7c42589e641890bda773e",
+    "specs/full_gr/dag_status.json": "56345c0dac7bbe939d343ca8933548990c4e0482c2e203b0d08ab9d2d3833fd6"
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "instruction": "2D 배경의 stationarity, axisymmetry, rotation law와 물질 class를 고정하고 좌표 radius와 circumferential radius를 구별한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Fix same cold rest-mass EOS and central state; isotropic vs circumferential radius.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    },
+    {
+      "stage": "R2",
+      "instruction": "KEH/RNS의 원전 및 Hydro_RNSID 공식 문서를 읽어 EOS 형식, j-law, metric potential 및 단위를 대응시킨다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual KEH source/docs, units and law; continuum virial and multipole equations; source text with PDF screenshot cache miss.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    },
+    {
+      "stage": "R3",
+      "instruction": "uniform/barotropic first-integral이 성립하는 조건과 baroclinic·magnetized 추가 방정식이 필요한 조건을 분리한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Derive first integral for uniform and KEH j-law; reject arbitrary array.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    },
+    {
+      "stage": "R4",
+      "instruction": "검증된 external equilibrium import와 native 2D solve를 비교하여 초기 production 경로를 결정하고 독립 구현을 검사자로 남긴다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Select external import; common KEH lineage limits independence.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    },
+    {
+      "stage": "R5",
+      "instruction": "정상 Euler first integral, Einstein elliptic equations와 axis/surface/asymptotic 조건을 컨벤션에 맞게 정리한다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "State Einstein 3+1/elliptic and boundary conditions; existing external solve, no new native elliptic implementation.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    },
+    {
+      "stage": "R6",
+      "instruction": "ADM/Komar mass와 angular momentum의 정의 및 slow-rotation J limit을 독립 유도하여 좌표 변환 오류를 검출한다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Derive mass/J volume and surface checks, ADM extrapolation, GH Q correction; actual TOV and slow limits.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    },
+    {
+      "stage": "R7",
+      "instruction": "구대칭·중간spin·mass-shedding 인접의 세 모델에서 interpolation residual과 native equilibrium residual을 분리 계산한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual 3-grid residual/virial data, all-node failure and odd/even derivative diagnosis.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    },
+    {
+      "stage": "R8",
+      "instruction": "원자료 metric precision이 mode target보다 나쁘면 fine-grid interpolation만으로 개선되었다고 판단하지 않는다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Preserve raw failure and finite sample qualification; no global derivative or mode precision bound.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    },
+    {
+      "stage": "R9",
+      "instruction": "surface-fitted coordinates, metric derivatives, matter gradients, rotation law, source version을 배경 API의 필수 입력으로 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Surface-fitted API and isotropic-coordinate metric/matter derivative ledger.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    },
+    {
+      "stage": "R10",
+      "instruction": "G23용 native 2D grid와 independent adapter의 동일 물리 모델 identity를 보존하여 인계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "16 local canonical packets and hash-bound source/provenance; G23 blocked.",
+      "artifact": "docs/full_gr/theory/axisymmetric_equilibrium.md"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "instruction": "G02 EOS units와 G03/G20 sequence 정의를 읽고 rotating reference inputs를 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Read G03/G20/G21 contracts and pin source, EOS units and exact inputs.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    },
+    {
+      "stage": "C2",
+      "instruction": "1D radius-only consumers와 source hashes를 확인하고 2D metric/matter evaluator를 새 interface로 추가한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Add separate 2D immutable-array adapter; old spherical and slow modules unchanged.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    },
+    {
+      "stage": "C3",
+      "instruction": "spectral/multidomain 혹은 elliptic finite-difference 방법과 surface-fitted interpolation을 비교하여 하나의 실행 경로를 선택한다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "External KEH implementation + surface reconstruction; no native PDE solver.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    },
+    {
+      "stage": "C4",
+      "instruction": "uniform 3모델+differential 1모델, 각 3grid의 유한 fixture 예산을 잡고 background storage 크기를 측정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "18 jobs including two pilots; 16 packet files, actual 3 grids four families.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    },
+    {
+      "stage": "C5",
+      "instruction": "equilibrium ingestion/solve, unit conversion, surface reconstruction 및 metric derivative evaluator를 구현한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Compile external observers, parse, normalize, reconstruct surface and derivative API.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    },
+    {
+      "stage": "C6",
+      "instruction": "잘못된 radius definition, inconsistent Ω law, units, missing metric potential, interpolation outside domain을 실패시킨다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "6 focused tests including parity red/green and rejection of units/hash/field/radius/law/domain.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    },
+    {
+      "stage": "C7",
+      "instruction": "TOV/slow-rotation overlap과 independent rotating equilibrium의 M/J/surface를 비교한다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "TOV and Hartle comparisons, published rounded table, BU8 cross-implementation, J quadrature; independent algorithm not run.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    },
+    {
+      "stage": "C8",
+      "instruction": "solver, interpolation, outer compactification 및 surface resolution의 영향별 오차표를 만든다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Actual resolution and outer changes, derivative parity, GRV2 coefficient discrepancy, GH correction fit spread.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    },
+    {
+      "stage": "C9",
+      "instruction": "external code의 license/data provenance와 numerical convention이 comparison에 적합한지 bounded review한다.",
+      "status": "PARTIAL_INDEPENDENT_REVIEW_NOT_RUN",
+      "scope": "Same-context bounded review, external code not redistributed; independent reviewer not run.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    },
+    {
+      "stage": "C10",
+      "instruction": "G23이 직접 읽을 immutable background packet과 허용 spin/rotation-law 도메인을 발행한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Exact packet index and local archive; no dependent node advanced.",
+      "artifact": "artifacts/full_gr/G22/qualification.json"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-G22-01",
+      "criterion": "Ω→0에서 동일 EOS/central state의 TOV M,R,metric을 회수하고 작은 Ω에서 G20의 M/J/Q와 truncation 불확도 내 합의한다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "TOV recovered and scalar Hartle targets met; remainder heuristic not certified.",
+      "evidence": "artifacts/full_gr/G22/qualification.json",
+      "sha256": "8e409cfa79b9dc32ca6815bd76e9013d119c53093a79e2c53d078bef8226637c"
+    },
+    {
+      "id": "AC-G22-02",
+      "criterion": "균일 회전 reference sequence의 M,J,equatorial/polar radii를 독립 RNS/LORENE 또는 동등한 equilibrium 결과와 비교한다.",
+      "status": "PARTIAL_SCOPED",
+      "scope": "Published BU M/Re/re/Omega and BU8 actual RNS/RNSID match; same lineage and independent full-GR J/radii sequence absent.",
+      "evidence": "artifacts/full_gr/G22/qualification.json",
+      "sha256": "8e409cfa79b9dc32ca6815bd76e9013d119c53093a79e2c53d078bef8226637c"
+    },
+    {
+      "id": "AC-G22-03",
+      "criterion": "grid refinement에서 Einstein/virial residual과 surface shape가 수렴하고, mass-shedding 접근시 남는 오차를 명시한다.",
+      "status": "PASS_SCOPED",
+      "scope": "Finite parity-even/odd Einstein checks converge; continuum GRV2/GRV3 and global shape changes pass; all-grid derivative and legacy GRV2 failures retained.",
+      "evidence": "artifacts/full_gr/G22/qualification.json",
+      "sha256": "8e409cfa79b9dc32ca6815bd76e9013d119c53093a79e2c53d078bef8226637c"
+    },
+    {
+      "id": "AC-G22-04",
+      "criterion": "선택한 differential j-law 입력을 지원할 때 rotation-law 및 integrability residual을 검사하며, 임의 Ω(r,θ) 배열을 자동 평형으로 승인하지 않는다.",
+      "status": "PASS_SCOPED",
+      "scope": "Actual KEH Ahat=1 raw j-law and first integral pass; reject arbitrary arrays.",
+      "evidence": "artifacts/full_gr/G22/qualification.json",
+      "sha256": "8e409cfa79b9dc32ca6815bd76e9013d119c53093a79e2c53d078bef8226637c"
+    }
+  ],
+  "commands": [
+    {
+      "command": "run_matrix",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G22/run_matrix.log",
+      "sha256": "8dcb56eeb63d885204f061083f21ee4abbe9a46a45b6ad24072c1970f241fd46"
+    },
+    {
+      "command": "audit",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G22/audit.log",
+      "sha256": "93a504d311e50f78af85507c4b8130dc83f7e192df29410fd87f7966156237f0"
+    },
+    {
+      "command": "derivative_virial_audit",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G22/derivative_virial_audit.log",
+      "sha256": "2f33d94b385861a0e4a8cbb2848e9edfecea796b78cf154036516fbb0136aa80"
+    },
+    {
+      "command": "qualification",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G22/qualification.log",
+      "sha256": "8fe9b08ceb9fe154900429d8792791e6dbbaadd432f1bcb0161de87f62d1913d"
+    },
+    {
+      "command": "parity_red",
+      "exit_code": 1,
+      "log": "artifacts/full_gr/G22/parity_red.log",
+      "sha256": "56aa479daa959186c1b6c989360fd17e5d1191ef777f2a698a51cc5bda4b90d6"
+    },
+    {
+      "command": "focused",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G22/focused.log",
+      "sha256": "a4734944c0ca5455f02dc9f4e97a02caa093ef6cfc65c5148d301bc70fed6d84"
+    },
+    {
+      "command": "regression",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G22/regression.log",
+      "sha256": "cbbab404944a96b7c88ea0e1ca22ed016fb308dd0ae593d8237eb3388e178588"
+    },
+    {
+      "command": "validator",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G22/validator.log",
+      "sha256": "8051772123a645d5895cb373ca6e1a4bfb9075adee3a901c4f7ce14f3dbd0efc"
+    }
+  ],
+  "failures": [
+    "All-node spline Einstein target missed; original logs and matrices retained; parity derivative path finite samples only.",
+    "Legacy GRV2 angular coefficient discrepancy from continuum lapse gradient; source diagnostic failure retained; external solver unchanged.",
+    "Hartle remainder heuristic not certified; full independent algorithm sequence J comparison absent.",
+    "Native global PDE residual not exported; no new native 2D solver; near mass shedding boundary not located.",
+    "No independent reviewer; RNS third-party redistribution not cleared."
+  ],
+  "validation_summary": {
+    "checks": {
+      "TOV": true,
+      "slow_scalar_targets": true,
+      "slow_truncation_certified": false,
+      "BU8_cross_implementation": true,
+      "published_BU_M_R_Omega": true,
+      "independent_full_GR_algorithm_sequence_M_J_surface": false,
+      "grid_global": true,
+      "parity_E_convergence": true,
+      "all_grid_E_target": false,
+      "continuum_virial": true,
+      "native_legacy_GRV2_target": false,
+      "differential_law": true,
+      "volume_surface_crosscheck": true
+    },
+    "acceptance": {
+      "AC-G22-01": "PARTIAL_SCOPED",
+      "AC-G22-02": "PARTIAL_SCOPED",
+      "AC-G22-03": "PASS_SCOPED",
+      "AC-G22-04": "PASS_SCOPED"
+    },
+    "regression_passed": 426,
+    "focused_passed": 6,
+    "source_jobs": 18,
+    "packets": 16,
+    "packet_bytes": 27352853,
+    "raw_evidence_files": 392,
+    "raw_evidence_bytes": 189787998,
+    "qualification_sha256": "8e409cfa79b9dc32ca6815bd76e9013d119c53093a79e2c53d078bef8226637c",
+    "background_handoff_sha256": "94beebf5b8d6905d58c0502f26ed9bbf828f319ba6afdc5f75b10a1a5c218b68"
+  },
+  "next": "G25",
+  "release": "NOT_CERTIFIED",
+  "usage": {
+    "profile": "R_reduced_memory",
+    "actual_2D_jobs": 18,
+    "workers": 1,
+    "matrix_worker_address_limit_gib": 2,
+    "matrix_seconds": 21.467173086944968,
+    "diagnostic_resources": "19.29 18.88 0.32 162108 0",
+    "regression_resources": "40.35 36.02 2.26 153696 0"
+  },
+  "preserved_outputs": {
+    "docs/full_gr/theory/axisymmetric_equilibrium.md": "1629f4b1edbc592c61de0ca1b242078dbe35c53d83223ae40418b6e244782cee",
+    "python_frontend/compose_modes/background_adapters.py": "fdf7fba2d051d173a4fd9a5b0b323fe43a008b685d0ac1e8bdaa0f2b99211758",
+    "python_frontend/tests/full_gr/test_rotating_equilibrium.py": "8b2bbaf38a92d6ed28aa172feadf5210130a75846f67858fc9a933804cfdd26c",
+    "scripts/full_gr/export_rns_reference.py": "b8511680830b788b586c4ef05c01f5293549ecd0f902b2409b2aa4203d58fca1",
+    "scripts/full_gr/prepare_rnsid_reference.py": "81a619ba75b5da426fd65fe09463713d6225802219aad8b69d1ea7a8534acb94",
+    "specs/full_gr/axisymmetric_equilibrium_matrix.json": "29f248c18412476fbe21bfdea920e776e2c0c9337caad779b9560e30e108f0a8",
+    "scripts/validate_full_gr_epoch.py": "bc76268ed90e96687143fbc845bf8543d6bbee3b7d837ffdd3cb58beda5917d4",
+    "specs/full_gr/dag_status.json": "b759ff5c7bc290cae00beb8dbbcacf6bad67ecae206d7f3c0495967027bff671",
+    "artifacts/full_gr/G22/acquire.log": "461fcf4899f934e045daa84980c7fbb2d8d7363e6c94174d7ae855b7e7bb73dd",
+    "artifacts/full_gr/G22/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G22/audit.log": "93a504d311e50f78af85507c4b8130dc83f7e192df29410fd87f7966156237f0",
+    "artifacts/full_gr/G22/audit.resources": "418066c3b6e74c6aec413f244170e464b26daced64b1c08c3b5659a16b8e871f",
+    "artifacts/full_gr/G22/background_handoff.json": "94beebf5b8d6905d58c0502f26ed9bbf828f319ba6afdc5f75b10a1a5c218b68",
+    "artifacts/full_gr/G22/binaries.sha256": "a7bd779a55649a71907a1c4679dab41da646b85e979125524caa915b3cd44bb5",
+    "artifacts/full_gr/G22/compiler.txt": "66601fa493f0ecf2bb1e0aa8a7c7fca368f2022d38079aacb6352191cea59516",
+    "artifacts/full_gr/G22/derivative_virial_audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G22/derivative_virial_audit.json": "367460e9b6c147bf85e415812f45016f6f38b308d4ff9bb25346e0199229a19e",
+    "artifacts/full_gr/G22/derivative_virial_audit.log": "2f33d94b385861a0e4a8cbb2848e9edfecea796b78cf154036516fbb0136aa80",
+    "artifacts/full_gr/G22/derivative_virial_audit.py": "eda9aecaa9b0a8863ffe1ebec876f68b3b3fda11795e1e658c8bf883b224afa7",
+    "artifacts/full_gr/G22/finite_audit.json": "1d6e6d1386bd23be72f67bf98e34713f8e927a05264d303eb05e48f674a2c6d0",
+    "artifacts/full_gr/G22/finite_audit.py": "cea224c20eedb8cf2d806fb86b5722fb9dc2b5c6fbc5fbbd5f69af1bbdccd006",
+    "artifacts/full_gr/G22/focused.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G22/focused.log": "a4734944c0ca5455f02dc9f4e97a02caa093ef6cfc65c5148d301bc70fed6d84",
+    "artifacts/full_gr/G22/focused_initial.log": "0bdf34b77f79a4964ab5c71c6d8656b7bb85927860db710b57cdf8a0e042e850",
+    "artifacts/full_gr/G22/matrix.sha256": "2b127cb72f556ba2d7e711de82c12f0a1198f7081af8a25cc1b181e5a11a0080",
+    "artifacts/full_gr/G22/native_reuse_verify.log": "31932c2bac53a218fcc57ccf6588d5588b61cea4296dfc5b64cb8bf6f7c30074",
+    "artifacts/full_gr/G22/normalize.log": "080e49b7c9bcc588c2862a2f3993c6d86af30c66e343bb817166af110aeb22b5",
+    "artifacts/full_gr/G22/normalize_packets.py": "e8aeec66d030e782f4046bbd533d507bf2834e88b4d0a9db6618916e6f225565",
+    "artifacts/full_gr/G22/observer_build.log": "d2e60388888b9896029a7f1fd1ad664b52b5f72d94b6abea86fbc915e9d345b3",
+    "artifacts/full_gr/G22/packet_index.json": "d79e82120dc3b19a5355a067899d3c647035b01aa0e1c75f92aee29de509c56a",
+    "artifacts/full_gr/G22/parity_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G22/parity_red.log": "56aa479daa959186c1b6c989360fd17e5d1191ef777f2a698a51cc5bda4b90d6",
+    "artifacts/full_gr/G22/preflight_memory.txt": "ec3d75eb41739df6551a08044b188edefea0ccc6637033b167e8638b3171a314",
+    "artifacts/full_gr/G22/qualification.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G22/qualification.json": "8e409cfa79b9dc32ca6815bd76e9013d119c53093a79e2c53d078bef8226637c",
+    "artifacts/full_gr/G22/qualification.log": "8fe9b08ceb9fe154900429d8792791e6dbbaadd432f1bcb0161de87f62d1913d",
+    "artifacts/full_gr/G22/qualification.py": "c6ef39947bfed085392322997a4fc67c44b8eb1cb31bfe0ce2a93848259fdf83",
+    "artifacts/full_gr/G22/raw_evidence_index.json": "468cfa5e60b712c500d3eaa30673709a2ff08d884111741039b9d34ed0f874da",
+    "artifacts/full_gr/G22/regression.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G22/regression.log": "cbbab404944a96b7c88ea0e1ca22ed016fb308dd0ae593d8237eb3388e178588",
+    "artifacts/full_gr/G22/regression.resources": "a9aeb8f8e5f04ddccd5e2c2aa7da9f7ba9eaf626b1dcce030b734a743a0b2495",
+    "artifacts/full_gr/G22/rns_identity.txt": "bb6a167e9f7c45ab4460b4bda214740414e804e59a4da4f061f5a99465b33195",
+    "artifacts/full_gr/G22/rns_source.sha256": "ba26af696ba398a570104e490fa676f53c810b96f423bf3a881ad6676027c3a6",
+    "artifacts/full_gr/G22/rnsid_acquire.log": "62a065ebcacb6ad266ce6fa55d7734ecd21fa6e32412d419d56df68facf08c0d",
+    "artifacts/full_gr/G22/rnsid_identity.txt": "333f700089a6d3dd8e8b9ca5082a8ae8c612555753d484df16da3bc08cd4a0a4",
+    "artifacts/full_gr/G22/rnsid_observer_build.log": "80ac33b9a860edce06363983f909c6a7291bb2aaf9d70512cc6a1f3fd25ed808",
+    "artifacts/full_gr/G22/rnsid_sources.sha256": "4b49d164435ee5afe085ff3ae2595686b73e4399b7f7e17deae896fe2a16cabe",
+    "artifacts/full_gr/G22/run_matrix.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G22/run_matrix.log": "8dcb56eeb63d885204f061083f21ee4abbe9a46a45b6ad24072c1970f241fd46",
+    "artifacts/full_gr/G22/run_matrix.py": "f38f6685c21fc1a57b0b0515cec42d7062c17c7cda460fabac53391717141287",
+    "artifacts/full_gr/G22/run_receipts.json": "60f204eadab616127a5e5c6cac3867030f6d2e9d9ca9c6ef0f7957bf7ae48c8e",
+    "artifacts/full_gr/G22/source_receipt.json": "19e37c9aacf544e342e39e120a91e4570257ce68727bdecbc51dfef62926714d",
+    "artifacts/full_gr/G22/validation_summary.json": "8051772123a645d5895cb373ca6e1a4bfb9075adee3a901c4f7ce14f3dbd0efc",
+    "artifacts/full_gr/G22/validator.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G22/validator.log": "8051772123a645d5895cb373ca6e1a4bfb9075adee3a901c4f7ce14f3dbd0efc"
+  }
+}

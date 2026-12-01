@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_g02_smaller_allocation_preserves_budget_and_headroom ___________
+
+    def test_g02_smaller_allocation_preserves_budget_and_headroom():
+        m=runpy.run_path(str(ROOT/"artifacts/full_gr/G02/run_material_validation.py"))
+        dag=json.loads((ROOT/"specs/full_gr/dag_lock.json").read_text())
+>       assert "allocation_preflight" in m,"explicit effective allocation missing"
+E       AssertionError: explicit effective allocation missing
+E       assert 'allocation_preflight' in {'__name__': '<run_path>', '__doc__': 'Bounded G02 validation with the unchanged frozen L/S memory preflight.\n\nL is ...nS is the required node campaign. This runner never changes DAG status.\n', '__package__': '', '__loader__': None, ...}
+
+python_frontend/tests/full_gr/test_g02_resume.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_g02_resume.py::test_g02_smaller_allocation_preserves_budget_and_headroom
+1 failed, 7 deselected in 0.08s

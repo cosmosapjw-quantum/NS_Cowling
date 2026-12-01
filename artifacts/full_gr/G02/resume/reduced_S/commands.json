@@ -1,0 +1,64 @@
+[
+  {
+    "name": "compile",
+    "argv": [
+      "gfortran",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fcheck=all",
+      "-ffpe-trap=invalid,zero,overflow",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/fortran_modes/src/material_contract.f90",
+      "-o",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/native/libmaterial_contract.so"
+    ],
+    "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/native",
+    "exit_code": 0,
+    "wall_s": 0.1703697380144149,
+    "log": "compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child_maxrss_kib": 27776,
+    "inherited_RLIMIT_AS_bytes": 2147483648
+  },
+  {
+    "name": "pytest",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "-rs",
+      "--basetemp",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/pytest",
+      "python_frontend/tests/full_gr/test_material.py",
+      "python_frontend/tests/full_gr/test_conventions.py",
+      "python_frontend/tests/full_gr/test_g00_acceptance.py",
+      "python_frontend/tests/production/test_units_and_contract.py"
+    ],
+    "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201",
+    "exit_code": 0,
+    "wall_s": 19.518140000058338,
+    "log": "pytest.log",
+    "sha256": "32ca9d5efdbd295dc7b93a5787c976d5fd4e9645167ac55d3e97636b6fb3edd5",
+    "child_maxrss_kib": 119844,
+    "inherited_RLIMIT_AS_bytes": 2147483648
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "/usr/bin/python3",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/finite_audit.py",
+      "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201/artifacts/full_gr/G02/resume/scratch/reduced_S/finite_audit.json"
+    ],
+    "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_resume_20261201",
+    "exit_code": 0,
+    "wall_s": 8.84755381604191,
+    "log": "audit.log",
+    "sha256": "6747945e6ee110d1b83252b3b8e77965b611fed077b131df2efe31a15e977e1b",
+    "child_maxrss_kib": 147104,
+    "inherited_RLIMIT_AS_bytes": 2147483648
+  }
+]

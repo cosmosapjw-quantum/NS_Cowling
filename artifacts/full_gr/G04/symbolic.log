@@ -1,0 +1,38 @@
+{
+  "schema": "ns_cowling.full_gr.g04.symbolic.v1",
+  "radial_on_shell": {
+    "tt_mass": "0",
+    "rt_momentum": "0",
+    "rr_constraint": "0",
+    "angular": "0",
+    "euler": "0",
+    "compression": "0",
+    "baryon": "0"
+  },
+  "background_angular_identity": "0",
+  "bianchi_dependency": "on-shell and conserved matter: div delta E_r=-2 delta E_theta/r; nonzero r",
+  "weak_field": {
+    "full": "rho*xi*(R*omega**2 + 4*grav)/R",
+    "cowling": "rho*xi*(R*(-4*pi*GN*rho + omega**2) + 4*grav)/R",
+    "difference": "4*pi*GN*rho**2*xi"
+  },
+  "frozen_metric": {
+    "Wprime": "R**2*V*eLambda*w**2/(chi*ePhi**2) - V*eLambda*l**2 - V*eLambda*l + W*g/chi",
+    "Vprime": "2*V*g - W*eLambda/R**2"
+  },
+  "center_ranks": {
+    "radial_indicial": [
+      0,
+      3
+    ],
+    "polar_center_constraint_rank": 2,
+    "polar_algebraic_rank": 2,
+    "dipole_CT_leading_map_rank": 2,
+    "dipole_CT_surface_rank": 2,
+    "axial_indicial": [
+      "-ell",
+      "ell+1"
+    ]
+  },
+  "scope": "exact symbolic radial reduced system + bulk conservation, weak-field and Cowling reductions; dipole/polar center ranks conditional on verified source chart, not full operator derivation; no eigenvalue"
+}

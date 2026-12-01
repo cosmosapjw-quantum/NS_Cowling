@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_radial_baryon_residual_present ______________________
+
+star = <compose_modes.background.Background object at 0x7d73449fa9f0>
+native = <compose_modes.operators.NativeOperator object at 0x7d7344a69e80>
+
+    def test_radial_baryon_residual_present(star,native):
+        c=EquationContract(star,"frozen_composition",0,0,"polar",native=native)
+        z=c.constraint_residual(RadialData(.012-.004j,1e-7+2e-8j),12345.+3j,star.radius_km*.63)
+>       assert "baryon_residual" in z
+E       AssertionError: assert 'baryon_residual' in {'identity': 'bc71905cd4a7f1972577ee050ae98ff713b36207e12f019495ee2a9303aee324', 'background_residual': 1.738949117551...00e+00+0.00000000e+00j, -6.13540515e-21+9.31266854e-22j]]), 'max_scaled_einstein_residual': 2.838174092164218e-16, ...}
+
+python_frontend/tests/full_gr/test_equation_contract.py:37: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_equation_contract.py::test_radial_baryon_residual_present
+1 failed, 16 deselected in 0.51s

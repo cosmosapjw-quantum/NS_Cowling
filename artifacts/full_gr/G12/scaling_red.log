@@ -1,0 +1,20 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_python_column_equilibration_and_invalid_frequency ____________
+
+star = <compose_modes.background.Background object at 0x7d4914dbb9b0>
+
+    def test_python_column_equilibration_and_invalid_frequency(star):
+        from compose_modes.precision_policy import scaled_columns,choose_chart,ConditioningError
+        A=np.array([[1e-180,1e100],[1j*1e-180,2e100]])
+        v=scaled_columns(A)
+>       assert v["status"]=="RANK_RESOLVED_NUMERICALLY"
+E       AssertionError: assert 'NUMERICALLY_UNRESOLVED' == 'RANK_RESOLVED_NUMERICALLY'
+E         
+E         - RANK_RESOLVED_NUMERICALLY
+E         + NUMERICALLY_UNRESOLVED
+
+python_frontend/tests/full_gr/test_conditioning.py:77: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_conditioning.py::test_python_column_equilibration_and_invalid_frequency
+1 failed, 5 deselected in 0.53s

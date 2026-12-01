@@ -1,0 +1,553 @@
+{
+  "schema": "ns_cowling.full_gr.node_execution.v1",
+  "epoch": "full-gr-general-modes-v1-20261201",
+  "node_id": "G12",
+  "source_commit": "3b53eb8777fe4bc620e26ccb3264c9b8a9db3d61",
+  "source_tree": "e87e66586f99fb97b8ca7fc853cc2028f2a57473",
+  "state": "PASS_SCOPED",
+  "scope": "Smooth conservative low-V chart, two overlap polar roots, local barotropic/stratified mp checks and low-g candidate, high-frequency axial candidate and radial n8, unresolved higher polar damping, close interface fixed-frequency response. No new root count, family ordering, rigorous uncertainty bound or full mp stellar BVP.",
+  "input_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e",
+    "artifacts/full_gr/G02_completion_record.json": "1ef68074667d89e3f0fb118268a9e587494318a1b3f793821970355f463d5c77",
+    "artifacts/full_gr/G03_node_record.json": "e98ad8d59beb57fdf4244af8717d0a879f070ca57c002169e8c6ce6cd86b40de",
+    "artifacts/full_gr/G04_node_record.json": "5f60d42bea2b6a5a29850c9c473fea2631c99571aad984dc9923b75e04fae3f2",
+    "artifacts/full_gr/G05_node_record.json": "e7a81b593fcbe74688cabb9aad3e71715cd112c8e7811832336a44d413dcaf55",
+    "artifacts/full_gr/G06_node_record.json": "955e5293984957ad6cc115087908a33f8d8ca35dd5169053b8f37c77253a12bd",
+    "artifacts/full_gr/G07_node_record.json": "8303ef915b2b37db1361fabea2c12f02d311919486ef49dc0a62c6ba905157ef",
+    "artifacts/full_gr/G08_node_record.json": "2a87b1fe629f629c9de5dc706e62f88579f746f3f7d74bceaaecde07af95f183",
+    "artifacts/full_gr/G09_node_record.json": "4e92f3f1e921a54446c5635c141e6dfbea40329930da98082c19c568e01f1b96",
+    "artifacts/full_gr/G10/precision_probe.py": "97afa069b177ecafc431167442bc66cef712047e79c26c6670a1b821617246b7",
+    "artifacts/full_gr/G10_node_record.json": "45236062a3fdd341186b30c3e9657384c9ed27520c759af4df0f7d69ac9e7a54",
+    "artifacts/full_gr/G11_node_record.json": "f739fe0970f14ad67d64b6c3c1eb63e975e2efe63919e6cbd9aec70e14d0300b",
+    "fortran_modes/src/gr_axial_master.f90": "b62470308e308553493ce27e40a5c9690255bfbb8575c542df1ec4a9ef3fbea3",
+    "fortran_modes/src/gr_exterior_complex_contour.f90": "e372e7c546447a60b0dac44c250a4cad2abfb9a59d05c416f07cfbbf5b990f40",
+    "fortran_modes/src/gr_junctions.f90": "c6c664abb7bf71c85d69f323ae353296d0f174bf0b43eeb28a3583f11bab8483",
+    "fortran_modes/src/gr_matching_determinant.f90": "c8a20e4d21e88ff6378b5ceb3899b204fda9a0b954264253b4526a54119dbe89",
+    "fortran_modes/src/gr_polar_ld.f90": "40a2d3017df1cc2691fafd6a7d29d30e29446975fd3367030360e4fc650d8bea",
+    "python_frontend/compose_modes/axial.py": "639a1d23e2f99ab598d42a548febb4be330a55bf3ca7a8bc733dc7706b04e7c5",
+    "python_frontend/compose_modes/background.py": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075",
+    "python_frontend/compose_modes/contours.py": "4433f7ed7ad9c5b0d78353bdb486ec0331ca672fd16a2a28d9ce14f2f1208b92",
+    "python_frontend/compose_modes/conventions.py": "5ff95e99ee445375bae04d4a3946a1226e3862d54f0661fb8fe8c3f6cb0a2f22",
+    "python_frontend/compose_modes/exterior.py": "7757ca45004115225311e04680d9c521605ea4e761317ce22db90523cf8901d7",
+    "python_frontend/compose_modes/interfaces.py": "d3f5833a8d3256fb0031ab3c545323f8a1c4dceeddd5ae719a00de6e0f576eb8",
+    "python_frontend/compose_modes/operators.py": "4a7f7a72fb071a68881c440301e56fabde67d3092fd0d38b8b18572c02bf5688",
+    "python_frontend/compose_modes/polar.py": "8f36840ca66a7e2c7261988076ba306ec13c2edc6b7e36323a769c2f269708da",
+    "python_frontend/compose_modes/radial.py": "dbc2b9c96af3042ba6a6c2900f745f303585b5b74032cae777508ab780e6b429",
+    "python_frontend/compose_modes/spectrum.py": "c1035ab5d277924ffb8e1469484ef3eda0ff231360dae0fb2c2d55f98ebb0074",
+    "python_frontend/compose_modes/zero_frequency.py": "8471feb4d16d4b54bc4f79461e64571f936f248276041cad6edc47e65540c5a1",
+    "theory/fullgr/axial.md": "e6b58054975f1d3d76956e9d5b8cda032c425b759a589c719991756da62b2e5b",
+    "theory/fullgr/interfaces.md": "b1bbf6cb7d43a1a674f28108c78a34cd54448a1ce9b9754bb3427fa7f4c18d14",
+    "theory/fullgr/linearized_einstein.md": "c38560dda86dd7ce03598ace41e875c8aae405b75ee65a5a16939aa200e0699f",
+    "theory/fullgr/outgoing_boundary.md": "82596f6d1a5e8b47fde4dbbd9d44cd423722a62be39231a8a34f273411de5102",
+    "theory/fullgr/polar_ld.md": "7edf2e63cf9cc9892930554f081da40c786e0ed14306a2ca9327645e09e3ee6b",
+    "theory/fullgr/spectral_count.md": "31c584774ff50185a5ea1ec87b54f2c80b8328ae468d53a9f6d47a0032d93916"
+  },
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "predecessor_modified_input_hashes": {
+    "scripts/validate_full_gr_epoch.py": "1ecc3d3273cfc1d0b26eaa2932969d2b1e5866e9b7c8a8d71cd2b16572384e9e",
+    "specs/full_gr/dag_status.json": "210023b69b1490a38d318dc77a1bc501dad5d60cc46b4867ad907b4642724797"
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "instruction": "low/high-frequency, tiny damping, turning point, close interfaces의 수치 조건을 고정하고 각기 다른 물리 limit를 구분한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Static smooth conservative EOS, fixed k/w conventions; distinguish low frequency, exact stationary, high phase, weak damping and interface scales.",
+      "artifact": "theory/fullgr/conditioning.md"
+    },
+    {
+      "stage": "R2",
+      "instruction": "Krüger–Ho–Andersson Appendix B와 DL85 cancellation 설명, 강감쇠 exterior 원전을 읽는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "KHA Sec III and Appendix B, DL85 and KR radial equation primary text; G10 AKS reused.",
+      "artifact": "theory/fullgr/conditioning.md"
+    },
+    {
+      "stage": "R3",
+      "instruction": "low-frequency regularity, damping resolution, high-overtone count와 family identity를 독립 claim으로 나눈다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Separate chart cancellation, true buoyancy stiffness, root order and damping precision; no family classification.",
+      "artifact": "theory/fullgr/conditioning.md"
+    },
+    {
+      "stage": "R4",
+      "instruction": "variable chart, multiple shooting, continuous orthogonalization, higher precision을 비교해 문제 원인별 최소 개입을 정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Direct V chart, fixed analytic hybrid/all-V frames; phase-local scaled multiple shooting; finite precision ladder.",
+      "artifact": "theory/fullgr/conditioning.md"
+    },
+    {
+      "stage": "R5",
+      "instruction": "V를 ω²로 나눠 복원하는 식을 제거한 low-frequency system과 ω=0 constraint system을 별도로 유도한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Derived X transformation, nonzero bulk denominator, B1–B4 in project variables, exact barotropic local zero limit and stratified constraint.",
+      "artifact": "theory/fullgr/conditioning.md"
+    },
+    {
+      "stage": "R6",
+      "instruction": "overlap domain에서 두 chart의 algebraic transform 및 physical residual이 같은지 독립 계산한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Exact rr and transform determinant, independent mp chain rule and local IVP, two actual LD/V eigenpair comparisons.",
+      "artifact": "theory/fullgr/conditioning.md"
+    },
+    {
+      "stage": "R7",
+      "instruction": "ω→0와 n 증가 sequence를 사용해 truncation error, roundoff, basis collapse, true spectral accumulation을 판별한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual w ladder to 1e-8, low-g candidate, higher polar unresolved, axial phase refinement, radial n=8 phase/FE/node count, close interface response.",
+      "artifact": "theory/fullgr/conditioning.md"
+    },
+    {
+      "stage": "R8",
+      "instruction": "해결되지 않은 damping을 zero라고 단정하지 않고 interval/bound와 가능 unstable sign을 남긴다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "5u empirical imaginary uncertainty screening, actual resolved/scoped low-g and unresolved high-polar, radial GW absence by model.",
+      "artifact": "theory/fullgr/conditioning.md"
+    },
+    {
+      "stage": "R9",
+      "instruction": "regime, chart, precision, condition estimate, frequency/damping error와 stop reason을 result schema에 전달한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Typed policy, regime/chart, rank and phase receipts, error source contributions and bounded escalation.",
+      "artifact": "theory/fullgr/conditioning.md"
+    },
+    {
+      "stage": "R10",
+      "instruction": "검증된 frequency/order range와 failure mechanism을 mode identity·benchmark 단계로 인계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "G13/G14 handoff without new counts or family labels; general conditioning and full mp BVP not certified.",
+      "artifact": "theory/fullgr/conditioning.md"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "instruction": "기존 high/low frequency 실패 기록과 current numeric types를 확인하고 재현 fixture를 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Read G03/G05–G11 code and evidence, preserve existing material, surface, stationary and spectral contracts.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    },
+    {
+      "stage": "C2",
+      "instruction": "interior chart, exterior precision, EOS interpolation, interface blocks와 root polishing의 condition 영향을 분리한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Separated direct V bulk, endpoint initialization, EOS response gap, exterior mp, block ranks and local root polish.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    },
+    {
+      "stage": "C3",
+      "instruction": "scaled basis와 multiple shooting을 기본으로 하고 high precision은 명시한 의무가 있을 때만 escalate한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Native low chart and robust native column scaling, global multiple shooting; equilibration not a holomorphic determinant.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    },
+    {
+      "stage": "C4",
+      "instruction": "유한 precision ladder와 n/ell/window limits를 고정하여 all-mode 요청의 무한 계산을 막는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Finite 16/40/70 ladder, 256 phase cells, n<=12/ell<=4 policy, actual n=8 and ell=2 physical roots, fixed 200000 count.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    },
+    {
+      "stage": "C5",
+      "instruction": "low-frequency evaluator, chart switching, error-estimate transport와 unresolved damping outputs를 구현한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "LowFrequencyPolar, hybrid and all-V matching, AxialBlockMatching, scaled radial phase, DampingEstimate, finite policy.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    },
+    {
+      "stage": "C6",
+      "instruction": "catastrophic cancellation, zero division, rank collapse, tiny Imω sign flip와 exhausted precision fixtures를 검증한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual Python column underflow red/green; nonfinite frequency rejected, zero stratified guard, rank collapse, phase cap and tiny sign cases.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    },
+    {
+      "stage": "C7",
+      "instruction": "low-frequency 원전 경로와 high-precision independent solves에서 같은 physical state를 비교한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Independent mp original LD chain rule/RK4, actual smooth-star two overlap roots and local barotropic zero/stratified fixture.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    },
+    {
+      "stage": "C8",
+      "instruction": "한 번에 한 오차 원천을 refinement하여 background·interior·exterior·root·roundoff contribution을 분리한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Background TOV, center/ODE, surface cut, exterior path and precision, root and roundoff isolated empirical indicators; high axial mesh and radial n8 refinement.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    },
+    {
+      "stage": "C9",
+      "instruction": "fresh review는 tiny positive damping을 수치잡음에서 발명하거나 실패를 mode absence로 변환하는지 확인한다.",
+      "status": "PARTIAL_INDEPENDENT_REVIEW_NOT_RUN",
+      "scope": "Same-context review and independent exact/numerical checks; native fresh reviewer unavailable.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    },
+    {
+      "stage": "C10",
+      "instruction": "range-specific conditioning certificate와 unresolved cases를 G13/G14 및 release matrix에 저장한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Preserved final finite campaign, explicit unresolved higher polar damping, initial resource exhaustion and scaling regression; no global count certification.",
+      "artifact": "artifacts/full_gr/G12/finite_audit.json"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-G12-01",
+      "criterion": "LD85 고주파 chart와 H1,K,W,V low-frequency chart가 겹치는 검증 영역에서 같은 eigenpairs/residuals를 반환한다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G12/finite_audit.json",
+      "sha256": "b0a4ff78248d0e589aa00287340ab6e8bc98aeab85e899ff120497d844ca1acb",
+      "scope": "Two actual smooth-star ell=2 polar roots compared via LD85 and direct V frame, root and master-line errors and residuals; exact transform identity."
+    },
+    {
+      "id": "AC-G12-02",
+      "criterion": "barotropic zero-frequency limit와 stratified low-g fixtures에서 cancellation 감소가 independent high-precision 결과로 확인된다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G12/finite_audit.json",
+      "sha256": "b0a4ff78248d0e589aa00287340ab6e8bc98aeab85e899ff120497d844ca1acb",
+      "scope": "80-digit independent LD reconstruction/chain rule at actual TOV points, V error at w=1e-8, direct barotropic local w=0 vs finite-w, 40/70 digit independent local RK4 (binary64 background); stratified low-g candidate and zero constraint preserved."
+    },
+    {
+      "id": "AC-G12-03",
+      "criterion": "유한 n_max/ell_max 고 overtone fixture에서 phase resolution·basis rank·mesh/precision refinement가 사전 목표 error에 도달하거나 정확히 unresolved를 반환한다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G12/finite_audit.json",
+      "sha256": "b0a4ff78248d0e589aa00287340ab6e8bc98aeab85e899ff120497d844ca1acb",
+      "scope": "High-frequency axial local candidate via phase-resolved global block and independent single shooting + contour, mesh refinement 33->66; n=8 radial true node/FE and scaled phase checks; higher-frequency polar precision ladder correctly unresolved, close interface rank/residual and resource/rank rejection."
+    },
+    {
+      "id": "AC-G12-04",
+      "criterion": "abs(Im omega)<=5*u_Im이면 damping/growth time point estimate를 확정하지 않고 DAMPING_UNRESOLVED 또는 정당한 bound를 출력한다. 물리적으로 무감쇠인 sector는 ABSENT_BY_MODEL과 근거를 별도로 기록한다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G12/finite_audit.json",
+      "sha256": "b0a4ff78248d0e589aa00287340ab6e8bc98aeab85e899ff120497d844ca1acb",
+      "scope": "Actual weak damping source indicators and 5u gate, higher polar sign unresolved across precision ladder, model-specific conservative radial GW damping absent, negative sign fixture; no rigorous interval claim."
+    }
+  ],
+  "commands": [
+    {
+      "command": "pytest test_conditioning.py missing module",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G12/red.log",
+      "sha256": "a5d29d342c6d8a468c594a5898685259716923b57b63004061a090620e973ea0"
+    },
+    {
+      "command": "pytest test_conditioning.py initial implementation",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/green.log",
+      "sha256": "3a75cdc9908b3a2bc2fc2c788afa5fe7624c777b6d68d869d817d96e1a51725e"
+    },
+    {
+      "command": "gfortran -O2 -Wall -Wextra -Werror -fcheck=all -fPIC -shared gr_polar_lowfreq.f90 -o libgr_lowfreq.so",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/native_build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "gfortran -O2 -Wall -Wextra -Werror -fcheck=all -fPIC -shared gr_scaled_propagation.f90 -o libgr_scaled.so",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/scaled_build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pytest test_conditioning.py native and policy",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/native_green.log",
+      "sha256": "9fe17b0188270dee55574f487842bfdc85861c7dca5c4c925b90b1f6bf41702f"
+    },
+    {
+      "command": "initial finite audit hit locked operator cap",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G12/audit_resource_exhausted.log",
+      "sha256": "4fdf7f5b3778dce47a2a7895602c41e4b682efee8f835a62b55473fc9351bdca"
+    },
+    {
+      "command": "revised finite audit before robust Python scale fix",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/audit_before_scaling_fix.log",
+      "sha256": "05793081b095038204ca3fca6fe323c8b58e7ec4fb4924cd9bdcd4c491e58aa0"
+    },
+    {
+      "command": "pytest -k python_column; actual column norm underflow",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G12/scaling_red.log",
+      "sha256": "d3ff230fc63e19614799516181b49669a2d63bd83d08c57fffa8ea27e810aa87"
+    },
+    {
+      "command": "pytest test_conditioning.py after robust column scaling and finite frequency guard",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/scaling_green.log",
+      "sha256": "672c6a51378caa4857c15d98df2f4100d9d98bc5d70dc0c3d80604db54aaf296"
+    },
+    {
+      "command": "python3 artifacts/full_gr/G12/symbolic_audit.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/symbolic_audit.log",
+      "sha256": "1c135eebba8b529432b6550bf05e266f8c859bbe3a4de6433c576a7bc8e72bda"
+    },
+    {
+      "command": "python3 artifacts/full_gr/G12/finite_audit.py final campaign",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/audit.log",
+      "sha256": "da47b149fa0c9fb73d16462c555af92be2f4a55025d75cf08c2d297542c0a341"
+    },
+    {
+      "command": "pytest G00/G01/G04–G12 focused tests",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/final_tests.log",
+      "sha256": "d7fb00d7e8735b22afad0f3f553a836707e45b31a8a5b6212e37548494a2bd87"
+    },
+    {
+      "command": "python3 scripts/validate_full_gr_epoch.py --live --output artifacts/full_gr/G12/validation_summary.json",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G12/validator.log",
+      "sha256": "730382b19a97e2f75bef2ca5c70b62d1bcefbf6e7ce3177c079ba4b8300f1cb8"
+    }
+  ],
+  "failures": [
+    {
+      "kind": "SOURCE_ACCESS",
+      "disposition": "KHA and DL85 extracted text checked; page image retrieval failed, no PDF byte hash. KR page image checked. Wolfram warning retained, independent SymPy exact identities."
+    },
+    {
+      "kind": "HOST_CAPABILITY",
+      "disposition": "Fresh native reviewer NOT_RUN; same-context review and independent exact/numerical checks."
+    },
+    {
+      "kind": "RESOURCE_LIMIT",
+      "disposition": "Initial final campaign exhausted locked evaluation cap. Retained log; changed repeated local polish to bounded chord corrections with verified post-step residuals, final cap met."
+    },
+    {
+      "kind": "IMPLEMENTATION",
+      "disposition": "Initial missing-module red; subsequent behavioral red of Python column norm underflow at 1e-180 corrected by scale-first normalization. NaN guard and explicit stratified zero guard."
+    },
+    {
+      "kind": "NUMERICAL_SCOPE",
+      "disposition": "Higher polar candidate fails target after 16/40/70 exterior-only ladder; damping unresolved. Low-g damping empirical supplied indicators only; full arbitrary precision interior/background not run, no certified error bound. High axial and higher polar candidates not ordered p/w branches; no new count. Policy n/ell caps are not validated coverage."
+    },
+    {
+      "kind": "VALIDATION_SCOPE",
+      "disposition": "229 focused G00/G01/G04–G12 tests; G02/G03 full suites not rerun. Exact static global nullspaces and on-cut outgoing not resolved. Close interfaces tested fixed-frequency response only."
+    }
+  ],
+  "validation_summary": {
+    "checks": {
+      "AC-G12-01": true,
+      "AC-G12-02": true,
+      "AC-G12-03": true,
+      "AC-G12-04": true
+    },
+    "tests_passed": 229,
+    "resource_use": {
+      "counts": {
+        "cases": 41,
+        "background_rhs": 5668,
+        "mp_rhs": 1792,
+        "mp_background_samples": 901,
+        "mp_points": 16,
+        "mp_exterior_nodes": 252,
+        "radial_FE_points": 3584,
+        "auxiliary": 0,
+        "operator_evaluations": 177896
+      },
+      "total_counted": 190109,
+      "seconds": 20.436351395910606,
+      "scope": "final campaign only; actual ODE columns, collocation nodes, mp RHS/points/background samples, radial FE quadrature points; separate exploratory and regression runs"
+    },
+    "overlap": [
+      {
+        "root_delta": 4.1194189728171004e-10,
+        "master_line": 2.765936818240224e-09
+      },
+      {
+        "root_delta": 3.4595112896666197e-09,
+        "master_line": 9.091167769094257e-09
+      }
+    ],
+    "local_max_rhs_error": 2.9425744721440218e-15,
+    "low_g": {
+      "frequency_hz": 101.72823681290947,
+      "root_k": [
+        0.005060154108940821,
+        -1.90085076516439e-15
+      ],
+      "damping": {
+        "value": -2.4010746572657497e-10,
+        "bound": 1.6352853787090428e-11,
+        "status": "DAMPING_RESOLVED_EMPIRICAL",
+        "time_seconds": 4164801777.2956758,
+        "sign_interval": [
+          -3.218717346620271e-10,
+          -1.5834319679112283e-10
+        ],
+        "time_interval": [
+          3106827634.4613595,
+          6315396052.784902
+        ],
+        "contributions": {
+          "interior": 5.146978218155681e-13,
+          "surface": 2.292321252645918e-13,
+          "background": 4.902651225138312e-13,
+          "exterior": 2.8918424325908447e-13,
+          "root": 5.146961511496308e-13,
+          "roundoff": 7.498010552088222e-12,
+          "exterior_precision": 3.150333175872793e-14,
+          "root_residual": 6.785264439240772e-12
+        },
+        "reason": "resolved against supplied error indicators",
+        "scope": "empirical u=sum indicators; sign/time intervals use 5u, not rigorous bounds"
+      }
+    },
+    "high_polar_status": "NUMERICALLY_UNRESOLVED",
+    "high_axial": {
+      "root_k": [
+        1.0589969799222052,
+        -0.39643817702718936
+      ],
+      "delta": 6.153324310505301e-10,
+      "status": "RESOLVED_EMPIRICALLY"
+    },
+    "radial_n8": {
+      "frequency_khz": 29.055251860930472,
+      "lambda8": 29.11934456353139,
+      "status": "RESOLVED_EMPIRICALLY"
+    },
+    "close_interface": {
+      "radius_gap_km": 0.005449233083119509,
+      "base_rank": [
+        1.5570119531311988,
+        1.4822555438809195,
+        1.3774058035396048,
+        1.2506200870990234,
+        1.1091739834901522,
+        0.939253844474115,
+        0.6990862690375325,
+        0.5600431175248833,
+        0.03774907140609134,
+        0.03279211969438396
+      ],
+      "refined_rank": [
+        1.5570119531312818,
+        1.4822555438809062,
+        1.3774058035396097,
+        1.2506200870989541,
+        1.1091739834901118,
+        0.93925384447414,
+        0.6990862690375345,
+        0.5600431175248645,
+        0.037749071406089095,
+        0.032792119694380825
+      ],
+      "master_line_error": 3.440663963286896e-16,
+      "base_geometry": 9.066073728278671e-17,
+      "refined_geometry": 1.0629591140259984e-16,
+      "scope": "fixed-frequency response; no interface QNM"
+    },
+    "status": "PASS_G12_CONDITIONING_SCOPED"
+  },
+  "preserved_outputs": {
+    "python_frontend/compose_modes/lowfreq.py": "3d48b779fec87ce82d76be24339598d198d5c6577e69e6dd50ea07b74363a97d",
+    "python_frontend/compose_modes/precision_policy.py": "cfdd33c9970d508710ee5d1cc1c2c9f7c557465a63c48f0cc145d719db605655",
+    "python_frontend/compose_modes/scaled_propagation.py": "a3a5872e75f5399d2b1da4d9500243899dbc42fe103e9263f36038439308c30a",
+    "fortran_modes/src/gr_polar_lowfreq.f90": "67b1cb68d784e6e9e5974f3244d2ee0c83a07797bf2c03f9416b24cc605157bb",
+    "fortran_modes/src/gr_scaled_propagation.f90": "dc07c92321d04c0b060082e4524bb79e0b021c54a90e1799fa2f6a9271c89b72",
+    "python_frontend/tests/full_gr/test_conditioning.py": "83437dbc0890fcc2d95c0e5808a7641538c52dd3db3d77b49552262561dd7cd5",
+    "theory/fullgr/conditioning.md": "dae50f8fe156cba90bf6cfc1ef48a69617a1b4f1288b4e011fdec6b57e3a540a",
+    "scripts/validate_full_gr_epoch.py": "cf92ca3100fdf07d8be4ac17f646bf6b617dcaf7c8b78fe45f814201431a44cd",
+    "specs/full_gr/dag_status.json": "837dcd288b9856f694670e59712a3891ec3353290caf6e478a0f8dab37ac5a76",
+    "artifacts/full_gr/G12/allocation.json": "149502f2ea9fce942bcc67747b106d20e86e2a7e4f51bc4b5f2688b615f59811",
+    "artifacts/full_gr/G12/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/audit.log": "da47b149fa0c9fb73d16462c555af92be2f4a55025d75cf08c2d297542c0a341",
+    "artifacts/full_gr/G12/audit.resources": "483aa3e7721926d7df8564e6dc380e9732ef23fc8479599e1ea8a168e5ddc3ab",
+    "artifacts/full_gr/G12/audit_before_scaling_fix.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/audit_before_scaling_fix.log": "05793081b095038204ca3fca6fe323c8b58e7ec4fb4924cd9bdcd4c491e58aa0",
+    "artifacts/full_gr/G12/audit_resource_exhausted.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G12/audit_resource_exhausted.log": "4fdf7f5b3778dce47a2a7895602c41e4b682efee8f835a62b55473fc9351bdca",
+    "artifacts/full_gr/G12/audit_resource_exhausted.resources": "50bd4e8c698dba9b364ea610f1420203b7466f87800b31637307496261d1cf53",
+    "artifacts/full_gr/G12/final_tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/final_tests.log": "d7fb00d7e8735b22afad0f3f553a836707e45b31a8a5b6212e37548494a2bd87",
+    "artifacts/full_gr/G12/final_tests.resources": "dda5668847e630b54fc366d7352ed8c5e65d3b112b8a2dec1a9abc287347d87f",
+    "artifacts/full_gr/G12/finite_audit.json": "b0a4ff78248d0e589aa00287340ab6e8bc98aeab85e899ff120497d844ca1acb",
+    "artifacts/full_gr/G12/finite_audit.py": "b2afbf5f34e38ef2262bcc9d5ed5cf46559fd72e4899e0484d91f3bd40819e51",
+    "artifacts/full_gr/G12/green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/green.log": "3a75cdc9908b3a2bc2fc2c788afa5fe7624c777b6d68d869d817d96e1a51725e",
+    "artifacts/full_gr/G12/native_build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/native_build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G12/native_build_receipt.json": "de1193659c00ee8415699f4004a6fb400743dab9c9ea3e104536ed69a6c09392",
+    "artifacts/full_gr/G12/native_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/native_green.log": "9fe17b0188270dee55574f487842bfdc85861c7dca5c4c925b90b1f6bf41702f",
+    "artifacts/full_gr/G12/precision_probe.py": "0389b6a1cdbe00a070cc3114cf26ea59da7c9d404f11f83061de17f2d01c7617",
+    "artifacts/full_gr/G12/preflight_memory.txt": "2d8f3e0515029f437ebc0def04776d5b3d701d229fb764bb2d1dc0ea4e10d042",
+    "artifacts/full_gr/G12/red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G12/red.log": "a5d29d342c6d8a468c594a5898685259716923b57b63004061a090620e973ea0",
+    "artifacts/full_gr/G12/scaled_build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/scaled_build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G12/scaling_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/scaling_green.log": "672c6a51378caa4857c15d98df2f4100d9d98bc5d70dc0c3d80604db54aaf296",
+    "artifacts/full_gr/G12/scaling_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G12/scaling_red.log": "d3ff230fc63e19614799516181b49669a2d63bd83d08c57fffa8ea27e810aa87",
+    "artifacts/full_gr/G12/source_receipt.json": "9e93a55cb08e7a45430f72fd84cb1656a07f47bd91a2ca1b338e63ac92f5039e",
+    "artifacts/full_gr/G12/symbolic_audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/symbolic_audit.log": "1c135eebba8b529432b6550bf05e266f8c859bbe3a4de6433c576a7bc8e72bda",
+    "artifacts/full_gr/G12/symbolic_audit.py": "1f2963bfec0cc664ca7259637b92c1150aa1d5c4d7832b1153a9f63cf6a8b2b9",
+    "artifacts/full_gr/G12/validation_summary.json": "730382b19a97e2f75bef2ca5c70b62d1bcefbf6e7ce3177c079ba4b8300f1cb8",
+    "artifacts/full_gr/G12/validator.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G12/validator.log": "730382b19a97e2f75bef2ca5c70b62d1bcefbf6e7ce3177c079ba4b8300f1cb8"
+  },
+  "next": "G13",
+  "conditioning_execution": "EXECUTED_SCOPED",
+  "high_polar_damping": "DAMPING_UNRESOLVED",
+  "arbitrary_precision_full_stellar_bvp": "NOT_RUN",
+  "mode_family_identity": "NOT_RUN",
+  "conditioning_global_domain": "NOT_CERTIFIED",
+  "release": "NOT_CERTIFIED",
+  "usage": {
+    "allocation": {
+      "profile": "S",
+      "default_memory_gib": 8,
+      "default_preflight": "BLOCKED_RESOURCE",
+      "allocated_memory_gib": 2,
+      "mem_available_bytes": 15794065408,
+      "allocation_preflight": "PASS",
+      "reason": "Serial finite conditioning campaign; 2 GiB RLIMIT_AS, fixed case/evaluation caps. Initial campaign hit evaluation cap; reduced redundant determinant calls without relaxing tolerances.",
+      "max_processes": 1,
+      "blas_threads": 1,
+      "final_campaign_usage": {
+        "counts": {
+          "cases": 41,
+          "background_rhs": 5668,
+          "mp_rhs": 1792,
+          "mp_background_samples": 901,
+          "mp_points": 16,
+          "mp_exterior_nodes": 252,
+          "radial_FE_points": 3584,
+          "auxiliary": 0,
+          "operator_evaluations": 177896
+        },
+        "total_counted": 190109,
+        "seconds": 20.436351395910606,
+        "scope": "final campaign only; actual ODE columns, collocation nodes, mp RHS/points/background samples, radial FE quadrature points; separate exploratory and regression runs"
+      },
+      "scope": "Final campaign only; actual operator counters, mp RHS/samples/nodes and radial FE quadrature points. Exploratory, symbolic, superseded and regression runs excluded."
+    },
+    "audit_resources": "21.04 20.90 0.12 110336 0",
+    "tests_resources": "6.77 6.22 0.48 102760 0"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "Actual G01 symbolic phase algebra only",
+  "code": "Module[{wR,wI,m,O,t,p,r,c,psi},psi=Exp[-I (wR+I wI)t+I m p+I(wR+I wI)r/c];FullSimplify[{D[psi,t]/psi,D[psi,r]/psi,ComplexExpand[Abs[psi]^2],Exp[-I(wR+I wI)t+I m(p+O t)]/Exp[-I(wR+I wI-m O)t+I m p]},Assumptions->Element[{wR,wI,m,O,t,p,r,c},Reals]&&c>0]]",
+  "actual_return": "Out[1]= {wI$84042 - I*wR$84042, -((wI$84042 - I*wR$84042)/c$84042), E^(2*(-(r$84042/c$84042) + t$84042)*wI$84042), 1}",
+  "interpretation": "Matches independent executed local SymPy identities, not a stellar eigenfrequency."
+}

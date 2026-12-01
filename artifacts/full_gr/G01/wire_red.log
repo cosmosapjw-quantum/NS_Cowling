@@ -1,0 +1,58 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_wire_retains_signed_pattern_and_explicit_growth_damping[-0.125-DAMPED] __
+
+g = -0.125, status = 'DAMPED'
+
+    @pytest.mark.parametrize("g,status", [(-.125,"DAMPED"),(.125,"GROWING"),(0.,"NEUTRAL")])
+    def test_wire_retains_signed_pattern_and_explicit_growth_damping(g,status):
+        x=mode(m=-1,omega_real=1234.,omega_imag=g,rate_evidence="EXACT",
+               imag_uncertainty=0.,reason="analytic oscillator")
+>       raw=mode_to_json(x,S);d=json.loads(raw);o=d["observables"]
+                                                  ^^^^^^^^^^^^^^^^
+E       KeyError: 'observables'
+
+python_frontend/tests/full_gr/test_conventions.py:281: KeyError
+_ test_wire_retains_signed_pattern_and_explicit_growth_damping[0.125-GROWING] __
+
+g = 0.125, status = 'GROWING'
+
+    @pytest.mark.parametrize("g,status", [(-.125,"DAMPED"),(.125,"GROWING"),(0.,"NEUTRAL")])
+    def test_wire_retains_signed_pattern_and_explicit_growth_damping(g,status):
+        x=mode(m=-1,omega_real=1234.,omega_imag=g,rate_evidence="EXACT",
+               imag_uncertainty=0.,reason="analytic oscillator")
+>       raw=mode_to_json(x,S);d=json.loads(raw);o=d["observables"]
+                                                  ^^^^^^^^^^^^^^^^
+E       KeyError: 'observables'
+
+python_frontend/tests/full_gr/test_conventions.py:281: KeyError
+__ test_wire_retains_signed_pattern_and_explicit_growth_damping[0.0-NEUTRAL] ___
+
+g = 0.0, status = 'NEUTRAL'
+
+    @pytest.mark.parametrize("g,status", [(-.125,"DAMPED"),(.125,"GROWING"),(0.,"NEUTRAL")])
+    def test_wire_retains_signed_pattern_and_explicit_growth_damping(g,status):
+        x=mode(m=-1,omega_real=1234.,omega_imag=g,rate_evidence="EXACT",
+               imag_uncertainty=0.,reason="analytic oscillator")
+>       raw=mode_to_json(x,S);d=json.loads(raw);o=d["observables"]
+                                                  ^^^^^^^^^^^^^^^^
+E       KeyError: 'observables'
+
+python_frontend/tests/full_gr/test_conventions.py:281: KeyError
+_____________ test_wire_does_not_claim_asymptotic_time_for_cutoff ______________
+
+    def test_wire_does_not_claim_asymptotic_time_for_cutoff():
+        spec=replace(S,time_normalization=TimeNormalization.CUTOFF)
+        x=mode()
+        d=json.loads(mode_to_json(x,spec))
+>       assert d["observables"] is None
+               ^^^^^^^^^^^^^^^^
+E       KeyError: 'observables'
+
+python_frontend/tests/full_gr/test_conventions.py:296: KeyError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_conventions.py::test_wire_retains_signed_pattern_and_explicit_growth_damping[-0.125-DAMPED]
+FAILED python_frontend/tests/full_gr/test_conventions.py::test_wire_retains_signed_pattern_and_explicit_growth_damping[0.125-GROWING]
+FAILED python_frontend/tests/full_gr/test_conventions.py::test_wire_retains_signed_pattern_and_explicit_growth_damping[0.0-NEUTRAL]
+FAILED python_frontend/tests/full_gr/test_conventions.py::test_wire_does_not_claim_asymptotic_time_for_cutoff
+4 failed, 138 deselected in 0.43s

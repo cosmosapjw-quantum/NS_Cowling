@@ -23,7 +23,9 @@ def test_actual_locked_plan_and_baseline():
 
 def test_execution_overlay_is_separate_from_proposal():
     m=module();d=m.read(ROOT/"specs/full_gr/dag_lock.json")
-    s=m.verify_g00_overlay(d,m.read(ROOT/"specs/full_gr/dag_status.json"))
+    # Historical G00 receipt, not the live overlay after a successor runs.
+    # Original G00 predicate and expected states are unchanged.
+    s=m.verify_g00_overlay(d,m.read(ROOT/"artifacts/full_gr/G00/final_validation.json")["overlay"])
     assert s["scientific_solver_execution"]=="NOT_RUN" and s["scientific_acceptance_pass_count"]==0
     assert s["release"]=="NOT_CERTIFIED"
     assert m.initial_overlay(d,False)["next_node"]=="G00"

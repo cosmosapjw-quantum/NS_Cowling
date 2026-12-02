@@ -81,7 +81,47 @@
                 }
               },
               "description": "Positive ordered lower and upper cyclic frequencies in kHz. Runtime also checks lower < upper."
-            }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "interface_radial_bracket"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "kind",
+                    "lower",
+                    "upper",
+                    "unit"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "interface_radial_bracket"
+                    },
+                    "lower": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "upper": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "unit": {
+                      "const": "omegaR_over_c_squared"
+                    }
+                  },
+                  "description": "Bracket in squared angular frequency (omega R/c)^2 for two ideal CSS interfaces. Runtime checks positive ordered endpoints and explicit conversion law order."
+                }
+              }
+            ]
           },
           "accuracy": {
             "type": "object"

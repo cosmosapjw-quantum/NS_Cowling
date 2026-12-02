@@ -20,6 +20,7 @@ from .zero_frequency import zero_frequency_sector
 from .continuation import assign_step
 from .mode_identity import ModeSample
 from .operators import C_KM
+from . import css_spectrum
 
 def plain(v):
     if isinstance(v,np.ndarray):return plain(v.tolist())
@@ -36,11 +37,13 @@ def fail(status,reason,backend,provenance=None,evaluations=0):
 def preflight(c):
     b,p,s,a=(c[k] for k in ("background","perturbation","spectral_domain","accuracy"))
     if a["precision_digits"]!=16:return "full BVP precision other than binary64 not implemented"
+    if b["kind"]=="css":return css_spectrum.preflight(c)
     if b["kind"] not in ("kr_polytrope","analytic"):return "material model adapter unavailable"
     if p.get("rotation") is not None or p.get("coupling") is not None:return "rotation/coupled material not implemented"
     if p["closure"] not in ("equilibrated","frozen_composition"):return "closure unsupported"
     if b["kind"]=="kr_polytrope" and p["closure"]=="frozen_composition":return "KR model has no frozen response"
     kind=s["kind"];sector=p["sector"];ell=p["ell"]
+    if kind=="interface_radial_bracket" or "conversion" in p:return "interface laws require a CSS material"
     if kind=="branch_samples":
         return None if sector in ("axial","polar") and ell>=2 and a["backend"]=="python_reference" else "branch comparison scope (profile assignment only, Python reference)"
     if kind=="dipole_bracket":
@@ -62,6 +65,7 @@ def preflight(c):
     return None
 
 def prepare(b,a,build):
+    if b["kind"]=="css":return css_spectrum.background(b,a,build)
     if b["kind"]=="kr_polytrope":
         e=KRPolytrope(b["K_km2"],b["index"]);h=e.central_h_from_density(b["rho_c_1e15"])
     else:
@@ -114,10 +118,23 @@ def execute_case(c,build=None):
         star=prepare(b,a,build);used=star.nfev;prov["background"]=plain(star.summary())
         need(used<a["operator_budget"],"RESOURCE_LIMIT background")
         sector=p["sector"];ell=p["ell"];m=p["m"]
+        if b["kind"]=="css":
+            budget=css_spectrum.OperatorBudget(cap(),a["frequency_budget"])
+            ops.append(budget)
+            data=css_spectrum.solve(star,p,s,a,build,budget,plain)
+            return completed(**data)
         if s["kind"]=="zero_sector":
             z=zero_frequency_sector(star,"frozen" if p["closure"]=="frozen_composition" else "equilibrated",mesh=min(64,a["mesh"]))
             extra+=min(64,a["mesh"])
-            return completed(zero_subspaces=[plain(z)])
+            zero = plain(z)
+            if (sector == "polar" and ell >= 2 and b["kind"] == "kr_polytrope"
+                    and b["index"] == 1 and p["closure"] == "equilibrated"):
+                from .stationary_currents import current_graph
+                size = min(64, a["mesh"])
+                need(cap() >= size, "RESOURCE_LIMIT stationary profiles")
+                zero["global_current_graph"] = current_graph(star, ell, (np.arange(size)+.5)/size)
+                extra += size
+            return completed(zero_subspaces=[zero])
         if s["kind"]=="dipole_bracket":
             native=NativeDipoleKernel(build["path"]) if build else None
             obj=DipoleProblem(star,"frozen" if p["closure"]=="frozen_composition" else "equilibrated",native=native)

@@ -199,8 +199,12 @@ class RadialProblem:
                math.cos(t)**2/p+(Q+lam*W)*math.sin(t)**2)
             return [-v/(self.R*q.dPhi_dr)]
         def integrate(a,z):
+            # At the regular surface the initial phase derivative can be
+            # almost zero. Older SciPy initial-step probes may then leave
+            # the star before DOP853 applies max_step.
+            first = min(hc*.025, abs(hm-a)) if a==hs else None
             sol=solve_ivp(rhs,(a,hm),[z],rtol=rtol,atol=rtol*.01,method="DOP853",
-                          max_step=hc*.025)
+                          first_step=first,max_step=hc*.025)
             need(sol.success and sol.t[-1]==hm,"NUMERICAL_UNRESOLVED: phase IVP")
             return float(sol.y[0,-1])
         return integrate(hi,inner)-integrate(hs,outer)

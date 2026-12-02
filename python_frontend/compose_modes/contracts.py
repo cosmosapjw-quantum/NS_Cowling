@@ -61,7 +61,9 @@ def validate_case(c):
     need(type(c["case_id"]) is str and ID.fullmatch(c["case_id"]),"case ID")
     need(c["operation"] in ("spectrum","response","track"),"operation")
     b,p,s,a=(c[k] for k in ("background","perturbation","spectral_domain","accuracy"))
-    fields(b,("kind",),("K_km2","index","rho_c_1e15","central_h","quartic_mev","susceptibility_mev","source_sha256","rtol","max_step_h"))
+    need(type(b) is dict,"background object")
+    css_fields=("surface_energy","surface_density","transition_h","energy_jumps","sound_speeds","h_max") if b.get("kind")=="css" else ()
+    fields(b,("kind",),css_fields+("K_km2","index","rho_c_1e15","central_h","quartic_mev","susceptibility_mev","source_sha256","rtol","max_step_h"))
     need(isinstance(b["kind"],str),"model selector")
     if b["kind"]=="kr_polytrope":
         fields(b,("kind","K_km2","index","rho_c_1e15"),("rtol","max_step_h"))
@@ -69,9 +71,22 @@ def validate_case(c):
     elif b["kind"]=="analytic":
         fields(b,("kind","central_h","quartic_mev","susceptibility_mev"),("rtol","max_step_h"))
         number(b["central_h"],1e-6,2.);number(b["quartic_mev"],0.,1e4);number(b["susceptibility_mev"],1e-9,1e5)
+    elif b["kind"]=="css":
+        fields(b,("kind","central_h"),css_fields+("rtol","max_step_h"))
+        number(b["central_h"],1e-6,2.)
+        if set(css_fields) & set(b):
+            need(all(k in b for k in css_fields),"complete CSS EOS parameters required")
+            number(b["surface_energy"],1e-12);number(b["surface_density"],1e-12);number(b["h_max"],1e-6,2.)
+            for key,n in (("transition_h",2),("energy_jumps",2),("sound_speeds",3)):
+                need(type(b[key]) is list and len(b[key])==n,"two-jump CSS parameter count")
+                for v in b[key]:number(v,1e-15,1. if key=="sound_speeds" else 1e300)
+            need(0<b["transition_h"][0]<b["transition_h"][1]<b["central_h"]<=b["h_max"],"both transitions must be crossed")
     if "rtol" in b:number(b["rtol"],5e-14,1e-4)
     if "max_step_h" in b:number(b["max_step_h"],1e-5,.02)
-    fields(p,("sector","ell","m","closure","boundary"),("rotation","coupling"))
+    fields(p,("sector","ell","m","closure","boundary"),("rotation","coupling","conversion"))
+    if "conversion" in p:
+        need(b["kind"]=="css" and type(p["conversion"]) is list and len(p["conversion"])==2 and
+             all(v in ("slow","rapid") for v in p["conversion"]),"two CSS conversion laws in radial order")
     need(all(type(p[k]) is str and p[k] for k in ("sector","closure","boundary")),"perturbation strings")
     integer(p["ell"],0,20);integer(p["m"],-p["ell"],p["ell"])
     fields(a,("backend","precision_digits","operator_budget","frequency_budget","timeout_seconds","rtol","mesh"),
@@ -94,6 +109,9 @@ def validate_case(c):
     if kind=="radial_interval":
         fields(s,("kind","lower","upper","unit","n_max"));need(s["unit"]=="rad2/s2","signed omega squared units")
         need(number(s["lower"])<number(s["upper"]),"ordered interval");integer(s["n_max"],0,8)
+    elif kind=="interface_radial_bracket":
+        fields(s,("kind","lower","upper","unit"))
+        need(s["unit"]=="omegaR_over_c_squared" and 0<number(s["lower"])<number(s["upper"]),"positive CSS radial bracket")
     elif kind=="dipole_bracket":
         fields(s, ("kind","lower","upper","unit"))
         need(s["unit"]=="kHz" and 0<number(s["lower"])<number(s["upper"]),

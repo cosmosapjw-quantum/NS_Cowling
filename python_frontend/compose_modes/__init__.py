@@ -9,8 +9,11 @@ __all__ = ["ConventionSpec", "ModePhase", "SectorRoute", "CANONICAL",
 
 _PUBLIC_API = {"solve_spectrum", "compute_response", "track_branch"}
 _RUN_API = {"run_request", "resume_run", "inspect_run"}
-__all__ += sorted(_PUBLIC_API | _RUN_API | {"SpectralResult"})
+__all__ += sorted(_PUBLIC_API | _RUN_API | {"SpectralResult", "solve_damped_spectrum"})
 def __getattr__(name):
+    if name == "solve_damped_spectrum":
+        from .damping import solve_damped_spectrum
+        return solve_damped_spectrum
     if name in _PUBLIC_API:
         from . import api
         return getattr(api, name)

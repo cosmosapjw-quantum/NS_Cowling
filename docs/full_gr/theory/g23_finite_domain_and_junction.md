@@ -98,7 +98,7 @@ Einstein/field 잔차는 \(2.84\times10^{-8}\) 이하였다.
 \(1.7\times10^{-6}\) 이하로 감소한다.
 구면 \(f,p_1\) 가지의 고유주파수는 각각
 \(1578.255778-.542573i\) Hz 및 \(3707.177700-.110300i\) Hz다.
-표면에서 직접 이어 붙인 값의 jump는 최대 \(4	imes10^{-14}\)이다. 독립적인 내부 접근에서는 표면 거리 \(10^{-4}R\)에서 미분 차이가 \(f\) 약 .00117, \(p_1\) 약 .05579로 남아 있으며 거리 감소에 따라 줄었다. 이는 기존 physical pole을 사용한 gauge reconstruction이며,
+표면에서 직접 이어 붙인 값의 jump는 최대 \(4\times10^{-14}\)이다. 독립적인 내부 접근에서는 표면 거리 \(10^{-4}R\)에서 미분 차이가 \(f\) 약 .00117, \(p_1\) 약 .05579로 남아 있으며 거리 감소에 따라 줄었다. 이는 기존 physical pole을 사용한 gauge reconstruction이며,
 빠른 회전별의 ECS metric continuation과 tensor exterior
 radiation map은 아직 얻지 못했다.
 [구면 gauge 경계값 연구](../../../artifacts/full_gr/G23_global/polar_global/README.md)

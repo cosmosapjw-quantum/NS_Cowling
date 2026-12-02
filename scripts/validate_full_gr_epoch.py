@@ -835,12 +835,63 @@ def verify_g23_development(root, state):
         "rotating Cowling specimens missing")
 
 
+G21_CUBIC = "artifacts/full_gr/G21_cubic/record.json"
+G21_FREQUENCY_DETAIL = "PREPRINT_PROFILE_CONTINUITY_DISCREPANCY_SECONDARY_TARGET_OPEN"
+G21_SPIN_DETAIL = "FINITE_C_COWLING_AND_GR_BLOCKS_MEASURED_FULL_GR_CUBIC_OPEN"
+
+
+def verify_g21_cubic(root, state):
+    record = read(root / G21_CUBIC)
+    base = (root / G21_CUBIC).parent
+    require(record["assessment"] == {k: state["acceptance"][k]
+                                       for k in ("AC-G21-02", "AC-G21-03")}
+            and state["nodes"]["G21"] == "PARTIAL_SCOPED"
+            and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and record["full_gr_total_b"] is None, "incorrect G21 claim")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed G21 research evidence " + path)
+    profiles = [p for p in read(base / "profile/envelope.json")["figures"]
+                if p["panel"] in ("f10b", "f15b")]
+    require(len(profiles) == 4 and all(p["physical_abscissa_allow"] > 1
+            and p["lapse_abscissa_allow"] < 1 for p in profiles),
+            "reference profile rounding comparison")
+    targets = read(base / "equilibria/targets.json")
+    require(len(targets) == 6 and all(abs(r["eta"] / r["target"] - 1) < 1e-8
+            for r in targets), "fixed-spin equilibrium sequence")
+    matched = read(base / "finite_spin/matched_branches.json")
+    require([m["C"] for m in matched] == [.15, .165], "compactness coverage")
+    for m in matched:
+        for family in ("sectoral", "secondary"):
+            rows = [r for r in m["rows"] if r["degree"] == 6 and
+                    r["axial_sign"] == 1 and r["family"] == family]
+            require(sorted(r["target"] for r in rows) == [.0005, .002, .008]
+                    and all(r["top"][0]["overlap_sq"] > .99 for r in rows),
+                    "fixed-metric mode tracking")
+    metric = read(base / "metric_inertia/results.json")["models"]
+    flux = read(base / "metric_inertia/flux_bvp.json")
+    require(len(metric) == len(flux) == 2, "metric compactness coverage")
+    for m, f in zip(metric, flux):
+        fine = m["runs"][-1]
+        b = fine["rows"][-1]["b_eta"]
+        other = [r["b_metric"] for r in f["rows"][-1]["branches"]]
+        require(abs(m["compactness"] - f["compactness"]) < 1e-10
+                and len(b) == len(other) == 2 and all(abs(x-y) < 5e-6
+                for x, y in zip(b, other)), "independent spherical metric response")
+
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
         expected = post_g26_overlay(dag)
         if "g23_development_evidence" in state:
             expected["g23_development_evidence"] = G23_DEVELOPMENT
+        if "g21_blocker_evidence" in state:
+            require("g23_development_evidence" in state, "missing prior research receipt")
+            expected.update(g21_blocker_evidence=G21_CUBIC,
+                            rotating_mode_spin_O3="PARTIAL_COWLING_AND_GR_BLOCKS",
+                            rotating_mode_secondary_frequency=G21_FREQUENCY_DETAIL,
+                            rotating_mode_spin_correction=G21_SPIN_DETAIL)
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -974,6 +1025,10 @@ def main():
         verify_g23_development(a.root, state)
         res.update(status="G23_DEVELOPMENT_BLOCKED_ON_G21",
                    scope="Spherical poles, rotating fixed-metric fluid, real exterior and stationary tangent; rapid coupled complex spectrum open.")
+    if "g21_blocker_evidence" in state:
+        verify_g21_cubic(a.root, state)
+        res.update(status="G21_REFERENCE_AND_CUBIC_PARTIAL",
+                   scope="Reference profile inconsistency, finite-spin fixed-metric frequencies and partial GR responses. The secondary reference and total cubic GR coefficient remain open.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

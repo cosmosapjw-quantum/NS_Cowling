@@ -932,6 +932,72 @@ def verify_g23_next(root, state):
 
 
 
+G23_GLOBAL = "artifacts/full_gr/G23_global/record.json"
+
+
+def verify_g23_global(root, state):
+    record = read(root / G23_GLOBAL)
+    require(record["node"] == "G23" and record["blocking_predecessors"] == ["G21"]
+            and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["next_node"] is None
+            and record["accepted_rapid_full_gr_poles"] == [],
+            "G23 global-development claim boundary")
+    require(set(record["assessment"]) == {f"AC-G23-{i:02}" for i in range(1, 5)}
+            and record["full_gr_cubic_total"] is None, "G23/G21 claim coverage")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed G23 global evidence " + path)
+    base = (root / G23_GLOBAL).parent
+    patch = read(base / "interior_patch/results.json")
+    require(len(patch["checks"]) == 6 and all(
+        max(r["local_jet_rel"]) < 1e-12 for r in patch["checks"]),
+        "six spatial jet assembly")
+    require(len(patch["runs"]) == 6 and all(r["residual_rel"] < 1e-10
+            for r in patch["runs"]), "finite patch forced solve")
+    descriptors = [r["descriptor"] for r in patch["runs"] if r["n"] == 5]
+    az = read(base / "interior_patch/azimuthal.json")["rows"]
+    require([r["m"] for r in az] == [0, 1, 2] and all(
+        max(r["reversal_relative"]) < 1e-12 for r in az), "Fourier reversal")
+    descriptors.extend(r["patch"]["descriptor"] for r in az if "patch" in r)
+    require(len(descriptors) == 4 and all(
+        r["full_count"] == r["eliminated_count"] == 234
+        and r["infinite_count"] == r["expected_boundary_infinite_count"] == 416
+        and r["eliminated_infinite_count"] == 0
+        and r["max_matched_relative"] < 1e-8 for r in descriptors),
+        "algebraic boundary infinities and finite patch accounting")
+    surface = read(base / "surface/results.json")["rows"]
+    fine = [r for r in surface if r["step"] == .0005]
+    require(len(surface) == 135 and len(fine) == 45 and all(
+        r["direct_q_error"] < 1e-8 and r["direct_K_error"] < 2e-5
+        and r["direct_exterior_gauge_K_error"] < 2e-5 for r in fine),
+        "moving surface manufactured comparisons")
+    shell = read(base / "tensor_shell/results.json")["rows"]
+    flat = [r for r in shell if r["family"] == "flat" and r["condition"] == "constraint"]
+    require(len(flat) == 3 and flat[-1]["interior_gauge_relative"] < .001,
+        "flat tensor constraint control")
+    star = [r for r in shell if r["family"] == "star" and r["condition"] == "constraint"
+            and r["packet"] == "id_BU8_401" and r["nr"] == 48]
+    require(len(star) == 1 and star[0]["interior_gauge_relative"] > .1,
+        "retain incompatible curved boundary counterexample")
+    models = read(base / "g21_link/results.json")["models"]
+    require(len(models) == 2 and all(
+        max(abs(b["b_tangent"]-b["b_fd"]) for b in m["hartle_responses"][-1]["branches"]) < 3e-6
+        and max(f["hartle_rel_l2"] for f in m["fits"] if f["grid"] == 401) < .002
+        for m in models), "G21 baryon-weight partial cubic comparison")
+    polar = read(base / "polar_global/results.json")["modes"]
+    require({m["mode"] for m in polar} == {"f", "p1"} and all(
+        len(m["runs"]) == 3 and m["physical_surface_X_abs"] == 0
+        and max(r["outgoing_master_surface_relative"] for r in m["runs"]) < 1e-10
+        and max(r["profile_change_from_previous_relative"] for r in m["runs"][1:]) < 1e-6
+        and max(x["lorenz_relative"] for r in m["runs"] for x in r["interior_samples"]) < 1e-6
+        for m in polar), "spherical center-to-exterior Lorenz gauge reconstruction")
+    gauges = read(base / "tensor_shell/gauge_response.json")["rows"]
+    finest = [r for r in gauges if r["family"] == "star" and r["nr"] == 48]
+    require(len(finest) == 1 and finest[0]["gauge_field_agreement_relative"] < .001
+            and finest[0]["interior_gauge_relative"] < .002,
+            "curved tensor residual-vector wave control")
+
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -947,6 +1013,9 @@ def verify_current_overlay(dag,state):
         if "g23_next_evidence" in state:
             require("g21_blocker_evidence" in state, "missing G21 follow-up")
             expected["g23_next_evidence"] = G23_NEXT
+        if "g23_global_evidence" in state:
+            require("g23_next_evidence" in state, "missing G23 local development")
+            expected["g23_global_evidence"] = G23_GLOBAL
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1088,6 +1157,10 @@ def main():
         verify_g23_next(a.root, state)
         res.update(status="G23_LOCAL_COUPLED_OPERATOR_AND_MODE_DEVELOPMENT",
                    scope="Coupled local Einstein-fluid and exterior tensor QEP blocks, finite annulus polar Lorenz fields, and rotating Cowling mode comparisons. G21 dependency and global rapid GR spectrum remain open.")
+    if "g23_global_evidence" in state:
+        verify_g23_global(a.root, state)
+        res.update(status="G23_FINITE_REGION_ASSEMBLY_AND_JUNCTION_DEVELOPMENT",
+                   scope="Finite interior descriptor and exterior tensor regions, moving oblate junction controls, spherical polar gauge matching and partial G21 baryon cubic response. Global rotating-star poles remain open.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

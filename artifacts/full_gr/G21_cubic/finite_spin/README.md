@@ -44,6 +44,8 @@ The matched three-spin fits at polynomial degrees 3, 5 and 6 give sectoral \(b=.
 
 The in-basis matrix residual alone overstates eigenfunction accuracy. We re-evaluated sectoral eigenvectors against a test space one degree richer on \(q+7\) quadrature nodes in each direction. The relative mass-dual residual normalized by \(\sigma^2\|\xi\|_M\) lies between .193 and .970 for the degree-6 enriched cases. Including \(\int D|d_\xi|^2/(C_h\sigma^2)\) in the norm gives .0032–.0379. Plain polynomial trials at \(q=64\), degrees 6 and 8, typically improve these residuals. The diagnostics vary nonmonotonically and give no certified error bound on either slope. [Residual definitions and raw results](weak_residual.py) · [Off-grid residuals](weak_residual.json)
 
+At leading order we also traced the spherical axial metric and polar metric feedback continuously from the GR pencil to the Cowling endpoint. Across 24 equal parameter steps the minimum adjacent fluid-profile cosine in magnitude was 0.999985 for the four tracked modes. The secondary frequencies move from .433189 to .415725 at compactness .150 and from .422649 to .403500 at .165. This continuation identifies the branches of the two leading pencils. Its parameter has no spin interpretation. [Implementation](branch_connection.py) · [Continuation data](branch_connection.json)
+
 ## Independent cubic benchmark
 
 In Newtonian Cowling we specialize the \(m=2,\ n=1\) solvability integral in Eq. (4.11) of Lindblom, Mendell & Owen to a frozen oscillatory potential, \(\delta\Phi=0\), and retain the stationary rotational distortion. With \(G=R_0=\rho_c=1\) the rotating specific enthalpy through \(O(\Omega^2)\) is
@@ -68,6 +70,7 @@ For a full replay, first regenerate the regular and matched fields into one run 
 
 ~~~bash
 python3 "$d/spherical_limit.py"
+python3 "$d/branch_connection.py"
 python3 "$d/newtonian_limit.py"
 python3 "$d/spin_sequence.py" "$RUN/packets"
 python3 "$d/matched_branches.py" "$RUN"

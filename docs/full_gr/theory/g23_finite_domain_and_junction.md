@@ -84,21 +84,21 @@ gauge-related 통제 사례에서 접합 공식을 검산했다.
 
 ## 구면 극성 모드의 중심–표면–외향 접합
 
-BU0의 기존 복소 (f,p_1) 고유해를 다시 구성하고,
+BU0의 기존 복소 \(f,p_1\) 고유해를 다시 구성하고,
 중심 정칙 벡터 조화함수 경계행, 내부 유체, 실수 반경의
 Schwarzschild 외부, ECS 복소 반경 ray를 하나의 gauge BVP로
 연결했다. 중심 절단점, ray 길이와 각도/시작점을 변화시킨
 세 계산에서 물리 Zerilli 외향해의 표면 접합 상대차는
-(6.10\times10^{-13}) 이하이고 gauge profile의 최대 변화
-(전체 노름 기준)는 (1.37\times10^{-8}) 이하였다.
-유체 내부 Lorenz 잔차는 (5.33\times10^{-8}), 진공
-Einstein/field 잔차는 (2.84\times10^{-8}) 이하였다.
+\(6.10\times10^{-13}\) 이하이고 gauge profile의 최대 변화
+(전체 노름 기준)는 \(1.37\times10^{-8}\) 이하였다.
+유체 내부 Lorenz 잔차는 \(5.33\times10^{-8}\), 진공
+Einstein/field 잔차는 \(2.84\times10^{-8}\) 이하였다.
 중심 부근 Einstein–fluid 차분 잔차는 작은 스텐실에서
-최대 (7.25\times10^{-5})까지 증가하고 .0008 스텐실에서
-(1.7\times10^{-6}) 이하로 감소한다.
-구면 (f,p_1) 가지의 고유주파수는 각각
-(1578.255778-.542573i) Hz 및 (3707.177700-.110300i) Hz다.
-이는 기존 physical pole을 사용한 gauge reconstruction이며,
+최대 \(7.25\times10^{-5}\)까지 증가하고 .0008 스텐실에서
+\(1.7\times10^{-6}\) 이하로 감소한다.
+구면 \(f,p_1\) 가지의 고유주파수는 각각
+\(1578.255778-.542573i\) Hz 및 \(3707.177700-.110300i\) Hz다.
+표면에서 직접 이어 붙인 값의 jump는 최대 \(4	imes10^{-14}\)이다. 독립적인 내부 접근에서는 표면 거리 \(10^{-4}R\)에서 미분 차이가 \(f\) 약 .00117, \(p_1\) 약 .05579로 남아 있으며 거리 감소에 따라 줄었다. 이는 기존 physical pole을 사용한 gauge reconstruction이며,
 빠른 회전별의 ECS metric continuation과 tensor exterior
 radiation map은 아직 얻지 못했다.
 [구면 gauge 경계값 연구](../../../artifacts/full_gr/G23_global/polar_global/README.md)

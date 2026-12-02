@@ -450,7 +450,21 @@ def solve_background(model,*,central_h=None,central_density_fm3=None,surface_pol
             return (native_kernel.rhs if native_kernel else rhs_h)(float(y[0]),float(y[1]),q.pressure,q.epsilon)
         sol=solve_ivp(fun,(start,end),y,method=method,rtol=rtol,atol=[atol,atol*.001],max_step=step,dense_output=True)
         need(sol.success and sol.t[-1]==end and np.all(np.isfinite(sol.y)),"TOV integration failed","NUMERICAL_UNRESOLVED")
-        need(np.all(np.diff(sol.y[0])>0),"nonmonotone radius","NUMERICAL_UNRESOLVED")
+        # The adaptive integrator can take a final representationally
+        # tiny h-step to the exact phase boundary. Accept a duplicate
+        # radius ONLY if both state components are byte-equal, all other
+        # steps increase radius, and both endpoint RHS increments fit
+        # within a local binary64 rounding unit. Never merge distinct
+        # physical interfaces, clip negative steps or delete the endpoint.
+        delta=np.diff(sol.y[0])
+        monotone=bool(np.all(delta>0))
+        if not monotone and len(delta)>=2 and delta[-1]==0 and np.all(delta[:-1]>0) and np.array_equal(sol.y[:,-2],sol.y[:,-1]):
+            dh=sol.t[-2]-sol.t[-1]
+            if 0<dh<=8*EPS*max(1.,abs(start),abs(end)):
+                ds=np.maximum(abs(np.asarray(fun(sol.t[-2],sol.y[:,-2]))),
+                              abs(np.asarray(fun(sol.t[-1],sol.y[:,-1]))))*dh
+                monotone=bool(np.all(ds<=np.spacing(abs(sol.y[:,-1]))))
+        need(monotone,"nonmonotone radius","NUMERICAL_UNRESOLVED")
         y=sol.y[:,-1].copy();segments.append((start,end,sol,i))
     ctl=dict(surface_policy=surface_policy,requested_r0_km=r0_km,center_order=center_order,rtol=rtol,atol=atol,max_step_h=step,
              method=method,backend="native_point" if native_kernel else "python_point",native_sha256=None if native_kernel is None else native_kernel.sha256,

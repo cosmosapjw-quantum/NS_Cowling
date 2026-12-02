@@ -94,6 +94,10 @@ def validate_case(c):
     if kind=="radial_interval":
         fields(s,("kind","lower","upper","unit","n_max"));need(s["unit"]=="rad2/s2","signed omega squared units")
         need(number(s["lower"])<number(s["upper"]),"ordered interval");integer(s["n_max"],0,8)
+    elif kind=="dipole_bracket":
+        fields(s, ("kind","lower","upper","unit"))
+        need(s["unit"]=="kHz" and 0<number(s["lower"])<number(s["upper"]),
+             "positive dipole bracket in kHz")
     elif kind=="complex_disk":
         fields(s,("kind","center","radius","sheet","seeds"));complex_of(s["center"],"Momega")
         number(s["radius"],1e-8,1.);need(type(s["sheet"]) is str,"sheet")

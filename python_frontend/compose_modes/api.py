@@ -8,6 +8,8 @@ from .provenance import runtime_identity,environment_identity,verify_build,Build
 from .background import Background,BackgroundEOS,BackgroundError,solve_background,NativeKernel
 from .material import MaterialModel,MaterialError
 from .radial import KRPolytrope,RadialProblem,NativeRadialKernel
+from .dipole import DipoleProblem,NativeDipoleKernel
+from .radial_hp import HighOvertoneRadialProblem
 from .polar import NativePolarKernel
 from .axial import NativeAxialKernel
 from .exterior import NativeExteriorKernel,line_distance
@@ -41,6 +43,14 @@ def preflight(c):
     kind=s["kind"];sector=p["sector"];ell=p["ell"]
     if kind=="branch_samples":
         return None if sector in ("axial","polar") and ell>=2 and a["backend"]=="python_reference" else "branch comparison scope (profile assignment only, Python reference)"
+    if kind=="dipole_bracket":
+        if sector!="dipole" or ell!=1 or p["boundary"]!="COM_fixed":
+            return "real dipole bracket requires the COM-fixed ell=1 dipole"
+        if b["kind"]=="kr_polytrope" and b["index"]!=1.:
+            return "dipole endpoint requires smooth n=1 surface law"
+        if set(a) & {"method","angle","collocation_points","chart","count_n","step"}:
+            return "unsupported controls for the dipole bracket"
+        return None
     if kind=="radial_interval":
         return None if sector=="radial" and ell==0 and p["boundary"]=="free_surface" else "signed radial interval requires radial free surface"
     if kind=="zero_sector":
@@ -108,9 +118,27 @@ def execute_case(c,build=None):
             z=zero_frequency_sector(star,"frozen" if p["closure"]=="frozen_composition" else "equilibrated",mesh=min(64,a["mesh"]))
             extra+=min(64,a["mesh"])
             return completed(zero_subspaces=[plain(z)])
+        if s["kind"]=="dipole_bracket":
+            native=NativeDipoleKernel(build["path"]) if build else None
+            obj=DipoleProblem(star,"frozen" if p["closure"]=="frozen_composition" else "equilibrated",native=native)
+            ops.append(obj)
+            mode=obj.solve((s["lower"],s["upper"]),profile_points=min(a["mesh"],129),
+                           center_fraction=a.get("center",.002),surface_fraction=a.get("surface",1e-5),
+                           match_fraction=a.get("match",.45),rtol=a["rtol"],max_evaluations=cap(),
+                           max_frequency_evaluations=a["frequency_budget"])
+            evidence=plain(mode)
+            evidence.update(frequency_evaluations=obj.frequency_evaluations,
+                            operator_evaluations=obj.evaluations)
+            row=make_mode("com-internal",sector,ell,m,quantity(mode.omega,0.,"rad/s"),
+                          root_status="LOCAL_ROOT_VALIDATED",identity_status="IDENTIFIED_SCOPED",
+                          family="COM_FIXED_INTERNAL_POLAR",rate_status="ABSENT_BY_MODEL",
+                          imag_error=0.,evidence=evidence)
+            return completed(modes=[row],regions=[dict(id="bracket",status="INCOMPLETE_WINDOW",
+                count=None,recovered=1,reason="one real sign-bracket root; multiplicity and total count unmeasured",domain=s)])
         if s["kind"]=="radial_interval":
             native=NativeRadialKernel(build["path"]) if build else None
-            obj=RadialProblem(star,"frozen" if p["closure"]=="frozen_composition" else "equilibrated",native_kernel=native)
+            problem_class = HighOvertoneRadialProblem if s["n_max"] == 8 else RadialProblem
+            obj=problem_class(star,"frozen" if p["closure"]=="frozen_composition" else "equilibrated",native_kernel=native)
             ops.append(obj);extra+=4*a["mesh"];need(count()<a["operator_budget"],"RESOURCE_LIMIT FE")
             modes=obj.solve_radial((s["lower"],s["upper"]),s["n_max"],mesh=a["mesh"],rtol=a["rtol"],center_fraction=a.get("center",.001),
                 surface_fraction=a.get("surface",1e-5),budget=cap())

@@ -43,3 +43,23 @@ def p2_spectrum(problem,mesh,n_max,quadrature=8):
     return dict(lambda_values=vals.tolist(),nodes=nodes,residuals=res,mesh=mesh,quadrature=quadrature,
                 basis="continuous P2 y=zeta/x^3",background_identity=problem.background.identity,
                 sampled_nodes_only=True,background_samples=mesh*quadrature)
+
+
+class HighOvertoneRadialProblem(RadialProblem):
+    """Phase roots with P2 comparison on the public H8 run's P1 sample budget."""
+
+    def matrix(self, mesh, n_max):
+        if mesh // 2 < max(12, n_max + 3):
+            return super().matrix(mesh, n_max)
+        spectrum = p2_spectrum(self, mesh // 2, n_max)
+        return spectrum["lambda_values"], spectrum["nodes"], spectrum["residuals"]
+
+    def solve_radial(self, omega2_interval, n_max, **kw):
+        modes = super().solve_radial(omega2_interval, n_max, **kw)
+        mesh = kw.get("mesh", 128)
+        p2 = mesh // 2 >= max(12, n_max + 3)
+        for mode in modes:
+            mode.residuals.update(matrix_basis="P2" if p2 else "P1",
+                                  matrix_elements=mesh // 2 if p2 else mesh,
+                                  matrix_quadrature=8 if p2 else 4)
+        return modes

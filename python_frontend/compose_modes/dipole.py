@@ -74,7 +74,7 @@ class DipoleProblem:
         need(closure in ("equilibrated","frozen"),"explicit closure required")
         need(center_of_mass_gauge is True,"isolated COM-fixed exterior required")
         self.background=background; self.R=background.radius_km
-        self.closure=closure; self.evaluations=0; self.native=native
+        self.closure=closure; self.evaluations=0; self.frequency_evaluations=0; self.native=native
         self.chi(background.state_at_enthalpy(background.central_h))
     def chi(self,q):
         v=q.chi_eq if self.closure=="equilibrated" else q.chi_frozen
@@ -131,6 +131,10 @@ class DipoleProblem:
             Up=(-D/(H*chi)-(2/r+L)*u+2*v/r-c/2)/self.R
             bp=B*c+(L-g)*b-16*math.pi*B*H*r*v
         return np.array([ap,cp,Up]),dict(b=b,dp=dp,de=de,v=v,D=D,bp=bp,u=u)
+    def _charge(self,limit):
+        need(self.evaluations<limit,"RESOURCE_LIMIT dipole operator")
+        self.evaluations+=1
+
     def integrate(self,w,*,center_fraction=1e-3,surface_fraction=1e-5,
                   rtol=1e-8,max_evaluations=200000,match_fraction=.45,dense=False,
                   gauge_mix=0.):
@@ -143,8 +147,7 @@ class DipoleProblem:
         yi=self.center_state(w,0.,1.,center_fraction)
         qi=b.state_at_enthalpy(hi); yi=yi+gauge_mix*self.gauge_vector(qi,w)
         def rhs(h,y):
-            self.evaluations+=1
-            need(self.evaluations<=max_evaluations,"RESOURCE_LIMIT")
+            self._charge(max_evaluations)
             q=b.state_at_enthalpy(float(h)); return -self.bulk(q,w,y)[0]/q.dPhi_dr
         def solve(a,y):
             s=solve_ivp(rhs,(a,hm),y,rtol=rtol,atol=rtol*1e-4,
@@ -160,12 +163,18 @@ class DipoleProblem:
         return det,si,so,q
     def determinant(self,w,**kw):
         return self.integrate(w,**kw)[0]
-    def solve(self,freq_bracket_khz,*,profile_points=25,**kw):
+    def solve(self,freq_bracket_khz,*,profile_points=25,max_frequency_evaluations=None,**kw):
         f0,f1=map(float,freq_bracket_khz)
         need(0<f0<f1 and 5<=profile_points<=129,"positive finite frequency bracket")
         k=2*math.pi*1000/C_KM
-        w=brentq(lambda z:self.determinant(z,**kw),k*f0,k*f1,xtol=2e-13,rtol=1e-11)
-        det,si,so,q=self.integrate(w,dense=True,**kw)
+        limit=kw.get("max_evaluations",200000)
+        def trial(z, *, dense=False):
+            need(max_frequency_evaluations is None or self.frequency_evaluations<max_frequency_evaluations,
+                 "RESOURCE_LIMIT dipole frequency evaluations")
+            self.frequency_evaluations+=1
+            return self.integrate(z,dense=dense,**kw)
+        w=brentq(lambda z:trial(z)[0],k*f0,k*f1,xtol=2e-13,rtol=1e-11)
+        det,si,so,q=trial(w,dense=True)
         # At match add exact residual translation to inner solution to align
         # with outer COM-fixed branch (outer surface metric tends to zero).
         g=self.gauge_vector(q,w); i=si.y[:,-1]; o=so.y[:,-1]
@@ -175,6 +184,7 @@ class DipoleProblem:
         need(max(abs(det),mismatch)<1e-6,"NUMERICAL_UNRESOLVED match residual")
         # propagate translation amplitude with F'/F=-(B-1)/r
         def grhs(h,y):
+            self._charge(limit)
             z=self.background.state_at_enthalpy(float(h))
             return [(math.exp(2*z.Lambda)-1)/(z.r_km*z.dPhi_dr)*y[0]]
         gs=solve_ivp(grhs,(q.h,si.t[0]),[1.],rtol=1e-10,atol=1e-12,dense_output=True)
@@ -188,6 +198,7 @@ class DipoleProblem:
         rows=[]
         for h in hs:
             qh=self.background.state_at_enthalpy(float(h))
+            self._charge(limit)
             y=state(h); dy,z=self.bulk(qh,w,y)
             rows.append(dict(h=float(h),r=qh.r_km,a=float(y[0]),c=float(y[1]),
                 U=float(y[2]),v=float(z["v"]/self.R),D=float(z["D"]),

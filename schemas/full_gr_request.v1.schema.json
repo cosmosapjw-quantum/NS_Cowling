@@ -45,7 +45,43 @@
             "type": "object"
           },
           "spectral_domain": {
-            "type": "object"
+            "type": "object",
+            "if": {
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "dipole_bracket"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "kind",
+                "lower",
+                "upper",
+                "unit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "dipole_bracket"
+                },
+                "lower": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "upper": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "const": "kHz"
+                }
+              },
+              "description": "Positive ordered lower and upper cyclic frequencies in kHz. Runtime also checks lower < upper."
+            }
           },
           "accuracy": {
             "type": "object"

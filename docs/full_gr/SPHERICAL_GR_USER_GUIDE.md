@@ -79,3 +79,28 @@ spectrum certification. High p and weak damping, n=8 FE precision and
 global stationary rank have unresolved obligations. Legacy Cowling v1
 omits metric perturbations, and has distinct time/surface/closure
 contracts; no transferred speed or accuracy claim.
+
+## Follow-up public COM-fixed dipole bracket
+
+The updated runtime accepts the positive-frequency, real internal polar
+dipole with `sector="dipole"`, `ell=1`, and `boundary="COM_fixed"`.
+For the tested analytic model (`central_h=0.15`, `quartic_mev=0`,
+`susceptibility_mev=300`, equilibrated closure), set the spectral domain to
+`{"kind":"dipole_bracket","lower":1.7451,"upper":1.7454,"unit":"kHz"}`.
+The bracket uses cyclic frequency. The returned `omega.real` uses rad/s.
+The mode has zero gravitational radiation damping in this isolated
+spherical perfect-fluid model. Its multiplicity and the total count in
+the interval are undetermined.
+
+A ready-to-run request with the native backend lives at
+`artifacts/full_gr/followup_20261202/g19_dipole/request.json`.
+Give that file to `compose-modes run --config ... --output-dir NEW_RUN`.
+Each candidate propagation and the final dense profile reconstruction
+consume one frequency evaluation apiece. The operator budget covers the
+background, dipole RHS, gauge transport RHS and profile evaluations.
+`accuracy.center` measures radius divided by stellar radius and
+`accuracy.surface` and `accuracy.match` measure enthalpy divided by central
+enthalpy. The root estimate is local to the sign-changing bracket.
+The componentwise empirical frequency estimate in the follow-up record
+applies to the specified model and numerical controls. Other requests
+return their own root and residual evidence.

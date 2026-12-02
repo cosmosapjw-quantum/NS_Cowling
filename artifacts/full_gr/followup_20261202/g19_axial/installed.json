@@ -1,0 +1,581 @@
+{
+  "fixture_sha256": "f0944db932ed00ed4556a3b89ec65d1dfaa8c80d866cf384d399e2e78dcd9d6e",
+  "config": {
+    "schema": "ns_cowling.full_gr.run.v1",
+    "cases": [
+      {
+        "case_id": "axial_pole",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "retarded_outgoing"
+        },
+        "spectral_domain": {
+          "kind": "complex_disk",
+          "center": {
+            "real": 0.4115693162885251,
+            "imag": -0.2112025752864397,
+            "unit": "Momega"
+          },
+          "radius": 0.006,
+          "sheet": "retarded_right_upper_ray",
+          "seeds": [
+            {
+              "real": 0.4115693162885251,
+              "imag": -0.2112025752864397,
+              "unit": "Momega"
+            }
+          ]
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 34000,
+          "frequency_budget": 64,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 24,
+          "angle": 1.5
+        }
+      },
+      {
+        "case_id": "axial_empty",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "retarded_outgoing"
+        },
+        "spectral_domain": {
+          "kind": "complex_disk",
+          "center": {
+            "real": 0.44,
+            "imag": -0.2112,
+            "unit": "Momega"
+          },
+          "radius": 0.003,
+          "sheet": "retarded_right_upper_ray",
+          "seeds": []
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 47000,
+          "frequency_budget": 64,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 24,
+          "angle": 1.5
+        }
+      },
+      {
+        "case_id": "axial_response",
+        "operation": "response",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "retarded_outgoing"
+        },
+        "spectral_domain": {
+          "kind": "response_points",
+          "frequencies": [
+            {
+              "real": 0.15,
+              "imag": 0.0,
+              "unit": "Momega"
+            },
+            {
+              "real": 0.2,
+              "imag": 0.03,
+              "unit": "Momega"
+            }
+          ],
+          "sheet": "retarded_right_upper_ray",
+          "source": {
+            "kind": "axial_master_derivative_jump",
+            "jump": {
+              "real": 1.0,
+              "imag": 0.0,
+              "unit": "1"
+            }
+          }
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 8500,
+          "frequency_budget": 64,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 24,
+          "angle": 1.5
+        }
+      },
+      {
+        "case_id": "axial_pole_refined",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "retarded_outgoing"
+        },
+        "spectral_domain": {
+          "kind": "complex_disk",
+          "center": {
+            "real": 0.4115693162885251,
+            "imag": -0.2112025752864397,
+            "unit": "Momega"
+          },
+          "radius": 0.006,
+          "sheet": "retarded_right_upper_ray",
+          "seeds": [
+            {
+              "real": 0.4115693162885251,
+              "imag": -0.2112025752864397,
+              "unit": "Momega"
+            }
+          ]
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 190000,
+          "frequency_budget": 128,
+          "timeout_seconds": 300,
+          "rtol": 2e-09,
+          "mesh": 48,
+          "angle": 1.5,
+          "count_n": 8
+        }
+      },
+      {
+        "case_id": "axial_empty_refined",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "retarded_outgoing"
+        },
+        "spectral_domain": {
+          "kind": "complex_disk",
+          "center": {
+            "real": 0.44,
+            "imag": -0.2112,
+            "unit": "Momega"
+          },
+          "radius": 0.003,
+          "sheet": "retarded_right_upper_ray",
+          "seeds": []
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 190000,
+          "frequency_budget": 128,
+          "timeout_seconds": 300,
+          "rtol": 2e-09,
+          "mesh": 48,
+          "angle": 1.5,
+          "count_n": 8
+        }
+      },
+      {
+        "case_id": "axial_response_refined",
+        "operation": "response",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "retarded_outgoing"
+        },
+        "spectral_domain": {
+          "kind": "response_points",
+          "frequencies": [
+            {
+              "real": 0.15,
+              "imag": 0.0,
+              "unit": "Momega"
+            },
+            {
+              "real": 0.2,
+              "imag": 0.03,
+              "unit": "Momega"
+            }
+          ],
+          "sheet": "retarded_right_upper_ray",
+          "source": {
+            "kind": "axial_master_derivative_jump",
+            "jump": {
+              "real": 1.0,
+              "imag": 0.0,
+              "unit": "1"
+            }
+          }
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 190000,
+          "frequency_budget": 128,
+          "timeout_seconds": 300,
+          "rtol": 2e-09,
+          "mesh": 48,
+          "angle": 1.5,
+          "method": "complex_contour"
+        }
+      }
+    ]
+  },
+  "installed_import": "/home/cosmosapjw/ns_cowling_wt/scratch/full_gr_followup_20261202/venv/lib/python3.12/site-packages/compose_modes/__init__.py",
+  "cases": [
+    {
+      "id": "axial_pole",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 30451
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "binary_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "passed": true,
+      "region_status": "COUNT_MATCHED_NUMERICALLY",
+      "count": 1,
+      "recovered": 1,
+      "paths": [
+        {
+          "status": "COUNT_STABLE_NUMERICALLY",
+          "zeros": 1,
+          "levels": [
+            {
+              "N": 4,
+              "winding": 1.0,
+              "max_phase": 1.6691026552030976,
+              "boundary_ratio": 0.8982502712616104
+            },
+            {
+              "N": 8,
+              "winding": 1.0,
+              "max_phase": 0.8363917216541276,
+              "boundary_ratio": 0.8702854309088616
+            },
+            {
+              "N": 16,
+              "winding": 1.0,
+              "max_phase": 0.4197838510970138,
+              "boundary_ratio": 0.8702854309088616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axial_empty",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 45698
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "binary_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "passed": true,
+      "region_status": "COUNT_MATCHED_NUMERICALLY",
+      "count": 0,
+      "recovered": 0,
+      "paths": [
+        {
+          "status": "COUNT_STABLE_NUMERICALLY",
+          "zeros": 0,
+          "levels": [
+            {
+              "N": 4,
+              "winding": -5.5217963219852725e-18,
+              "max_phase": 0.10029081962123483,
+              "boundary_ratio": 0.8542035044661098
+            },
+            {
+              "N": 8,
+              "winding": 8.834874115176436e-18,
+              "max_phase": 0.06781874573185322,
+              "boundary_ratio": 0.8542035044661098
+            },
+            {
+              "N": 16,
+              "winding": -7.730514850779382e-18,
+              "max_phase": 0.03604256363769188,
+              "boundary_ratio": 0.8502651338476944
+            }
+          ]
+        },
+        {
+          "status": "COUNT_STABLE_NUMERICALLY",
+          "zeros": 0,
+          "levels": [
+            {
+              "N": 4,
+              "winding": 5.5217963219852725e-18,
+              "max_phase": 0.10029081972264461,
+              "boundary_ratio": 0.8542035044963997
+            },
+            {
+              "N": 8,
+              "winding": 2.208718528794109e-18,
+              "max_phase": 0.06781874582347452,
+              "boundary_ratio": 0.8542035044963997
+            },
+            {
+              "N": 16,
+              "winding": -1.7117568598154344e-17,
+              "max_phase": 0.0360425636754692,
+              "boundary_ratio": 0.8502651338699391
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axial_response",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 3733
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "binary_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "passed": true,
+      "comparisons": [
+        {
+          "k": {
+            "real": 0.15,
+            "imag": 0.0,
+            "unit": "Momega"
+          },
+          "value": {
+            "real": -0.33457943259550244,
+            "imag": -0.0019732889507830093,
+            "unit": "1"
+          },
+          "jump_defect": 1.2865638379943243e-16,
+          "abs_error": 5.90092604388769e-14,
+          "fine_ref_shift": 1.7285204737078945e-12
+        },
+        {
+          "k": {
+            "real": 0.2,
+            "imag": 0.03,
+            "unit": "Momega"
+          },
+          "value": {
+            "real": -0.3592806935923777,
+            "imag": -0.036014913080506375,
+            "unit": "1"
+          },
+          "jump_defect": 1.18774731498903e-16,
+          "abs_error": 5.4535105121484666e-14,
+          "fine_ref_shift": 1.872755741090643e-12
+        }
+      ]
+    },
+    {
+      "id": "axial_pole_refined",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 80766
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "binary_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "passed": true,
+      "region_status": "COUNT_MATCHED_NUMERICALLY",
+      "count": 1,
+      "recovered": 1,
+      "paths": [
+        {
+          "status": "COUNT_STABLE_NUMERICALLY",
+          "zeros": 1,
+          "levels": [
+            {
+              "N": 8,
+              "winding": 1.0000000000000002,
+              "max_phase": 0.8363917216341773,
+              "boundary_ratio": 0.8702854308866543
+            },
+            {
+              "N": 16,
+              "winding": 1.0000000000000002,
+              "max_phase": 0.41978385108901023,
+              "boundary_ratio": 0.8702854308866543
+            },
+            {
+              "N": 32,
+              "winding": 1.0000000000000002,
+              "max_phase": 0.21003503867640108,
+              "boundary_ratio": 0.8702854308866543
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axial_empty_refined",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 110254
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "binary_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "passed": true,
+      "region_status": "COUNT_MATCHED_NUMERICALLY",
+      "count": 0,
+      "recovered": 0,
+      "paths": [
+        {
+          "status": "COUNT_STABLE_NUMERICALLY",
+          "zeros": 0,
+          "levels": [
+            {
+              "N": 8,
+              "winding": -5.5217963219852725e-18,
+              "max_phase": 0.06781874573251379,
+              "boundary_ratio": 0.854203504464511
+            },
+            {
+              "N": 16,
+              "winding": 1.601320933375729e-17,
+              "max_phase": 0.03604256363828816,
+              "boundary_ratio": 0.8502651338469142
+            },
+            {
+              "N": 32,
+              "winding": -4.141347241488954e-18,
+              "max_phase": 0.01810258309975458,
+              "boundary_ratio": 0.8488243928204987
+            }
+          ]
+        },
+        {
+          "status": "COUNT_STABLE_NUMERICALLY",
+          "zeros": 0,
+          "levels": [
+            {
+              "N": 8,
+              "winding": -3.3130777931911632e-18,
+              "max_phase": 0.06781874582413594,
+              "boundary_ratio": 0.8542035044948063
+            },
+            {
+              "N": 16,
+              "winding": -1.2700131540566126e-17,
+              "max_phase": 0.036042563676060686,
+              "boundary_ratio": 0.8502651338691591
+            },
+            {
+              "N": 32,
+              "winding": -2.4019814000635934e-17,
+              "max_phase": 0.01810258311893162,
+              "boundary_ratio": 0.8488243928417575
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axial_response_refined",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 6166
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "binary_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "passed": true,
+      "comparisons": [
+        {
+          "k": {
+            "real": 0.15,
+            "imag": 0.0,
+            "unit": "Momega"
+          },
+          "value": {
+            "real": -0.3345794325936467,
+            "imag": -0.001973288950883172,
+            "unit": "1"
+          },
+          "jump_defect": 5.665970430446756e-17,
+          "abs_error": 1.807191441446933e-12,
+          "fine_ref_shift": 1.7285204737078945e-12
+        },
+        {
+          "k": {
+            "real": 0.2,
+            "imag": 0.03,
+            "unit": "Momega"
+          },
+          "value": {
+            "real": -0.35928069359038817,
+            "imag": -0.03601491307853919,
+            "unit": "1"
+          },
+          "jump_defect": 8.384297404680616e-17,
+          "abs_error": 2.7582269668314827e-12,
+          "fine_ref_shift": 1.872755741090643e-12
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

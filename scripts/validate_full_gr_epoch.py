@@ -880,6 +880,58 @@ def verify_g21_cubic(root, state):
 
 
 
+G23_NEXT = "artifacts/full_gr/G23_next/record.json"
+
+
+def verify_g23_next(root, state):
+    record = read(root / G23_NEXT)
+    require(record["node"] == "G23" and record["blocking_predecessors"] == ["G21"]
+            and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["next_node"] is None and record["accepted_rapid_full_gr_poles"] == [],
+            "G23 dependency and claim boundary")
+    require(set(record["assessment"]) == {f"AC-G23-{i:02}" for i in range(1, 5)},
+            "G23 criterion coverage")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed G23 follow-up receipt " + path)
+    base = (root / G23_NEXT).parent
+    inner = read(base / "interior/results.json")["rows"]
+    require(len(inner) == 20 and all(
+        r["quadratic_reconstruction_rel"] < 1e-12
+        and sum(x > 1e-10 for x in r["quadratic_singular_values"]) == 9
+        and min(r["reduced_mass_singular_values"]) > 1e-4
+        and r["gravity_secant_abs_scaled"] < 1e-7
+        and r["material_secant_abs_scaled"] < 3e-6
+        and r["gauge_ward_discrete_scaled"] < 1e-3 for r in inner),
+        "local interior QEP or independent validation")
+    ext = read(base / "tensor/frequency_blocks.json")["rows"]
+    require(len(ext) == 24 and all(r["relative_wave_reconstruction_error"] < 1e-12
+            and r["relative_gauge_reconstruction_error"] < 1e-12 for r in ext),
+            "local tensor exterior assembly")
+    polar = read(base / "polar/results.json")["modes"]
+    require({m["mode"] for m in polar} == {"f", "p1"}, "polar mode coverage")
+    for mode in polar:
+        fine = [r for run in mode["runs"] if run["N"] == 401 for r in run["rows"]
+                if r["gauge_applied"] and r["step"] == .0004]
+        require(len(fine) == 8 and all(r["lorenz_relative"] < 1e-7
+                and r["tensor_relative"] < 1e-7 for r in fine),
+                "finite annulus polar reconstruction")
+    ref = read(base / "reference/results.json")
+    require(len(ref["font_table_IV_transfer"]) == 10
+            and all(abs(r["anchored_relative_to_font"]) < .03
+                    for r in ref["font_table_IV_transfer"]),
+            "quasi-radial reference comparison")
+    tracked = read(base / "modes/track.json")["rows"]
+    bu8 = [r for r in tracked if r["axis_ratio"] == .6 and r["resolution"] == 401]
+    require({r["degree"] for r in bu8} == {8, 10, 12}
+            and all(-8 < r["modes"][0]["inertial_hz"] < -7
+                    and r["modes"][0]["overlap_sq"] > .99 for r in bu8),
+            "retrograde Cowling branch tracking")
+    evolution = read(base / "modes/ivp.json")["rows"]
+    require(len(evolution) == 9 and all(r["relative_energy_drift"] < 1e-10
+            for r in evolution), "same-space independent time integration")
+
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -892,6 +944,9 @@ def verify_current_overlay(dag,state):
                             rotating_mode_spin_O3="PARTIAL_COWLING_AND_GR_BLOCKS",
                             rotating_mode_secondary_frequency=G21_FREQUENCY_DETAIL,
                             rotating_mode_spin_correction=G21_SPIN_DETAIL)
+        if "g23_next_evidence" in state:
+            require("g21_blocker_evidence" in state, "missing G21 follow-up")
+            expected["g23_next_evidence"] = G23_NEXT
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1029,6 +1084,10 @@ def main():
         verify_g21_cubic(a.root, state)
         res.update(status="G21_REFERENCE_AND_CUBIC_PARTIAL",
                    scope="Reference profile inconsistency, finite-spin fixed-metric frequencies and partial GR responses. The secondary reference and total cubic GR coefficient remain open.")
+    if "g23_next_evidence" in state:
+        verify_g23_next(a.root, state)
+        res.update(status="G23_LOCAL_COUPLED_OPERATOR_AND_MODE_DEVELOPMENT",
+                   scope="Coupled local Einstein-fluid and exterior tensor QEP blocks, finite annulus polar Lorenz fields, and rotating Cowling mode comparisons. G21 dependency and global rapid GR spectrum remain open.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

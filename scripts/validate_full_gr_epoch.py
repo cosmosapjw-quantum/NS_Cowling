@@ -998,6 +998,50 @@ def verify_g23_global(root, state):
 
 
 
+G23_TRANSMISSION = "artifacts/full_gr/G23_transmission/record.json"
+
+
+def verify_g23_transmission(root, state):
+    record = read(root / G23_TRANSMISSION)
+    require(record["node"] == "G23" and record["blocking_predecessors"] == ["G21"]
+            and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["next_node"] is None and record["accepted_rapid_full_gr_poles"] == []
+            and record["full_gr_cubic_total"] is None, "G23 transmission claim boundary")
+    require(set(record["assessment"]) == {f"AC-G23-{i:02}" for i in range(1, 5)},
+            "G23 criterion coverage")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed transmission evidence " + path)
+    base = (root / G23_TRANSMISSION).parent
+    joined = read(base / "patch/results.json")["rows"]
+    require({r["packet"] for r in joined} == {"id_BU0_401", "id_BU8_401"}, "background coverage")
+    for row in joined:
+        runs = row["runs"]
+        require([r["n"] for r in runs] == [5, 9, 13] and all(
+            r["algebraic_residual"] < 1e-10 and r["independent_assembled_row_relative"] < 1e-10
+            and r["induced_metric_jump_abs"] < 1e-9 and r["extrinsic_curvature_jump_abs"] < 1e-9
+            for r in runs), "coupled transmission operator")
+        require(runs[-1]["initial_sample_defect"] < .15*runs[0]["initial_sample_defect"]
+                and runs[-1]["displacement_relative"] < 1e-3
+                and max(r["original_vs_normalized_rel"] for r in row["checks"][:-1]) < 2e-6
+                and row["checks"][-1]["lagrangian_log_enthalpy_abs"] < 1e-10,
+                "manufactured refinement and regular fluid surface rows")
+    junction = read(base / "junction/results.json")["rows"]
+    require(len(junction) == 36 and all(
+        r["rank_full"] == r["rank_regular"] == r["rank_gauge"] == 12
+        and r["independent_direct_rel"] < 1e-8 and r["gauge_kernel_projector_norm"] < 1e-12
+        for r in junction), "Darmois row and local gauge rank")
+    radiation = read(base / "radiation/results.json")
+    flat = [r for r in radiation["controls"] if r["case"] == "flat Hankel"]
+    reference = [r for r in radiation["controls"] if r["case"] == "analytic inner DtN"]
+    require(len(radiation["rows"]) == 35 and len(flat) == 6 and len(reference) == 4
+            and max(r["relative"] for r in flat) < 1e-10
+            and max(r["relative"] for r in reference) < 1e-5, "scalar proxy radiation controls")
+    quad = read(base / "g21_quad/results.json")
+    require(len(quad["models"]) == 2 and max(quad["angular_projection_control"].values()) < 1e-11
+            and all(max(r["hartle_rel_l2"] for r in m["fits"] if r["grid"] == 401) < .01
+                    for m in quad["models"]), "quadrupolar baryon coefficient checks")
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1016,6 +1060,9 @@ def verify_current_overlay(dag,state):
         if "g23_global_evidence" in state:
             require("g23_next_evidence" in state, "missing G23 local development")
             expected["g23_global_evidence"] = G23_GLOBAL
+        if "g23_transmission_evidence" in state:
+            require("g23_global_evidence" in state, "missing G23 finite-domain development")
+            expected["g23_transmission_evidence"] = G23_TRANSMISSION
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1161,6 +1208,10 @@ def main():
         verify_g23_global(a.root, state)
         res.update(status="G23_FINITE_REGION_ASSEMBLY_AND_JUNCTION_DEVELOPMENT",
                    scope="Finite interior descriptor and exterior tensor regions, moving oblate junction controls, spherical polar gauge matching and partial G21 baryon cubic response. Global rotating-star poles remain open.")
+    if "g23_transmission_evidence" in state:
+        verify_g23_transmission(a.root, state)
+        res.update(status="G23_FLUID_VACUUM_TRANSMISSION_DEVELOPMENT",
+                   scope="Coupled manufactured fluid-vacuum transmission across the actual oblate surface, junction and gauge rank, scalar radiation controls and a G21 quadrupole partial derivative. Formal dependency and rotating complex poles remain open.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

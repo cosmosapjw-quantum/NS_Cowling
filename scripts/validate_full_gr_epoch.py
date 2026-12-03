@@ -1042,6 +1042,72 @@ def verify_g23_transmission(root, state):
                     for m in quad["models"]), "quadrupolar baryon coefficient checks")
 
 
+G21_RESPONSE = "artifacts/full_gr/G21_response/record.json"
+
+
+def verify_g21_response(root, state):
+    record = read(root / G21_RESPONSE)
+    base = (root / G21_RESPONSE).parent
+    require(record["node"] == "G21" and record["assessment"] ==
+            {"AC-G21-02":"PARTIAL_SCOPED","AC-G21-03":"PARTIAL_SCOPED"}
+            and state["nodes"]["G21"] == "PARTIAL_SCOPED"
+            and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["next_node"] is None and record["total_full_gr_b"] is None,
+            "G21 reference and cubic claim boundary")
+    for path, expected in {**record["inputs"], **record["sha256"]}.items():
+        require(sha(root / path) == expected, "changed G21 response dependency " + path)
+    spectrum = read(base/"spectrum/results.json")["enriched_checks"]
+    require([r["C"] for r in spectrum] == [.15,.165], "reference models")
+    for model in spectrum:
+        secondary, sectoral = model["modes"]
+        require(secondary["enriched_at_published"] > 30*secondary["enriched_at_ritz"]
+                and secondary["candidates_in_source_band"] == 0
+                and abs(secondary["independent_background_kappa"]-secondary["enriched_kappa"]) < 1e-7 and
+                all(abs(b["enriched_kappa"]-b["independent_quadrature_kappa"]) < 2e-7
+                    for b in (secondary, sectoral)), "weak reference-frequency checks")
+    surface = next(c["surface"] for r in read(base/"profile/results.json")["measurements"]
+                   if r["n"] == 1 for c in r["cases"] if c["parity"] == "axial")
+    lo,hi = surface["kappa_interval_ordinate_one_unit"]
+    require(lo < .4313 < hi and spectrum[0]["modes"][0]["enriched_kappa"]
+            > surface["kappa_interval_ordinate_three_units"][1], "source plot and weak mode")
+    joint = read(base/"centrifugal/joint.json")["models"]
+    pair = read(base/"spectrum/cubic_control.json")["models"]
+    require(len(joint) == len(pair) == 2 and all(
+        max(abs(b["steps"][-1]["b_fd"]-b["b_joint"]) for b in m["runs"][-1]["branches"]) < 8e-6
+        for m in joint) and all(max(abs(b["weak_minus_strong"]) for b in m["modes"]) < 1e-6
+        for m in pair), "independent projected and centered fluid responses")
+    nw = read(base/"newtonian/results.json")
+    select = {f["branch"]:f for f in nw["fits"] if f["flux"] and f["fluid_degree"] == 6
+              and f["quadrature"] == 44 and f["spins"] == 3 and f["gravity"] == 1}
+    require(set(select) == {"sectoral","secondary"} and
+            abs(select["sectoral"]["b"]-nw["analytic_self_gravity"]["b"]) < 1e-6 and
+            abs(select["secondary"]["b"]/nw["literature"]["Yoshida_Lee_2000_table1"]["secondary"][1]-1) < .001,
+            "self-gravitating Euler-Poisson cubic controls")
+    scalar = read(base/"scalar/results.json")
+    gr = [r for r in scalar["rows"] if r["reference"] == "GR" and r["lmax"] == 16]
+    require(len(gr) == 2 and all(
+        b["mass_norm"] > 0 and b["theta_euler_relative"] < .0001
+        and max(h["reciprocity_relative"] for h in b["harmonics"]) < 1e-11
+        for r in gr for b in r["branches"]) and max(abs(a-b) for a,b in zip(
+            scalar["weak_field_intercept"],scalar["independent_euler_poisson_minus_cowling"],strict=True)) < 3e-6,
+        "constrained scalar response")
+    metric = read(base/"metric/results.json")
+    trace = read(base/"metric/trace.json")["models"]
+    require(len(trace) == len(metric["models"]) == 2 and metric["flat_max_error"] < 1e-9
+            and all(m["psi4_test"]["max_error"] < 1e-7 and max(
+                r["abs_difference"] for r in m["independent"].values()) < 1e-7
+                for m in metric["models"]) and all(max(r[-1]["radial_relative"]
+                for r in m["unit_metric_transfer"].values()) < 2e-8 for m in trace),
+            "vacuum curvature derivative and interior trace normalization")
+    projection = read(base/"metric/projection.json")["models"]
+    require(len(projection) == 2 and all(abs(b["harmonic_sum_error"]) < 2e-11
+            for m in projection for b in m["runs"][-1]["branches"]), "diagonal axial boundary projection")
+    sequence = read(base/"version/matched.json")
+    require(len(sequence) == 8 and sum(len(g["rows"]) for g in sequence) == 40 and all(
+        abs(r["compactness"]-r["target_C"]) < 1e-9 for g in sequence for r in g["rows"]),
+        "finite-spin volume-constrained equilibrium controls")
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1063,6 +1129,9 @@ def verify_current_overlay(dag,state):
         if "g23_transmission_evidence" in state:
             require("g23_global_evidence" in state, "missing G23 finite-domain development")
             expected["g23_transmission_evidence"] = G23_TRANSMISSION
+        if "g21_response_evidence" in state:
+            require("g23_transmission_evidence" in state, "missing prior transmission evidence")
+            expected["g21_response_evidence"] = G21_RESPONSE
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1212,6 +1281,10 @@ def main():
         verify_g23_transmission(a.root, state)
         res.update(status="G23_FLUID_VACUUM_TRANSMISSION_DEVELOPMENT",
                    scope="Coupled manufactured fluid-vacuum transmission across the actual oblate surface, junction and gauge rank, scalar radiation controls and a G21 quadrupole partial derivative. Formal dependency and rotating complex poles remain open.")
+    if "g21_response_evidence" in state:
+        verify_g21_response(a.root, state)
+        res.update(status="G21_CONSERVED_FREQUENCY_AND_FINITE_COMPACTNESS_RESPONSE",
+                   scope="Independent leading hybrid spectrum, source-figure inversion, joint fluid, driven scalar and vacuum responses, Newtonian Euler-Poisson control. Frozen secondary target and total finite-compactness GR cubic coefficient remain open.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

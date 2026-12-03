@@ -1144,6 +1144,52 @@ def verify_g23_darmois(root, state):
                 "relative chart and coupled refinement controls")
 
 
+G23_CONSTRAINT = "artifacts/full_gr/G23_constraint/record.json"
+
+
+def verify_g23_constraint(root, state):
+    record = read(root / G23_CONSTRAINT)
+    require(record["node"] == "G23" and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"] == "PARTIAL_SCOPED" and state["next_node"] is None
+            and not record["accepted_rapid_full_gr_poles"], "constraint claim boundary")
+    require(git(root, "rev-parse", record["parent"] + "^{tree}") == record["parent_tree"],
+            "constraint parent tree")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed constraint evidence " + path)
+    result = read((root / G23_CONSTRAINT).parent / "results.json")
+    require(not result["accepted_rapid_full_gr_poles"] and result["formal_status"] == "BLOCKED_DEPENDENCY",
+            "constraint result boundary")
+    rows = result["identity"]
+    expected = [(f,x,t,h) for f in ("flat","off_shell","kerr","star")
+                for x,t in ((1.55,.82),(2.45,1.03)) for h in (.04,.02,.01,.005)]
+    require([(r["family"],r["x"],r["theta"],r["step"]) for r in rows] == expected,
+            "constraint identity coverage")
+    require(all(r["delta_connection_relative"] < 1e-12 for r in rows), "connection differential")
+    fine = [r for r in rows if r["step"] == .005]
+    require(all(r["constraint_identity_error"] < 3e-8 and r["bianchi_error"] < 1e-8
+                and r["gauge_divergence_error"] < 3e-8 and r["nonlinear_delta_relative"] < 1e-8
+                for r in fine), "refined identity diagnostics")
+    require(all(r["omitted_background_error"] > 1e-2 for r in fine if r["family"] == "off_shell")
+            and all(r["omitted_background_error"] > 100*r["constraint_identity_error"]
+                    for r in fine if r["family"] == "star"), "off-shell negative control")
+    packet_index = {r["model_id"]:r for r in read(root/"artifacts/full_gr/G22/packet_index.json")}
+    require(result["inputs"] == {name:packet_index[name]["packet_sha256"]
+            for name in ("id_BU0_401","id_BU8_401")}, "constraint source identity")
+    runs = result["transmission"]
+    require([(r["packet"],r["n"]) for r in runs] ==
+            [(name,n) for name in ("id_BU0_401","id_BU8_401") for n in (9,17,25)],
+            "constraint transmission coverage")
+    for group in (runs[:3], runs[3:]):
+        require(all(r["unknowns"] == 8*r["n"]**2 and r["min_normal_inverse"] > 0
+                    and r["algebraic_relative"] < 1e-9 and r["value_jump_max"] < 1e-9
+                    and r["flux_jump_relative"] < 1e-9 and r["zero_drive_norm"] == 0
+                    and r["midpoint_trace_norm"] > .01 for r in group), "subsidiary flux control")
+        require(abs(group[-1]["midpoint_trace_norm"]/group[-2]["midpoint_trace_norm"]-1) < .01
+                and group[-1]["independent_bulk_residual_per_field"] <
+                    .3*group[0]["independent_bulk_residual_per_field"], "scoped refinement")
+    # No assertion of a sufficiently small continuum bulk residual or of physical mode admission.
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1171,6 +1217,9 @@ def verify_current_overlay(dag,state):
         if "g23_darmois_evidence" in state:
             require("g23_transmission_evidence" in state, "missing shared-chart precursor")
             expected["g23_darmois_evidence"] = G23_DARMOIS
+        if "g23_constraint_evidence" in state:
+            require("g23_darmois_evidence" in state, "missing Darmois precursor")
+            expected["g23_constraint_evidence"] = G23_CONSTRAINT
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1328,6 +1377,10 @@ def main():
         verify_g23_darmois(a.root, state)
         res.update(status="G23_DARMOIS_LORENZ_TRANSMISSION_DEVELOPMENT",
                    scope="Finite forced fluid-vacuum transmission with explicit Darmois and Lorenz rows and distinct surface charts. G21 dependency and global rotating poles remain open.")
+    if "g23_constraint_evidence" in state:
+        verify_g23_constraint(a.root, state)
+        res.update(status="G23_SUBSIDIARY_CONSTRAINT_TRANSMISSION_DEVELOPMENT",
+                   scope="Off-shell Bianchi and finite Lorenz constraint flux diagnostics; G21 dependency, free modes and full outgoing tensor problem remain open.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

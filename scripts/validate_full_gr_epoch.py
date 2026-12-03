@@ -1263,6 +1263,93 @@ def verify_g23_flux(root, state):
     # establishes homogeneous free-mode constraint closure.
 
 
+G23_TENSOR_CAP = "artifacts/full_gr/G23_tensor_cap/record.json"
+
+
+def verify_g23_tensor_cap(root, state):
+    import numpy as np
+    record = read(root / G23_TENSOR_CAP)
+    require(record["node"] == "G23" and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"] == "PARTIAL_SCOPED" and state["next_node"] is None
+            and not record["accepted_rapid_full_gr_poles"], "tensor-cap claim boundary")
+    require(git(root, "rev-parse", record["parent"] + "^{tree}") == record["parent_tree"],
+            "tensor-cap parent tree")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed tensor-cap evidence " + path)
+    directory = (root / G23_TENSOR_CAP).parent
+    flat,bu0,bu8,l8 = [read(directory / (name+".json")) for name in ("flat","BU0","BU8","BU8_L8")]
+    idx = {r["model_id"]:r for r in read(root/"artifacts/full_gr/G22/packet_index.json")}
+    for data,name in ((bu0,"id_BU0_401"),(bu8,"id_BU8_401"),(l8,"id_BU8_401")):
+        require(data["lane"] == name and data["packet_sha256"] == idx[name]["packet_sha256"],
+                "tensor-cap packet identity")
+    ids=lambda d:[(r["m"],r["L"],r["nr"],r["outer"]) for r in d["rows"]]
+    require(ids(flat)==[(2,4,13,3.5),(2,4,21,3.5),(2,6,21,3.5),(-2,4,21,3.5),(0,4,21,3.5),(1,4,21,3.5)],
+            "flat coverage")
+    expected=[(2,4,13,3.5),(2,4,21,3.5),(2,6,21,3.5),(2,4,21,5.5)]
+    require(ids(bu0)==ids(bu8)==expected and ids(l8)==[(2,8,21,3.5)], "stellar exterior coverage")
+    rows=flat["rows"]+bu0["rows"]+bu8["rows"]+l8["rows"]
+    require(len(rows)==15 and all(r["unknowns"]==r["modes"]*r["nr"] for r in rows), "finite matrix dimension")
+    for d in (flat,bu0,bu8,l8):
+        q=d["flat_symbol"]
+        require(q["samples"]==20 and q["symbol_bianchi_max"]<1e-14 and q["omitted_Q_max"]>.1,
+                "compatible Fourier symbol and negative control")
+        require(len(d["flat_reflections"])==20 and max(x["exact_cap_reflection"] for x in d["flat_reflections"])<1e-12,
+                "flat exact outgoing control")
+    for r in rows:
+        b=r["corrected_boundary"];t=b["corrected_two_sided"]
+        require(r["algebraic_residual"]<1e-10 and r["robin_residual"]<1e-9
+                and r["flat_exact_constraint_max"]<1e-10 and r["cap_kernel_residual"]<1e-9
+                and r["cap_rank"]+r["cap_kernel_dim"]==r["modes"]
+                and r["cap_pullback_rank"]==r["cap_rank"], "tensor-cap response diagnostics")
+        require(b["radial_map_min_singular"]>.1 and b["radial_map_condition"]<10
+                and b["inner_projected_rank"]==b["vector_dofs"]
+                and b["inner_projected_kernel_dim"]+b["inner_projected_rank"]==r["modes"]
+                and b["projected_operator_defect"]<1e-10 and b["unchanged_complement_defect"]<1e-10
+                and b["algebraic_residual"]<1e-10 and t["projected_inner_Z"]<1e-9
+                and t["projected_outer_Z"]<1e-9, "projected curved gauge boundary")
+    f=flat["rows"]
+    require(f[0]["flat_inner_DtN_error"]>1e-5 and f[1]["flat_inner_DtN_error"]<.01*f[0]["flat_inner_DtN_error"]
+            and all(r["flat_inner_DtN_error"]<1e-6 and r["corrected_boundary"]["flat_two_sided_field_error"]<1e-6 for r in f[1:])
+            and all(r["flat_operator_error"]<1e-10 and r["independent_flat_gauge_matrix_error"]<1e-11
+                    and r["corrected_boundary"]["flat_exact_seed_robin_change"]<1e-10 for r in f)
+            and f[1]["seed_tidal_curvature"]>.01, "flat wave, constraint and nonzero curvature checks")
+    pair=[(a,b) for a in range(4) for b in range(a,4)];flip={0:0,1:2,2:1,3:3}
+    order=[f[1]["modes_order"].index([pair.index(tuple(sorted(flip[s] for s in pair[i]))),l,-k])
+           for i,l,k in f[3]["modes_order"]]
+    mat=lambda r:np.array(r["response_real"])+1j*np.array(r["response_imag"])
+    ref=mat(f[1])[np.ix_(order,order)].conj()
+    require(np.linalg.norm(mat(f[3])-ref)/np.linalg.norm(ref)<1e-10, "signed flat helicity reversal")
+    for r in bu0["rows"]+bu8["rows"]+l8["rows"]:
+        b=r["corrected_boundary"];t=b["corrected_two_sided"]
+        require(t["bulk_Z"]<1e-3 and t["seed_overlap"]>.9
+                and .01<t["flat_outgoing_defect"]<.3
+                and b["corrected_fixed_seed"]["bulk_Z"]>.1
+                and r["background_join_flat_mismatch"]>.05, "two-sided gauge and retained radiation limitation")
+    a,b,c=[r["corrected_boundary"]["corrected_two_sided"]["bulk_Z"] for r in (bu8["rows"][1],bu8["rows"][2],l8["rows"][0])]
+    require(b<.2*a and c<.3*b and c<3e-6, "BU8 angular gauge refinement")
+    for data in (bu0,bu8):
+        fine=[r for r in data["rows"][2]["solved_field_bianchi"] if r["step"]==.006]
+        require(len(fine)==2 and max(r["bianchi_defect_per_field"] for r in fine)<2e-9
+                and min(r["offshell_source_per_field"] for r in fine)>1e-6, "solved field off-shell Bianchi")
+    r=l8["rows"][0];op=r["operators"]
+    def decode(k):
+        a=np.array(op[k]["real"])+1j*np.array(op[k]["imag"])
+        require(list(a.shape)==op[k]["shape"] and np.isfinite(a).all(),"operator shape and finite "+k)
+        return a
+    R,RR,P,C0=(decode(k) for k in ("flat_robin","corrected_robin","projected_outer_gauge_radial","projected_outer_gauge_value"))
+    H,T,TH,Ci=(decode(k) for k in ("inner_constraint_basis","corrected_inner_DtN","restricted_inner_DtN","projected_inner_gauge_map"))
+    u,v,dv=(decode(k) for k in ("selected_inner_trace","selected_outer_trace","selected_outer_derivative"))
+    require(R.shape==RR.shape==T.shape==(70,70) and P.shape==C0.shape==Ci.shape==(32,70)
+            and H.shape==TH.shape==(70,38), "L8 reusable operator dimensions")
+    n=np.linalg.norm
+    require(n(C0+P@RR)<1e-10 and n((np.eye(70)-np.linalg.pinv(P)@P)@(RR-R))<1e-10
+            and n(H.conj().T@H-np.eye(38))<1e-10 and n(Ci@H)<1e-10
+            and n(T@H-TH)<1e-10 and n(u-H@(H.conj().T@u))<1e-10
+            and n(dv-RR@v)<1e-10, "readback reusable restricted DtN")
+    # The original strong residual and nonzero flat outgoing defect are
+    # preserved, not reinterpreted as certified rotating physical radiation.
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1296,6 +1383,9 @@ def verify_current_overlay(dag,state):
         if "g23_flux_evidence" in state:
             require("g23_constraint_evidence" in state, "missing subsidiary precursor")
             expected["g23_flux_evidence"] = G23_FLUX
+        if "g23_tensor_cap_evidence" in state:
+            require("g23_flux_evidence" in state, "missing flux precursor")
+            expected["g23_tensor_cap_evidence"] = G23_TENSOR_CAP
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1461,6 +1551,10 @@ def main():
         verify_g23_flux(a.root, state)
         res.update(status="G23_COUPLED_FLUX_RECONSTRUCTION_DEVELOPMENT",
                    scope="Coupled metric-fluid flux reconstruction, matched manufactured second jet and compatible derivative checks. G21 dependency, homogeneous global constraint closure and rotating poles remain open.")
+    if "g23_tensor_cap_evidence" in state:
+        verify_g23_tensor_cap(a.root, state)
+        res.update(status="G23_CONSTRAINT_COMPATIBLE_TENSOR_EXTERIOR_DEVELOPMENT",
+                   scope="Finite tensor harmonic exterior, exact flat outgoing map, actual curved projected gauge correction and off-grid residuals; G21 dependency and true curved radiation/global poles remain open.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

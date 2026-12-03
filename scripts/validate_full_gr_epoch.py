@@ -1511,6 +1511,116 @@ def verify_g23_closure(root, state):
                 "direct saved-field readback")
 
 
+G23_CENTER = "artifacts/full_gr/G23_center/record.json"
+
+
+def verify_g23_center(root, state):
+    import numpy as np
+    record=read(root/G23_CENTER)
+    require(record["node"]=="G23" and state["nodes"]["G23"]=="BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"]=="PARTIAL_SCOPED" and state["next_node"] is None
+            and not record["accepted_rapid_full_gr_poles"],"center claim boundary")
+    require(git(root,"rev-parse",record["parent"]+"^{tree}")==record["parent_tree"],"center parent tree")
+    for path,expected in record["sha256"].items():
+        require(sha(root/path)==expected,"changed center evidence "+path)
+    d=(root/G23_CENTER).parent
+    idx={r["model_id"]:r for r in read(root/"artifacts/full_gr/G22/packet_index.json")}
+    cases=[("BU0",4,7,4,False),("BU0",4,11,6,False),("BU8",4,7,4,False),
+           ("BU8",6,11,6,False),("BU8",4,7,4,True),("BU8",6,11,6,True)]
+    rows=[]
+    for name,L,n,p,sphere in cases:
+        label=f"{name}_L{L}_n{n}_p{p}"+("_sphere" if sphere else "")
+        r=read(d/(label+".json"));rows.append(r)
+        packet="id_"+name+"_401"
+        require(r["packet"]==packet and r["packet_sha256"]==idx[packet]["packet_sha256"]
+                and r["W"]==[1.15,-.08] and r["m"]==2
+                and (r["L"],r["n"],r["p"])==(L,n,p)
+                and r.get("cut_radius")==(.4 if sphere else None),"center input identity")
+        q=39 if L==4 else 65
+        require(r["trace_dimension"]==q and r["cauchy_dimension"]==2*q
+                and r["core_unknowns"]==p*q and r["collar_gap_unknowns"]==n*(69 if L==4 else 115),
+                "core and collar dimension")
+        for k,nr in (("core_response",2*q),("dirichlet_response",q)):
+            f=r[k]
+            require(f["trace_rank"]==f["trace_rows"]==nr and f["trace_cols"]==p*q
+                    and f["internal_rank"]==f["internal_cols"]==p*q-nr
+                    and f["right_inverse_error"]<1e-8 and f["offset_trace_error"]<1e-9
+                    and f["normal_stationarity"]<1e-8,"core affine response")
+        for k in ("condensed","monolithic"):
+            f=r[k]
+            require(f["rank"]==f["rows"] and f["ls_rank"]==f["ls_columns"]==f["nullity"]
+                    and f["hard_target_defect"]<1e-8 and f["hard_residual"]<1e-8
+                    and f["kernel_residual"]<1e-8 and f["stationarity"]<1e-6,
+                    "core-collar hard and least squares rank")
+        require(r["monolithic_solution_difference"]<1e-6 and r["monolithic_residual_difference"]<1e-8
+                and r["reference_core_coefficient_error"]<1e-10
+                and r["core_train"]["projected_value"]<1e-8 and r["core_train"]["projected_radial"]<1e-8
+                and r["collar_train"]["projected_surface_J"]<1e-8
+                and r["center_basis_parity_max"]<1e-12,"core-condensed identity")
+        flat=r["flat_controls"]
+        require([(f["ell"],f["p"]) for f in flat]==[(l,k) for l in range(7) for k in (3,5,7)]
+                and max(f["dtn_error"] for f in flat if f["p"]==7)<1e-10
+                and max(f["dtn_error"] for f in flat if f["p"]==3)>1e-5
+                and max(f["parity_error"] for f in flat)<1e-12,"regular flat Bessel controls")
+        with np.load(d/(label+".npz"),allow_pickle=False) as z:
+            require(all(np.isfinite(z[k]).all() for k in z.files),"finite raw center arrays")
+            B=np.vstack([z["projected_value"],z["projected_radial"]]);G=z["collar_cut"]
+            T=z["core_affine_map"];off=z["core_offset"];x=z["core"];y=z["collar_gap"]
+            norm=np.linalg.norm
+            require(B.shape==(2*q,p*q) and T.shape==(p*q,2*q)
+                    and G.shape==(2*q,r["collar_gap_unknowns"])
+                    and x.shape==(p*q,) and y.shape==(r["collar_gap_unknowns"],)
+                    and norm(B@T-np.eye(2*q))<1e-8 and norm(B@off)<1e-9
+                    and norm(B@x-G@y)<1e-8 and norm(x-T@(G@y)-off)<1e-8
+                    and norm(G@y-z["trace"])<1e-10
+                    and norm(z["projected_value"]@z["core_dirichlet_map"]-np.eye(q))<1e-8,
+                    "raw core and trace matrix readback")
+    a,b,coarse,fine,sc,sf=rows
+    require(b["core_metric_field_error"]<1e-6 and b["collar_metric_field_error"]<1e-6
+            and b["test_combined_residual"]<.001*a["test_combined_residual"],
+            "BU0 manufactured recovery")
+    require(fine["core_test"]["trace_radial"]>.1 and fine["test_combined_residual"]>coarse["test_combined_residual"],
+            "preserved oblate failure")
+    for s0,o0 in ((sc,coarse),(sf,fine)):
+        require(s0["core_test"]["trace_radial"]<1e-8 and s0["core_test"]["trace_value"]<1e-8
+                and s0["core_response"]["trace_condition"]<.3*o0["core_response"]["trace_condition"]
+                and s0["dirichlet_test"]["derivative_error"]<1e-5
+                and s0["core_metric_field_error"]>.1 and s0["collar_metric_field_error"]>.1,
+                "spherical cut improvement, not physical closure")
+    ab=read(d/"fixed_trace.json")["rows"]
+    require([(r["p"],r["drive"],r["tag"]) for r in ab]==[(p,drive,tag)
+            for p in (4,6) for drive in ("fluid","metric") for tag in ("reference","closed","fixed_inner_euler")],
+            "old fixed trace coverage")
+    require(all(r["dirichlet_trace_error"]<1e-8 and r["cauchy_trace_error"]<1e-8
+                and r["relative_derivative_mismatch"]>.5 and r["cauchy_residual"]>1
+                and r["source_free_core_test"]["E"]>1 for r in ab),"retained source-free finite continuation mismatch")
+    audit=[]
+    for n,count in (("oblate",4),("sphere",2)):
+        v=read(d/("readback_"+n+".json"));audit+=v["rows"]
+        q=v["polynomial_controls"]
+        require(q["solid_harmonic_samples"]==405 and q["radial_samples"]==45
+                and q["max_scaled_solid_error"]<1e-10 and q["max_scaled_radial_error"]<1e-10
+                and len(v["rows"])==count,"independent polynomial audit")
+    require(len(audit)==6 and all(r["core_scaled_difference"]<1e-7 and r["collar_scaled_difference"]<1e-7
+            and r["trace_match"]<1e-8 and r["exterior_trace_error"]<1e-8 and r["exterior_radial_error"]<1e-8
+            for r in audit),"direct saved field checks")
+    probe=read(d/"equator_probe.json")
+    require(len(probe["rows"])==108 and len(probe["cusp"])==12
+            and all(r["original_identity"]!=r["diagnostic_mirror_identity"] and r["mirror_nodal_error"]<1e-12 for r in probe["meta"]),
+            "equator probe coverage and separate interpolation identities")
+    lock=[r for r in probe["cusp"] if r["packet"]=="id_BU8_401" and r["kind"]=="locked"]
+    mirror=[r for r in probe["cusp"] if r["packet"]=="id_BU8_401" and r["kind"]=="mirrored"]
+    require(all(r["slope_norm"]>1e-5 and r["prediction_error"]<.01*r["change_norm"] for r in lock)
+            and max(r["slope_norm"] for r in mirror)<1e-10,"equatorial reflection cusp")
+    def max_e(kind,h):
+        return max(r["E_difference"] for r in probe["rows"] if r["packet"]=="id_BU8_401"
+                    and r["kind"]==kind and r["source_step"]==h and r["theta"]==np.pi/2)
+    require(max_e("locked",.0003)>.5 and max_e("locked",.0025)<1e-5
+            and max_e("mirrored",.0003)<.05*max_e("locked",.0003)
+            and max_e("mirrored",.0003)>1e-3,"matched-step control and limited mirror repair")
+    # The mirrored interpolator is not active and no physical free mode is accepted.
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1553,6 +1663,9 @@ def verify_current_overlay(dag,state):
         if "g23_closure_evidence" in state:
             require("g23_coupled_dtn_evidence" in state, "missing coupled DtN precursor")
             expected["g23_closure_evidence"] = G23_CLOSURE
+        if "g23_center_evidence" in state:
+            require("g23_closure_evidence" in state, "missing constraint closure precursor")
+            expected["g23_center_evidence"] = G23_CENTER
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1730,6 +1843,10 @@ def main():
         verify_g23_closure(a.root, state)
         res.update(status="G23_SUBSIDIARY_COMPATIBLE_COLLAR_DEVELOPMENT",
                    scope="Finite projected gauge and flux closure, spherical forced control and fixed-inner ablation; full physical closure, central regularity, curved outgoing radiation and G21 remain unresolved.")
+    if "g23_center_evidence" in state:
+        verify_g23_center(a.root, state)
+        res.update(status="G23_CENTER_REGULAR_TRACE_DEVELOPMENT",
+                   scope="Center-regular finite core, condensed Cauchy map, spherical cut and equator interpolation diagnostic. Full BU8 physical closure, curved radiation and G21 remain unresolved.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

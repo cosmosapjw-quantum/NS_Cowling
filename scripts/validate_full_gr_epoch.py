@@ -1108,6 +1108,42 @@ def verify_g21_response(root, state):
         "finite-spin volume-constrained equilibrium controls")
 
 
+G23_DARMOIS = "artifacts/full_gr/G23_darmois/record.json"
+
+
+def verify_g23_darmois(root, state):
+    record = read(root / G23_DARMOIS)
+    require(record["node"] == "G23" and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"] == "PARTIAL_SCOPED" and state["next_node"] is None
+            and not record["accepted_rapid_full_gr_poles"], "Darmois claim boundary")
+    require(git(root, "rev-parse", record["parent"] + "^{tree}") == record["parent_tree"],
+            "Darmois parent tree")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed Darmois evidence " + path)
+    models = read((root / G23_DARMOIS).parent / "results.json")["rows"]
+    controls = read((root / G23_TRANSMISSION).parent / "patch/results.json")["rows"]
+    require([r["packet"] for r in models] == ["id_BU0_401", "id_BU8_401"], "Darmois backgrounds")
+    for model, control in zip(models, controls, strict=True):
+        common, separate = model["runs"][:3], model["runs"][3:]
+        require(model["packet"] == control["packet"] and all(
+            [r["n"] for r in runs] == [5, 9, 13] for runs in (common, separate)),
+            "Darmois refinement coverage")
+        require(all(not r["chart_jump"] and r["coordinate_derivative_jump"] < 1e-8 and
+            abs(r["displacement_relative"] - c["displacement_relative"]) < 1e-9
+            for r,c in zip(common,control["runs"],strict=True)), "shared-chart equivalence")
+        require(all(r["min_interface_singular"] > .01 and
+                    r["min_meridional_inverse_determinant"] > 0
+                    and r["algebraic_residual"] < 1e-9
+                    and max(r[k] for k in ("induced_jump","extrinsic_jump","lorenz_jump")) < 1e-8
+                    for r in common + separate), "Darmois and Lorenz trace checks")
+        require(all(r["chart_jump"] and r["coordinate_value_jump"] > .01
+                    and r["coordinate_derivative_jump"] > .1
+                    and r["exterior_drive_fluid_response"] > .01 for r in separate)
+                and separate[-1]["metric_outside_relative"] < .4*separate[0]["metric_outside_relative"]
+                and separate[-1]["displacement_relative"] < .4*separate[0]["displacement_relative"],
+                "relative chart and coupled refinement controls")
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1132,6 +1168,9 @@ def verify_current_overlay(dag,state):
         if "g21_response_evidence" in state:
             require("g23_transmission_evidence" in state, "missing prior transmission evidence")
             expected["g21_response_evidence"] = G21_RESPONSE
+        if "g23_darmois_evidence" in state:
+            require("g23_transmission_evidence" in state, "missing shared-chart precursor")
+            expected["g23_darmois_evidence"] = G23_DARMOIS
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1285,6 +1324,10 @@ def main():
         verify_g21_response(a.root, state)
         res.update(status="G21_CONSERVED_FREQUENCY_AND_FINITE_COMPACTNESS_RESPONSE",
                    scope="Independent leading hybrid spectrum, source-figure inversion, joint fluid, driven scalar and vacuum responses, Newtonian Euler-Poisson control. Frozen secondary target and total finite-compactness GR cubic coefficient remain open.")
+    if "g23_darmois_evidence" in state:
+        verify_g23_darmois(a.root, state)
+        res.update(status="G23_DARMOIS_LORENZ_TRANSMISSION_DEVELOPMENT",
+                   scope="Finite forced fluid-vacuum transmission with explicit Darmois and Lorenz rows and distinct surface charts. G21 dependency and global rotating poles remain open.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

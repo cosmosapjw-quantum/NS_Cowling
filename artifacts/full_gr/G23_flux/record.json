@@ -1,0 +1,80 @@
+{
+  "schema": "ns_cowling.G23.flux_reconstruction.v1",
+  "node": "G23",
+  "parent": "6b3dcf2425dd5c2668b8cf1f302e6db7d0d6dbed",
+  "parent_tree": "76b6ce426a88a0cef906024152ec45988bfe47d3",
+  "formal_status": "BLOCKED_DEPENDENCY",
+  "formal_next_node": null,
+  "blocking_predecessors": [
+    "G21"
+  ],
+  "accepted_rapid_full_gr_poles": [],
+  "native_subagent": "NOT_RUN",
+  "scope": "Finite coupled metric-fluid transmission flux reconstruction; no AC promotion.",
+  "assertion_tested": "36 coupled solves and six analytic surface projection cases. Compare original assembly, five-point assembly, trace-reversed second jet, sequential gauge differentiation, and independent nonlinear normal projection.",
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "threads_per_process": 1,
+    "science_parallel_processes": 2
+  },
+  "run_status": "completed",
+  "source_packets": {
+    "id_BU0_401.json": "8de7854bb1e180747a2b027710c298342dd8e037c558e12ba429d27637ac9584",
+    "id_BU0_401.npz": "1557fa4aac5f66583b826dc5a528511d3f9d392c62ee547cf321d31f7403007e",
+    "id_BU8_401.json": "eb98e25d730233dcfc7729932215a68ef2f4026942720eb71a1c2811d1747ed5",
+    "id_BU8_401.npz": "1597890439f533825d5927821e6b0832d9d613578d01352296ff67454306f466"
+  },
+  "sha256": {
+    "artifacts/full_gr/G23_flux/flux.py": "9c43b554707d79cac08c3d7f3054e72746a75541ccbd74a9ff2f248f9a442447",
+    "docs/full_gr/theory/g23_flux_reconstruction.md": "c9d0ece187a12a6c4d7e70aee40a49c95a00a5c82c0b3fde9c35d6a970d472f8",
+    "artifacts/full_gr/G23_flux/BU0.json": "4da85743961bfbc048fc0ebdfd00b60e24f634035f4e867849f84642d470725a",
+    "artifacts/full_gr/G23_flux/BU0_projection.json": "0075d499a5aed1a91d8f398b1ba44849cd5a5298522b5b21fd506d30a91963fb",
+    "artifacts/full_gr/G23_flux/BU0_wide.json": "d758743f81c1f31ecd0c458b82d0b437f6c81da29991a3b9e2f1372aac353378",
+    "artifacts/full_gr/G23_flux/BU8.json": "987357a81880359c4d3d2bf005705ced001625f88c8baf2bd11cc86b6d2d68ac",
+    "artifacts/full_gr/G23_flux/BU8_projection.json": "4672f671a09f264760e084a4f1fbc0dfa3252fab9c2d79c8d6ee0b99651e54cb",
+    "artifacts/full_gr/G23_flux/BU8_wide.json": "72b5345962589e8f2285d87d9fd10926337ba82809ec49d31b8c7e1422874b88",
+    "artifacts/full_gr/G23_constraint/record.json": "c02735aa5315c53ad5841eb8838bbd9fe272ebabae1bc26550298af6b689a107",
+    "artifacts/full_gr/G23_darmois/transmit.py": "bb1312bc0c0afdc7033356b066c24fe6f558576cfc1c85807d717ff901500de2",
+    "artifacts/full_gr/G23_darmois/results.json": "6b54e068c53ed1bdb8d071658b93508f715fc6e2fc5f4b246d1a5388195bfc8c",
+    "artifacts/full_gr/G23_transmission/patch/transmit.py": "1d88421c82e6842034cbe2b5abb5336f468943fed2042bfb5aee19694cd32e18",
+    "artifacts/full_gr/G23_global/interior_patch/patch.py": "f99dce8c8157ddf7339dba721494b0090b9c8e208ba2d7238e06c955be831c3b",
+    "artifacts/full_gr/G23_next/interior/linearized.py": "291055a69fac8393c9fa6c6cb190c383c5199d1562f10c8558b6aa6075799be6",
+    "artifacts/full_gr/G23_next/tensor/tensor_action.py": "750f5b79e509cbf4ea01f5dc4370d52b20dd4a1c593ad32c4cdf90abdf878af0",
+    "artifacts/full_gr/G22/packet_index.json": "d79e82120dc3b19a5355a067899d3c647035b01aa0e1c75f92aee29de509c56a"
+  },
+  "verification": {
+    "prior_regression": {
+      "fields": 7,
+      "matched_cases": 8,
+      "scalar_comparisons": 56,
+      "max_absolute_difference": 0.0
+    },
+    "fresh_replay": {
+      "scope": "BU8 17x17 five-point all three modes; all JSON rows exactly equal; independent projection JSON byte-identical",
+      "replay_subset_sha256": "a85eb1443667fe36a20ed0bb9ef6b9a1d6424671c0e950ded157e499ba93b1a5",
+      "projection_sha256": "4672f671a09f264760e084a4f1fbc0dfa3252fab9c2d79c8d6ee0b99651e54cb"
+    },
+    "native_regression": {
+      "passed": 406,
+      "skipped": 6,
+      "failed": 0,
+      "errors": 0,
+      "pytest_elapsed_seconds": 59.13,
+      "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "flags": [
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-fcheck=all"
+      ],
+      "source_scope": "all fortran_modes/src/**/*.f90 sorted, fresh shared object",
+      "shared_object_sha256": "7992a964175b1910657a3aa174a6afd7b50386f84d1ec1902316babdf381e4c9",
+      "command": "python3 -m pytest -q python_frontend/tests/full_gr --disable-warnings",
+      "env": "Gxx_NATIVE_KERNEL and G12_LOW_NATIVE/G12_SCALED_NATIVE point to fresh shared object; isolated cache; one BLAS/OpenMP thread"
+    },
+    "epoch_live": "passed; formal next_node null"
+  }
+}

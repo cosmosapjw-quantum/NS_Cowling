@@ -1190,6 +1190,79 @@ def verify_g23_constraint(root, state):
     # No assertion of a sufficiently small continuum bulk residual or of physical mode admission.
 
 
+G23_FLUX = "artifacts/full_gr/G23_flux/record.json"
+
+
+def verify_g23_flux(root, state):
+    record = read(root / G23_FLUX)
+    require(record["node"] == "G23" and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"] == "PARTIAL_SCOPED" and state["next_node"] is None
+            and not record["accepted_rapid_full_gr_poles"], "flux claim boundary")
+    require(git(root, "rev-parse", record["parent"] + "^{tree}") == record["parent_tree"],
+            "flux parent tree")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed flux evidence " + path)
+    directory = (root / G23_FLUX).parent
+    old = read((root / G23_DARMOIS).parent / "results.json")["rows"]
+    modes = ("common","relative","matched")
+    counts = 0
+    for name, prior in zip(("BU0","BU8"),old,strict=True):
+        base = read(directory / (name+".json"))
+        wide = read(directory / (name+"_wide.json"))
+        projection = read(directory / (name+"_projection.json"))
+        require(all(x["packet"] == prior["packet"] and x["packet_sha256"] == prior["packet_sha256"]
+                    for x in (base,wide,projection)), "locked flux packet")
+        require(wide["assembly_stencil_order"] == 4 and projection["analytic_surface_projection_only"],
+                "flux diagnostic scope")
+        for d in (base,wide):
+            runs = d["runs"]
+            require([(r["n"],r["mode"]) for r in runs] == [(n,m) for n in (9,13,17) for m in modes],
+                    "flux solve coverage")
+            counts += len(runs)
+            require(all(r["unknowns"] == 23*r["n"]**2 and r["algebraic_residual"] < 1e-9
+                       and r["min_interface_singular"] > .01
+                       and max(r[k] for k in ("induced_jump","extrinsic_jump","lorenz_jump")) < 1e-8
+                       and r["flux"]["numeric_tensor_split"] < 1e-10
+                       and r["flux"]["numeric_z_agreement"] < 1e-10
+                       for r in runs), "coupled transmission diagnostics")
+            require(all(r["flux"]["analytic_J_max"] < 1e-10
+                        if r["mode"] != "relative" else r["flux"]["analytic_J_max"] > 5
+                        for r in runs), "analytic zero and nonzero flux controls")
+        prev = {(r["n"],r["chart_jump"]):r for r in prior["runs"]}
+        keys = ("metric_inside_relative","metric_outside_relative","displacement_relative",
+                "induced_jump","extrinsic_jump","lorenz_jump","exterior_drive_fluid_response")
+        for r in base["runs"]:
+            if r["n"] in (9,13) and r["mode"] != "matched":
+                q = prev[r["n"],r["chart_jump"]]
+                require(all(abs(r[k]-q[k]) < 1e-11 for k in keys), "prior transmission regression")
+        require(all(r["flux"]["sequential_Z_jump"] < 1e-8 and
+                    r["flux"]["sequential_tangent_defect"] < 1e-8 for r in wide["runs"]),
+                "compatible sequential derivative identity")
+        coarse,fine=wide["runs"][:3],wide["runs"][-3:]
+        for a,b in zip(coarse,fine,strict=True):
+            require(b["flux"]["wide_J_error_max"] < .25*a["flux"]["wide_J_error_max"],
+                    "flux refinement observed")
+        matched,relative=fine[2]["flux"],fine[1]["flux"]
+        require(matched["wide_J_max"] < .02*relative["analytic_J_max"] and
+                matched["wide_J_max"] > 1e-3 and matched["sequential_J_max"] > 1e-3,
+                "reduced but unresolved matched numerical flux")
+        require(matched["wide_J_max"] < .35*base["runs"][-1]["flux"]["wide_J_max"],
+                "five-point vs prior assembly")
+        require([(r["n"],r["mode"],r["samples"]) for r in projection["runs"]] ==
+                [(17,m,13) for m in modes], "normal projection coverage")
+        for r in projection["runs"]:
+            require(r["max_nonlinear_differential_error"] < 1e-8 and
+                    r["traction_jump_max"] < 2e-9 and r["geometry_jump_max"] < 2e-6,
+                    "surface normal projection checks")
+            if r["mode"] != "common":
+                require(r["raw_geometry_jump_max"] > 1e-6 and
+                        r["geometry_jump_max"] < .002*r["raw_geometry_jump_max"],
+                        "normal variation negative control")
+    require(counts == 36, "total coupled solves")
+    # Neither the manufactured correction nor the compatible diagnostic
+    # establishes homogeneous free-mode constraint closure.
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1220,6 +1293,9 @@ def verify_current_overlay(dag,state):
         if "g23_constraint_evidence" in state:
             require("g23_darmois_evidence" in state, "missing Darmois precursor")
             expected["g23_constraint_evidence"] = G23_CONSTRAINT
+        if "g23_flux_evidence" in state:
+            require("g23_constraint_evidence" in state, "missing subsidiary precursor")
+            expected["g23_flux_evidence"] = G23_FLUX
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1381,6 +1457,10 @@ def main():
         verify_g23_constraint(a.root, state)
         res.update(status="G23_SUBSIDIARY_CONSTRAINT_TRANSMISSION_DEVELOPMENT",
                    scope="Off-shell Bianchi and finite Lorenz constraint flux diagnostics; G21 dependency, free modes and full outgoing tensor problem remain open.")
+    if "g23_flux_evidence" in state:
+        verify_g23_flux(a.root, state)
+        res.update(status="G23_COUPLED_FLUX_RECONSTRUCTION_DEVELOPMENT",
+                   scope="Coupled metric-fluid flux reconstruction, matched manufactured second jet and compatible derivative checks. G21 dependency, homogeneous global constraint closure and rotating poles remain open.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

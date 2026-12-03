@@ -1435,6 +1435,82 @@ def verify_g23_coupled_dtn(root, state):
                 for r in data[1]["rows"][-2:]), "retained unresolved physical flux and strong residual")
 
 
+G23_CLOSURE = "artifacts/full_gr/G23_closure/record.json"
+
+
+def verify_g23_closure(root, state):
+    import numpy as np
+    record = read(root / G23_CLOSURE)
+    require(record["node"] == "G23" and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"] == "PARTIAL_SCOPED" and state["next_node"] is None
+            and not record["accepted_rapid_full_gr_poles"], "closure claim boundary")
+    require(git(root, "rev-parse", record["parent"] + "^{tree}") == record["parent_tree"],
+            "closure parent tree")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed closure evidence " + path)
+    d = (root / G23_CLOSURE).parent
+    idx = {r["model_id"]:r for r in read(root/"artifacts/full_gr/G22/packet_index.json")}
+    cases=(("BU0_mms_4_7","id_BU0_401","mms",4,7),("BU0_mms_4_11","id_BU0_401","mms",4,11),
+           ("BU8_driven_4_7","id_BU8_401","driven",4,7),("BU8_driven_6_11","id_BU8_401","driven",6,11),
+           ("BU8_ablation_4_7","id_BU8_401","driven",4,7))
+    data=[]
+    for label,packet,mode,L,n in cases:
+        v=read(d/(label+".json"));data.append(v)
+        require(v["packet"]==packet and v["packet_sha256"]==idx[packet]["packet_sha256"]
+                and v["W"]==[1.15,-.08] and v["m"]==2, "closure input identity")
+        require(len(v["analytic_spherical"])==9 and max(r["relative_Z"] for r in v["analytic_spherical"] if r["step"]==.001)<1e-10,
+                "analytic spherical axial gauge")
+        require([(r["L"],r["n"],r["mode"],r["drive"]) for r in v["rows"]]==
+                [(L,n,mode,t) for t in (("mms",) if mode=="mms" else ("fluid","metric"))],
+                "closure configuration coverage")
+        for r in v["rows"]:
+            for tag in ("soft","closed"):
+                f=r[tag+"_fit"]
+                require(f["rank"]==f["rows"] and f["rank"]+f["nullity"]==r["unknowns"]
+                        and f["ls_rank"]==f["ls_columns"]==f["nullity"]
+                        and f["hard_target_defect"]<1e-9 and f["hard_residual"]<1e-9
+                        and f["kernel_residual"]<1e-9 and f["stationarity"]<1e-6,
+                        "finite constrained least squares")
+            require(r["closed"]["projected_inner_Z"]<1e-8 and r["closed"]["projected_surface_J"]<1e-8
+                    and r["closed_test"]["surface_normal_E"]<1e-7,
+                    "projected inner and flux closure with varied normal check")
+        with np.load(d/(packet+"_"+mode+f"_L{L}_n{n}"+("_ablation" if "ablation" in label else "")+".npz"),allow_pickle=False) as z:
+            for r in v["rows"]:
+                for tag in ("reference","soft","closed")+(("fixed_inner","fixed_inner_euler") if "ablation" in label else ()):
+                    x=z[r["drive"]+"_"+tag]
+                    require(x.shape==(r["unknowns"],) and np.isfinite(x).all(),"raw solved field coverage")
+                require(abs(np.linalg.norm(z[r["drive"]+"_closed"])-r["closed_norm"])<1e-8,"raw coefficient norm")
+    coarse,fine=data[0]["rows"][0],data[1]["rows"][0]
+    require(coarse["closed_field_error"]>.01 and fine["closed_field_error"]<.001
+            and fine["closed_test"]["weighted_residual"]<.02*coarse["closed_test"]["weighted_residual"]
+            and fine["closed_test"]["surface_J"]<1e-8,"spherical manufactured convergence")
+    for v in data[2:4]:
+        for r in v["rows"]:
+            require(r["reference_hard_residual"]<1e-8
+                    and r["closed_test"]["weighted_residual"]<.3*r["reference_test"]["weighted_residual"]
+                    and r["closed_test"]["surface_J"]>.01
+                    and r["closed_test"]["inner_Z"]>.001,
+                    "driven improvement with retained full constraint leakage")
+    for r,q in zip(data[4]["rows"],data[2]["rows"],strict=True):
+        require(all(r[k]==v for k,v in q.items() if k!="target_norms")
+                and all(r["target_norms"][k]==v for k,v in q["target_norms"].items()),
+                "exact common coarse replay")
+        for tag in ("fixed_inner","fixed_inner_euler"):
+            a=r[tag];f=a["fit"]
+            require(a["full_inner_difference"]<1e-9 and f["rank"]==f["rows"]
+                    and f["hard_residual"]<1e-9 and f["ls_rank"]==f["nullity"],"fixed cut ablation")
+        require(r["fixed_inner_euler"]["projected_surface_Euler"]<1e-8
+                and r["fixed_inner_euler"]["test"]["surface_Euler"]>.01,
+                "projected versus full Euler residual")
+    require(data[4]["rows"][0]["fixed_inner"]["test"]["weighted_residual"]<data[4]["rows"][0]["reference_test"]["weighted_residual"]
+            and data[4]["rows"][1]["fixed_inner"]["test"]["weighted_residual"]>data[4]["rows"][1]["reference_test"]["weighted_residual"],
+            "fixed-data counterexample retained")
+    rows=read(d/"readback.json")["rows"]
+    require(len(rows)==9 and all(r["max_scaled_difference"]<2e-7 and r["hard_boundary_residual"]<1e-9
+                and r["restricted_trace_residual"]<1e-8 and r["restricted_derivative_residual"]<1e-8 for r in rows),
+                "direct saved-field readback")
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1474,6 +1550,9 @@ def verify_current_overlay(dag,state):
         if "g23_coupled_dtn_evidence" in state:
             require("g23_tensor_cap_evidence" in state, "missing tensor cap precursor")
             expected["g23_coupled_dtn_evidence"] = G23_COUPLED_DTN
+        if "g23_closure_evidence" in state:
+            require("g23_coupled_dtn_evidence" in state, "missing coupled DtN precursor")
+            expected["g23_closure_evidence"] = G23_CLOSURE
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1647,6 +1726,10 @@ def main():
         verify_g23_coupled_dtn(a.root, state)
         res.update(status="G23_RESTRICTED_DTN_COUPLING_DEVELOPMENT",
                    scope="Finite full-meridian 13/10-field collar/gap coupling verified algebraically, physical flux and strong residual unresolved; G21 and global rotating modes remain blocked.")
+    if "g23_closure_evidence" in state:
+        verify_g23_closure(a.root, state)
+        res.update(status="G23_SUBSIDIARY_COMPATIBLE_COLLAR_DEVELOPMENT",
+                   scope="Finite projected gauge and flux closure, spherical forced control and fixed-inner ablation; full physical closure, central regularity, curved outgoing radiation and G21 remain unresolved.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

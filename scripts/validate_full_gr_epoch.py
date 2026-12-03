@@ -1350,6 +1350,91 @@ def verify_g23_tensor_cap(root, state):
     # preserved, not reinterpreted as certified rotating physical radiation.
 
 
+G23_COUPLED_DTN = "artifacts/full_gr/G23_coupled_DtN/record.json"
+
+
+def verify_g23_coupled_dtn(root, state):
+    import numpy as np
+    record = read(root / G23_COUPLED_DTN)
+    require(record["node"] == "G23" and state["nodes"]["G23"] == "BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"] == "PARTIAL_SCOPED" and state["next_node"] is None
+            and not record["accepted_rapid_full_gr_poles"], "coupled DtN claim boundary")
+    require(git(root, "rev-parse", record["parent"] + "^{tree}") == record["parent_tree"],
+            "coupled DtN parent tree")
+    for path, expected in record["sha256"].items():
+        require(sha(root / path) == expected, "changed coupled DtN evidence " + path)
+    d = (root / G23_COUPLED_DTN).parent
+    prior = read(root / "artifacts/full_gr/G23_tensor_cap/BU8_L8.json")["rows"][0]
+    idx = {r["model_id"]:r for r in read(root/"artifacts/full_gr/G22/packet_index.json")}
+    data = [read(d / (name+".json")) for name in ("BU0","BU8")]
+    for a,name,levels in zip(data,("id_BU0_401","id_BU8_401"),
+                             ([(4,7),(4,11),(6,11)],[(4,7),(4,11),(6,11),(8,11)]),strict=True):
+        require(a["packet"]==name and a["packet_sha256"]==idx[name]["packet_sha256"]
+                and a["W"]==[1.15,-.08] and a["m"]==2, "locked coupling inputs")
+        require([(r["L"],r["n"],r["drive"]) for r in a["rows"]]==
+                [(l,n,drive) for l,n in levels for drive in ("fluid","metric")], "coupling case coverage")
+    rows=data[0]["rows"]+data[1]["rows"]
+    require(len(rows)==14, "coupled cases")
+    for r in rows:
+        k,p,q,f=r["tensor_dofs"],r["exterior_dofs"],r["constraint_rank"],r["fluid_dofs"]
+        require((k,p,q,f)=={4:(30,14,16,9),6:(50,26,24,15),8:(70,38,32,21)}[r["L"]]
+                and p+q==k and r["unknowns"]==r["n"]*(2*k+f)
+                and r["monolithic_unknowns"]==r["unknowns"]+k+p
+                and r["chart"]=="smooth" and r["nq"]>=20, "coupled block dimensions")
+        require(r["control_min_sv"]>1e-4 and r["control_condition"]<1e4
+                and r["metric_background_chart_relative"]<1e-10
+                and r["schur_scaled_residual"]<1e-10 and r["monolithic_scaled_residual"]<1e-10
+                and r["monolithic_solution_relative"]<1e-9
+                and r["monolithic_control_relative"]<1e-9
+                and r["coupled_constraint_relative"]<1e-9 and r["free_inner_data_defect"]<1e-10
+                and r["base_constraint_relative"]>.1
+                and r["restricted_trace_relative"]<1e-9 and r["restricted_derivative_relative"]<1e-9,
+                "coupled algebraic identities")
+        require(r["surface_metric_jump"]<1e-8 and r["surface_radial_derivative_jump"]<1e-8
+                and r["surface_Darmois_q_jump"]<1e-8 and r["surface_Darmois_K_jump"]<1e-8
+                and r["surface_lorenz_jump"]<1e-8, "common first-jet surface junction")
+        require(r["outer_trace_norm"]>1e-4 and r["fluid_displacement_norm"]>1e-3
+                and r["naive_postprojection_scaled_residual"]>1e-4, "nontrivial response and hybrid negative control")
+    for n,threshold in (("jet_audit",1e-5),("jet_audit_red",None)):
+        a=read(d/(n+".json"))["rows"]
+        require(len(a)==24 and {(r["packet"],r["side"],r["s"],r["theta"],r["step"]) for r in a}==
+                {(name,side,s,t,h) for name in ("id_BU0_401","id_BU8_401")
+                  for side,s,t in ((0,-.47,.82),(0,-.57,2.23),(1,.42,.92),(1,.52,2.12))
+                  for h in (.006,.003,.0015)}, "physical-coordinate audit coverage")
+        fine=max(r["max_error"] for r in a if r["step"]==.0015)
+        ev=max(r["vacuum_original_relative"] for r in a if r["side"]==1)
+        if threshold is not None:
+            require(fine<threshold and ev<1e-10 and max(r["vacuum_reduced_relative"] for r in a if r["side"]==1)<1e-10
+                    and max(r["vacuum_gauge_relative"] for r in a if r["side"]==1)<1e-10, "corrected jets and vacuum overlap")
+        else:
+            require(fine>.1 and ev>1e-3, "preserved mixed-jet failure")
+    replay=read(d/"BU8_L8_replay.json")["rows"]
+    require(len(replay)==2 and all(all(a[k]==v for k,v in b.items()) and a["baseline_only_projection_scaled_residual"]>1e-4
+                for a,b in zip(replay,data[1]["rows"][-2:],strict=True)), "L8 exact numerical replay and baseline-only negative control")
+    op=prior["operators"]
+    decode=lambda k:np.array(op[k]["real"])+1j*np.array(op[k]["imag"])
+    H,TH,C=map(decode,("inner_constraint_basis","restricted_inner_DtN","projected_inner_gauge_map"))
+    with np.load(d/"BU8_L8_fields.npz",allow_pickle=False) as z:
+        require(len(z.files)==26 and all(np.isfinite(z[k]).all() for k in z.files), "raw field array coverage")
+        for drive in ("fluid","metric"):
+            pre=f"L8_n11_{drive}_";get=lambda key:z[pre+key]
+            a,b,x=get("a"),get("b"),get("x")
+            u,v=get("outer_trace"),get("outer_derivative")
+            i,o=get("inner_coefficients"),get("gap_coefficients")
+            require(a.shape==(38,) and b.shape==(70,) and x.shape==(1771,)
+                    and i.shape==(11,91) and o.shape==(11,70)
+                    and np.array_equal(get("tensor_modes"),np.asarray(prior["modes_order"]))
+                    and np.array_equal(np.r_[i.ravel(),o.ravel()],x)
+                    and np.array_equal(i[0,:70],b) and np.array_equal(o[-1],u),
+                    "saved block/trace identity")
+            n=np.linalg.norm
+            require(n(u-H@a)/n(u)<1e-9 and n(C@u)/n(u)<1e-9
+                    and n(v-TH@a)/n(v)<1e-9, "raw restricted exterior readback")
+    # Deliberate non-promotion: algebraic success does not establish physical closure.
+    require(all(r["surface_lorenz_flux_jump"]>.1 and r["interior_strong"]["original_Einstein"]>1
+                for r in data[1]["rows"][-2:]), "retained unresolved physical flux and strong residual")
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1386,6 +1471,9 @@ def verify_current_overlay(dag,state):
         if "g23_tensor_cap_evidence" in state:
             require("g23_flux_evidence" in state, "missing flux precursor")
             expected["g23_tensor_cap_evidence"] = G23_TENSOR_CAP
+        if "g23_coupled_dtn_evidence" in state:
+            require("g23_tensor_cap_evidence" in state, "missing tensor cap precursor")
+            expected["g23_coupled_dtn_evidence"] = G23_COUPLED_DTN
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1555,6 +1643,10 @@ def main():
         verify_g23_tensor_cap(a.root, state)
         res.update(status="G23_CONSTRAINT_COMPATIBLE_TENSOR_EXTERIOR_DEVELOPMENT",
                    scope="Finite tensor harmonic exterior, exact flat outgoing map, actual curved projected gauge correction and off-grid residuals; G21 dependency and true curved radiation/global poles remain open.")
+    if "g23_coupled_dtn_evidence" in state:
+        verify_g23_coupled_dtn(a.root, state)
+        res.update(status="G23_RESTRICTED_DTN_COUPLING_DEVELOPMENT",
+                   scope="Finite full-meridian 13/10-field collar/gap coupling verified algebraically, physical flux and strong residual unresolved; G21 and global rotating modes remain blocked.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

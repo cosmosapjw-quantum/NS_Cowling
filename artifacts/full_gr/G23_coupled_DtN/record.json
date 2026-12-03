@@ -1,0 +1,81 @@
+{
+  "schema": "ns_cowling.G23.restricted_DtN_coupling.v1",
+  "node": "G23",
+  "parent": "ad58279d93e53f2bedf450566a795d179103a0ea",
+  "parent_tree": "7baf1f9971adef249e8cb45fa1e8b33374a6a006",
+  "formal_status": "BLOCKED_DEPENDENCY",
+  "formal_next_node": null,
+  "blocking_predecessors": [
+    "G21"
+  ],
+  "accepted_rapid_full_gr_poles": [],
+  "native_subagent": "NOT_RUN",
+  "scope": "Full-meridian finite fluid collar and vacuum gap with direct rectangular exterior DtN; artificial inner cut; no AC promotion.",
+  "assertion_tested": "14 coupled cases, direct bordered vs Schur, 24 red and 24 green physical-coordinate jet checks, L8 raw replay and matrix readback.",
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "threads_per_process": 1,
+    "science_parallel_processes": 2
+  },
+  "run_status": "completed",
+  "scientific_status": "ALGEBRAIC_COUPLING_VERIFIED_PHYSICAL_CLOSURE_UNRESOLVED",
+  "failures": [
+    "initial half-grid surface_root rejected negative mu; scalar background reflected with abs(mu)",
+    "linear gap chart produced projected derivative leakage; changed to monotone cubic with constant endpoint slopes",
+    "mixed spatial derivative wrongly scaled q f_x by 1/b; red audit preserved, corrected then complete rerun",
+    "BU8 original/reduced Einstein residual and surface Lorenz flux not converged; no global physical mode"
+  ],
+  "source_packets": {
+    "id_BU0_401.json": "8de7854bb1e180747a2b027710c298342dd8e037c558e12ba429d27637ac9584",
+    "id_BU0_401.npz": "1557fa4aac5f66583b826dc5a528511d3f9d392c62ee547cf321d31f7403007e",
+    "id_BU8_401.json": "eb98e25d730233dcfc7729932215a68ef2f4026942720eb71a1c2811d1747ed5",
+    "id_BU8_401.npz": "1597890439f533825d5927821e6b0832d9d613578d01352296ff67454306f466"
+  },
+  "verification": {
+    "replay_L8": "all previously recorded scalar fields exactly equal; raw coefficient arrays retained",
+    "native_regression": {
+      "passed": 406,
+      "skipped": 6,
+      "failed": 0,
+      "errors": 0,
+      "pytest_elapsed_seconds": 40.63,
+      "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "flags": [
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-fcheck=all"
+      ],
+      "shared_object_sha256": "f6eefe0a1c49299628c93208db5544c2cdb68e87b8e2df7840481b95b2dc130e",
+      "command": "python3 -m pytest -q python_frontend/tests/full_gr --disable-warnings",
+      "scope": "unchanged production source and existing regression suite, ran during development before final research-only correction and replay"
+    },
+    "CAS": "Wolfram: mapped differential operator commutator and theta-theta expansion both zero"
+  },
+  "sha256": {
+    "artifacts/full_gr/G23_coupled_DtN/BU0.json": "27be52577cae9f27e702c3e45f0b5a43611b925fbcef0a47a621256263f0cb69",
+    "artifacts/full_gr/G23_coupled_DtN/BU8.json": "e6f924273bb8a7bf19ac735131de9300e1c5d43546b0509841f0bd8995e77436",
+    "artifacts/full_gr/G23_coupled_DtN/BU8_L8_fields.npz": "175c8fe1a08d44d7fbbc639eab6ef56d6b0b9014ec38bead8ce52275cce6932b",
+    "artifacts/full_gr/G23_coupled_DtN/BU8_L8_replay.json": "605f9fa124b9ed27890eac3677a4648cdf49e130ea7200b13cf03f3fd3e15582",
+    "artifacts/full_gr/G23_coupled_DtN/audit.py": "6cc9d208d16623ee84d0af014bbdd1baa9a04ac0c6cb3fdaf65795043fa28b3b",
+    "artifacts/full_gr/G23_coupled_DtN/couple.py": "03735dff1753c2b90e6642f473336229dbc34e09263d65ae7952a911fbb60874",
+    "artifacts/full_gr/G23_coupled_DtN/jet_audit.json": "7213330015eb9089ff5c657ed945e3a30792d2a1a05cfa208928837c3663d1c0",
+    "artifacts/full_gr/G23_coupled_DtN/jet_audit_red.json": "914243371a0b2c54cea9c7b058afb57ffe37454f667fd16702373a4749c37c8e",
+    "docs/full_gr/theory/g23_coupled_dtn.md": "97545c9e4f7a2908d6d90a21874391d5857a59bc476922c18d75ea7dc42c998d",
+    "artifacts/full_gr/G23_tensor_cap/record.json": "1a8f0cb37fdf7a0a14fdc0039a601a286def60a867076f9c767184a00c084b82",
+    "artifacts/full_gr/G23_tensor_cap/BU8_L8.json": "7fd299b5d32829ac6ca24a5083d1822d46aed1b484ee56bcfe04d67c86aa3aea",
+    "artifacts/full_gr/G23_tensor_cap/BU0.json": "67586c6ff03ce6b4dd887c7af53514afd19cdd64263447330fa8cce20fe4adf1",
+    "artifacts/full_gr/G23_tensor_cap/BU8.json": "a2ef7991ac2b4b804a4000f13bd75442ad7a612ce984e9e7ce3d4aeabbf467ab",
+    "artifacts/full_gr/G23_tensor_cap/shell.py": "5b9ff7a47563af1b4c891ccbf10df5c62fc186cf40030e1618a30877b2bf6075",
+    "artifacts/full_gr/G23_transmission/patch/transmit.py": "1d88421c82e6842034cbe2b5abb5336f468943fed2042bfb5aee19694cd32e18",
+    "artifacts/full_gr/G23_global/interior_patch/patch.py": "f99dce8c8157ddf7339dba721494b0090b9c8e208ba2d7238e06c955be831c3b",
+    "artifacts/full_gr/G23_next/interior/linearized.py": "291055a69fac8393c9fa6c6cb190c383c5199d1562f10c8558b6aa6075799be6",
+    "artifacts/full_gr/G23_transmission/junction/trace_rank.py": "69b400d9114ef9422d69d1fe6ffff9e4863de8d510f50f7cd17211b0503b00a8",
+    "artifacts/full_gr/G23_next/tensor/tensor_action.py": "750f5b79e509cbf4ea01f5dc4370d52b20dd4a1c593ad32c4cdf90abdf878af0",
+    "artifacts/full_gr/G23_next/tensor/frequency_blocks.py": "2e130247b2ebe693d4fc48c8971c47c290034de5e51306d30b63fd102fb956cf",
+    "artifacts/full_gr/G22/packet_index.json": "d79e82120dc3b19a5355a067899d3c647035b01aa0e1c75f92aee29de509c56a"
+  }
+}

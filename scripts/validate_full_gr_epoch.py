@@ -1721,6 +1721,100 @@ def verify_g23_regular_background(root,state):
             "independent saved-field replay and wrong-background rejection")
 
 
+G23_PHYSICAL_RADIUS = "artifacts/full_gr/G23_physical_radius/record.json"
+
+
+def verify_g23_physical_radius(root,state):
+    import numpy as np
+    r=read(root/G23_PHYSICAL_RADIUS)
+    require(r["node"]=="G23" and state["nodes"]["G23"]=="BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"]=="PARTIAL_SCOPED" and state["next_node"] is None
+            and not r["accepted_rapid_full_gr_poles"],"physical radius claim boundary")
+    require(git(root,"rev-parse",r["parent"]+"^{tree}")==r["parent_tree"],"physical radius parent tree")
+    for path,expected in r["sha256"].items():
+        require(sha(root/path)==expected,"changed physical-radius evidence "+path)
+    d=(root/G23_PHYSICAL_RADIUS).parent
+    idx={r["model_id"]:r for r in read(root/"artifacts/full_gr/G22/packet_index.json")}
+    cases=[("BU0_L4_p6","id_BU0_401",4,6,11,None,False,False),
+           ("BU8_L4_p4","id_BU8_401",4,4,7,.4,False,False),
+           ("BU8_L6_p6","id_BU8_401",6,6,11,.4,False,False),
+           ("BU8_enriched_L4_p4","id_BU8_401",4,4,7,.4,True,False),
+           ("BU8_nonzero_outer_L4_p4","id_BU8_401",4,4,7,.4,False,True)]
+    rows={}
+    for label,packet,L,p,n,cut,enriched,nonzero in cases:
+        a=read(d/(label+".json"));rows[label]=a
+        K,Q=(30,39) if L==4 else (50,65)
+        epath=root/a["exterior_path"];e=read(epath);op=e["row"]["operators"]
+        require(a["schema"]=="G23.physical_radius.v1" and a["packet"]==packet
+                and a["packet_sha256"]==e["packet_sha256"]==idx[packet]["packet_sha256"]
+                and a["interpolation_identity"]==e["interpolation_identity"]
+                and sha(epath)==a["exterior_sha256"] and (a["L"],a["p"],a["n"])==(L,p,n)
+                and a["cut"]==cut and a["W"]==e["row"]["W"]==[1.15,-.08]
+                and a["m"]==2 and a["unknowns"]==(K+Q)*p and a["core_and_collar_shared"]
+                and a.get("enriched_target",False)==enriched and a.get("nonzero_outer_target",False)==nonzero,
+                "same identity and trial dimensions")
+        require(a["reference_repr_error"]<1e-10 and a["reference_outer_residual"]<1e-9
+                and a["reference_test"]["weighted"]<1e-5 and a["first_jet_matrix_jump"]<1e-10
+                and a["nontrivial_enrichment_flux"]>1
+                and len(a["radial_mask_controls"])==9 and max(q["error"] for q in a["radial_mask_controls"])<1e-8,
+                "exact polynomial target and nontrivial C1 interface enrichment")
+        for k in ("outer_only","surface_projected"):
+            v=a["rows"][k];f=v["fit"]
+            require(f["rank"]==f["rows"] and f["rank"]+f["nullity"]==a["unknowns"]
+                    and f["ls_rank"]==f["ls_cols"]==f["nullity"]
+                    and f["hard_compatibility"]<1e-9 and f["hard_residual"]<1e-9
+                    and f["unscaled_hard"]<1e-9 and f["stationarity"]<1e-6
+                    and v["outer_trace_error"]<1e-9 and v["outer_derivative_error"]<1e-9
+                    and max(v["field_errors"].values())<1e-5 and v["test"]["weighted"]<1e-5,
+                    "finite physical-radius constrained MMS")
+        v=a["rows"]["surface_projected"];s=v["unscaled_fit"]
+        require(s["relative_solution_difference"]<1e-7 and s["ls_rank"]==s["ls_cols"]
+                and v["train"]["projected_surface_J"]<1e-9 and v["train"]["projected_surface_Euler"]<1e-9
+                and v["test"]["surface_J"]<1e-6 and v["test"]["surface_Euler"]<1e-6,
+                "independent LS scaling and projected surface closure")
+        dec=lambda k:np.asarray(op[k]["real"])+1j*np.asarray(op[k]["imag"])
+        T,H,C,TH=map(dec,("corrected_inner_DtN","inner_constraint_basis","projected_inner_gauge_map","restricted_inner_DtN"))
+        norm=np.linalg.norm
+        with np.load(d/(label+".npz"),allow_pickle=False) as z:
+            require(set(z.files)=={"reference","outer_only","surface_projected","trace_map","derivative_map","ell","tensor_modes","fluid_modes"}
+                    and all(np.isfinite(z[k]).all() for k in z.files)
+                    and z["trace_map"].shape==z["derivative_map"].shape==(K,a["unknowns"])
+                    and np.array_equal(z["tensor_modes"],np.asarray(e["row"]["modes_order"])),
+                    "raw physical-radius coefficient identity")
+            for k in ("reference","outer_only","surface_projected"):
+                x=z[k];u=z["trace_map"]@x;du=z["derivative_map"]@x
+                require(x.shape==(a["unknowns"],) and norm(C@u)<1e-8
+                        and norm(u-H@(H.conj().T@u))<1e-8 and norm(du-TH@(H.conj().T@u))<1e-8,
+                        "saved physical-radius exterior identities")
+    for label in ("BU8_L4_p4","BU8_L6_p6"):
+        a=rows[label];v=a["rows"]["surface_projected"]
+        require(a["predecessor"]["core_field_error"]>.1 and a["predecessor"]["collar_field_error"]>.1
+                and a["predecessor"]["test_combined_residual"]>.5
+                and max(v["field_errors"].values())<1e-6
+                and v["test"]["weighted"]<1e-5,"matched manufactured representability improvement")
+    en=rows["BU8_enriched_L4_p4"]
+    require(en["surface_flux_test_target_norm"]>.1 and en["reference_enrichment_norm"]>.1
+            and en["rows"]["surface_projected"]["test"]["surface_J"]<1e-7,
+            "nonzero second-jet manufactured source")
+    fs=read(d/"field_audit.json")["rows"]
+    require(len(fs)==5 and {x["case"] for x in fs}=={k+".json" for k in rows}
+            and all(max(x["fluid_displacement_errors"].values())<1e-5 and x["outer_DtN"]<1e-9
+                    and x["outer_trace_abs_error"]<1e-6 and x["outer_derivative_abs_error"]<1e-6 for x in fs),
+            "independent fluid and boundary coefficient audit")
+    q=next(x for x in fs if x["case"]=="BU8_nonzero_outer_L4_p4.json")
+    require(abs(q["target_outer_trace_norm"]-.08)<1e-12 and q["target_outer_derivative_norm"]>.1
+            and q["outer_trace_norm"]>.079 and q["outer_trace_abs_error"]<1e-6,"nonzero restricted DtN manufactured response")
+    rb=read(d/"readback.json")["rows"]+read(d/"readback_nonzero.json")["rows"]
+    require(len(rb)==5 and {x["case"] for x in rb}=={k+".json" for k in rows}
+            and all(x["identity"]==rows[x["case"].removesuffix(".json")]["interpolation_identity"]
+                    and x["solved_difference"]<1e-8 and x["reference_difference"]<1e-8
+                    and x["full_surface_first_jet_jump"]<1e-8 and x["reference_surface_first_jet_jump"]<1e-8
+                    and x["outer_dtn_defect"]<1e-8 and len(x["jet_tests"])==12
+                    and max(q["relative"] for q in x["jet_tests"])<1e-5 for x in rb),
+            "direct saved-field reconstruction and physical-coordinate derivative test")
+    # Scope: forced representable controls only; no new free physical poles.
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1769,6 +1863,9 @@ def verify_current_overlay(dag,state):
         if "g23_regular_background_evidence" in state:
             require("g23_center_evidence" in state, "missing center precursor")
             expected["g23_regular_background_evidence"] = G23_REGULAR_BACKGROUND
+        if "g23_physical_radius_evidence" in state:
+            require("g23_regular_background_evidence" in state, "missing regular background precursor")
+            expected["g23_physical_radius_evidence"] = G23_PHYSICAL_RADIUS
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -1954,6 +2051,10 @@ def main():
         verify_g23_regular_background(a.root,state)
         res.update(status="G23_REGULAR_BACKGROUND_DEVELOPMENT",
                    scope="Versioned parity/center regular interpolation, equilibrium and derivative checks, same-identity tensor exterior and center MMS; axis equilibrium residual, full BU8 closure, curved radiation and G21 unresolved.")
+    if "g23_physical_radius_evidence" in state:
+        verify_g23_physical_radius(a.root,state)
+        res.update(status="G23_PHYSICAL_RADIUS_MMS_DEVELOPMENT",
+                   scope="Unified regular physical-radius matter trial space, C1 vacuum enrichment, same-identity tensor DtN and five forced polynomial controls; general convergence, equilibrium axis residual, curved radiation and G21 unresolved.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

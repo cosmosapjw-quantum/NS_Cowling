@@ -1815,6 +1815,103 @@ def verify_g23_physical_radius(root,state):
     # Scope: forced representable controls only; no new free physical poles.
 
 
+G23_NONPOLY = "artifacts/full_gr/G23_nonpoly/record.json"
+
+
+def verify_g23_nonpoly(root,state):
+    import numpy as np
+    r=read(root/G23_NONPOLY)
+    require(r["node"]=="G23" and state["nodes"]["G23"]=="BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"]=="PARTIAL_SCOPED" and state["next_node"] is None
+            and not r["accepted_rapid_full_gr_poles"],"nonpolynomial claim boundary")
+    require(git(root,"rev-parse",r["parent"]+"^{tree}")==r["parent_tree"],"nonpolynomial parent tree")
+    for path,expected in r["sha256"].items():
+        require(sha(root/path)==expected,"changed nonpolynomial evidence "+path)
+    d=(root/G23_NONPOLY).parent
+    data=read(d/"convergence.json")
+    idx={r["model_id"]:r for r in read(root/"artifacts/full_gr/G22/packet_index.json")}
+    require(data["schema"]=="G23.nonpoly.v1" and data["packet"]=="id_BU8_401"
+            and data["packet_sha256"]==idx[data["packet"]]["packet_sha256"]
+            and data["W"]==[1.15,-.08] and data["m"]==2 and data["first_jet_matrix_jump"]<1e-10
+            and data["sampling"]==dict(train_nq=20,test_nq=25,core_train=16,collar_train=9,gap_train=9),
+            "fixed nonpolynomial inputs and sampling")
+    require(set(data["source_floor"])=={"radial","angular"}
+            and all(0<v<1e-5 for v in data["source_floor"].values()),"source step sensitivity")
+    ext={}
+    dec=lambda x:np.array(x["real"])+1j*np.array(x["imag"])
+    norm=np.linalg.norm
+    for L in (2,4,6):
+        q=data["exterior"][str(L)];f=root/q["path"];e=read(f)
+        require(sha(f)==q["sha256"] and e["interpolation_identity"]==data["interpolation_identity"]
+                and e["packet_sha256"]==data["packet_sha256"] and e["row"]["L"]==L
+                and e["row"]["W"]==data["W"] and e["row"]["nr"]==21,"same identity exterior input")
+        row=e["row"];o=row["operators"]
+        T,H,TH,C=[dec(o[k]) for k in ("corrected_inner_DtN","inner_constraint_basis","restricted_inner_DtN","projected_inner_gauge_map")]
+        require(norm(C@H)<1e-8 and norm(T@H-TH)<1e-8 and norm(H.conj().T@H-np.eye(H.shape[1]))<1e-8,
+                "exterior restricted map identities")
+        ext[L]=(row,T,H,TH,C)
+    require(ext[2][0]["corrected_boundary"]["offgrid_two_sided"]["original_Einstein"]>.01,
+            "coarse L2 exterior limitation retained")
+    cases=[("radial",6,p) for p in (3,4,5,6,8)]+[("angular",l,8) for l in (2,4,6)]
+    rows=data["rows"]
+    require([(v["kind"],v["L"],v["p"]) for v in rows]==cases,"nonpolynomial resolution coverage")
+    with np.load(d/"solutions.npz",allow_pickle=False) as z:
+        require(len(z.files)==16 and all(np.isfinite(z[k]).all() for k in z.files),"raw coefficient coverage")
+        for r in rows:
+            kind,L,p=r["kind"],r["L"],r["p"]
+            row,T,H,TH,C=ext[L];K=len(row["modes_order"]);F={2:3,4:9,6:15}[L];Q=K+F
+            require(r["unknowns"]==p*(Q+K),"nonpolynomial dimensions")
+            f=r["fit"]
+            require(f["rank"]==f["rows"] and f["rank"]+f["nullity"]==r["unknowns"]
+                    and f["ls_rank"]==f["ls_cols"]==f["nullity"]
+                    and f["hard_compatibility"]<1e-9 and f["hard_residual"]<1e-9
+                    and f["unscaled_hard"]<1e-8 and f["stationarity"]<1e-6
+                    and r["projected_surface_J"]<1e-8 and r["projected_surface_Euler"]<1e-8,
+                    "full-rank finite constrained solves")
+            require(r["target_surface_J"]>.01 and r["outer_constraint"]<1e-8 and r["outer_DtN"]<1e-8,
+                    "manufactured source and outer identities")
+            require(abs(r["target_outer_trace"]-(.08 if kind=="radial" else 0.))<1e-12,
+                    "fixed target trace")
+            key=f"{kind}_L{L}_p{p}"
+            # Analytic endpoint trace: T_j(1)=1, T'_j(1)=j^2,
+            # d[(x/R)^ell T_j(2 x^2/R^2-1)]/dx=(ell+4 j^2)/R.
+            ell=np.array([v[1] for v in row["modes_order"]])
+            D=(ell[:,None]+4*np.arange(p)[None,:]**2)/1.25
+            for tag in (key,key+"_representation"):
+                x=z[tag];require(x.shape==(r["unknowns"],),"coefficient dimension")
+                a=x[:K*p].reshape(K,p)+x[Q*p:].reshape(K,p)
+                u=a.sum(axis=1);du=np.sum(D*a,axis=1)
+                require(norm(C@u)<1e-7 and norm(du-T@u)<1e-7,"raw analytic endpoint identity")
+                if tag==key:
+                    require(abs(norm(u)-r["outer_trace_norm"])<1e-9,"saved trace norm")
+    for seq in (rows[:5],rows[5:]):
+        require(all(v["test"]["weighted"]>w["test"]["weighted"] and
+                    v["test"]["metric_error"]["core"]>w["test"]["metric_error"]["core"]
+                    for v,w in zip(seq,seq[1:])), "observed metric and residual refinement")
+    fine=rows[4];ang=rows[-1]
+    require(fine["test"]["metric_error"]["core"]<1e-4 and fine["test"]["weighted"]<1e-3
+            and fine["test"]["displacement_error"]["core"]>1e-3
+            and fine["representability"]["test"]["displacement_error"]["core"]<1e-6
+            and fine["fit"]["ls_condition"]>1e6 and fine["outer_trace_abs_error"]<1e-5,
+            "radial convergence and retained displacement/conditioning limitation")
+    require(rows[6]["test"]["displacement_error"]["core"]>rows[5]["test"]["displacement_error"]["core"]
+            and ang["test"]["weighted"]>1e-3 and ang["test"]["displacement_error"]["core"]>.01,
+            "angular nonmonotone fluid convergence retained")
+    q=read(d/"approximation.json")
+    require(q["coefficient_crosscheck"]<1e-12 and len(q["radial"])==6 and len(q["angular"])==15
+            and q["radial"][4]["tail_l2"]>1e-8 and q["radial"][5]["tail_l2"]>0,
+            "independent nonpolynomial approximation controls")
+    a=read(d/"readback.json")["rows"]
+    require([(v["kind"],v["L"],v["p"]) for v in a]==[("radial",6,3),("radial",6,8),("angular",2,8),("angular",6,8)]
+            and all(v["readback_error"]<1e-7 and v["test"]["first_jet_jump"]<1e-8
+                    and 0<v["test"]["source_difference"]<1e-5 for v in a),
+            "independent source and direct field readback")
+    require(all("third_grid" in v and v["third_grid"]["first_jet_jump"]<1e-8
+                and v["third_grid"]["analytic"]["weighted"]>0 for v in (a[1],a[3])),
+            "independent finer held-out grid")
+    # These are finite forced experiments. No new homogeneous pole or physical AC is promoted.
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1866,6 +1963,9 @@ def verify_current_overlay(dag,state):
         if "g23_physical_radius_evidence" in state:
             require("g23_regular_background_evidence" in state, "missing regular background precursor")
             expected["g23_physical_radius_evidence"] = G23_PHYSICAL_RADIUS
+        if "g23_nonpoly_evidence" in state:
+            require("g23_physical_radius_evidence" in state, "missing physical radius precursor")
+            expected["g23_nonpoly_evidence"] = G23_NONPOLY
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -2055,6 +2155,10 @@ def main():
         verify_g23_physical_radius(a.root,state)
         res.update(status="G23_PHYSICAL_RADIUS_MMS_DEVELOPMENT",
                    scope="Unified regular physical-radius matter trial space, C1 vacuum enrichment, same-identity tensor DtN and five forced polynomial controls; general convergence, equilibrium axis residual, curved radiation and G21 unresolved.")
+    if "g23_nonpoly_evidence" in state:
+        verify_g23_nonpoly(a.root,state)
+        res.update(status="G23_NONPOLYNOMIAL_CONVERGENCE_DEVELOPMENT",
+                   scope="Fixed-target nonpolynomial BU8 radial/angular refinement with direct source readback; residual and displacement conditioning limitations, curved radiation and G21 unresolved.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

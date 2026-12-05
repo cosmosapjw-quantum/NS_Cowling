@@ -1,0 +1,19 @@
+--- HEAD/python_frontend/compose_eos/independent_reference.py
++++ ARCHIVE/python_frontend/compose_eos/independent_reference.py
+@@ -9,6 +9,7 @@
+ import ctypes as ct
+ from hashlib import sha256
+ from pathlib import Path
++from .native import project_root as _package_source_root
+ import subprocess
+ import numpy as np
+ 
+@@ -19,7 +20,7 @@
+ class IndependentReference:
+     def __init__(self, build_directory, source_directory=None):
+         source_directory = (Path(source_directory) if source_directory else
+-                            Path(__file__).resolve().parents[2] / "verification/independent_logpressure")
++                            _package_source_root() / "verification/independent_logpressure")
+         source = source_directory / "stellar.f90"
+         if sha256(source.read_bytes()).hexdigest() != SOURCE_SHA256:
+             raise ValueError("independent source byte identity mismatch")

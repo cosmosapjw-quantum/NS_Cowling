@@ -1,0 +1,59 @@
+{
+  "commands": [
+    {
+      "label": "native-build",
+      "argv": [
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+        "-c",
+        "import importlib.util,pathlib;p=pathlib.Path('fortran_eos/build_support.py');s=importlib.util.spec_from_file_location('bs',p);b=importlib.util.module_from_spec(s);s.loader.exec_module(b);print('DIR='+str(b.ensure(p.resolve().parent.parent,'eos')))"
+      ],
+      "exit_code": 0,
+      "seconds": 27.601717191020725,
+      "log": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_repairs_eos/native-build.log"
+    },
+    {
+      "label": "pytest",
+      "argv": [
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "--junitxml=/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_repairs_eos/tests.xml",
+        "python_frontend/tests/test_m10_axis_roundtrip.py",
+        "python_frontend/tests/test_m10_generic_axes.py",
+        "python_frontend/tests/test_e390_10b_tensor_model.py",
+        "python_frontend/tests/test_e390_10b_nadd_relaxation.py",
+        "python_frontend/tests/test_e390_10b_multi_yq.py",
+        "python_frontend/tests/test_e390_10b_multi_t.py",
+        "python_frontend/tests/test_e390_10b_round_trip.py",
+        "python_frontend/tests/test_independent_tov_scipy.py",
+        "python_frontend/tests/test_eos_reaudit_generator_20261123.py",
+        "python_frontend/tests/test_eos04_crust_splice_verification.py"
+      ],
+      "exit_code": 0,
+      "seconds": 10.138919492979767,
+      "log": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_repairs_eos/pytest.log"
+    }
+  ],
+  "sources": {
+    "python_frontend/tests/test_m10_axis_roundtrip.py": "53f7765354e30970c1c34cce33d5a1d7040f90bfb00e7453944b86ee0dfc157e",
+    "python_frontend/tests/test_m10_generic_axes.py": "3003f27d7835bacddb44e35503addac417ba527410f93511918d950b4d4e6792",
+    "python_frontend/tests/test_e390_10b_tensor_model.py": "e336351dcf64b6b52738cf71cb4442dd86b550eb9206282c212466be6f0eeed0",
+    "python_frontend/tests/test_e390_10b_nadd_relaxation.py": "415a6fc9fdc128c169e5961d8f0d5a8997dca7593199ce2a819cc2772b26c422",
+    "python_frontend/tests/test_e390_10b_multi_yq.py": "239067edc555d2d1e8f550dc0d9ea448fe44b6b1784f895c7faa6dfff4f69d29",
+    "python_frontend/tests/test_e390_10b_multi_t.py": "99f4a394c7ff7be49795c133a5ea195b3ba3f5b86ba0a1685a3a8efe716c9686",
+    "python_frontend/tests/test_e390_10b_round_trip.py": "6dff9eb10d1d4daef3df66b01e231ef9348e5be31cf7530a607e0503c08b3db6",
+    "python_frontend/tests/test_independent_tov_scipy.py": "9e362593cac90283e7c261737dc80b931f8e0db19601064ffc5b35a259fcc1e9",
+    "python_frontend/tests/test_eos_reaudit_generator_20261123.py": "96aea2611772de17dab253b20a248d8a8446887350111b3cba19a9ab4ab5a77b",
+    "python_frontend/tests/test_eos04_crust_splice_verification.py": "c85efa248f075db063b28afc1a93635438e62df5851a6cbbae1a6a47b24d56a7",
+    "python_frontend/compose_eos/eos_data.py": "6ae611ded54b0b976e1cb7c25cb118f78c9b2f24f6552cc2de5b9ed2c879c86b",
+    "fortran_eos/src/compose_eos_io.f90": "c7f747053342660f3dd1c7b68b35548fe4daf7f8c19d1e28bffee15b6a335abc"
+  },
+  "native_manifest": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_repairs_eos/native_cache/eos/2f33a9e5028e1bf6cdce7b0e7bf542cbd2e45798eef960e0cadb68e5ccf6424c/build_manifest.json",
+  "changed_inputs": [],
+  "status": "passed_with_skips"
+}

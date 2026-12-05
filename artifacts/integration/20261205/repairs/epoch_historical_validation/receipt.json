@@ -1,0 +1,81 @@
+{
+  "schema": "ns_cowling.historical_epoch_validation.v1",
+  "started_utc": "2026-12-05T04:06:50.306754+00:00",
+  "historical_head_requested": "69da77d85c3791554d1e9ac7d934e2a59aa53f55",
+  "historical_tree_requested": "d9a4d76557251c6b290a091fa88469c713b0a489",
+  "integration_head_observed": "f6d390af783c763f85fec682c2f60daa321c8bdd",
+  "scope": "Strict historical epoch validator at exact original full-GR head; no current integrated runtime byte identity claim and no new G23 campaign.",
+  "commands": [
+    {
+      "label": "worktree_add",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_reference_worktree",
+        "69da77d85c3791554d1e9ac7d934e2a59aa53f55"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205",
+      "exit_code": 0,
+      "seconds": 417.6688456609845,
+      "log": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/worktree_add.log"
+    },
+    {
+      "label": "default_validator",
+      "argv": [
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+        "scripts/validate_full_gr_epoch.py",
+        "--output",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/epoch_result.json"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_reference_worktree",
+      "exit_code": 0,
+      "seconds": 20.484365292999428,
+      "log": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/default_validator.log"
+    },
+    {
+      "label": "next_node",
+      "argv": [
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+        "scripts/validate_full_gr_epoch.py",
+        "--next"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_reference_worktree",
+      "exit_code": 0,
+      "seconds": 11.695101810997585,
+      "log": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/next_node.log"
+    },
+    {
+      "label": "worktree_remove",
+      "argv": [
+        "git",
+        "worktree",
+        "remove",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_reference_worktree"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205",
+      "exit_code": 0,
+      "seconds": 15.813321160007035,
+      "log": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/worktree_remove.log"
+    }
+  ],
+  "actual_head": "69da77d85c3791554d1e9ac7d934e2a59aa53f55",
+  "actual_tree": "d9a4d76557251c6b290a091fa88469c713b0a489",
+  "initial_status": "",
+  "qualified_python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\nnumpy=2.4.2\nscipy=1.17.0\n",
+  "validator_sha256": "2f53be747622d8b60ead82b4af4fccf602e5076a553879c4d0b4000d96d98d15",
+  "observed_result": {
+    "status": "G23_FIELD_STABILITY_DEVELOPMENT",
+    "scope": "Fixed-target field-normalized conditioning, output gains, residual-block variants and matter readback; general fluid convergence, curved radiation and G21 unresolved.",
+    "next_node": null,
+    "G21": "PARTIAL_SCOPED",
+    "G23": "BLOCKED_DEPENDENCY",
+    "baseline_live_source_checked": false
+  },
+  "status": "historical_validator_passed",
+  "final_worktree_status": "",
+  "temporary_worktree_removed": true,
+  "finished_utc": "2026-12-05T04:20:56.880040+00:00",
+  "orchestration_note": "The original wrapper completed both clean checks, validation, and normal worktree removal before the bounded retry could apply. No termination, pause, or force-removal was performed. The no-op retry's missing PID check is preserved separately."
+}

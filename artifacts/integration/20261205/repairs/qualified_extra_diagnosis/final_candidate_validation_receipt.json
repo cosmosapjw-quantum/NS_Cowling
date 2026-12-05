@@ -1,0 +1,103 @@
+{
+  "schema": "ns_cowling.integration.dispatch_spectrum_final_validation.v1",
+  "status": "passed",
+  "command": [
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/final_candidate_pytest_tmp",
+    "--junitxml",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/final_candidate_junit.xml",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/python_frontend/tests/test_core_regeneration.py::test_narrow_cli_derivative_audit_stays_inside_requested_domain",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/python_frontend/tests/test_maxwell_star.py::test_vanishing_density_jump_recovers_smooth_fortran_tov_solution",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/python_frontend/tests/production/test_generator_executable_dispatch.py",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/python_frontend/tests/test_v5_background_profile_export.py"
+  ],
+  "cwd": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONPATH": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/python_frontend:/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate:/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/scripts",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "COMPOSE_EOS_NATIVE_CACHE": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/native_cache",
+    "COMPOSE_EOS_FORTRAN_EXE": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_verification/frontend/native_cache/eos/1a9fea5bde9f35eb4e6f4ad5312289665f7f0a6d1584af2253d67b5526efc9c8/compose_eos_fortran",
+    "COMPOSE_EOS_FORTRAN_ROOT": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205",
+    "COMPOSE_EOS_BUILD_PYTHON": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+    "TMPDIR": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate_tmp"
+  },
+  "candidate_files": [
+    {
+      "path": "python_frontend/compose_cowling/solver.py",
+      "before_sha256": "0953a53d86f681d36e360bf5eec25f46d8436053c86618e810ea6b3e37853c1b",
+      "after_sha256": "57bab97a18a9ce534494b256dc8e550fb20c7db2f6bdf2d031a2201963da0a47",
+      "patch": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/solver.py.patch"
+    },
+    {
+      "path": "fortran_eos/run-generator.sh",
+      "before_sha256": "18e988ab679a86b28890871bc613e0570ef0833796146098019e695aa8d9b8df",
+      "after_sha256": "211391aee0ccad9af26e5a93ee260bf0cfd768ce46ff816de634762958591111",
+      "patch": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/run-generator.sh.patch"
+    },
+    {
+      "path": "python_frontend/tests/production/test_generator_executable_dispatch.py",
+      "before_sha256": null,
+      "after_sha256": "a32c7ca165e94d4b8113767d32c2a15e0db1fac838737a11cbc6788f4ef08a48",
+      "patch": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/test_generator_executable_dispatch.py.patch"
+    }
+  ],
+  "active_source_sha256_before": {
+    "python_frontend/compose_cowling/solver.py": "0953a53d86f681d36e360bf5eec25f46d8436053c86618e810ea6b3e37853c1b",
+    "fortran_eos/run-generator.sh": "18e988ab679a86b28890871bc613e0570ef0833796146098019e695aa8d9b8df",
+    "scripts/generate_core_eos.py": "0c293ef77cd1ba1bc32d9fd8d6dd57b2b9d3da549267b33ad260d786a3c125c2",
+    "python_frontend/tests/test_core_regeneration.py": "74c718c2ea4fb6e9829126192cf62bd2d1ad3443d4f6fc6053b0c4d047ff9c81",
+    "python_frontend/tests/test_maxwell_star.py": "e69e1abfaefb13881437b95f108a92fea003d66fe7283c6e6ec99d566a7d5f86",
+    "fortran_eos/build_support.py": "2fe48979d05a112ecd34c6d1f0be75f449415a23a0269052513ba130c79045db",
+    "python_frontend/compose_cowling/maxwell.py": "c5612e95606a0fdbb4c231a9b06e5ed5fb6ce5d6874d1ab6b76f2ddb3c3daf2b",
+    "python_frontend/tests/test_v5_background_profile_export.py": "14dd80054f8c45153d51823f7a0bb3d39cb53c13d0ee949b8c76a7bef72d50fb"
+  },
+  "active_edits_applied": false,
+  "v5_source_resolution": {
+    "status": "BLOCKED_MISSING_HISTORICAL_MANIFEST",
+    "exit_code": 1,
+    "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/python_frontend/compose_cowling/solver.py\", line 22, in _v5_source_paths\n    data=json.loads(manifest.read_text())\n                    ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1029, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/oscillation_release_v1/workflow/compile_manifest.json'\n",
+    "scope": "Separate read-only frozen-v5 resolver probe; the background-export test supplies a mocked native executable"
+  },
+  "current_spectrum_signature_and_docstring_unchanged": true,
+  "historical_body_provenance": "fix_proposal_manifest.json",
+  "original_failure_receipt": "reproduction.json",
+  "initial_preview_failure": {
+    "receipt": "candidate_validation_receipt.json",
+    "cause": "Preview omitted read-only checkout metadata needed by repository_root presence guard",
+    "resolution": "Linked actual checkout metadata into preview without Git state mutation"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 44.13,
+  "tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "active_source_bytes_unchanged": {
+    "python_frontend/compose_cowling/solver.py": true,
+    "fortran_eos/run-generator.sh": true,
+    "scripts/generate_core_eos.py": true,
+    "python_frontend/tests/test_core_regeneration.py": true,
+    "python_frontend/tests/test_maxwell_star.py": true,
+    "fortran_eos/build_support.py": true,
+    "python_frontend/compose_cowling/maxwell.py": true,
+    "python_frontend/tests/test_v5_background_profile_export.py": true
+  },
+  "candidate_source_bytes_unchanged": {
+    "python_frontend/compose_cowling/solver.py": true,
+    "fortran_eos/run-generator.sh": true,
+    "python_frontend/tests/production/test_generator_executable_dispatch.py": true
+  },
+  "log_sha256": "4f77ca13962acfa3a0168e83af0f6653576e244c1e535b92445a91e7d10e8898"
+}

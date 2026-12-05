@@ -1,10 +1,10 @@
 """Python orchestration for the native Fortran TOV and Cowling executables."""
 from __future__ import annotations
-import csv,json,subprocess,tempfile
+import csv,hashlib,json,shutil,subprocess,tempfile
 from pathlib import Path
 import numpy as np
 from compose_eos import EOSData,write_compose,normalize_compose
-from compose_eos.native import NativeExecutionError
+from compose_eos.native import NativeExecutionError,project_root
 
 
 def _compile_solver():
@@ -349,3 +349,46 @@ def solve_cowling_spectrum(eos:EOSData | str | Path,pc_pa:float,frequency_lo_hz=
     ``(f_low, p1_low)``/``(f_high, p1_high)`` Hz; the f-mode is bracketed in
     ``[f_low, f_high]`` and the p1-mode in ``[p1_low, p1_high]``.
     """
+    _,cell_solve=_compile_solver()
+    with tempfile.TemporaryDirectory(prefix='compose-cowling-') as td0:
+        td=Path(td0);table=_normalised_file(eos,td)
+        if p_cut_pa is None:p_cut_pa=_surface_pressure(eos)
+        lo=list(map(float,frequency_lo_hz));hi=list(map(float,frequency_hi_hz))
+        if len(lo)!=2 or len(hi)!=2:raise ValueError("frequency brackets must be [f,p1]")
+        if pc_bracket_pa is None:
+            pc_lo,pc_hi=0.65*pc_pa,1.45*pc_pa
+        else:
+            if len(pc_bracket_pa)!=2:
+                raise ValueError("pc_bracket_pa must contain exactly two pressures")
+            pc_lo,pc_hi=map(float,pc_bracket_pa)
+            if not np.all(np.isfinite([pc_lo,pc_hi])) or pc_lo<=0 or pc_hi<=pc_lo:
+                raise ValueError("pc_bracket_pa must be finite, positive and strictly increasing")
+            pc_pa=float(np.sqrt(pc_lo*pc_hi))
+        nml=td/'spectrum.nml';prefix=td/'spectrum'
+        nml.write_text(
+          "&precision\n"
+          f" table_path='{table}'\n task='spectrum'\n method='dopri'\n shooting='matched'\n"
+          f" match_index={match_index}\n split_index=69\n alpha=0.0\n pc_pa={pc_pa:.17e}\n"
+          f" p_cut_pa={p_cut_pa:.17e}\n r0_m=10.0\n r_limit_m={r_limit_m:.17e}\n target_mass_kg={target_mass_kg:.17e}\n"
+          f" pc_lo_pa={pc_lo:.17e}\n pc_hi_pa={pc_hi:.17e}\n"
+          f" rtol={rtol:.17e}\n mode_rtol={mode_rtol:.17e}\n step_cap={step_cap:.17e}\n"
+          f" mass_rtol={mass_rtol:.17e}\n frequency_lo={lo[0]:.17e},{lo[1]:.17e}\n"
+          f" frequency_hi={hi[0]:.17e},{hi[1]:.17e}\n root_atol_hz=1.0e-8\n"
+          f" residual_tol={residual_tol:.17e}\n nmode=2\n/\n"
+        )
+        run=subprocess.run([str(cell_solve),str(nml),str(prefix)],capture_output=True,text=True)
+        result_path=prefix.with_suffix('.json')
+        if not result_path.exists():
+            raise NativeExecutionError(f"Cowling Fortran solve failed: {run.stdout}\n{run.stderr}")
+        result=json.loads(result_path.read_text())
+        if run.returncode or result.get('status')!='ok':
+            raise NativeExecutionError(f"Cowling Fortran result invalid: {result}; {run.stderr}")
+        nodes={}
+        for j,mode in ((1,'f'),(2,'p1')):
+            nodes[mode]={}
+            for region in ('inner','outer'):
+                path=Path(str(prefix)+f'_mode{j}_{region}.csv')
+                nodes[mode][region]={
+                    'W':_node_count(path,'w_over_r3'),'V':_node_count(path,'v_over_r2')}
+        result['node_counts']=nodes;result['backend']='Fortran'
+        return result

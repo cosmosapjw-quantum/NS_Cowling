@@ -109,7 +109,20 @@ def test_assembled_table_preserves_source_knots_and_endpoints(method):
     # The endpoint pressures/energy densities come from the source tables,
     # not from interpolation (the bridge starts strictly inside the window).
     assert matched.nb[i1] == crust.nb[i1]
-    assert matched.nb[i1 + 1 + 40] == core.nb[i2]  # first core knot after bridge
+    core_start = matched.n - (core.n - i2)
+    jump_rows = int(method == "css" and info["is_exact_maxwell"])
+    assert core_start == i1 + 1 + 40 + jump_rows
+    assert matched.nb[core_start] == core.nb[i2]
+    if jump_rows:
+        # CSS keeps the source low side and an adjacent explicit high side.
+        # This is not an interpolated point through the density discontinuity.
+        lo, hi = info["css_transition_low_index"], info["css_transition_high_index"]
+        assert lo == i1 and hi == lo + 1
+        assert info["css_core_bridge_index"] == core_start
+        assert matched.nb[hi] == info["css_transition_nb_high"] > matched.nb[lo]
+        assert matched.Iphase[lo] != matched.Iphase[hi]
+        np.testing.assert_allclose(matched.p[lo], matched.p[hi], rtol=2e-13, atol=0)
+        np.testing.assert_allclose(matched.mub[lo], matched.mub[hi], rtol=2e-13, atol=0)
 
 
 @pytest.mark.parametrize("method", ("cubic_F", "cubic_P", "quintic_F", "quintic_P"))
@@ -119,8 +132,9 @@ def test_assembled_table_has_no_interpolated_categorical_columns(method):
     barotrope (Q1-Q7) in the bridge but must NOT invent categorical
     composition columns. With drop_composition=True, the assembled table
     carries zero composition everywhere (the source composition is
-    explicitly discarded, not interpolated into the bridge). Iphase is
-    uniform zero (cold smooth barotrope, no phase labels invented)."""
+    explicitly discarded, not interpolated into the bridge). Retained source
+    phase labels remain categorical; the bridge carries one explicitly
+    identified segment label. No microscopic phase claim follows from it."""
     _require_reference_inputs()
     crust = read_compose(CRUST)
     core = read_compose(CORE)
@@ -134,10 +148,20 @@ def test_assembled_table_has_no_interpolated_categorical_columns(method):
     for field in (matched.Yn, matched.Yp, matched.Ye, matched.Ymu,
                   matched.Aav, matched.Zav, matched.Yh):
         assert np.all(field == 0.0), f"{method}: interpolated categorical column is nonzero"
-    # Iphase is uniform zero: no phase label is invented in the bridge.
-    assert np.all(matched.Iphase == 0), f"{method}: Iphase not uniformly zero"
+    # Dropping abundances does not erase physical source phase boundaries.
+    i1, i2 = info["i1"], info["i2"]
+    core_start = matched.n - (core.n - i2)
+    np.testing.assert_array_equal(matched.Iphase[:i1 + 1], crust.Iphase[:i1 + 1])
+    np.testing.assert_array_equal(matched.Iphase[core_start:], core.Iphase[i2:])
+    provenance = info["phase_provenance"]
+    assert provenance["status"] == "RETAINED_SOURCE_LABELS_VERIFIED"
+    assert provenance["interpolation_across_source_boundaries"] == "NOT_AUTHORIZED_BY_LABEL_RETENTION"
+    assert np.all(matched.Iphase[i1 + 1:core_start] == provenance["bridge_phase_id"])
     assert info["composition_dropped"] is True
-    assert matched.composition_file_present is False
+    # eos.compo remains present to carry the retained categorical phase IDs;
+    # its presence does not imply measured/reconstructed particle abundances.
+    assert provenance["composition"] == "phase_only_no_abundances"
+    assert matched.composition_file_present is True
     assert matched.composition_available is False
 
 

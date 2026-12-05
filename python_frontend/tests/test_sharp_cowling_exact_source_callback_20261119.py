@@ -113,10 +113,13 @@ def test_native_exact_callback_failure_does_not_poison_next_pchip_shot(monkeypat
 
 @pytest.mark.slow
 def test_native_direct_source_restarts_at_resolved_sound_speed_jumps():
+    # These fixed tolerance controls use the original Python source grid.
+    # N02 changed the default source/grid backend; preserve this historical
+    # comparison without relaxing the 1e-5 physical admission gate.
     eos=source_eos()
     bg=solve_sharp_background_native(eos,.192510767556007,
         surface_h=3e-8,rtol=3e-10,atol=3e-11,
-        max_step_h=.004,native_samples=2049)
+        max_step_h=.004,native_samples=2049,source_backend="python_reference")
     settings=[CowlingSettings(surface_h=3e-8,rtol=r,
                  atol=r*1e-3,max_step_h=step)
               for r,step in ((1e-8,.002),(1e-9,.001),(1e-10,.0005))]

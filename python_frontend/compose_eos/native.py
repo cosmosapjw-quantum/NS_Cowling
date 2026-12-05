@@ -34,6 +34,14 @@ def project_root() -> Path:
         ([here.parents[2]] if here.parent.parent.name == "python_frontend" else
          [here.parents[1] / "share" / "compose-eos",
           Path(sys.prefix) / "share" / "compose-eos"]))
+    # The RKTE distribution co-installs the original APIs and this exact source payload.
+    # Native compilation still uses the upstream immutable user-cache implementation.
+    if not override and here.parent.parent.name != "python_frontend":
+        try:
+            from importlib.resources import files
+            candidates.insert(0, Path(str(files("rkte_ns_cowling").joinpath("payload"))))
+        except (ImportError, TypeError):
+            pass
     for root in candidates:
         if (root / "fortran_eos" / "build.sh").is_file():
             return root

@@ -1,0 +1,113 @@
+--- second_parent/oscillation_source/support/src/ns_units.f90
++++ integrated/oscillation_source/support/src/ns_units.f90
+@@ -3,10 +3,10 @@
+ module ns_units
+     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
+     use ns_precision, only: wp
+-    use ns_physical_constants, only: c_si, two_pi, km_in_m, mev_fm3_in_si, &
++    use ns_physical_constants, only: c_si, g_si, two_pi, km_in_m, mev_fm3_in_si, &
+                                     inverse_fm3_in_si, nominal_solar_mass_kg
+     use ns_safe_math, only: checked_scale
+-    use ns_status, only: status_t, fail_status, NS_INVALID_INPUT, NS_NONFINITE_INPUT
++    use ns_status, only: status_t, fail_status, NS_INVALID_INPUT, NS_NONFINITE_INPUT, NS_RANGE_ERROR
+     implicit none
+     private
+     public :: to_si_energy_density, from_si_energy_density
+@@ -15,6 +15,14 @@
+     public :: kilometers_to_meters, meters_to_kilometers
+     public :: angular_to_wavenumber, wavenumber_to_angular
+     public :: energy_to_mass_density, number_to_rest_mass_density
++    public :: si_energy_to_geom_km
++    public :: geom_km_energy_to_si
++    public :: mev_fm3_to_geom_km
++    public :: geom_km_to_mev_fm3
++    public :: kg_to_geom_km
++    public :: geom_km_to_kg
++    public :: hz_to_geom_wavenumber
++    public :: geom_wavenumber_to_hz
+ contains
+     pure subroutine to_si_energy_density(energy_mev_fm3, energy_j_m3, status)
+         real(wp), intent(in) :: energy_mev_fm3
+@@ -109,4 +117,82 @@
+         end if
+         call checked_scale(n_b_m3, mass_b_kg, rho0_kg_m3, status)
+     end subroutine
++    ! Production N01 boundary: zero or normal real64 inputs and outputs.
++    ! Subnormal rounding has no uniform relative accuracy guarantee.
++    pure subroutine production_scale(x,factor,y,status)
++        real(wp), intent(in) :: x,factor
++        real(wp), intent(out) :: y
++        type(status_t), intent(out) :: status
++        if (ieee_is_finite(x)) then
++            if (x /= 0.0_wp) then
++                if (abs(x) < tiny(x)) then
++                    y = ieee_value(0.0_wp,ieee_quiet_nan)
++                    call fail_status(status, NS_RANGE_ERROR, 'units', 'subnormal conversion input')
++                    return
++                end if
++                if (factor < 1.0_wp) then
++                    if (abs(x) < tiny(x)/factor) then
++                        y = ieee_value(0.0_wp,ieee_quiet_nan)
++                        call fail_status(status, NS_RANGE_ERROR, 'units', 'subnormal conversion output')
++                        return
++                    end if
++                end if
++            end if
++        end if
++        call checked_scale(x,factor,y,status)
++        if (ieee_is_finite(y)) then
++            if (x /= 0.0_wp .and. abs(y) < tiny(y)) then
++                y = ieee_value(0.0_wp,ieee_quiet_nan)
++                call fail_status(status, NS_RANGE_ERROR, 'units', 'subnormal conversion output')
++            end if
++        end if
++    end subroutine
++    pure subroutine si_energy_to_geom_km(x,y,status)
++        real(wp), intent(in) :: x
++        real(wp), intent(out) :: y
++        type(status_t), intent(out) :: status
++        call production_scale(x, g_si/c_si**4*km_in_m**2, y, status)
++    end subroutine
++    pure subroutine geom_km_energy_to_si(x,y,status)
++        real(wp), intent(in) :: x
++        real(wp), intent(out) :: y
++        type(status_t), intent(out) :: status
++        call production_scale(x, 1.0_wp/(g_si/c_si**4*km_in_m**2), y, status)
++    end subroutine
++    pure subroutine mev_fm3_to_geom_km(x,y,status)
++        real(wp), intent(in) :: x
++        real(wp), intent(out) :: y
++        type(status_t), intent(out) :: status
++        call production_scale(x, g_si*mev_fm3_in_si/c_si**4*km_in_m**2, y, status)
++    end subroutine
++    pure subroutine geom_km_to_mev_fm3(x,y,status)
++        real(wp), intent(in) :: x
++        real(wp), intent(out) :: y
++        type(status_t), intent(out) :: status
++        call production_scale(x, 1.0_wp/(g_si*mev_fm3_in_si/c_si**4*km_in_m**2), y, status)
++    end subroutine
++    pure subroutine kg_to_geom_km(x,y,status)
++        real(wp), intent(in) :: x
++        real(wp), intent(out) :: y
++        type(status_t), intent(out) :: status
++        call production_scale(x, g_si/c_si**2/km_in_m, y, status)
++    end subroutine
++    pure subroutine geom_km_to_kg(x,y,status)
++        real(wp), intent(in) :: x
++        real(wp), intent(out) :: y
++        type(status_t), intent(out) :: status
++        call production_scale(x, 1.0_wp/(g_si/c_si**2/km_in_m), y, status)
++    end subroutine
++    pure subroutine hz_to_geom_wavenumber(x,y,status)
++        real(wp), intent(in) :: x
++        real(wp), intent(out) :: y
++        type(status_t), intent(out) :: status
++        call production_scale(x, two_pi/(c_si/km_in_m), y, status)
++    end subroutine
++    pure subroutine geom_wavenumber_to_hz(x,y,status)
++        real(wp), intent(in) :: x
++        real(wp), intent(out) :: y
++        type(status_t), intent(out) :: status
++        call production_scale(x, (c_si/km_in_m)/two_pi, y, status)
++    end subroutine
+ end module ns_units

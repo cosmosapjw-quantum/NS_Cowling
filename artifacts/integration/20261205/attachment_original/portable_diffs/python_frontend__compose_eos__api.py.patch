@@ -1,0 +1,28 @@
+--- HEAD/python_frontend/compose_eos/api.py
++++ ARCHIVE/python_frontend/compose_eos/api.py
+@@ -4,6 +4,7 @@
+ import json
+ import tempfile
+ from pathlib import Path
++from .native import project_root as _package_source_root
+ from typing import Any
+ from .eos_data import EOSData
+ from .physical_domain import physical_domain_report
+@@ -203,7 +204,7 @@
+     import math
+     import numpy as np
+ 
+-    repo_root = Path(__file__).resolve().parents[2]
++    repo_root = _package_source_root()
+     inputs = Path(source_root).expanduser().resolve() if source_root is not None else (
+         repo_root / "eos_generator" / "eos_data"
+     )
+@@ -505,7 +506,7 @@
+     import math
+     import numpy as np
+ 
+-    repo_root = Path(__file__).resolve().parents[2]
++    repo_root = _package_source_root()
+     inputs = Path(source_root).expanduser().resolve() if source_root is not None else (
+         repo_root / "eos_generator" / "eos_data"
+     )

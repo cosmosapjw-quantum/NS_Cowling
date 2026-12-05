@@ -1,10 +1,188 @@
 module compose_eos_io
   use compose_eos_types
-  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite, ieee_value, ieee_quiet_nan
   implicit none
   private
   public :: read_compose,write_compose,read_internal_csv,write_internal_csv,write_normalized_csv,write_metadata,read_metadata
 contains
+
+  subroutine check_internal_axis(values,naxis,first,last,selected,label,scalar,status)
+    real(wp),allocatable,intent(in)::values(:)
+    integer,intent(in)::naxis,first,last,selected,label
+    real(wp),intent(in)::scalar
+    character(len=*),intent(out)::status
+    integer::n
+    status='invalid internal axis metadata'
+    if(naxis<0)return
+    n=max(naxis,1)
+    if(last>=first)then
+      if(last-first+1/=n)return
+    endif
+    if(.not.allocated(values))then;status='ok';return;endif
+    if(size(values)==0)then;status='ok';return;endif
+    if(size(values)/=n)return
+    if(any(.not.ieee_is_finite(values)))return
+    if(n==1)then
+      if(values(1)/=scalar)return
+    else
+      if(last-first+1/=n)return
+      if(any(values(2:)<=values(:n-1)))return
+      if(selected/=label.or.selected<first.or.selected>last)return
+      if(values(selected-first+1)/=scalar)return
+    endif
+    status='ok'
+  end subroutine check_internal_axis
+
+  subroutine check_internal_axes(eos,status)
+    type(eos_data_t),intent(in)::eos
+    character(len=*),intent(out)::status
+    call check_internal_axis(eos%t_axis,eos%nT,eos%t_first,eos%t_last, &
+      eos%selected_iT,eos%iT,eos%temperature_mev,status)
+    if(status/='ok')return
+    call check_internal_axis(eos%yq_axis,eos%nYq,eos%yq_first,eos%yq_last, &
+      eos%selected_iYq,eos%iYq,eos%charge_fraction_grid,status)
+  end subroutine check_internal_axes
+
+  integer function internal_selected_local(n,first,last,selected) result(local)
+    integer,intent(in)::n,first,last,selected
+    local=0
+    if(n==1)then
+      local=1
+    else if(last>=first)then
+      if(last-first+1==n.and.selected>=first.and.selected<=last)local=selected-first+1
+    else if(selected==0)then
+      ! Historical synthetic tensor: zero meant unspecified, not a physical grid.
+      local=1
+    else if(selected>=1.and.selected<=n)then
+      local=selected
+    endif
+  end function internal_selected_local
+
+  subroutine read_axis_values(path,eos,status)
+    character(len=*),intent(in)::path
+    type(eos_data_t),intent(inout)::eos
+    character(len=*),intent(out)::status
+    integer::u,ios,k,groups,axis_values_version,t_count,yq_count,neq,lp,ix,nkeys,limit
+    character(len=96),allocatable::keys(:)
+    character(len=96)::key
+    character(len=4096)::value
+    logical::in_group
+    real(wp),allocatable::t_values(:),yq_values(:)
+    character(len=4096)::line
+    logical::has_t_values,has_yq_values
+    namelist /axis_values/ axis_values_version,t_count,yq_count,t_values,yq_values
+    ! No optional group means unknown multi-point values, not an inferred grid.
+    if(eos%nT>1.and.allocated(eos%t_axis))deallocate(eos%t_axis)
+    if(eos%nYq>1.and.allocated(eos%yq_axis))deallocate(eos%yq_axis)
+    open(newunit=u,file=trim(path),status='old',action='read',iostat=ios)
+    if(ios/=0)then;status='cannot open internal axis metadata';return;endif
+    groups=0;has_t_values=.false.;has_yq_values=.false.
+    in_group=.false.;nkeys=0
+    allocate(keys(3+max(eos%nT,1)+max(eos%nYq,1)))
+    keys=''
+    do
+      read(u,'(a)',iostat=ios)line
+      if(ios<0)exit
+      if(ios>0)then;close(u);status='invalid internal axis metadata';return;endif
+      do k=1,len_trim(line)
+        if(line(k:k)>='A'.and.line(k:k)<='Z')line(k:k)=achar(iachar(line(k:k))+32)
+      enddo
+      line=adjustl(line)
+      if(index(line,'&axis_values')==1)then
+        groups=groups+1;in_group=.true.;cycle
+      endif
+      if(in_group)then
+        if(trim(line)=='/')then;in_group=.false.;cycle;endif
+        if(len_trim(line)==0)cycle
+        neq=index(line,'=')
+        if(neq<2)then;close(u);status='invalid internal axis-values entry';return;endif
+        key=trim(line(:neq-1));value=trim(adjustl(line(neq+1:)))
+        if(len_trim(value)==0)then;close(u);status='missing internal axis value';return;endif
+        if(value(len_trim(value):len_trim(value))==',')value=value(:len_trim(value)-1)
+        if(index(value,'=')>0.or.index(value,',')>0.or.index(trim(key),' ')/=0)then
+          close(u);status='invalid internal axis-values entry';return
+        endif
+        if(any(keys(:nkeys)==key).or.nkeys==size(keys))then
+          close(u);status='duplicate or excess internal axis-values entry';return
+        endif
+        if(key/='axis_values_version'.and.key/='t_count'.and.key/='yq_count')then
+          lp=index(key,'(')
+          if(lp<2.or.key(len_trim(key):len_trim(key))/=')')then
+            close(u);status='invalid internal axis-values key';return
+          endif
+          select case(key(:lp-1))
+          case('t_values');limit=max(eos%nT,1)
+          case('yq_values');limit=max(eos%nYq,1)
+          case default
+            close(u);status='invalid internal axis-values key';return
+          end select
+          if(verify(key(lp+1:len_trim(key)-1),'0123456789')/=0)then
+            close(u);status='invalid internal axis-values index';return
+          endif
+          read(key(lp+1:len_trim(key)-1),*,iostat=ios)ix
+          if(ios/=0)then;close(u);status='invalid internal axis-values index';return;endif
+          if(ix<1.or.ix>limit)then;close(u);status='invalid internal axis-values index';return;endif
+          if(key(lp+1:lp+1)=='0')then;close(u);status='noncanonical internal axis-values index';return;endif
+        endif
+        nkeys=nkeys+1;keys(nkeys)=key
+      endif
+      if(index(line,'t_values')>0)has_t_values=.true.
+      if(index(line,'yq_values')>0)has_yq_values=.true.
+    enddo
+    if(in_group)then;close(u);status="unterminated internal axis-values group";return;endif
+    if(groups==0)then
+      close(u);call check_internal_axes(eos,status);return
+    endif
+    if(groups/=1)then;close(u);status='invalid duplicate internal axis-values group';return;endif
+    allocate(t_values(max(eos%nT,1)),yq_values(max(eos%nYq,1)))
+    t_values=ieee_value(0._wp,ieee_quiet_nan);yq_values=t_values(1)
+    axis_values_version=0;t_count=-1;yq_count=-1
+    rewind(u)
+    read(u,nml=axis_values,iostat=ios);close(u)
+    if(ios/=0)then;status='invalid internal axis-values group';return;endif
+    status='invalid internal axis count or values'
+    if(axis_values_version/=1)return
+    if(t_count/=0.and.t_count/=max(eos%nT,1))return
+    if(yq_count/=0.and.yq_count/=max(eos%nYq,1))return
+    if(t_count==0.and.has_t_values)return
+    if(yq_count==0.and.has_yq_values)return
+    if(t_count>0)then
+      if(any(.not.ieee_is_finite(t_values)))return
+      eos%t_axis=t_values
+    endif
+    if(yq_count>0)then
+      if(any(.not.ieee_is_finite(yq_values)))return
+      eos%yq_axis=yq_values
+    endif
+    call check_internal_axes(eos,status)
+  end subroutine read_axis_values
+
+  subroutine write_axis_values(u,eos)
+    integer,intent(in)::u
+    type(eos_data_t),intent(in)::eos
+    integer::nt,ny,k
+    nt=0;ny=0
+    if(allocated(eos%t_axis))then
+      if(size(eos%t_axis)>1)nt=size(eos%t_axis)
+    endif
+    if(allocated(eos%yq_axis))then
+      if(size(eos%yq_axis)>1)ny=size(eos%yq_axis)
+    endif
+    ! Singleton axis scalars remain the authority; do not duplicate them.
+    if(nt==0.and.ny==0)return
+    write(u,'(a)')'&axis_values'
+    write(u,'(a)')' axis_values_version=1'
+    write(u,'(a,i0)')' t_count=',nt
+    write(u,'(a,i0)')' yq_count=',ny
+    do k=1,nt
+      write(u,'(a,i0,a,es25.16e3)')' t_values(',k,')=',eos%t_axis(k)
+    enddo
+    do k=1,ny
+      write(u,'(a,i0,a,es25.16e3)')' yq_values(',k,')=',eos%yq_axis(k)
+    enddo
+    write(u,'(a)')'/'
+  end subroutine write_axis_values
+
   subroutine split_tokens(line,tokens,nt)
     character(len=*),intent(in)::line
     character(len=96),intent(out)::tokens(:)
@@ -473,6 +651,36 @@ contains
     real(wp)::v,qv(7)
     character(len=512)::header
     character(len=64)::colname
+    logical::tensor_rows
+    integer::selected_t,selected_y
+    call check_internal_axes(eos,status)
+    if(status/='ok')return
+    tensor_rows=.false.
+    if(allocated(eos%q_full))then
+      if(any(shape(eos%q_full)/=[max(eos%nT,1),max(eos%nYq,1),7,eos%n]))then
+        status='q_full does not contain the declared complete tensor';return
+      endif
+      tensor_rows=eos%nT>1.or.eos%nYq>1
+    endif
+    if((eos%nT>1.or.eos%nYq>1).and..not.tensor_rows)then
+      if(max(eos%nadd,eos%nadd_max)>1.or.allocated(eos%q_extra_full))then
+        status='partial multi-axis slice cannot represent extra tensor cells';return
+      endif
+    endif
+    if(tensor_rows.and.eos%nadd_max>0)then
+      if(.not.allocated(eos%q_extra_full))then
+        status='missing complete q_extra_full tensor';return
+      endif
+      if(any(shape(eos%q_extra_full)/=[eos%nadd_max,max(eos%nT,1),max(eos%nYq,1),eos%n]))then
+        status='q_extra_full does not contain the declared complete tensor';return
+      endif
+    endif
+    selected_t=1;selected_y=1
+    if(tensor_rows)then
+      selected_t=internal_selected_local(max(eos%nT,1),eos%t_first,eos%t_last,eos%selected_iT)
+      selected_y=internal_selected_local(max(eos%nYq,1),eos%yq_first,eos%yq_last,eos%selected_iYq)
+      if(selected_t<1.or.selected_y<1)then;status='invalid axis selection for full tensor';return;endif
+    endif
     open(newunit=u,file=trim(path),status='replace',action='write',iostat=ios)
     if(ios/=0) then;status='cannot create internal EOS CSV';return;endif
     ! E390-10B phase 2: emit one q_extra column per declared extra quantity
@@ -487,9 +695,11 @@ contains
     ! it_local,iy_local,nb,... when both axes are multidim; it_local,nb,...
     ! when only T is multidim; iy_local,nb,... when only Yq is multidim
     ! (phase 3); nb,... for the legacy cold slice.
-    nyq_out=eos%nYq
+    nyq_out=1
+    if(tensor_rows)nyq_out=eos%nYq
     if(nyq_out<1) nyq_out=1
-    nT_out=eos%nT
+    nT_out=1
+    if(tensor_rows)nT_out=eos%nT
     if(nT_out<1) nT_out=1
     if(nT_out>1 .and. nyq_out>1) then
       header='it_local,iy_local,nb,Q1,Q2,Q3,Q4,Q5,Q6,Q7,q_extra'
@@ -516,7 +726,7 @@ contains
       do i=1,eos%n
         ! E390-10B phase 3/4: for nYq>1 or nT>1 pull Q1..Q7 from the tensor
         ! q_full(it,iy,:,i); the 1D q(7,n) surface only holds the selected
-        ! (first) T,Yq. q_extra slot 1 is taken from q_extra_full(1,it,iy,i).
+        ! T,Yq. q_extra slot 1 is taken from q_extra_full(1,it,iy,i).
         if(allocated(eos%q_full).and.(eos%nYq>1.or.eos%nT>1)) then
           qv=eos%q_full(it,iy,:,i)
         else
@@ -549,9 +759,9 @@ contains
             write(u,'(",",es25.16e3)',advance='no')0._wp
           endif
         enddo
-        ! composition/masks are only meaningful for the selected (first) T,Yq;
+        ! composition/masks are only meaningful for the selected T,Yq;
         ! the other T,Yq blocks emit zeros (they carry thermo only).
-        if(it==1 .and. iy==1) then
+        if(it==selected_t .and. iy==selected_y) then
           write(u,'(",",i0,7(",",es25.16e3),",",i0,9(",",i0))') &
             eos%iphase(i),eos%yn(i),eos%yp(i),eos%ye(i), &
             eos%ymu(i),eos%abar(i),eos%zbar(i),eos%yh(i),eos%row_status(i), &
@@ -574,7 +784,8 @@ contains
     type(eos_data_t),intent(out)::eos
     character(len=*),intent(out)::status
     integer::u,ios,n,i,nt,k,ival,j,nqextra,eos_n
-    integer::iy_local,it_local,kk
+    integer::iy_local,it_local,kk,selected_t,selected_y
+    logical::tensor_rows
     character(len=4096)::line
     character(len=96)::tok(64)
     character(len=96)::hcol
@@ -600,6 +811,7 @@ contains
     composition_file_present=.false.;composition_available=.false.;beta_equilibrated=.false.
     read(u,nml=metadata,iostat=ios);close(u)
     if(ios/=0) then;status='invalid internal EOS metadata namelist';return;endif
+    if(naxis_t<0.or.naxis_yq<0)then;status='invalid internal axis lengths';return;endif
     open(newunit=u,file=trim(path),status='old',action='read',iostat=ios)
     if(ios/=0) then;status='cannot open internal EOS CSV';return;endif
     call next_line(u,line,ios)
@@ -676,6 +888,15 @@ contains
       n=n+1
     enddo
     close(u)
+    tensor_rows=col_idx(28)/=0.or.col_idx(29)/=0
+    if(n==0)then;status='empty internal EOS CSV';return;endif
+    if(tensor_rows)then
+      if((naxis_t>1.and.col_idx(29)==0).or.(naxis_yq>1.and.col_idx(28)==0))then
+        status='partial local-axis columns do not describe a full tensor';return
+      endif
+    else if((naxis_t>1.or.naxis_yq>1).and.max(nadd,nadd_max,nqextra)>1)then
+      status='partial multi-axis slice cannot represent Nadd>1';return
+    endif
     ! E390-10B phase 3/4: when iy_local is present the CSV carries nYq*n rows
     ! (one per (Yq,density) pair); when it_local is present it carries nT*nYq*n
     ! rows (one per (T,Yq,density) triple). The density grid size is
@@ -697,7 +918,8 @@ contains
     endif
     call allocate_eos(eos,eos_n)
     eos%mn=mn;eos%mp=mp;eos%il=il;eos%iT=iT;eos%iYq=iYq;eos%inb_start=inb_start;eos%nadd=nadd
-    eos%nadd_max=max(nadd_max,nqextra)
+    eos%nadd_max=max(nadd_max,nadd)
+    if(nqextra>1)eos%nadd_max=max(eos%nadd_max,nqextra)
     eos%nT=max(naxis_t,1);eos%nYq=max(naxis_yq,1)
     eos%temperature_mev=temperature_mev;eos%charge_fraction_grid=charge_fraction_grid
     eos%t_first=t_first;eos%t_last=t_last;eos%yq_first=yq_first;eos%yq_last=yq_last
@@ -712,17 +934,25 @@ contains
     if(eos%nYq==1)then
       allocate(eos%yq_axis(1));eos%yq_axis(1)=charge_fraction_grid
     endif
+    call read_axis_values(meta_path,eos,status)
+    if(status/='ok')return
+    selected_t=1;selected_y=1
+    if(tensor_rows)then
+      selected_t=internal_selected_local(eos%nT,t_first,t_last,selected_iT)
+      selected_y=internal_selected_local(eos%nYq,yq_first,yq_last,selected_iYq)
+      if(selected_t<1.or.selected_y<1)then;status='invalid axis selection for full tensor';return;endif
+    endif
     eos%composition_file_present=composition_file_present;eos%composition_available=composition_available
     eos%beta_equilibrated=beta_equilibrated
     ! E390-10B phase 2/3/4: allocate q_extra_full when the table carries extra
     ! columns (any nadd_max>=1). phase 3/4: allocate q_full when nYq>1 or nT>1.
-    if(eos%nadd_max>=1) then
+    if(eos%nadd_max>=1.and.(tensor_rows.or.(eos%nT==1.and.eos%nYq==1))) then
       if(.not.allocated(eos%q_extra_full)) then
         allocate(eos%q_extra_full(eos%nadd_max,eos%nT,eos%nYq,eos_n))
         eos%q_extra_full=0._wp
       endif
     endif
-    if(eos%nYq>1 .or. eos%nT>1) then
+    if(tensor_rows.and.(eos%nYq>1.or.eos%nT>1)) then
       if(.not.allocated(eos%q_full)) then
         allocate(eos%q_full(eos%nT,eos%nYq,7,eos_n))
         eos%q_full=0._wp
@@ -738,7 +968,7 @@ contains
       ! E390-10B phase 3/4: when it_local/iy_local are present, each row is a
       ! (T,Yq,density) triple; compute the density index kk and the T/Yq
       ! indices. The 1D surface (q/q_extra/compo/masks) only materializes the
-      ! selected (first) T,Yq (it_local==1 and iy_local==1); the other T,Yq
+      ! selected T,Yq determined from its source-label metadata; the other T,Yq
       ! blocks fill the q_full/q_extra_full tensors. Without it_local/iy_local,
       ! kk==i (legacy cold slice).
       if(col_idx(29)/=0.and.col_idx(29)<=nt) then
@@ -760,20 +990,29 @@ contains
       else
         kk=i
       endif
+      if(tensor_rows)then
+        if(it_local/=(i-1)/(eos_n*eos%nYq)+1.or.iy_local/=mod((i-1)/eos_n,eos%nYq)+1)then
+          close(u);status='duplicate, missing or unordered internal tensor block';return
+        endif
+      endif
       ! required thermo+compo columns 1..17 via header lookup
       do k=1,8
         if(col_idx(k)==0.or.col_idx(k)>nt)cycle
         call token_real(tok,col_idx(k),v,ok);if(.not.ok)then;close(u);status='invalid internal EOS value';return;endif
         if(k==1)then
-          if(it_local==1.and.iy_local==1) eos%nb(kk)=v
+          if(it_local==1.and.iy_local==1)then
+            eos%nb(kk)=v
+          else if(eos%nb(kk)/=v)then
+            close(u);status='internal tensor blocks have different density grids';return
+          endif
         else
-          if(it_local==1.and.iy_local==1) eos%q(k-1,kk)=v
+          if(it_local==selected_t.and.iy_local==selected_y) eos%q(k-1,kk)=v
           if(allocated(eos%q_full)) eos%q_full(it_local,iy_local,k-1,kk)=v
         endif
       enddo
       if(col_idx(9)/=0.and.col_idx(9)<=nt) then
         call token_real(tok,col_idx(9),v,ok);if(.not.ok)then;close(u);status='invalid q_extra';return;endif
-        if(it_local==1.and.iy_local==1) eos%q_extra(kk)=v
+        if(it_local==selected_t.and.iy_local==selected_y) eos%q_extra(kk)=v
         if(allocated(eos%q_extra_full)) eos%q_extra_full(1,it_local,iy_local,kk)=v
       endif
       ! additional extra slots 2..nqextra (header-named q_extra_2..)
@@ -789,13 +1028,13 @@ contains
             eos%q_extra_full(j,it_local,iy_local,kk)=v
         endif
       enddo
-      if(col_idx(10)/=0.and.col_idx(10)<=nt.and.it_local==1.and.iy_local==1) then
+      if(col_idx(10)/=0.and.col_idx(10)<=nt.and.it_local==selected_t.and.iy_local==selected_y) then
         call token_int(tok,col_idx(10),phase,ok);if(.not.ok)then;close(u);status='invalid Iphase';return;endif
         eos%iphase(kk)=phase
       endif
       do k=11,17
         if(col_idx(k)==0.or.col_idx(k)>nt)cycle
-        if(it_local/=1.or.iy_local/=1) cycle
+        if(it_local/=selected_t.or.iy_local/=selected_y) cycle
         call token_real(tok,col_idx(k),v,ok);if(.not.ok)then;close(u);status='invalid internal composition field';return;endif
         select case(k)
         case(11);eos%yn(kk)=v
@@ -809,7 +1048,7 @@ contains
       enddo
       ! optional M2A mask columns 18..27 (absent in legacy 17-field CSV; only
       ! meaningful for the selected T,Yq block)
-      if(col_idx(18)/=0.and.col_idx(18)<=nt.and.it_local==1.and.iy_local==1) then
+      if(col_idx(18)/=0.and.col_idx(18)<=nt.and.it_local==selected_t.and.iy_local==selected_y) then
         call token_int(tok,col_idx(18),ival,ok);if(.not.ok)then;close(u);status='invalid row_status';return;endif
         eos%row_status(kk)=ival
         call token_int(tok,col_idx(19),ival,ok);if(.not.ok)then;close(u);status='invalid yn_present';return;endif
@@ -840,6 +1079,8 @@ contains
     type(eos_data_t),intent(in)::eos
     character(len=*),intent(out)::status
     integer::u,ios
+    call check_internal_axes(eos,status)
+    if(status/="ok")return
     open(newunit=u,file=trim(path),status='replace',action='write',iostat=ios)
     if(ios/=0)then;status='cannot write metadata';return;endif
     write(u,'(a)')'&metadata'
@@ -865,6 +1106,7 @@ contains
     write(u,'(a,l1)')' composition_available=',eos%composition_available
     write(u,'(a,l1)')' beta_equilibrated=',eos%beta_equilibrated
     write(u,'(a)')'/'
+    call write_axis_values(u,eos)
     close(u);status='ok'
   end subroutine write_metadata
 
@@ -906,7 +1148,8 @@ contains
       allocate(eos%yq_axis(1));eos%yq_axis(1)=charge_fraction_grid
     endif
     eos%composition_file_present=composition_file_present;eos%composition_available=composition_available
-    eos%beta_equilibrated=beta_equilibrated;status='ok'
+    eos%beta_equilibrated=beta_equilibrated
+    call read_axis_values(path,eos,status)
   end subroutine read_metadata
 
   subroutine write_normalized_csv(path,eos,status)

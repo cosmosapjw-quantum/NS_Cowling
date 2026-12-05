@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from compose_eos.native import project_root as _package_source_root
 from collections import Counter
 from .adapter import build_adapter_csv, sha256
 from .intake import prepare_from_matched
@@ -37,16 +38,16 @@ def main(argv=None) -> int:
     p.add_argument("--matched-root", type=Path, required=True)
     p.add_argument("--classifier", type=Path, required=True)
     p.add_argument("--output-dir", type=Path, required=True)
-    p.add_argument("--generator-package", type=Path, default=Path(__file__).resolve().parents[2]/"eos_generator"/"compose_eos_pkg")
+    p.add_argument("--generator-package", type=Path, default=_package_source_root()/"eos_generator"/"compose_eos_pkg")
     a = sub.add_parser("build-adapters", help="build the optional legacy q-linear Hermite solver representation")
     a.add_argument("--prepared-dir", type=Path, required=True)
     a.add_argument("--output-dir", type=Path, required=True)
     a.add_argument("--no-pav-repair", action="store_true")
     d = sub.add_parser("audit-direct", help="audit original P-epsilon EOS knots with the default no-rewrite barotrope")
-    d.add_argument("--source-dir", type=Path, default=Path(__file__).resolve().parents[2]/"data"/"eos_original_normalized")
+    d.add_argument("--source-dir", type=Path, default=_package_source_root()/"data"/"eos_original_normalized")
     d.add_argument("--output-dir", type=Path, required=True)
     v = sub.add_parser("verify-existing", help="verify and reuse saved f/p1 results without rerunning")
-    v.add_argument("--release", type=Path, default=Path(__file__).resolve().parents[2]/"oscillation_release_v1")
+    v.add_argument("--release", type=Path, default=_package_source_root()/"oscillation_release_v1")
     run = sub.add_parser("run", help="execute a versioned native Cowling request")
     run.add_argument("--config", type=Path, required=True)
     run.add_argument("--output-dir", type=Path, required=True)

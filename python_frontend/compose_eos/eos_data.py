@@ -29,6 +29,148 @@ def _read_metadata(path: Path) -> dict[str, Any]:
                 result[key] = value.strip("'\"")
     return result
 
+
+def _check_axis(eos, name: str) -> np.ndarray:
+    """Validate supplied coordinate values, without inventing absent grids."""
+    is_t = name == "t"
+    n = int(eos.nT if is_t else eos.nYq)
+    if n < 0:
+        raise ValueError(f"invalid {name} axis length")
+    n = n or 1
+    a = np.asarray(eos.t_axis if is_t else eos.yq_axis, dtype=float)
+    scalar = eos.temperature_mev if is_t else eos.charge_fraction_grid
+    first = eos.t_first if is_t else eos.yq_first
+    last = eos.t_last if is_t else eos.yq_last
+    selected = eos.selected_iT if is_t else eos.selected_iYq
+    label = eos.iT if is_t else eos.iYq
+    if last >= first and last - first + 1 != n:
+        raise ValueError(f"{name} axis bounds disagree with its length")
+    if a.size == 0:
+        return a
+    if a.shape != (n,) or not np.all(np.isfinite(a)):
+        raise ValueError(f"invalid {name} axis shape or nonfinite values")
+    if n == 1:
+        if a[0] != scalar:
+            raise ValueError(f"{name} axis value disagrees with scalar slice metadata")
+    else:
+        if last - first + 1 != n or np.any(a[1:] <= a[:-1]):
+            raise ValueError(f"invalid {name} axis bounds or ordering")
+        if selected != label or not first <= selected <= last:
+            raise ValueError(f"{name} axis selection disagrees with row label or bounds")
+        if a[selected - first] != scalar:
+            raise ValueError(f"{name} axis selection disagrees with scalar slice metadata")
+    return a
+
+
+def _axis_group(eos) -> str:
+    axes = [_check_axis(eos, name) for name in ("t", "yq")]
+    # Singleton coordinates already have an exact scalar authority.
+    counts = [a.size if a.size > 1 else 0 for a in axes]
+    if not any(counts):
+        return ""
+    lines = ["&axis_values", " axis_values_version=1",
+             f" t_count={counts[0]}", f" yq_count={counts[1]}"]
+    for name, a, count in zip(("t", "yq"), axes, counts):
+        lines += [f" {name}_values({i+1})={float(a[i]):.17e}" for i in range(count)]
+    return "\n".join(lines + ["/", ""])
+
+
+def _restore_axis_group(path: Path, eos) -> None:
+    text = path.read_text(encoding="utf-8")
+    groups = re.findall(r"(?ims)^\s*&axis_values\b(.*?)^\s*/\s*$", text)
+    if "&axis_values" not in text.lower():
+        for name in ("t", "yq"):
+            _check_axis(eos, name)
+        return
+    if len(groups) != 1:
+        raise ValueError("invalid internal axis-values group")
+    entries = {}
+    for line in groups[0].splitlines():
+        if not line.strip():
+            continue
+        match = re.fullmatch(r"\s*([a-z_]+(?:\(\d+\))?)\s*=\s*([^,\s]+)\s*,?\s*", line, re.I)
+        if not match or match[1].lower() in entries:
+            raise ValueError("invalid or duplicate internal axis-values entry")
+        entries[match[1].lower()] = match[2]
+    try:
+        if int(entries.pop("axis_values_version")) != 1:
+            raise ValueError("unsupported axis-values version")
+        for name, n in (("t", eos.nT), ("yq", eos.nYq)):
+            count = int(entries.pop(f"{name}_count"))
+            if count not in (0, n):
+                raise ValueError("axis count disagrees with metadata")
+            if count:
+                a = np.array([float(entries.pop(f"{name}_values({i+1})").replace("D", "E").replace("d", "e"))
+                              for i in range(count)])
+                setattr(eos, f"{name}_axis", a)
+        if entries:
+            raise ValueError("unexpected axis-values entry")
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(f"invalid internal axis values: {exc}") from exc
+    for name in ("t", "yq"):
+        _check_axis(eos, name)
+
+
+def _selected_local(n, first, last, selected) -> int:
+    if n == 1:
+        return 1
+    if last >= first:
+        if last - first + 1 != n or not first <= selected <= last:
+            raise ValueError("invalid axis selection for full tensor")
+        return selected - first + 1
+    # Historical synthetic tensors omitted source-label bounds and used local
+    # indices (zero was the old unspecified default). No physical axis implied.
+    if selected == 0:
+        return 1
+    if 1 <= selected <= n:
+        return selected
+    raise ValueError("unknown axis origin for full tensor selection")
+
+
+def _internal_layout(rows, header, metadata):
+    nT, nYq = (int(metadata.get(k, 1)) or 1 for k in ("naxis_t", "naxis_yq"))
+    if nT < 1 or nYq < 1:
+        raise ValueError("invalid internal axis lengths")
+    has_t, has_y = "it_local" in header, "iy_local" in header
+    if not (has_t or has_y):
+        nextra = max(int(metadata.get("nadd_max", 0)), int(metadata.get("nadd", 0)),
+                     max((int(m[1]) for h in header if (m := re.fullmatch(r"q_extra_(\d+)", h))), default=0))
+        if nT * nYq > 1 and nextra > 1:
+            raise ValueError("partial multi-axis slice cannot represent Nadd>1")
+        return rows, 1, 1
+    if (nT > 1 and not has_t) or (nYq > 1 and not has_y):
+        raise ValueError("partial local-axis columns do not describe a full tensor")
+    if len(rows) % (nT * nYq):
+        raise ValueError("incomplete internal tensor row count")
+    n = len(rows) // (nT * nYq)
+    selected_t = _selected_local(nT, int(metadata.get("t_first", 0)), int(metadata.get("t_last", -1)),
+                                 int(metadata.get("selected_it", metadata["it"])))
+    selected_y = _selected_local(nYq, int(metadata.get("yq_first", 0)), int(metadata.get("yq_last", -1)),
+                                 int(metadata.get("selected_iyq", metadata["iyq"])))
+    density = np.asarray([float(r["nb"]) for r in rows[:n]])
+    for i, row in enumerate(rows):
+        it, iy = int(row.get("it_local", 1)), int(row.get("iy_local", 1))
+        if (it, iy) != (i // (n * nYq) + 1, i // n % nYq + 1):
+            raise ValueError("duplicate, missing or unordered internal tensor block")
+        if float(row["nb"]) != density[i % n]:
+            raise ValueError("internal tensor blocks have different density grids")
+    return [r for r in rows if int(r.get("it_local", 1)) == selected_t
+            and int(r.get("iy_local", 1)) == selected_y], selected_t, selected_y
+
+
+def _check_export_layout(eos) -> None:
+    for name in ("t", "yq"):
+        _check_axis(eos, name)
+    nT, nYq = int(eos.nT) or 1, int(eos.nYq) or 1
+    qf, qef = np.asarray(eos.q_full), np.asarray(eos.q_extra_full)
+    if qf.size and qf.shape != (nT, nYq, 7, eos.n):
+        raise ValueError("q_full does not contain the declared complete tensor")
+    if nT * nYq > 1:
+        if not qf.size and (max(eos.nadd_max, eos.q_extra_count) > 1 or qef.size):
+            raise ValueError("partial multi-axis slice cannot represent extra tensor cells")
+        if qf.size and eos.nadd_max > 0 and qef.shape != (eos.nadd_max, nT, nYq, eos.n):
+            raise ValueError("q_extra_full does not contain the declared complete tensor")
+
 @dataclass
 class EOSData:
     nb: np.ndarray
@@ -179,19 +321,12 @@ class EOSData:
             raise ValueError("Fortran backend produced an empty EOSData CSV")
         # E390-10B phase 3/4: when the CSV carries it_local and/or iy_local
         # columns, the rows span nT*nYq*n (T,Yq,density) triples. The 1D surface
-        # (nb,Q*,q_extra,compo,masks) only materializes the selected (first)
-        # T,Yq (it_local==1 and iy_local==1); the remaining T,Yq blocks feed the
+        # (nb,Q*,q_extra,compo,masks) materializes the selected T,Yq
+        # identified by source labels; the remaining T,Yq blocks feed the
         # q_full/q_extra_full tensors below.
         has_it_axis = "it_local" in header
         has_iyq_axis = "iy_local" in header
-        if has_it_axis and has_iyq_axis:
-            surf_rows = [r for r in rows if int(r["it_local"]) == 1 and int(r["iy_local"]) == 1]
-        elif has_it_axis:
-            surf_rows = [r for r in rows if int(r["it_local"]) == 1]
-        elif has_iyq_axis:
-            surf_rows = [r for r in rows if int(r["iy_local"]) == 1]
-        else:
-            surf_rows = rows
+        surf_rows, selected_t, selected_y = _internal_layout(rows, header, metadata)
         # keep `rows` for tensor materialization; the col() helper below reads
         # from surf_rows (the 1D surface) so the existing field lookups stay
         # unchanged.
@@ -259,6 +394,7 @@ class EOSData:
             C4_applicable=col("c4_applicable", bool, default=False),
             source_dir=source_dir,
         )
+        _restore_axis_group(directory / "eos_data.nml", eos)
         # E390-10B phase 2: collect the additional extra-quantity columns
         # (q_extra_2, q_extra_3, ...) the Fortran writer now emits when nadd_max
         # >= 2, and materialize them into the q_extra_full tensor
@@ -271,7 +407,7 @@ class EOSData:
         has_it_axis_qe = "it_local" in header
         has_iyq_axis_qe = "iy_local" in header
         n_density_qe = len(orig_rows) // (max(nT, 1) * max(nYq, 1)) if (has_it_axis_qe or has_iyq_axis_qe) else len(rows)
-        if nadd_max_out >= 1:
+        if nadd_max_out >= 1 and (has_it_axis_qe or has_iyq_axis_qe or (nT == 1 and nYq == 1)):
             # E390-10B phase 3/4: when it_local/iy_local are present, the extra
             # columns span nT*nYq*n rows; collect per-(T,Yq) blocks into
             # q_extra_full. Otherwise (cold slice) the surface rows carry slot 1.
@@ -375,6 +511,7 @@ class EOSData:
 
     def write_internal_directory(self, directory: str | Path) -> Path:
         directory = Path(directory)
+        _check_export_layout(self)
         directory.mkdir(parents=True, exist_ok=True)
         csv_path = directory / "eos_data.csv"
         n = self.n
@@ -424,7 +561,7 @@ class EOSData:
         # E390-10B phase 3: when nYq>1, prepend an iy_local column and emit one
         # (Yq,density) row per Yq block (nYq*n rows total). Q1..Q7 for non-first
         # Yq blocks come from q_full; compo/mask columns are meaningful only for
-        # the selected (first) Yq and zero-filled for the rest.
+        # the selected T,Yq and zero-filled for the rest.
         nadd_max = int(self.nadd_max)
         nYq = int(self.nYq) or 1
         nT = int(self.nT) or 1
@@ -452,6 +589,8 @@ class EOSData:
         # (the it/iy_local prefix is written separately, not via arrays_spec).
         int_idx = {9, 17}
         bool_idx = {18, 19, 20, 21, 22, 23, 24, 25, 26}
+        selected_t = _selected_local(nT, self.t_first, self.t_last, self.selected_iT) if has_it else 1
+        selected_y = _selected_local(nYq, self.yq_first, self.yq_last, self.selected_iYq) if has_iyq else 1
         nrow_blocks_t = nT if has_it else 1
         nrow_blocks_y = nYq if has_iyq else 1
         with csv_path.open("w", newline="", encoding="utf-8") as stream:
@@ -467,7 +606,7 @@ class EOSData:
                             row.append(it)
                         elif has_iyq:
                             row.append(iy)
-                        is_selected = (it == 1 and iy == 1)
+                        is_selected = (it == selected_t and iy == selected_y)
                         for j, a in enumerate(arrays_spec):
                             if j in int_idx:
                                 row.append(int(a[k]) if is_selected else 0)
@@ -485,6 +624,8 @@ class EOSData:
                                         row.append("0.00000000000000000e+00")
                                 elif (has_it or has_iyq) and j == 0:
                                     row.append(format(float(a[k]), ".17e"))
+                                elif (has_it or has_iyq) and 10 <= j <= 16 and not is_selected:
+                                    row.append("0.00000000000000000e+00")
                                 else:
                                     row.append(format(float(a[k]), ".17e"))
                         # extra slots 2..nadd_max per-(T,Yq) from q_extra_full
@@ -508,7 +649,7 @@ class EOSData:
             f" composition_file_present={'.true.' if self.composition_file_present else '.false.'}\n"
             f" composition_available={'.true.' if self.composition_available else '.false.'}\n"
             f" beta_equilibrated={'.true.' if self.beta_equilibrated else '.false.'}\n"
-            f" nadd_max={int(self.nadd_max)}\n/\n",
+            f" nadd_max={int(self.nadd_max)}\n/\n" + _axis_group(self),
             encoding="utf-8",
         )
         return directory

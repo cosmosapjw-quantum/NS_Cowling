@@ -1,0 +1,31 @@
+{
+  "schema": "ns_cowling.integration.extra_test_diagnosis_findings.v1",
+  "status": "causes_identified_no_active_edits",
+  "reproduction": "reproduction.json",
+  "result": "2 failed in 34.61s; both requested failures reproduced",
+  "findings": [
+    {
+      "test": "python_frontend/tests/test_core_regeneration.py::test_narrow_cli_derivative_audit_stays_inside_requested_domain",
+      "classification": "implementation_orchestration_regression",
+      "cause": "fortran_eos/run-generator.sh chooses the last line from build_support.py ensure eos. The merged helper now returns five executables and the last is nv_profile_verify, so the wrong native program receives the generator namelist and output directory.",
+      "evidence": "pytest_tmp/test_narrow_cli_derivative_aud0/narrow/APR_APR/execution.log",
+      "observed_message": "printed: cannot open .../APR_APR/request.nml/printed/eos.nb",
+      "minimal_fix": "Choose the ensure output by exact basename compose_eos_generate, require a unique executable path, then exec that program with the existing arguments.",
+      "test_changes_required": false,
+      "physical_tolerance_changes_required": false
+    },
+    {
+      "test": "python_frontend/tests/test_maxwell_star.py::test_vanishing_density_jump_recovers_smooth_fortran_tov_solution",
+      "classification": "implementation_merge_regression",
+      "cause": "Merge 5880d7a28c4f4756da8f43bf7bd95310b0b22e40 retained the solve_cowling_spectrum signature and docstring but omitted the complete function body; the function implicitly returns None.",
+      "evidence": "solver_history.json; pytest.log",
+      "observed_message": "TypeError: 'NoneType' object is not subscriptable at smooth_modes['backend']",
+      "minimal_fix": "Restore the complete function body from 5880d7a28c4f4756da8f43bf7bd95310b0b22e40^2, preserving its pc_bracket_pa validation and r_limit_m support. Retain the current signature/default brackets, target_mass_kg=0.0, and current explanatory docstring derived from the first parent.",
+      "test_changes_required": false,
+      "physical_tolerance_changes_required": false,
+      "note": "The existing radius and mass assertions preceding solve_cowling_spectrum did not fail in this reproduction. The mode comparison remains untested until the body is restored and the unchanged test is rerun."
+    }
+  ],
+  "source_edits_applied": false,
+  "git_mutations_performed": false
+}

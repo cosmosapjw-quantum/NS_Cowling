@@ -11,5 +11,18 @@ if [[ -n "${COMPOSE_EOS_NATIVE_BUILD_DIR:-}" ]]; then
   exec "$BUILD/compose_eos_generate" "$1" "$2"
 fi
 BINARIES="$("${COMPOSE_EOS_BUILD_PYTHON:-python3}" "$ROOT/fortran_eos/build_support.py" ensure eos --root "$ROOT")"
-GENERATOR="$(printf '%s\n' "$BINARIES" | tail -1)"
+GENERATOR=""
+while IFS= read -r BINARY; do
+  if [[ "${BINARY##*/}" == "compose_eos_generate" ]]; then
+    if [[ -n "$GENERATOR" ]]; then
+      printf '%s\n' 'native build returned multiple compose_eos_generate executables' >&2
+      exit 1
+    fi
+    GENERATOR="$BINARY"
+  fi
+done <<< "$BINARIES"
+if [[ -z "$GENERATOR" || ! -f "$GENERATOR" || ! -x "$GENERATOR" ]]; then
+  printf '%s\n' 'native build did not return an executable compose_eos_generate' >&2
+  exit 1
+fi
 exec "$GENERATOR" "$1" "$2"

@@ -17,10 +17,11 @@ re-run the native pipeline except for the convergence subset.
 from __future__ import annotations
 import json, sys, tempfile
 from pathlib import Path
+from .native import project_root as _package_source_root
 from collections import defaultdict
 import numpy as np
 
-REPO = Path("/home/z/my-project/repos/NS_Cowling_eos390")
+REPO = _package_source_root()
 sys.path.insert(0, str(REPO / "python_frontend"))
 from compose_eos.api import read_compose, check_consistency
 

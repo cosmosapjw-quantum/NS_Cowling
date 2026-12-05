@@ -14,12 +14,38 @@ def module():
 def test_actual_locked_plan_and_baseline():
     m=module()
     p=m.verify_plan(ROOT)
-    b=m.verify_baseline(ROOT,live=True)
+    # G00 binds the historical solver revision. Main also contains later EOS
+    # integration changes, whose current bytes have a separate runtime receipt.
+    b=m.verify_baseline(ROOT,live=False)
+    assert b["live_source_checked"] is False
+    for path,expected in b["prior_receipt_sha256"].items():
+        assert m.sha(ROOT/path)==expected, "historical receipt changed: "+path
     assert p["nodes"]==32 and p["edges"]==95 and p["acceptance"]==128
     assert p["scientific_solver_execution"]=="NOT_RUN"
     assert b["planned_source_files_verified"]==10 and b["runtime_files_verified"]==98
     assert b["previous_epoch"]["historical_compatibility"]=="FAILED_STRICT_MIGRATION"
     assert b["previous_epoch"]["redistribution"]=="BLOCKED_LICENSE_CLEARANCE"
+
+def test_strict_live_baseline_still_rejects_runtime_mutation(monkeypatch):
+    import json
+    m=module()
+    locked=json.loads(m.blob(ROOT,m.PARENT,"artifacts/production/N13/source_identity.json"))["files"]
+    actual_sha=m.sha
+    def frozen_runtime_sha(path):
+        relative=Path(path).resolve().relative_to(ROOT).as_posix()
+        return locked[relative] if relative in locked else actual_sha(path)
+    # Simulate an unchanged historical checkout only for this unit control.
+    # Historical Git-object reads and the actual receipt bytes remain real.
+    monkeypatch.setattr(m,"sha",frozen_runtime_sha)
+    assert m.verify_baseline(ROOT,live=True)["live_source_checked"] is True
+    changed="python_frontend/compose_eos/api.py"
+    def mutated_runtime_sha(path):
+        relative=Path(path).resolve().relative_to(ROOT).as_posix()
+        return "0"*64 if relative==changed else frozen_runtime_sha(path)
+    monkeypatch.setattr(m,"sha",mutated_runtime_sha)
+    with pytest.raises(ValueError,match="live runtime differs: "+changed):
+        m.verify_baseline(ROOT,live=True)
+
 
 def test_execution_overlay_is_separate_from_proposal():
     m=module();d=m.read(ROOT/"specs/full_gr/dag_lock.json")

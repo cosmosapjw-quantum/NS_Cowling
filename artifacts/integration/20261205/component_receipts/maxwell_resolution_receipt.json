@@ -1,0 +1,133 @@
+{
+  "schema": "ns_cowling.integration.maxwell_resolution.v1",
+  "date": "2026-12-05",
+  "device": "cosmosapjw",
+  "worktree": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205",
+  "base_head": "3cfb384abdb9f285be1dad2546e0ce940f9370da",
+  "merged_source": "99a0f9c314cab996c3a0bac28299e7b604b6cd01",
+  "execution_state": "resolved merge worktree before commit; not final unified-main acceptance",
+  "decisions": [
+    "Retained incoming native guard-only additions after complete stage2/stage3 diff review: one-sided EOS validity/phase tags and overflow-safe Cowling output rescaling.",
+    "Retained incoming maxwell_checks negative controls for wrong-side callback and huge finite amplitude.",
+    "Preserved current Python exact-phase validation, anchored source provider, endpoint roundoff handling, root residual gate and versioned run/resume API.",
+    "Preserved current Maxwell CI and enabled main/native-branch push; corrected literal-backslash PYTHONPATH.",
+    "Preserved current README scope and added short native implementation contract links.",
+    "No git staging, commit, reset or branch operation by resolving agent."
+  ],
+  "resolved_files_sha256": {
+    ".github/workflows/maxwell-native-fortran.yml": "5e33201860a8695a975ac836a20be4c6ba0f1c22b895bd221811e5938fc429dd",
+    "README.md": "f1c9f1061c73e432feadee346cf9b1766473f84c59f08a9d66816c6272c977e5",
+    "oscillation_source/solutions/src/modes/ns_maxwell_cowling.f90": "b97b3f06cb6ecc0f75c72f7b4a27fe52598945d768bab82dfc6dad2bdf009257",
+    "oscillation_source/solutions/src/structure/ns_maxwell_tov.f90": "59cfb9a0b3eb0de332a04bd812d5a93f8fa8ca472e9f2d08416ea513800764e7",
+    "oscillation_source/solutions/tests_fortran/maxwell_checks.f90": "54a4fe75eac4f2a29dfa967c7e79faa87d6a1e3c774b3984daf2841500e60682",
+    "python_frontend/compose_cowling/__init__.py": "a3f0fd214ae2bbcd6f44cebd3db9491552423f452cddad695d37cefaf81258b5",
+    "python_frontend/compose_cowling/maxwell.py": "c5612e95606a0fdbb4c231a9b06e5ed5fb6ce5d6874d1ab6b76f2ddb3c3daf2b",
+    "scripts/validate_maxwell_interface.py": "d1d85685439ae928a4e9fbb9b3eac25adb703dd0758e1f6dfeda889a1725335b"
+  },
+  "verification": {
+    "conflict_marker_scan": {
+      "files": 8,
+      "found": 0
+    },
+    "python_ast_parse": {
+      "files": 3,
+      "result": "passed"
+    },
+    "diff_check": {
+      "observed_output": "",
+      "result": "no whitespace errors observed"
+    },
+    "native": {
+      "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "flags": [
+        "-std=f2018",
+        "-O2",
+        "-ffree-line-length-none",
+        "-fimplicit-none",
+        "-fcheck=all"
+      ],
+      "build_call": "fortran_eos/build_support.py: identity(worktree,'solver'); compile_target(worktree, TemporaryDirectory, 'solver', identity)",
+      "build_commands": 71,
+      "test_compile_argv_template": [
+        "gfortran",
+        "<flags>",
+        "-I",
+        "<temp>/mod",
+        "<worktree>/oscillation_source/solutions/tests_fortran/<test>.f90",
+        "<temp>/obj/*.o excluding case_driver.o and cell_solve.o",
+        "-o",
+        "<temp>/<test>"
+      ],
+      "test_cwd": "<temp>/oscillation_source/solutions; <temp>/dist explicitly created",
+      "tests": [
+        {
+          "name": "cell_checks",
+          "returncode": 0,
+          "checks": 12,
+          "stdout": "cell_checks: 12 checks passed"
+        },
+        {
+          "name": "maxwell_checks",
+          "returncode": 0,
+          "checks": 35,
+          "stdout": "maxwell_checks: 35 checks passed; smooth-limit dM/M=9.1343E-08, dR/R=2.8981E-08"
+        },
+        {
+          "name": "maxwell_table_checks",
+          "returncode": 0,
+          "checks": 79,
+          "stdout": "maxwell_table_checks: 79 checks passed"
+        }
+      ],
+      "elapsed_seconds": 12.163447256025393,
+      "source_identity_before_after_equal": true,
+      "source_identity_observation": "Full native build identity compared by executable assertion immediately after tests; assertion passed. Full identity dictionary not persisted.",
+      "process_pid": 1087255
+    },
+    "python": {
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "python_frontend/tests/test_maxwell_star.py"
+      ],
+      "env": {
+        "PYTHONPATH": "<worktree>/python_frontend",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "passed": 8,
+      "elapsed_seconds": 52.22,
+      "process_pid": 1087255,
+      "scope": "Supporting test of resolved Maxwell snapshot; later integration merges may have begun during this test, so this is not proof of final unified main.",
+      "observed_stdout": "........ [100%]\\n8 passed in 52.22s"
+    }
+  },
+  "failed_attempts": [
+    {
+      "process_pid": 1085369,
+      "test": "maxwell_table_checks",
+      "classification": "test execution environment",
+      "reason": "First temporary cwd lacked required ../../dist directory; fixture writer could not open ../../dist/maxwell_envelope_fixture.csv.",
+      "output": "FAIL: open normalized fixture ../../dist/maxwell_envelope_fixture.csv; STOP 1",
+      "correction": "Created equivalent nested oscillation_source/solutions cwd plus sibling dist directory inside new TemporaryDirectory; no source modification.",
+      "subsequent_result": "79 checks passed"
+    }
+  ],
+  "cleanup": {
+    "method": "Python tempfile.TemporaryDirectory context cleanup",
+    "temporary_prefix": "/tmp/ns_unified_maxwell_",
+    "first_attempt_directory": "/tmp/ns_unified_maxwell_mxpg6q82",
+    "second_attempt_exact_directory": "not printed",
+    "native_build_and_fixture_outputs": "removed on context exit",
+    "surviving_logs": "none; captured tool output, summarized here",
+    "active_owned_processes": 0
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "applied": [
+    {
+      "stage": "R01",
+      "work": "Restore Internal14 and scope",
+      "evidence": "data/input_sha256.txt; base commit",
+      "status": "done"
+    },
+    {
+      "stage": "R02",
+      "work": "Compare prior conservation and drag literature",
+      "evidence": "report/REPORT.tex bibliography",
+      "status": "done"
+    },
+    {
+      "stage": "R03",
+      "work": "Derive lab-frame rates and force",
+      "evidence": "report/REPORT.tex sec.1",
+      "status": "derived"
+    },
+    {
+      "stage": "R04",
+      "work": "Compute static force on multi-lepton star",
+      "evidence": "data/*full_force.npz",
+      "status": "checked"
+    },
+    {
+      "stage": "R05",
+      "work": "Construct reduced radial velocity response",
+      "evidence": "report/REPORT.tex sec.4",
+      "status": "derived"
+    },
+    {
+      "stage": "R06",
+      "work": "Solve radiation tangent and impedance",
+      "evidence": "data/force_results.json",
+      "status": "checked"
+    },
+    {
+      "stage": "R07",
+      "work": "Separate radial and angular refinement",
+      "evidence": "data/refine16_8.log; data/refine64_4.log",
+      "status": "checked"
+    },
+    {
+      "stage": "R08",
+      "work": "Reuse signed G05 radial assembly",
+      "evidence": "data/radial_results.json; test_fullgr.log",
+      "status": "checked"
+    },
+    {
+      "stage": "R09",
+      "work": "Identify missing thermodynamic and metric tangents",
+      "evidence": "report/REPORT.tex sec.8",
+      "status": "scoped"
+    },
+    {
+      "stage": "R10",
+      "work": "Freeze continuation and preserve D/E",
+      "evidence": "README.md",
+      "status": "done"
+    }
+  ],
+  "foundation": [
+    {
+      "stage": "F01",
+      "work": "Identify proper velocity as mechanical port",
+      "evidence": "report/REPORT.tex sec.6",
+      "status": "derived"
+    },
+    {
+      "stage": "F02",
+      "work": "Derive Doppler rate and target measure",
+      "evidence": "report/REPORT.tex sec.1",
+      "status": "derived"
+    },
+    {
+      "stage": "F03",
+      "work": "Establish equilibrium weighted collision symmetry",
+      "evidence": "report/REPORT.tex sec.6; data/force_results.json",
+      "status": "derived and checked"
+    },
+    {
+      "stage": "F04",
+      "work": "Construct conserving Gram block",
+      "evidence": "report/REPORT.tex sec.6",
+      "status": "derived"
+    },
+    {
+      "stage": "F05",
+      "work": "Eliminate radiation and prove positive real response",
+      "evidence": "report/REPORT.tex sec.6",
+      "status": "derived"
+    },
+    {
+      "stage": "F06",
+      "work": "Identify active-subspace radiation inertia",
+      "evidence": "report/REPORT.tex sec.6; test_rkte_final_verified.log",
+      "status": "derived and checked"
+    },
+    {
+      "stage": "F07",
+      "work": "Derive nonlinear first law at fixed lab baryon density",
+      "evidence": "report/REPORT.tex sec.7",
+      "status": "derived"
+    },
+    {
+      "stage": "F08",
+      "work": "Construct entropy source and conservative update",
+      "evidence": "data/run_moving_cell.py; data/moving_cells.json",
+      "status": "derived and checked"
+    },
+    {
+      "stage": "F09",
+      "work": "Verify Lorentz and derivative controls",
+      "evidence": "data/derivative_checks.json",
+      "status": "checked"
+    },
+    {
+      "stage": "F10",
+      "work": "Limit theorem to equilibrium and cell scope",
+      "evidence": "report/REPORT.tex sec.8",
+      "status": "scoped"
+    }
+  ],
+  "coding": [
+    {
+      "stage": "C01",
+      "work": "Pin source and input hashes",
+      "evidence": "data/input_sha256.txt; refs.txt; merge.log",
+      "status": "done"
+    },
+    {
+      "stage": "C02",
+      "work": "Implement angle-resolved kernel",
+      "evidence": "git_sources/python_frontend/compose_eos/rkte_radiation_force.py",
+      "status": "implemented"
+    },
+    {
+      "stage": "C03",
+      "work": "Implement force and occupation Jacobian",
+      "evidence": "data/run_force.py",
+      "status": "implemented"
+    },
+    {
+      "stage": "C04",
+      "work": "Build G05 adapter",
+      "evidence": "data/build_radial.py",
+      "status": "implemented"
+    },
+    {
+      "stage": "C05",
+      "work": "Execute four radiation and three radial meshes",
+      "evidence": "data/force_results.json; data/*force_summary.json; data/radial_results.json",
+      "status": "executed"
+    },
+    {
+      "stage": "C06",
+      "work": "Execute three moving cells",
+      "evidence": "data/moving_cells.json",
+      "status": "executed"
+    },
+    {
+      "stage": "C07",
+      "work": "Verify independent controls",
+      "evidence": "data/derivative_checks.json; data/projection_audit.json",
+      "status": "checked"
+    },
+    {
+      "stage": "C08",
+      "work": "Run selected regression and reference tests",
+      "evidence": "test_rkte_final_verified.log; test_fullgr.log",
+      "status": "16+2 passed; 1 deselected"
+    },
+    {
+      "stage": "C09",
+      "work": "Build six figures and render nine-page report",
+      "evidence": "report/figures; report/REPORT.pdf; report/montage_final.png",
+      "status": "built and checked"
+    },
+    {
+      "stage": "C10",
+      "work": "Publish code and preserve evidence",
+      "evidence": "commit 14cd0251; exact ZIP",
+      "status": "published; package at closeout"
+    }
+  ],
+  "native_subagents": "NOT_RUN",
+  "dag": {
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "edges": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "E"
+      ]
+    ],
+    "new_nodes": 0
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "ns_cowling.integration.dispatch_spectrum_proposal.v1",
+  "files": [
+    {
+      "path": "python_frontend/compose_cowling/solver.py",
+      "before_sha256": "0953a53d86f681d36e360bf5eec25f46d8436053c86618e810ea6b3e37853c1b",
+      "after_sha256": "57bab97a18a9ce534494b256dc8e550fb20c7db2f6bdf2d031a2201963da0a47",
+      "patch": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/solver.py.patch"
+    },
+    {
+      "path": "fortran_eos/run-generator.sh",
+      "before_sha256": "18e988ab679a86b28890871bc613e0570ef0833796146098019e695aa8d9b8df",
+      "after_sha256": "211391aee0ccad9af26e5a93ee260bf0cfd768ce46ff816de634762958591111",
+      "patch": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/run-generator.sh.patch"
+    },
+    {
+      "path": "python_frontend/tests/production/test_generator_executable_dispatch.py",
+      "before_sha256": null,
+      "after_sha256": "a32c7ca165e94d4b8113767d32c2a15e0db1fac838737a11cbc6788f4ef08a48",
+      "patch": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/test_generator_executable_dispatch.py.patch"
+    }
+  ],
+  "parents": [
+    {
+      "parent_expression": "5880d7a28c4f4756da8f43bf7bd95310b0b22e40^1",
+      "commit": "91845357fe2cc8e1c1c411dcac3987a8354def17",
+      "tree": "4bcf9f41901536621d0098c0f8fc50c6703ed5fb",
+      "solver_blob": "3f25dd66ebd8cc1182572191e4fcdcb05a9f2981",
+      "solver_sha256": "80bd4ca4918c07d34c201ebb3b47e8f0d338b2581b3649a79e064a93093f3cf7"
+    },
+    {
+      "parent_expression": "5880d7a28c4f4756da8f43bf7bd95310b0b22e40^2",
+      "commit": "446db5565a293e1adc4d2c7c2aa2a2d447e3d942",
+      "tree": "189498b5738ce582889ee4bb4ddb170ac3bb7794",
+      "solver_blob": "8d811ba7744aa77004cf06b537de28565031ee54",
+      "solver_sha256": "ea783170ba4c208e688a52ea1819bfbb2d55de7f259998f23bb1b9c2981e0884"
+    }
+  ],
+  "restored_body_sha256": "2cc0cdc7a6bf9ba58d3f5690eda9f721e6e042dfa337a73417e0a255dd9eeb8f",
+  "restored_body_lines": 43,
+  "current_solver_prefix_preserved_byte_for_byte": false,
+  "active_edits_applied": false,
+  "solver_prefix_changes": [
+    {
+      "before": "import csv,json,subprocess,tempfile",
+      "after": "import csv,hashlib,json,shutil,subprocess,tempfile",
+      "reason": "Restore imports used by retained frozen-v5 source resolution and background byte/hash export"
+    },
+    {
+      "before": "from compose_eos.native import NativeExecutionError",
+      "after": "from compose_eos.native import NativeExecutionError,project_root",
+      "reason": "Restore imports used by retained frozen-v5 source resolution and background byte/hash export"
+    }
+  ],
+  "qualified_compile_solver_ast_unchanged": true,
+  "all_existing_function_asts_unchanged_except": [
+    "solve_cowling_spectrum"
+  ]
+}

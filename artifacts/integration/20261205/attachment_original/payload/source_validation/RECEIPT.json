@@ -1,0 +1,113 @@
+[
+  {
+    "name": "fortran_eos_build",
+    "argv": [
+      "/usr/bin/python3",
+      "fortran_eos/build_support.py",
+      "ensure",
+      "eos",
+      "--root",
+      "/home/cosmosapjw/rkte_application_packages_20261205/ns_cowling_integration/source"
+    ],
+    "exit_code": 0,
+    "seconds": 33.321408932009945,
+    "timed_out": false
+  },
+  {
+    "name": "fortran_cowling_build",
+    "argv": [
+      "/usr/bin/python3",
+      "fortran_eos/build_support.py",
+      "ensure",
+      "cowling",
+      "--root",
+      "/home/cosmosapjw/rkte_application_packages_20261205/ns_cowling_integration/source"
+    ],
+    "exit_code": 0,
+    "seconds": 5.122783655999228,
+    "timed_out": false
+  },
+  {
+    "name": "rkte_helm_build",
+    "argv": [
+      "c++",
+      "-O3",
+      "-std=c++17",
+      "-shared",
+      "-fPIC",
+      "validation/rkte_internal10/rkte_helm_eval.cpp",
+      "-o",
+      "/home/cosmosapjw/rkte_application_packages_20261205/ns_cowling_integration/source_validation/librkte_helm.so"
+    ],
+    "exit_code": 0,
+    "seconds": 0.4382053099980112,
+    "timed_out": false
+  },
+  {
+    "name": "full_gr_build",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import json;from compose_modes.provenance import ensure_build; print(json.dumps(ensure_build('/home/cosmosapjw/rkte_application_packages_20261205/ns_cowling_integration/source_validation/full_gr_native')))"
+    ],
+    "exit_code": 0,
+    "seconds": 2.7612817969929893,
+    "timed_out": false
+  },
+  {
+    "name": "native_tov_cowling",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "python_frontend/tests/test_native_polytrope_cowling_20261119.py"
+    ],
+    "exit_code": 0,
+    "seconds": 11.742499615007546,
+    "timed_out": false
+  },
+  {
+    "name": "rkte_internal09_15_angular",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "python_frontend/tests/test_rkte_internal09.py",
+      "python_frontend/tests/test_rkte_internal10.py",
+      "python_frontend/tests/test_rkte_internal11.py",
+      "python_frontend/tests/test_rkte_internal12.py",
+      "python_frontend/tests/test_rkte_internal13.py",
+      "python_frontend/tests/test_rkte_internal14.py",
+      "python_frontend/tests/test_rkte_internal15.py",
+      "python_frontend/tests/test_rkte_angular_nc.py",
+      "-k",
+      "not test_actual_campaign"
+    ],
+    "exit_code": 0,
+    "seconds": 26.35089173700544,
+    "timed_out": false
+  },
+  {
+    "name": "bounded_full_gr_operators",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "python_frontend/tests/full_gr/test_conventions.py",
+      "python_frontend/tests/full_gr/test_superfluid_flux.py",
+      "python_frontend/tests/full_gr/test_superfluid_coupled.py::test_positive_entrainment_schur_complement_and_causal_rejection",
+      "python_frontend/tests/full_gr/test_polar_operator.py::test_regular_center_and_artificial_pole",
+      "python_frontend/tests/full_gr/test_polar_operator.py::test_fixed_frequency_interior_and_vacuum_handoff",
+      "python_frontend/tests/full_gr/test_polar_operator.py::test_explicit_cowling_is_not_full_gr_weak_field",
+      "python_frontend/tests/full_gr/test_axial_operator.py::test_axial_wave",
+      "python_frontend/tests/full_gr/test_axial_operator.py::test_stationary",
+      "python_frontend/tests/full_gr/test_equation_contract.py::test_radial_onshell_nontrivial_metric_and_matter"
+    ],
+    "exit_code": 0,
+    "seconds": 2.8593245220254175,
+    "timed_out": false
+  }
+]

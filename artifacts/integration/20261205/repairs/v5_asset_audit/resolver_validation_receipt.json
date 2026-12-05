@@ -1,0 +1,34 @@
+{
+  "schema": "ns_cowling.integration.v5_asset_resolver_validation.v1",
+  "command": [
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+    "-c",
+    "import json,hashlib;from compose_cowling.solver import _v5_source_paths;source,manifest,paths,app=_v5_source_paths();assert len(paths)==35;assert len(set(paths))==35;print(json.dumps({'source_root':str(source),'module_count':len(paths),'all_sources_exist':all(p.is_file() for p in paths),'application_exists':app.is_file(),'manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest()}))"
+  ],
+  "cwd": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONPATH": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/python_frontend:/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate:/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/scripts",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "COMPOSE_EOS_NATIVE_CACHE": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/native_cache",
+    "COMPOSE_EOS_FORTRAN_EXE": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_verification/frontend/native_cache/eos/1a9fea5bde9f35eb4e6f4ad5312289665f7f0a6d1584af2253d67b5526efc9c8/compose_eos_fortran",
+    "COMPOSE_EOS_FORTRAN_ROOT": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate",
+    "COMPOSE_EOS_BUILD_PYTHON": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+    "TMPDIR": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate_tmp"
+  },
+  "exit_code": 0,
+  "status": "passed",
+  "resolved": {
+    "source_root": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/candidate/oscillation_source",
+    "module_count": 35,
+    "all_sources_exist": true,
+    "application_exists": true,
+    "manifest_sha256": "74412dc6c36d13e0ef78a256c0f731066e2518f45edd40295c41884bc14aaece"
+  },
+  "active_edits_applied": false,
+  "native_compilation_run": false,
+  "note": "Historical manifest restored byte-for-byte only in candidate. Current ns_units has the already-merged additive production conversion API; original source procedures are not rewritten by this restoration."
+}

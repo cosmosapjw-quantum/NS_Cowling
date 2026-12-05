@@ -1,0 +1,19 @@
+--- HEAD/python_frontend/compose_eos/generation_dispatch.py
++++ ARCHIVE/python_frontend/compose_eos/generation_dispatch.py
+@@ -10,6 +10,7 @@
+ import math
+ import os
+ from pathlib import Path
++from .native import project_root as _package_source_root
+ import subprocess
+ import sys
+ 
+@@ -55,7 +56,7 @@
+ 
+ 
+ def repository_root(path=None):
+-    root = Path(path).expanduser().resolve() if path else Path(__file__).resolve().parents[2]
++    root = Path(path).expanduser().resolve() if path else _package_source_root()
+     required = [root / "scripts" / script for script in SCRIPTS.values()]
+     required += [root / "python_frontend/compose_eos/api.py"]
+     if not (root / ".git").exists() or not all(p.is_file() for p in required):

@@ -9,7 +9,7 @@ import research_artifacts.mass_response.independent_scipy_tov_reference as tov_r
 
 
 ROOT = Path(__file__).resolve().parents[2]
-EOS_DIR = ROOT / "oscillation_release_v1" / "data" / "eos_projected"
+EOS_DIR = ROOT / "data" / "eos_cowling_adapter_v1"
 
 
 @pytest.mark.parametrize("method", ["css", "maxwell"])

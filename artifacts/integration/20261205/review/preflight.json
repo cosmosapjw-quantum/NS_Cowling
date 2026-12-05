@@ -1,0 +1,263 @@
+{
+  "schema": "ns_cowling.independent_integration_preflight.v1",
+  "reviewer": "history_audit",
+  "created_utc": "2026-12-05T04:39:42.821847+00:00",
+  "worktree": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205",
+  "scope": "Bounded independent static CI/runner and EOS04 assertion-contract review; no new scientific campaign, no production source mutation, and no claim that GitHub Actions executed.",
+  "source_sha256": {
+    ".github/workflows/unified-main.yml": "e56ec7c369025d1211a0c8cd32ea667950991a8876cfc19bce981bc92517dbbf",
+    ".github/workflows/fortran-eos-ci.yml": "a5e0c4ed7204e8f2bba1914e80e637322c2d3b8fe39d7372d32c5697a013a2b5",
+    ".github/workflows/maxwell-native-fortran.yml": "57c87620ced9840a904973efcbf3ce64ffe435ef6b2e4cf902eabd6addd30c14",
+    "scripts/run_unified_regression.py": "473b59f26176c54f8b42f5a6a12ebbe0d9aef7ef3d6be800a4608db891fad964",
+    "python_frontend/tests/test_eos04_crust_splice_verification.py": "c85efa248f075db063b28afc1a93635438e62df5851a6cbbae1a6a47b24d56a7"
+  },
+  "workflow_checks": [
+    {
+      "file": ".github/workflows/unified-main.yml",
+      "yaml_parse": "passed",
+      "bash_syntax_blocks": [
+        {
+          "job": "regression",
+          "step": "Install native compilers and libraries",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "regression",
+          "step": "Install package and regression dependencies",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "regression",
+          "step": "Run integrated source regressions",
+          "exit_code": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "file": ".github/workflows/fortran-eos-ci.yml",
+      "yaml_parse": "passed",
+      "bash_syntax_blocks": [
+        {
+          "job": "native",
+          "step": "Install native compiler and linear algebra libraries",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Install unified package and integration dependencies",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Build Fortran EOS executable",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run matching thermodynamic and interval counterexamples",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Verify Maxwell physical invariance under reference reencoding",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Verify SPG dilute uniform-limit classification",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run native Fortran polynomial-extrema unit tests",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run native Fortran CSS segment analytic tests",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run native Fortran DD-RMF homogeneous + beta-equilibrium tests (E390-03/M3)",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run native Fortran CLD cell reconstruction tests (E390-03/M3)",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run native Fortran Wigner-Seitz TF gas composition tests (E390-03/M3)",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run native Fortran TOV-Love + Maxwell + thermodynamic-jump tests (E390-06/M6)",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run isolated legacy EOS generator tests",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Verify EOS generator SHA-256 package manifest",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Verify tracked SHA-256 manifest",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Package verified source snapshot on manual dispatch",
+          "exit_code": 0,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "file": ".github/workflows/maxwell-native-fortran.yml",
+      "yaml_parse": "passed",
+      "bash_syntax_blocks": [
+        {
+          "job": "native",
+          "step": "Install native compiler",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Install Fortran Package Manager",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run native Fortran tests with runtime checks",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Build production case driver",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run Python Maxwell reference tests",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Exercise normalized-table production case driver",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Run independent Python/SciPy phase-aware reference validation",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Record imported phase-aware and EOS source identities",
+          "exit_code": 0,
+          "stderr": ""
+        },
+        {
+          "job": "native",
+          "step": "Record exact source identity",
+          "exit_code": 0,
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "runner_checks": {
+    "ast_parse": "passed",
+    "frontend_skip_allowlist": {
+      "exact_observed_class_test_reason_pairs": 9,
+      "matches_qualified_baseline": true,
+      "policy": "Any subset of these nine observed optional raw_compose skips is accepted; every other name/reason pair is rejected.",
+      "baseline_junit": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_verification/frontend/frontend.xml",
+      "baseline_sha256": "c2296637808b23b0693ba163722fde5e0c84e337fdf9b4d4299d646207db884f"
+    },
+    "fingerprint_gap_resolved": "research_artifacts/mass_response/independent_scipy_tov_reference.py is now explicitly fingerprinted; source_scope matches listed executable source directories and states excluded bulk data/historical outputs.",
+    "fresh_runtime_preparation": "Wheel and sdist N10_DIST, native EOS cache executable, full-GR all-module native library/environment, RKTE fixture/environment and fresh legacy result directories are wired before their suites."
+  },
+  "semantic_review": {
+    "EOS04": "Assertions preserve source categorical Iphase, separate phase-only eos.compo presence from unavailable particle abundances, require zero dropped abundance columns and preserve CSS explicit two-sided density/phase rows with pressure and baryon chemical potential continuity. These assertions make no microscopic bridge phase claim.",
+    "workflow_scopes": "Unified regression owns complete frontend/full-GR/RKTE/legacy/native checks; complementary EOS workflow runs direct native and legacy generator tests without reviving historical scientific campaigns; native Maxwell workflow retains synthetic fixture and independent reference checks.",
+    "maxwell_nested_cwd": "scripts/validate_native_maxwell_reference.py explicitly inserts ROOT/python_frontend, so the nested solutions working directory is supported.",
+    "runtime_qualification": "N10 remains strict for Python 3.12.3, NumPy 2.4.2, SciPy 1.17.0, Linux x86_64 and compiler_version containing 13.3.0. Workflow compiler installation is distribution-managed; this review does not certify future runner compiler identity."
+  },
+  "historical_epoch": {
+    "receipt": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/receipt.json",
+    "receipt_sha256": "c47ee69fc6c5fd9d894be572fe9e1fe185f1d254afff110f35547ba1fb2fbf7d",
+    "result": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/epoch_result.json",
+    "default_log": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/default_validator.log",
+    "next_log": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/next_node.log",
+    "cleanup_log": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/epoch_historical_validation/worktree_remove.log",
+    "head": "69da77d85c3791554d1e9ac7d934e2a59aa53f55",
+    "tree": "d9a4d76557251c6b290a091fa88469c713b0a489",
+    "default_validator_exit": 0,
+    "next_exit": 0,
+    "historical_gate_status": {
+      "status": "G23_FIELD_STABILITY_DEVELOPMENT",
+      "scope": "Fixed-target field-normalized conditioning, output gains, residual-block variants and matter readback; general fluid convergence, curved radiation and G21 unresolved.",
+      "next_node": null,
+      "G21": "PARTIAL_SCOPED",
+      "G23": "BLOCKED_DEPENDENCY",
+      "baseline_live_source_checked": false
+    },
+    "temporary_worktree_path_absent": true,
+    "temporary_worktree_unregistered": true,
+    "scope": "Exact original full-GR source epoch only; integrated packaging changes are not certified as byte-identical by this historical validation."
+  },
+  "findings": [
+    {
+      "id": "source_fingerprint_reference_omission",
+      "status": "resolved",
+      "file": "scripts/run_unified_regression.py",
+      "resolution": "Exact independent TOV reference script added, scope prose corrected."
+    },
+    {
+      "id": "optional_skip_scope",
+      "status": "resolved",
+      "file": "scripts/run_unified_regression.py",
+      "resolution": "Exact nine observed class/test/reason pairs replace permissive frontend skips; zero or subset accepted."
+    }
+  ],
+  "remaining_parent_work": [
+    "Finalize and verify current SHA256SUMS_v4.txt after remaining source repairs.",
+    "Complete required post-repair regression evidence; this static review does not overwrite earlier failed execution receipts.",
+    "Review any subsequent source changes separately; GitHub Actions execution has not been observed."
+  ],
+  "status": "bounded_static_review_passed_no_new_blocker"
+}

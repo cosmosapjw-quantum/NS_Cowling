@@ -1,0 +1,52 @@
+name: Unified main regression
+
+on:
+  push:
+    branches: [main, 'integration/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unified-main-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+          cache: pip
+      - name: Install native compilers and libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran g++ liblapack-dev libblas-dev
+      - name: Install package and regression dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[integration]'
+      - name: Run integrated source regressions
+        run: python scripts/run_unified_regression.py --suite all --output build/unified
+      - name: Preserve command logs and verification receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-main-${{ github.sha }}
+          path: |
+            build/unified/*.log
+            build/unified/*.xml
+            build/unified/receipt.json
+            build/unified/native_cache/**/build_manifest.json
+            build/unified/legacy*/results/analysis.json
+            build/unified/legacy*/results/runs.json
+          if-no-files-found: warn
+          retention-days: 14

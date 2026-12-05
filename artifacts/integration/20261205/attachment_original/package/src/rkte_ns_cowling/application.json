@@ -1,0 +1,373 @@
+{
+  "id": "NS_COWLING",
+  "chapter": 30,
+  "title": "Integrated stellar EOS, Cowling, full-GR and RKTE response",
+  "build": [
+    {
+      "name": "native_eos",
+      "argv": [
+        "python",
+        "package_driver.py",
+        "build",
+        "eos"
+      ],
+      "outputs": [],
+      "inputs": [
+        "package_driver.py",
+        "fortran_eos/**/*.f90",
+        "fortran_eos/**/*.f",
+        "fortran_eos/build_support.py",
+        "fortran_eos/build.sh"
+      ],
+      "tools": [
+        "gfortran"
+      ],
+      "timeout": 360
+    },
+    {
+      "name": "native_cowling",
+      "argv": [
+        "python",
+        "package_driver.py",
+        "build",
+        "cowling"
+      ],
+      "outputs": [],
+      "inputs": [
+        "package_driver.py",
+        "fortran_eos/**/*.f90",
+        "fortran_eos/**/*.f",
+        "fortran_eos/build_support.py"
+      ],
+      "tools": [
+        "gfortran"
+      ],
+      "timeout": 240
+    },
+    {
+      "name": "native_full_gr",
+      "argv": [
+        "python",
+        "package_driver.py",
+        "build",
+        "modes"
+      ],
+      "outputs": [],
+      "inputs": [
+        "package_driver.py",
+        "fortran_modes/**/*.f90",
+        "python_frontend/compose_modes/provenance.py"
+      ],
+      "tools": [
+        "gfortran"
+      ],
+      "timeout": 180
+    },
+    {
+      "name": "rkte_helmholtz",
+      "argv": [
+        "c++",
+        "-O3",
+        "-std=c++17",
+        "-shared",
+        "-fPIC",
+        "validation/rkte_internal10/rkte_helm_eval.cpp",
+        "-o",
+        "build/librkte_helm.so"
+      ],
+      "outputs": [
+        "build/librkte_helm.so"
+      ],
+      "inputs": [
+        "validation/rkte_internal10/rkte_helm_eval.cpp"
+      ],
+      "timeout": 120
+    },
+    {
+      "name": "legacy_ns_urca",
+      "argv": [
+        "c++",
+        "-O3",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "legacy_ns_urca/solver.cpp",
+        "-o",
+        "build/legacy_ns_urca_solver"
+      ],
+      "outputs": [
+        "build/legacy_ns_urca_solver"
+      ],
+      "inputs": [
+        "legacy_ns_urca/solver.cpp"
+      ],
+      "timeout": 120
+    }
+  ],
+  "check": [
+    {
+      "name": "api_and_source_identity",
+      "argv": [
+        "python",
+        "package_driver.py",
+        "check",
+        "api"
+      ],
+      "timeout": 90,
+      "kind": "assertions"
+    },
+    {
+      "name": "cold_eos_native_consistency",
+      "argv": [
+        "python",
+        "package_driver.py",
+        "eos",
+        "verify",
+        "fortran_eos/test_roundtrip/written",
+        "--json",
+        "build/fresh_eos_verification.json"
+      ],
+      "timeout": 120,
+      "kind": "native_hard_gates",
+      "scientific_claim": "Fresh 300-point source table check of C1-C6/C10/C11; C7-C9 remain finite-difference diagnostics."
+    },
+    {
+      "name": "legacy_ns_urca_analytic",
+      "argv": [
+        "build/legacy_ns_urca_solver",
+        "test"
+      ],
+      "timeout": 120,
+      "kind": "original_assertions"
+    },
+    {
+      "name": "native_tov_cowling_polytrope",
+      "argv": [
+        "python",
+        "package_driver.py",
+        "check",
+        "stellar"
+      ],
+      "timeout": 180,
+      "kind": "original_assertions"
+    },
+    {
+      "name": "rkte_internal09_15_angular",
+      "argv": [
+        "python",
+        "package_driver.py",
+        "check",
+        "rkte"
+      ],
+      "timeout": 180,
+      "kind": "original_assertions",
+      "scientific_claim": "46 original finite-domain tests with exact SFHo/coefficient inputs; three stored-campaign-output checks deliberately deselected."
+    },
+    {
+      "name": "full_gr_bounded_operators",
+      "argv": [
+        "python",
+        "package_driver.py",
+        "check",
+        "full-gr"
+      ],
+      "timeout": 180,
+      "kind": "original_assertions",
+      "scientific_claim": "153 original bounded convention, analytic-background operator, contact and coupling-contract tests; no full spectral campaign replay."
+    }
+  ],
+  "programs": {
+    "main": [
+      "python",
+      "package_driver.py",
+      "eos"
+    ],
+    "eos": [
+      "python",
+      "package_driver.py",
+      "eos"
+    ],
+    "cowling": [
+      "python",
+      "package_driver.py",
+      "cowling"
+    ],
+    "modes": [
+      "python",
+      "package_driver.py",
+      "modes"
+    ],
+    "rkte-bridge": [
+      "python",
+      "package_driver.py",
+      "rkte-bridge"
+    ],
+    "rkte-internal-validation": [
+      "python",
+      "package_driver.py",
+      "rkte-internal-validation"
+    ],
+    "rkte-check": [
+      "python",
+      "package_driver.py",
+      "check",
+      "rkte"
+    ],
+    "stellar-check": [
+      "python",
+      "package_driver.py",
+      "check",
+      "stellar"
+    ],
+    "full-gr-check": [
+      "python",
+      "package_driver.py",
+      "check",
+      "full-gr"
+    ],
+    "integration-identity": [
+      "python",
+      "package_driver.py",
+      "integration-identity"
+    ],
+    "legacy-solver": [
+      "build/legacy_ns_urca_solver"
+    ]
+  },
+  "python_exports": [
+    {
+      "source": "python_frontend/compose_eos",
+      "package": "compose_eos"
+    },
+    {
+      "source": "python_frontend/compose_cowling",
+      "package": "compose_cowling"
+    },
+    {
+      "source": "python_frontend/compose_modes",
+      "package": "compose_modes"
+    }
+  ],
+  "entry_points": {
+    "compose-eos": "compose_eos.cli:main",
+    "compose-cowling": "compose_cowling.cli:main",
+    "compose-modes": "compose_modes.cli:main"
+  },
+  "prepare_directories": [
+    "build",
+    "results",
+    "logs"
+  ],
+  "python_dependencies": [
+    "mpmath>=1.3",
+    "numpy>=2.0",
+    "pytest>=7",
+    "scipy>=1.15"
+  ],
+  "check_python_dependencies": [
+    "pytest>=7"
+  ],
+  "analysis_python_dependencies": [
+    "matplotlib>=3.6",
+    "pandas>=1.5"
+  ],
+  "python_modules": [
+    "numpy",
+    "scipy",
+    "mpmath",
+    "pytest"
+  ],
+  "system_dependencies": [
+    "Linux x86_64 qualified native profile",
+    "gfortran",
+    "C++17 compiler",
+    "BLAS/LAPACK development libraries",
+    "bash",
+    "flock",
+    "nm",
+    "ldd"
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "scientific_scope": "One installable stellar package: latest committed NS_Cowling EOS/TOV/Cowling/full-GR APIs, Internal15 thermochemical/neutrino/moving-cell additions, AngularNC extension, and independently qualified legacy NS_URCA analytic model.",
+  "conventions": "Metric (-,+,+,+). Preserve each original module's dimensional constants and source units. FullGR uses the original canonical exp(-i omega t) convention; legacy_ns_urca uses its original exp(+i omega t) convention. No frequency/damping conversion is inferred across these interfaces.",
+  "retained_limits": [
+    "This is a composite export of three real Git commits, not a pre-existing merged Git HEAD; parent and file identities are explicit.",
+    "Co-installation, successful original unit tests and API sharing do not validate a new fullGR-RKTE dynamical closure or full finite-rate stellar eigenproblem.",
+    "Original production Cowling source-receipt and N10 runtime-profile qualification gates are retained; generic Python installation does not qualify every platform.",
+    "Full 390-EOS/large raw SFHo input corpus and generated historical trajectories are not embedded. Original source-dependent campaigns can require additional exact inputs.",
+    "Original source-comparison JSON, NPZ and archived outputs are labelled inputs or historical evidence. Only recorded fresh executions are counted as fresh checks.",
+    "Cold EOS C7-C9 derivative checks are diagnostics, even when the independent C1-C6/C10/C11 hard gates pass.",
+    "Default native builds re-enter the upstream source/library/ABI verification cache; no formula change or new native speedup is claimed.",
+    "Original compound packages compose_eos/compose_cowling/compose_modes are installed explicitly; installing another distribution owning the same package names can conflict."
+  ],
+  "provenance": [
+    {
+      "repository": "https://github.com/cosmosapjw-quantum/NS_Cowling",
+      "commit": "69da77d85c3791554d1e9ac7d934e2a59aa53f55",
+      "tree": "d9a4d76557251c6b290a091fa88469c713b0a489",
+      "role": "latest committed full-GR base"
+    },
+    {
+      "repository": "https://github.com/cosmosapjw-quantum/NS_Cowling",
+      "commit": "14cd0251a39669d39ebb8287e8a1aaf162f6cedf",
+      "role": "RKTE Internal15 additions and original tests"
+    },
+    {
+      "repository": "https://github.com/cosmosapjw-quantum/NS_Cowling",
+      "commit": "9722ccc275c8565577097db164d608e953b51f71",
+      "role": "AngularNC module, test and optional angular_blocks transport extension"
+    },
+    {
+      "archive": "RKTE_NS_URCA_01_Code_Package.zip",
+      "sha256": "bfebfebc20f0639441b1f3456df6849de5031136cc070f598ae039c72d364591",
+      "library_file_id": "libfile_c6cce886c88c8191b0c88becbb2f59ba",
+      "role": "legacy analytic benchmark source"
+    }
+  ],
+  "integration_notes": [
+    "See NS_COWLING_GUIDE.md, INTEGRATION_SOURCE_MANIFEST.json, PORTABLE_CHANGES.json and source_validation receipts.",
+    "No original working repository, branch or source archive was modified."
+  ],
+  "recipe_status": "Exact commit export plus explicit portable packaging adapter. Source-copy native builds and 202 bounded original tests passed; fresh installed artifact validation is recorded separately.",
+  "directories": [
+    "build",
+    "results",
+    "logs"
+  ],
+  "analysis_dependencies": [
+    "matplotlib>=3.6",
+    "pandas>=1.5"
+  ],
+  "source_authority": [
+    {
+      "repository": "https://github.com/cosmosapjw-quantum/NS_Cowling",
+      "commit": "69da77d85c3791554d1e9ac7d934e2a59aa53f55",
+      "tree": "d9a4d76557251c6b290a091fa88469c713b0a489",
+      "role": "latest committed full-GR base"
+    },
+    {
+      "repository": "https://github.com/cosmosapjw-quantum/NS_Cowling",
+      "commit": "14cd0251a39669d39ebb8287e8a1aaf162f6cedf",
+      "role": "RKTE Internal15 additions and original tests"
+    },
+    {
+      "repository": "https://github.com/cosmosapjw-quantum/NS_Cowling",
+      "commit": "9722ccc275c8565577097db164d608e953b51f71",
+      "role": "AngularNC module, test and optional angular_blocks transport extension"
+    },
+    {
+      "archive": "RKTE_NS_URCA_01_Code_Package.zip",
+      "sha256": "bfebfebc20f0639441b1f3456df6849de5031136cc070f598ae039c72d364591",
+      "library_file_id": "libfile_c6cce886c88c8191b0c88becbb2f59ba",
+      "role": "legacy analytic benchmark source"
+    }
+  ],
+  "version": "2026.12.5",
+  "command": "rkte-ns-cowling",
+  "module": "rkte_ns_cowling",
+  "source_digest": "8088cb494d2f4f883715ac1a6096b709a22111551fd570aee4b743c246573b6e"
+}

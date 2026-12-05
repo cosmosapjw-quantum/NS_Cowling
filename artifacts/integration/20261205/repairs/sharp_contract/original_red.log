@@ -1,0 +1,68 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/venv/bin/python
+rootdir: /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/tree
+collecting ... collected 4 items
+
+python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py::test_native_direct_source_restarts_at_resolved_sound_speed_jumps FAILED [ 25%]
+python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py::test_hybrid_callback_failure_does_not_poison_default_native_mode FAILED [ 50%]
+python_frontend/tests/test_sharp_native_onejump_root_20261120.py::test_fortran_root_does_not_call_python_shooting_during_polish FAILED [ 75%]
+python_frontend/tests/test_sharp_native_onejump_root_20261120.py::test_css_slow_pchip_remains_numerically_unresolved_not_admitted FAILED [100%]
+
+=================================== FAILURES ===================================
+_______ test_native_direct_source_restarts_at_resolved_sound_speed_jumps _______
+python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:129: in test_native_direct_source_restarts_at_resolved_sound_speed_jumps
+    mode=native.solve_mode((3710.,3760.),conversion="slow",
+python_frontend/compose_eos/stellar_sharp_native.py:1233: in solve_mode
+    raise RuntimeError("mode root not physically admitted: "+
+E   RuntimeError: mode root not physically admitted: matching=-1.1958232101886208e-05 join=1.1958232101881773e-05
+_______ test_hybrid_callback_failure_does_not_poison_default_native_mode _______
+python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py:134: in test_hybrid_callback_failure_does_not_poison_default_native_mode
+    with pytest.raises(RuntimeError,match="INJECTED_HYBRID_SOURCE_FAILURE"):
+E   Failed: DID NOT RAISE RuntimeError
+________ test_fortran_root_does_not_call_python_shooting_during_polish _________
+python_frontend/tests/test_sharp_native_onejump_root_20261120.py:74: in test_fortran_root_does_not_call_python_shooting_during_polish
+    assert abs(root-5143.705574557526)<.005
+E   assert 0.01937272119903355 < 0.005
+E    +  where 0.01937272119903355 = abs((5143.724947278725 - 5143.705574557526))
+_______ test_css_slow_pchip_remains_numerically_unresolved_not_admitted ________
+python_frontend/tests/test_sharp_native_onejump_root_20261120.py:129: in test_css_slow_pchip_remains_numerically_unresolved_not_admitted
+    with pytest.raises(RuntimeError,match="not physically admitted"):
+E   Failed: DID NOT RAISE RuntimeError
+=============================== warnings summary ===============================
+python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:51
+  /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/tree/python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:51: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:70
+  /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/tree/python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:70: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:86
+  /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/tree/python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:86: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:114
+  /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/tree/python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:114: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py:85
+  /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/tree/python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py:85: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py:103
+  /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/tree/python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py:103: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+python_frontend/tests/test_sharp_native_onejump_root_20261120.py:115
+  /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/tree/python_frontend/tests/test_sharp_native_onejump_root_20261120.py:115: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/original_red.xml -
+=========================== short test summary info ============================
+FAILED python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py::test_native_direct_source_restarts_at_resolved_sound_speed_jumps - RuntimeError: mode root not physically admitted: matching=-1.1958232101886208e-05 join=1.1958232101881773e-05
+FAILED python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py::test_hybrid_callback_failure_does_not_poison_default_native_mode - Failed: DID NOT RAISE RuntimeError
+FAILED python_frontend/tests/test_sharp_native_onejump_root_20261120.py::test_fortran_root_does_not_call_python_shooting_during_polish - assert 0.01937272119903355 < 0.005
+ +  where 0.01937272119903355 = abs((5143.724947278725 - 5143.705574557526))
+FAILED python_frontend/tests/test_sharp_native_onejump_root_20261120.py::test_css_slow_pchip_remains_numerically_unresolved_not_admitted - Failed: DID NOT RAISE RuntimeError
+=================== 4 failed, 7 warnings in 61.88s (0:01:01) ===================

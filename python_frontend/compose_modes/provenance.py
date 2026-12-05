@@ -16,8 +16,20 @@ SCHEMAS=("full_gr_request.v1.schema.json","full_gr_result.v1.schema.json")
 class BuildError(RuntimeError):pass
 
 def source_root():
+    override=os.environ.get("COMPOSE_MODES_SOURCE_ROOT")
+    if override:
+        return Path(override).expanduser().resolve()
     here=Path(__file__).resolve()
-    return here.parents[2] if here.parent.parent.name=="python_frontend" else Path(sys.prefix)/"share"/"compose-modes"
+    if here.parent.parent.name=="python_frontend":
+        return here.parents[2]
+    try:
+        from importlib.resources import files
+        bundled=Path(str(files("rkte_ns_cowling").joinpath("payload")))
+        if (bundled/"fortran_modes"/"src").is_dir():
+            return bundled
+    except (ImportError,TypeError):
+        pass
+    return Path(sys.prefix)/"share"/"compose-modes"
 def runtime_identity():
     import compose_modes,compose_eos,compose_cowling
     root=source_root();files={}

@@ -96,7 +96,12 @@ def test_actual_phase_fields(src_sign,dst_sign,azimuth,conj,m_index):
     assert z.imag_uncertainty==pytest.approx(x.imag_uncertainty,rel=5e-14,abs=0)
     oa,ob=observables(x,a),observables(y,b)
     assert oa["rate_status"]==ob["rate_status"]
-    assert oa["amplitude_time_s"]==pytest.approx(ob["amplitude_time_s"],rel=5e-14)
+    ta,tb=oa["amplitude_time_s"],ob["amplitude_time_s"]
+    if ta is None or tb is None:
+        assert ta is None and tb is None
+    else:
+        assert math.isfinite(ta) and math.isfinite(tb)
+        assert ta==pytest.approx(tb,rel=5e-14)
 
 def test_positive_time_source_and_outgoing():
     x=mode(omega_real=300.,omega_imag=.25,imag_uncertainty=.001)

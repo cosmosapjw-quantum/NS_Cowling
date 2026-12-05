@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+from .native import project_root as _package_source_root
 from functools import lru_cache
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq
@@ -17,7 +18,7 @@ from .cold_leptons import leptons
 
 MASS = 939.0
 SOURCE = "https://arxiv.org/pdf/astro-ph/9707277"
-TABLE_PATH = Path(__file__).resolve().parents[2]/"data/research_generator_20261116/bbb2_published_tables.json"
+TABLE_PATH = _package_source_root()/"data/research_generator_20261116/bbb2_published_tables.json"
 
 
 @lru_cache(maxsize=1)

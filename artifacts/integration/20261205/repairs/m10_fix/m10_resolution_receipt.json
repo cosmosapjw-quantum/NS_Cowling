@@ -1,0 +1,98 @@
+{
+  "status": "passed_with_explicit_unavailable_historical_fixtures",
+  "passed": 74,
+  "failed": 0,
+  "skipped": [
+    {
+      "class": "python_frontend.tests.test_m10_generic_axes",
+      "test": "test_real_RG_SLY4_passes_slice_check",
+      "reason": "inputs/raw_compose not staged (M0 not run in this environment)"
+    },
+    {
+      "class": "python_frontend.tests.test_m10_generic_axes",
+      "test": "test_real_RG_KDE0v1_passes_slice_check",
+      "reason": "inputs/raw_compose not staged (M0 not run in this environment)"
+    },
+    {
+      "class": "python_frontend.tests.test_e390_10b_tensor_model",
+      "test": "test_cold_slice_read_compose_leaves_q_full_empty",
+      "reason": "inputs/raw_compose not staged (E390-00)"
+    }
+  ],
+  "source_before": {
+    "python_frontend/compose_eos/eos_data.py": "3882219221063f8eee446c6ba6ef20b0cfc87da3661054cfda325038a3f70f6c",
+    "fortran_eos/src/compose_eos_io.f90": "9c220da3480abfd86cf8461f3e9f6dabedb1a1f2e337fea7f054c18290c6cecf",
+    "python_frontend/tests/test_m10_axis_roundtrip.py": "a8a42c26edba32ff5a7b33f7ef1625ac5fde493bf39ca961e3bfce29bc9d6658"
+  },
+  "candidate": {
+    "python_frontend/compose_eos/eos_data.py": "6ae611ded54b0b976e1cb7c25cb118f78c9b2f24f6552cc2de5b9ed2c879c86b",
+    "fortran_eos/src/compose_eos_io.f90": "c981a351c4370814b976f68fc433e5d011f15d1692720b4464408664981b7215",
+    "python_frontend/tests/test_m10_axis_roundtrip.py": "53f7765354e30970c1c34cce33d5a1d7040f90bfb00e7453944b86ee0dfc157e"
+  },
+  "active_source_unchanged": true,
+  "compose_grid_authority_routines_unchanged": {
+    "read_compose": true,
+    "write_compose": true
+  },
+  "patch": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/m10_axis_fidelity.patch",
+  "patch_sha256": "621b7ee8056137505c9bd0c45da78bbd5caa1636032569271fde1c59cc4a8328",
+  "apply_check": {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/m10_axis_fidelity.patch"
+    ],
+    "cwd": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "build_compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "build_flags": {
+    "compile": [
+      "-std=f2018",
+      "-O2",
+      "-ffree-line-length-none",
+      "-fimplicit-none",
+      "-fcheck=all"
+    ],
+    "legacy": [
+      "-std=legacy",
+      "-O2",
+      "-ffixed-line-length-none"
+    ],
+    "link": [],
+    "libs": [
+      "-llapack",
+      "-lblas"
+    ]
+  },
+  "build_abi": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "python": "3.12.3",
+    "soabi": "cpython-312-x86_64-linux-gnu",
+    "pointer_bits": 64,
+    "byteorder": "little",
+    "versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    }
+  },
+  "native_manifest": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/native_eos_accepted/build_manifest.json",
+  "test_receipt": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/accepted_receipt.json",
+  "red_receipts": [
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/red_receipt.json",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/alias_red_receipt.json"
+  ],
+  "preserved_intermediate_receipts": [
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/green_initial_receipt.json",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/affected_receipt.json",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/affected_final_receipt.json"
+  ]
+}

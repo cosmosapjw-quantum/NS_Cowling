@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="54.276" timestamp="2026-12-05T13:39:48.734254+09:00" hostname="cosmosapjw"><testcase classname="python_frontend.tests.test_sharp_cowling_exact_source_callback_20261119" name="test_native_direct_source_restarts_at_resolved_sound_speed_jumps" time="34.904" /><testcase classname="python_frontend.tests.test_sharp_cowling_hybrid_cs2_20261120" name="test_hybrid_callback_failure_does_not_poison_default_native_mode" time="2.406"><failure message="ValueError: INJECTED_HYBRID_SOURCE_FAILURE">python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py:135: in test_hybrid_callback_failure_does_not_poison_default_native_mode
+    hybrid.matching_residual(3736.2,conversion="slow")
+python_frontend/compose_eos/stellar_sharp_native.py:908: in matching_residual
+    return self._matched_shot(frequency_hz,conversion,0)["residual"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_eos/stellar_sharp_native.py:844: in _matched_shot
+    _validated_onejump(self.background,self.settings.surface_h)
+python_frontend/compose_eos/stellar_sharp_native.py:452: in _validated_onejump
+    lo=background.state_at_enthalpy(h,"low");hi=background.state_at_enthalpy(h,"high")
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_eos/stellar_sharp.py:185: in state_at_enthalpy
+    s=self.eos.state_at_enthalpy(h,side)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py:132: in corrupted_source
+    raise ValueError("INJECTED_HYBRID_SOURCE_FAILURE")
+E   ValueError: INJECTED_HYBRID_SOURCE_FAILURE</failure></testcase><testcase classname="python_frontend.tests.test_sharp_native_onejump_root_20261120" name="test_fortran_root_does_not_call_python_shooting_during_polish" time="4.566" /><testcase classname="python_frontend.tests.test_sharp_native_onejump_root_20261120" name="test_css_slow_pchip_remains_numerically_unresolved_not_admitted" time="2.670" /></testsuite></testsuites>

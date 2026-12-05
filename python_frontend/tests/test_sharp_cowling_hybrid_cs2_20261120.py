@@ -127,13 +127,18 @@ def test_hybrid_callback_failure_does_not_poison_default_native_mode(monkeypatch
         atol=1e-12,max_step_h=.002)
     hybrid=NativeSharpCowlingDVODE(bg,settings,samples=129,
         coefficient_backend="hybrid_cs2")
-    original=eos.state_at_enthalpy
-    def corrupted_source(h,side="high"):
+    # N02 wraps eos, and N05 validates source states before registering a C
+    # callback. Inject at the callback coefficient seam, after that preflight.
+    original=hybrid._source_coefficients
+    callback_entries=[]
+    def corrupted_source(phase,svalue):
+        callback_entries.append(float(svalue))
         raise ValueError("INJECTED_HYBRID_SOURCE_FAILURE")
-    monkeypatch.setattr(eos,"state_at_enthalpy",corrupted_source)
+    monkeypatch.setattr(hybrid,"_source_coefficients",corrupted_source)
     with pytest.raises(RuntimeError,match="INJECTED_HYBRID_SOURCE_FAILURE"):
         hybrid.matching_residual(3736.2,conversion="slow")
-    monkeypatch.setattr(eos,"state_at_enthalpy",original)
+    assert callback_entries
+    monkeypatch.setattr(hybrid,"_source_coefficients",original)
     # The F90 C callback pointer must be reset even on a physics source
     # exception: a new default PCHIP mode must not reuse stale callbacks.
     default=NativeSharpCowlingDVODE(bg,settings,samples=1025)

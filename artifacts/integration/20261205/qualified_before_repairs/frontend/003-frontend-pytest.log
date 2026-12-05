@@ -1,0 +1,825 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+.................................................F...................... [ 24%]
+..sss................................................................... [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+...................................s.................................... [ 35%]
+...F....FFFF......................................................FF.... [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+....................FFFF............F............ss..................... [ 49%]
+....s................................................................... [ 52%]
+........................................................................ [ 55%]
+.......................F................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+...................................................................... [ 68%]
+...................................................................... [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+...F.....F...........................F....F............................. [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+.................................F...................................... [ 93%]
+...........................ss........................................... [ 96%]
+........................................................................ [ 99%]
+.....................                                                    [100%]
+=================================== FAILURES ===================================
+________ test_narrow_cli_derivative_audit_stays_inside_requested_domain ________
+
+tmp_path = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_narrow_cli_derivative_aud0')
+
+    def test_narrow_cli_derivative_audit_stays_inside_requested_domain(tmp_path):
+        root=Path(__file__).resolve().parents[2]
+        executable=Path(os.environ.get('COMPOSE_EOS_FORTRAN_EXE',root/'build/compose_eos_fortran/compose_eos_fortran'))
+        if not executable.is_absolute():executable=root/executable
+        if not executable.is_file():pytest.skip('native executable not built')
+        output=tmp_path/'narrow'
+        env={**os.environ,'COMPOSE_EOS_FORTRAN_EXE':str(executable),'COMPOSE_EOS_FORTRAN_ROOT':str(root)}
+>       subprocess.run([sys.executable,str(root/'scripts/generate_core_eos.py'),str(output),
+            '--models','APR_APR','--points','3','--n-min','1.20','--n-max','1.21'],env=env,cwd=root,check=True,capture_output=True,text=True)
+
+python_frontend/tests/test_core_regeneration.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python', '/home/cosmosapjw/ns_cow...'/tmp/pytest-of-cosmosapjw/pytest-81/test_narrow_cli_derivative_aud0/narrow', '--models', 'APR_APR', '--points', ...],)
+kwargs = {'env': {'SHELL': '/bin/bash', 'npm_command': 'exec', 'SESSION_MANAGER': 'local/cosmosapjw:@/tmp/.ICE-unix/2031,unix/c...', ...}, 'cwd': PosixPath('/home/cosmosapjw/ns_cowling_wt/integration_main_20261205'), 'text': True, 'stdout': -1, ...}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python', '/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/scripts/generate_core_eos.py', '/tmp/pytest-of-cosmosapjw/pytest-81/test_narrow_cli_derivative_aud0/narrow', '--models', 'APR_APR', '--points', '3', '--n-min', '1.20', '--n-max', '1.21']' returned non-zero exit status 1.
+
+/usr/lib/python3.12/subprocess.py:571: CalledProcessError
+________ test_assembled_table_preserves_source_knots_and_endpoints[css] ________
+
+method = 'css'
+
+    @pytest.mark.parametrize("method", ("css", "cubic_F", "cubic_P", "quintic_F", "quintic_P"))
+    def test_assembled_table_preserves_source_knots_and_endpoints(method):
+        """EOS-04 acceptance criteria 2 (endpoint checks) + 5 (source columns
+        preserved): the source crust knots up to the matching endpoint i1 and
+        the source core knots from i2 onward are retained verbatim in the
+        assembled table; only the bridge between them is interpolated. The
+        matched density grid is strictly increasing across the splice."""
+        _require_reference_inputs()
+        crust = read_compose(CRUST)
+        core = read_compose(CORE)
+        matched, info = match_crust_core(
+            crust, core, method=method, n_bridge=40,
+            core_compo_mode="strict_thermo_only", drop_composition=True,
+        )
+        i1 = info["i1"]
+        i2 = info["i2"]
+        # Source crust knots up to and including the left endpoint are retained.
+        np.testing.assert_array_equal(matched.nb[:i1 + 1], crust.nb[:i1 + 1])
+        # Source core knots from the right endpoint onward are retained.
+        np.testing.assert_array_equal(matched.nb[-(core.n - i2):], core.nb[i2:])
+        # The assembled grid is strictly increasing (no interpolation knot
+        # collides with a source knot, no source knot duplicated).
+        assert np.all(np.diff(matched.nb) > 0.0), f"{method}: assembled nb not strictly increasing"
+        # The endpoint pressures/energy densities come from the source tables,
+        # not from interpolation (the bridge starts strictly inside the window).
+        assert matched.nb[i1] == crust.nb[i1]
+>       assert matched.nb[i1 + 1 + 40] == core.nb[i2]  # first core knot after bridge
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert np.float64(0.1457471674563119) == np.float64(0.14637333333)
+
+python_frontend/tests/test_eos04_crust_splice_verification.py:112: AssertionError
+____ test_assembled_table_has_no_interpolated_categorical_columns[cubic_F] _____
+
+method = 'cubic_F'
+
+    @pytest.mark.parametrize("method", ("cubic_F", "cubic_P", "quintic_F", "quintic_P"))
+    def test_assembled_table_has_no_interpolated_categorical_columns(method):
+        """EOS-04 acceptance criterion 3 (no interpolation of categorical
+        Nadd/q_extra): the smooth matching path interpolates the thermodynamic
+        barotrope (Q1-Q7) in the bridge but must NOT invent categorical
+        composition columns. With drop_composition=True, the assembled table
+        carries zero composition everywhere (the source composition is
+        explicitly discarded, not interpolated into the bridge). Iphase is
+        uniform zero (cold smooth barotrope, no phase labels invented)."""
+        _require_reference_inputs()
+        crust = read_compose(CRUST)
+        core = read_compose(CORE)
+        matched, info = match_crust_core(
+            crust, core, method=method, n_bridge=40,
+            core_compo_mode="strict_thermo_only", drop_composition=True,
+        )
+        # No composition columns are interpolated: the bridge carries zero
+        # composition (drop_composition=True discards the source composition
+        # rather than interpolating categorical Nadd/Yn/Yp across the bridge).
+        for field in (matched.Yn, matched.Yp, matched.Ye, matched.Ymu,
+                      matched.Aav, matched.Zav, matched.Yh):
+            assert np.all(field == 0.0), f"{method}: interpolated categorical column is nonzero"
+        # Iphase is uniform zero: no phase label is invented in the bridge.
+>       assert np.all(matched.Iphase == 0), f"{method}: Iphase not uniformly zero"
+E       AssertionError: cubic_F: Iphase not uniformly zero
+E       assert np.False_
+E        +  where np.False_ = <function all at 0x7a5d5d4c0630>(array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) == 0)
+E        +    where <function all at 0x7a5d5d4c0630> = np.all
+E        +    and   array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) = EOSData(nb=array([4.67962000e-10, 5.84964000e-10, 7.33846000e-10, 9.22290000e-10,\n       1.16133000e-09, 1.46524000e-0...s=array([0.]), yq_axis=array([0.]), nadd_max=0, q_full=array([], dtype=float64), q_extra_full=array([], dtype=float64)).Iphase
+
+python_frontend/tests/test_eos04_crust_splice_verification.py:138: AssertionError
+____ test_assembled_table_has_no_interpolated_categorical_columns[cubic_P] _____
+
+method = 'cubic_P'
+
+    @pytest.mark.parametrize("method", ("cubic_F", "cubic_P", "quintic_F", "quintic_P"))
+    def test_assembled_table_has_no_interpolated_categorical_columns(method):
+        """EOS-04 acceptance criterion 3 (no interpolation of categorical
+        Nadd/q_extra): the smooth matching path interpolates the thermodynamic
+        barotrope (Q1-Q7) in the bridge but must NOT invent categorical
+        composition columns. With drop_composition=True, the assembled table
+        carries zero composition everywhere (the source composition is
+        explicitly discarded, not interpolated into the bridge). Iphase is
+        uniform zero (cold smooth barotrope, no phase labels invented)."""
+        _require_reference_inputs()
+        crust = read_compose(CRUST)
+        core = read_compose(CORE)
+        matched, info = match_crust_core(
+            crust, core, method=method, n_bridge=40,
+            core_compo_mode="strict_thermo_only", drop_composition=True,
+        )
+        # No composition columns are interpolated: the bridge carries zero
+        # composition (drop_composition=True discards the source composition
+        # rather than interpolating categorical Nadd/Yn/Yp across the bridge).
+        for field in (matched.Yn, matched.Yp, matched.Ye, matched.Ymu,
+                      matched.Aav, matched.Zav, matched.Yh):
+            assert np.all(field == 0.0), f"{method}: interpolated categorical column is nonzero"
+        # Iphase is uniform zero: no phase label is invented in the bridge.
+>       assert np.all(matched.Iphase == 0), f"{method}: Iphase not uniformly zero"
+E       AssertionError: cubic_P: Iphase not uniformly zero
+E       assert np.False_
+E        +  where np.False_ = <function all at 0x7a5d5d4c0630>(array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) == 0)
+E        +    where <function all at 0x7a5d5d4c0630> = np.all
+E        +    and   array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) = EOSData(nb=array([4.67962000e-10, 5.84964000e-10, 7.33846000e-10, 9.22290000e-10,\n       1.16133000e-09, 1.46524000e-0...s=array([0.]), yq_axis=array([0.]), nadd_max=0, q_full=array([], dtype=float64), q_extra_full=array([], dtype=float64)).Iphase
+
+python_frontend/tests/test_eos04_crust_splice_verification.py:138: AssertionError
+___ test_assembled_table_has_no_interpolated_categorical_columns[quintic_F] ____
+
+method = 'quintic_F'
+
+    @pytest.mark.parametrize("method", ("cubic_F", "cubic_P", "quintic_F", "quintic_P"))
+    def test_assembled_table_has_no_interpolated_categorical_columns(method):
+        """EOS-04 acceptance criterion 3 (no interpolation of categorical
+        Nadd/q_extra): the smooth matching path interpolates the thermodynamic
+        barotrope (Q1-Q7) in the bridge but must NOT invent categorical
+        composition columns. With drop_composition=True, the assembled table
+        carries zero composition everywhere (the source composition is
+        explicitly discarded, not interpolated into the bridge). Iphase is
+        uniform zero (cold smooth barotrope, no phase labels invented)."""
+        _require_reference_inputs()
+        crust = read_compose(CRUST)
+        core = read_compose(CORE)
+        matched, info = match_crust_core(
+            crust, core, method=method, n_bridge=40,
+            core_compo_mode="strict_thermo_only", drop_composition=True,
+        )
+        # No composition columns are interpolated: the bridge carries zero
+        # composition (drop_composition=True discards the source composition
+        # rather than interpolating categorical Nadd/Yn/Yp across the bridge).
+        for field in (matched.Yn, matched.Yp, matched.Ye, matched.Ymu,
+                      matched.Aav, matched.Zav, matched.Yh):
+            assert np.all(field == 0.0), f"{method}: interpolated categorical column is nonzero"
+        # Iphase is uniform zero: no phase label is invented in the bridge.
+>       assert np.all(matched.Iphase == 0), f"{method}: Iphase not uniformly zero"
+E       AssertionError: quintic_F: Iphase not uniformly zero
+E       assert np.False_
+E        +  where np.False_ = <function all at 0x7a5d5d4c0630>(array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) == 0)
+E        +    where <function all at 0x7a5d5d4c0630> = np.all
+E        +    and   array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) = EOSData(nb=array([4.67962000e-10, 5.84964000e-10, 7.33846000e-10, 9.22290000e-10,\n       1.16133000e-09, 1.46524000e-0...s=array([0.]), yq_axis=array([0.]), nadd_max=0, q_full=array([], dtype=float64), q_extra_full=array([], dtype=float64)).Iphase
+
+python_frontend/tests/test_eos04_crust_splice_verification.py:138: AssertionError
+___ test_assembled_table_has_no_interpolated_categorical_columns[quintic_P] ____
+
+method = 'quintic_P'
+
+    @pytest.mark.parametrize("method", ("cubic_F", "cubic_P", "quintic_F", "quintic_P"))
+    def test_assembled_table_has_no_interpolated_categorical_columns(method):
+        """EOS-04 acceptance criterion 3 (no interpolation of categorical
+        Nadd/q_extra): the smooth matching path interpolates the thermodynamic
+        barotrope (Q1-Q7) in the bridge but must NOT invent categorical
+        composition columns. With drop_composition=True, the assembled table
+        carries zero composition everywhere (the source composition is
+        explicitly discarded, not interpolated into the bridge). Iphase is
+        uniform zero (cold smooth barotrope, no phase labels invented)."""
+        _require_reference_inputs()
+        crust = read_compose(CRUST)
+        core = read_compose(CORE)
+        matched, info = match_crust_core(
+            crust, core, method=method, n_bridge=40,
+            core_compo_mode="strict_thermo_only", drop_composition=True,
+        )
+        # No composition columns are interpolated: the bridge carries zero
+        # composition (drop_composition=True discards the source composition
+        # rather than interpolating categorical Nadd/Yn/Yp across the bridge).
+        for field in (matched.Yn, matched.Yp, matched.Ye, matched.Ymu,
+                      matched.Aav, matched.Zav, matched.Yh):
+            assert np.all(field == 0.0), f"{method}: interpolated categorical column is nonzero"
+        # Iphase is uniform zero: no phase label is invented in the bridge.
+>       assert np.all(matched.Iphase == 0), f"{method}: Iphase not uniformly zero"
+E       AssertionError: quintic_P: Iphase not uniformly zero
+E       assert np.False_
+E        +  where np.False_ = <function all at 0x7a5d5d4c0630>(array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) == 0)
+E        +    where <function all at 0x7a5d5d4c0630> = np.all
+E        +    and   array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,... 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) = EOSData(nb=array([4.67962000e-10, 5.84964000e-10, 7.33846000e-10, 9.22290000e-10,\n       1.16133000e-09, 1.46524000e-0...s=array([0.]), yq_axis=array([0.]), nadd_max=0, q_full=array([], dtype=float64), q_extra_full=array([], dtype=float64)).Iphase
+
+python_frontend/tests/test_eos04_crust_splice_verification.py:138: AssertionError
+______ test_existing_binary_is_verified_before_use_and_after_source_edit _______
+
+build_checkout = (PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_existing_binary_is_verifi0/checkout'), PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_existing_binary_is_verifi0/checkout/fortran_eos/src/answer.f90'))
+
+    def test_existing_binary_is_verified_before_use_and_after_source_edit(build_checkout):
+        root, source = build_checkout
+        run = lambda: subprocess.check_output([str(native.executable())], text=True).strip()
+>       assert run() == "CURRENT_SOURCE"
+               ^^^^^
+
+python_frontend/tests/test_eos_reaudit_generator_20261123.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/tests/test_eos_reaudit_generator_20261123.py:45: in <lambda>
+    run = lambda: subprocess.check_output([str(native.executable())], text=True).strip()
+                                               ^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_eos/native.py:80: in executable
+    return ensure_native("eos") / "compose_eos_fortran"
+           ^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_eos/native.py:64: in ensure_native
+    root=project_root();helper=build_support(root)
+                               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_existing_binary_is_verifi0/checkout')
+
+    def build_support(root=None):
+        import importlib.util
+        root=project_root() if root is None else Path(root)
+        path=root/"fortran_eos"/"build_support.py"
+        if not path.is_file():
+>           raise NativeExecutionError("Fortran source unavailable: "+str(path),
+                                       category="SOURCE_UNAVAILABLE",operation="native_build")
+E           compose_eos.native.NativeExecutionError: Fortran source unavailable: /tmp/pytest-of-cosmosapjw/pytest-81/test_existing_binary_is_verifi0/checkout/fortran_eos/build_support.py
+
+python_frontend/compose_eos/native.py:56: NativeExecutionError
+_________ test_build_configuration_change_invalidates_verified_binary __________
+
+build_checkout = (PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_build_configuration_chang0/checkout'), PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_build_configuration_chang0/checkout/fortran_eos/src/answer.f90'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a5d4d936c90>
+
+    def test_build_configuration_change_invalidates_verified_binary(build_checkout, monkeypatch):
+        root, _ = build_checkout
+>       native.executable()
+
+python_frontend/tests/test_eos_reaudit_generator_20261123.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_eos/native.py:80: in executable
+    return ensure_native("eos") / "compose_eos_fortran"
+           ^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_eos/native.py:64: in ensure_native
+    root=project_root();helper=build_support(root)
+                               ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_build_configuration_chang0/checkout')
+
+    def build_support(root=None):
+        import importlib.util
+        root=project_root() if root is None else Path(root)
+        path=root/"fortran_eos"/"build_support.py"
+        if not path.is_file():
+>           raise NativeExecutionError("Fortran source unavailable: "+str(path),
+                                       category="SOURCE_UNAVAILABLE",operation="native_build")
+E           compose_eos.native.NativeExecutionError: Fortran source unavailable: /tmp/pytest-of-cosmosapjw/pytest-81/test_build_configuration_chang0/checkout/fortran_eos/build_support.py
+
+python_frontend/compose_eos/native.py:56: NativeExecutionError
+________ test_native_hermite_eos_recovers_selected_raw_knot_states[css] ________
+
+method = 'css'
+
+    @pytest.mark.parametrize("method", ["css", "maxwell"])
+    def test_native_hermite_eos_recovers_selected_raw_knot_states(method):
+>       eos = NativeHermiteEOS.from_csv(
+            EOS_DIR / f"GPPVA_FSU2__BBB_BHF2__{method}.csv"
+        )
+
+python_frontend/tests/test_independent_tov_scipy.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+research_artifacts/mass_response/independent_scipy_tov_reference.py:55: in from_csv
+    rows = read_rows(path)
+           ^^^^^^^^^^^^^^^
+research_artifacts/mass_response/independent_scipy_tov_reference.py:39: in read_rows
+    with path.open(newline="", encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/oscillation_release_v1/data/eos_projected/GPPVA_FSU2__BBB_BHF2__css.csv')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = ''
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/oscillation_release_v1/data/eos_projected/GPPVA_FSU2__BBB_BHF2__css.csv'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+______ test_native_hermite_eos_recovers_selected_raw_knot_states[maxwell] ______
+
+method = 'maxwell'
+
+    @pytest.mark.parametrize("method", ["css", "maxwell"])
+    def test_native_hermite_eos_recovers_selected_raw_knot_states(method):
+>       eos = NativeHermiteEOS.from_csv(
+            EOS_DIR / f"GPPVA_FSU2__BBB_BHF2__{method}.csv"
+        )
+
+python_frontend/tests/test_independent_tov_scipy.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+research_artifacts/mass_response/independent_scipy_tov_reference.py:55: in from_csv
+    rows = read_rows(path)
+           ^^^^^^^^^^^^^^^
+research_artifacts/mass_response/independent_scipy_tov_reference.py:39: in read_rows
+    with path.open(newline="", encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/oscillation_release_v1/data/eos_projected/GPPVA_FSU2__BBB_BHF2__maxwell.csv')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = ''
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/oscillation_release_v1/data/eos_projected/GPPVA_FSU2__BBB_BHF2__maxwell.csv'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+___ test_native_hermite_pressure_inverse_closes_inside_transition_cells[css] ___
+
+method = 'css'
+
+    @pytest.mark.parametrize("method", ["css", "maxwell"])
+    def test_native_hermite_pressure_inverse_closes_inside_transition_cells(method):
+>       eos = NativeHermiteEOS.from_csv(
+            EOS_DIR / f"GPPVA_FSU2__BBB_BHF2__{method}.csv"
+        )
+
+python_frontend/tests/test_independent_tov_scipy.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+research_artifacts/mass_response/independent_scipy_tov_reference.py:55: in from_csv
+    rows = read_rows(path)
+           ^^^^^^^^^^^^^^^
+research_artifacts/mass_response/independent_scipy_tov_reference.py:39: in read_rows
+    with path.open(newline="", encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/oscillation_release_v1/data/eos_projected/GPPVA_FSU2__BBB_BHF2__css.csv')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = ''
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/oscillation_release_v1/data/eos_projected/GPPVA_FSU2__BBB_BHF2__css.csv'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+_ test_native_hermite_pressure_inverse_closes_inside_transition_cells[maxwell] _
+
+method = 'maxwell'
+
+    @pytest.mark.parametrize("method", ["css", "maxwell"])
+    def test_native_hermite_pressure_inverse_closes_inside_transition_cells(method):
+>       eos = NativeHermiteEOS.from_csv(
+            EOS_DIR / f"GPPVA_FSU2__BBB_BHF2__{method}.csv"
+        )
+
+python_frontend/tests/test_independent_tov_scipy.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+research_artifacts/mass_response/independent_scipy_tov_reference.py:55: in from_csv
+    rows = read_rows(path)
+           ^^^^^^^^^^^^^^^
+research_artifacts/mass_response/independent_scipy_tov_reference.py:39: in read_rows
+    with path.open(newline="", encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/oscillation_release_v1/data/eos_projected/GPPVA_FSU2__BBB_BHF2__maxwell.csv')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = ''
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/oscillation_release_v1/data/eos_projected/GPPVA_FSU2__BBB_BHF2__maxwell.csv'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+________ test_m10_axis_metadata_round_trips_through_internal_directory _________
+
+tmp_path = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_m10_axis_metadata_round_t0')
+
+    def test_m10_axis_metadata_round_trips_through_internal_directory(tmp_path):
+        """write_internal_directory -> from_internal_directory must preserve the
+        M10 axis scalar fields (nT, nYq, t_first, t_last, yq_first, yq_last,
+        selected_iT, selected_iYq) and the axis arrays (t_axis, yq_axis)."""
+        eos = _make_eos_with_m10_axes()
+        eos.write_internal_directory(tmp_path)
+        again = EOSData.from_internal_directory(tmp_path)
+        assert again.nT == eos.nT, f"nT lost: {again.nT} != {eos.nT}"
+        assert again.nYq == eos.nYq, f"nYq lost: {again.nYq} != {eos.nYq}"
+        assert again.t_first == eos.t_first, f"t_first lost: {again.t_first} != {eos.t_first}"
+        assert again.t_last == eos.t_last, f"t_last lost: {again.t_last} != {eos.t_last}"
+        assert again.yq_first == eos.yq_first, f"yq_first lost"
+        assert again.yq_last == eos.yq_last, f"yq_last lost"
+        assert again.selected_iT == eos.selected_iT, f"selected_iT lost"
+        assert again.selected_iYq == eos.selected_iYq, f"selected_iYq lost"
+        np.testing.assert_array_equal(again.t_axis, eos.t_axis, err_msg="t_axis lost")
+>       np.testing.assert_array_equal(again.yq_axis, eos.yq_axis, err_msg="yq_axis lost")
+E       AssertionError: 
+E       Arrays are not equal
+E       yq_axis lost
+E       (shapes (0,), (3,) mismatch)
+E        ACTUAL: array([], dtype=float64)
+E        DESIRED: array([0.  , 0.05, 0.1 ])
+
+python_frontend/tests/test_m10_axis_roundtrip.py:70: AssertionError
+_______ test_vanishing_density_jump_recovers_smooth_fortran_tov_solution _______
+
+    def test_vanishing_density_jump_recovers_smooth_fortran_tov_solution():
+        eta = 1.0e-4
+        n_high_t = np.sqrt(1.0 + eta)
+        k_high = 1.0 / (1.0 + eta)
+        m_high = 941.0 - 2.0 * k_high * n_high_t
+        low = quadratic_phase(rest_mass=939.0, stiffness=1.0, n_min=0.3, n_max=1.4, count=401)
+        high = quadratic_phase(rest_mass=m_high, stiffness=k_high, n_min=0.8, n_max=2.8, count=401)
+        table = construct_maxwell_transition(
+            low, high, assume_local_charge_neutrality=True
+        )
+        hybrid_eos = MaxwellEOS(table)
+        assert hybrid_eos.interface_thermo["density_jump_fm3"] / hybrid_eos.interface_thermo["density_low_fm3"] < 6e-5
+        assert hybrid_eos.interface_thermo["seidov_onset_stable_rapid_diagnostic"]
+        pc = 1.35 * MEV_FM3_TO_J_M3
+        hybrid = solve_maxwell_tov(hybrid_eos, pc, rtol=2e-10, max_step_log_pressure=0.01)
+        smooth = solve_tov_star(low, pc, rtol=1e-10)
+        assert smooth["backend"] == "Fortran"
+        assert hybrid.radius_m / smooth["radius_m"] - 1.0 == pytest.approx(0.0, abs=2e-5)
+        assert hybrid.mass_kg / smooth["mass_kg"] - 1.0 == pytest.approx(0.0, abs=6e-5)
+    
+        # Independent mode benchmark: smooth native Fortran vs phase-aware SciPy
+        # with a tiny but nonzero density jump and both physical conversion limits.
+        smooth_modes = solve_cowling_spectrum(
+            low, pc, [4.0e4, 6.0e4], [5.0e4, 7.0e4],
+            target_mass_kg=smooth["mass_kg"], rtol=2e-8, mode_rtol=2e-8,
+            step_cap=0.02, mass_rtol=2e-8, residual_tol=1e-5,
+        )
+>       assert smooth_modes["backend"] == "Fortran"
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+python_frontend/tests/test_maxwell_star.py:226: TypeError
+_______ test_native_direct_source_restarts_at_resolved_sound_speed_jumps _______
+
+    @pytest.mark.slow
+    def test_native_direct_source_restarts_at_resolved_sound_speed_jumps():
+        eos=source_eos()
+        bg=solve_sharp_background_native(eos,.192510767556007,
+            surface_h=3e-8,rtol=3e-10,atol=3e-11,
+            max_step_h=.004,native_samples=2049)
+        settings=[CowlingSettings(surface_h=3e-8,rtol=r,
+                     atol=r*1e-3,max_step_h=step)
+                  for r,step in ((1e-8,.002),(1e-9,.001),(1e-10,.0005))]
+        frequencies=[]
+        for setting in settings:
+            native=NativeSharpCowlingDVODE(bg,setting,samples=129,
+                  coefficient_backend="direct_source",
+                  source_restart_relative_jump=.01)
+            assert native.source_restart_count>=30
+>           mode=native.solve_mode((3710.,3760.),conversion="slow",
+                                   profile_points=350)
+
+python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <compose_eos.stellar_sharp_native.NativeSharpCowlingDVODE object at 0x7a5d4c21f050>
+bracket_hz = (3710.0, 3760.0), conversion = 'slow', profile_points = 350
+root_backend = 'python_brentq'
+
+    def solve_mode(self,bracket_hz,*,conversion,profile_points=600,
+                   root_backend="python_brentq"):
+        lo,hi=map(float,bracket_hz)
+        if not 0<lo<hi or profile_points<40:
+            raise ValueError("positive bracket and >=40 profile points required")
+        root_ncuts=None
+        if root_backend=="python_brentq":
+            root,info=brentq(lambda f:self.matching_residual(f,conversion=conversion),
+                            lo,hi,xtol=self.settings.root_xtol_hz,
+                            rtol=4*np.finfo(float).eps,full_output=True)
+            root_converged=bool(info.converged)
+            root_iterations=int(info.iterations)
+            root_nfev=None
+        elif root_backend=="fortran_phase_pchip":
+            root,root_iterations,root_nfev=self._native_root_phase_pchip(
+                bracket_hz,conversion=conversion)
+            root_converged=True
+        elif root_backend=="fortran_source_exact":
+            root,root_iterations,root_nfev,root_ncuts=self._native_source_exact_root(
+                bracket_hz,conversion=conversion)
+            root_converged=True
+        else:
+            raise ValueError("unsupported sharp Cowling root_backend")
+        shot=self._matched_shot(root,conversion,profile_points)
+        residual=float(shot["residual"])
+        if (not np.all(np.isfinite([residual,shot["join_relative"],shot["surface_bc_relative"]]))
+                or abs(residual)>1e-5 or shot["join_relative"]>1e-5 or shot["scale"]==0):
+>           raise RuntimeError("mode root not physically admitted: "+
+                f"matching={residual} join={shot['join_relative']}")
+E           RuntimeError: mode root not physically admitted: matching=-1.1958232101886208e-05 join=1.1958232101881773e-05
+
+python_frontend/compose_eos/stellar_sharp_native.py:1233: RuntimeError
+_______ test_hybrid_callback_failure_does_not_poison_default_native_mode _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a5d4c21fec0>
+
+    def test_hybrid_callback_failure_does_not_poison_default_native_mode(monkeypatch):
+        eos=load_eos("SPG_M3","css")
+        bg=solve_sharp_background_native(eos,.192510767556007,
+            surface_h=3e-8,rtol=3e-10,atol=3e-11,
+            max_step_h=.004,native_samples=1025)
+        settings=CowlingSettings(surface_h=3e-8,rtol=1e-9,
+            atol=1e-12,max_step_h=.002)
+        hybrid=NativeSharpCowlingDVODE(bg,settings,samples=129,
+            coefficient_backend="hybrid_cs2")
+        original=eos.state_at_enthalpy
+        def corrupted_source(h,side="high"):
+            raise ValueError("INJECTED_HYBRID_SOURCE_FAILURE")
+        monkeypatch.setattr(eos,"state_at_enthalpy",corrupted_source)
+>       with pytest.raises(RuntimeError,match="INJECTED_HYBRID_SOURCE_FAILURE"):
+E       Failed: DID NOT RAISE RuntimeError
+
+python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py:134: Failed
+________ test_fortran_root_does_not_call_python_shooting_during_polish _________
+
+maxwell = <compose_eos.stellar_sharp_native.NativeSharpCowlingDVODE object at 0x7a5d4467d3d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a5d4455bef0>
+
+    def test_fortran_root_does_not_call_python_shooting_during_polish(maxwell,monkeypatch):
+        def forbid(*args,**kw):
+            raise AssertionError("No Python phasewise shooting is allowed while root polishing")
+        monkeypatch.setattr(maxwell,"matching_residual",forbid)
+        root,iterations,calls=maxwell._native_root_phase_pchip(
+            (5110.,5170.),conversion="rapid")
+>       assert abs(root-5143.705574557526)<.005
+E       assert 0.01937272119903355 < 0.005
+E        +  where 0.01937272119903355 = abs((5143.724947278725 - 5143.705574557526))
+
+python_frontend/tests/test_sharp_native_onejump_root_20261120.py:74: AssertionError
+_______ test_css_slow_pchip_remains_numerically_unresolved_not_admitted ________
+
+    @pytest.mark.slow
+    def test_css_slow_pchip_remains_numerically_unresolved_not_admitted():
+        with zipfile.ZipFile(SOURCE) as z:
+            with zipfile.ZipFile(io.BytesIO(
+                    z.read("05_SPG5_PK1_10_WHOLE_STARS.zip"))) as inner:
+                raw=inner.read("FRESH_5x2_WHOLE_STARS/SPG_M3/css/REPRESENTATION.json")
+        eos=SharpContractEnthalpyEOS(WholeCrustBarotrope.from_contract(json.loads(raw)))
+        bg=solve_sharp_background_native(eos,.192510767556007,
+             surface_h=3e-8,rtol=3e-10,atol=3e-11,
+             max_step_h=.004,native_samples=2049)
+        st=CowlingSettings(surface_h=3e-8,rtol=1e-9,
+            atol=1e-12,max_step_h=.002)
+        solver=NativeSharpCowlingDVODE(bg,st,samples=4097,
+            coefficient_backend="pchip")
+>       with pytest.raises(RuntimeError,match="not physically admitted"):
+E       Failed: DID NOT RAISE RuntimeError
+
+python_frontend/tests/test_sharp_native_onejump_root_20261120.py:129: Failed
+_____________ test_v5_tov_exports_exact_native_background_profile ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_v5_tov_exports_exact_nati0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a5d457999d0>
+
+    def test_v5_tov_exports_exact_native_background_profile(tmp_path, monkeypatch):
+        eos = tmp_path / "eos.csv"
+        eos.write_text("pressure_pa,energy_j_m3\n1.0e20,1.0e32\n", encoding="utf-8")
+        destination = tmp_path / "profiles" / "profile.csv"
+    
+        monkeypatch.setattr(
+            solver,
+            "_compile_v5_cell_solve",
+            lambda: (Path("/fake/cell_solve"), "test-build-key"),
+        )
+    
+        def fake_run(command, capture_output, text):
+            prefix = Path(command[-1])
+            prefix.with_suffix(".json").write_text(
+                json.dumps({"status": "ok", "mass_kg": 1.0e30, "radius_m": 1.0e4}),
+                encoding="utf-8",
+            )
+            Path(str(prefix) + "_background.csv").write_text(HEADER + ROWS, encoding="utf-8")
+            return subprocess.CompletedProcess(command, 0, "", "")
+    
+        monkeypatch.setattr(solver.subprocess, "run", fake_run)
+>       result = solver.solve_v5_tov_star(
+            eos,
+            1.0e34,
+            p_cut_pa=1.0e20,
+            background_output_path=destination,
+        )
+
+python_frontend/tests/test_v5_background_profile_export.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_cowling/solver.py:186: in solve_v5_tov_star
+    return _run_v5_cell_solve(eos,pc_pa,task='star',p_cut_pa=p_cut_pa,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+eos = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_v5_tov_exports_exact_nati0/eos.csv')
+pc_pa = 1e+34, task = 'star', target_mass_kg = 0.0, pc_bracket_pa = None
+frequency_hz = 2500.0, frequency_lo_hz = (2000.0, 6500.0)
+frequency_hi_hz = (3000.0, 8000.0), p_cut_pa = 1e+20, r0_m = 10.0
+r_limit_m = 100000000.0, rtol = 1e-09, mode_rtol = 1e-09, step_cap = 0.05
+mass_rtol = 1e-10, residual_tol = 1e-06, match_index = 72, center_order = 2
+background_output_path = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-81/test_v5_tov_exports_exact_nati0/profiles/profile.csv')
+
+    def _run_v5_cell_solve(eos,pc_pa,*,task,target_mass_kg=0.0,pc_bracket_pa=None,
+                           frequency_hz=2500.0,frequency_lo_hz=(2000.0,6500.0),
+                           frequency_hi_hz=(3000.0,8000.0),p_cut_pa=None,
+                           r0_m=10.0,r_limit_m=1e8,rtol=1e-9,mode_rtol=1e-9,
+                           step_cap=0.05,mass_rtol=1e-10,residual_tol=1e-6,
+                           match_index=72,center_order=2,background_output_path=None):
+        executable,build_key=_compile_v5_cell_solve()
+        if task not in ('star','shot','spectrum'):
+            raise ValueError("v5 task must be star, shot or spectrum")
+        values=[pc_pa,target_mass_kg,frequency_hz,r0_m,r_limit_m,rtol,mode_rtol,step_cap,mass_rtol,residual_tol]
+        if not np.all(np.isfinite(values)) or pc_pa<=0 or r0_m<=0 or r_limit_m<=r0_m:
+            raise ValueError("v5 input pressure/radius/tolerance must be finite and admissible")
+        if min(rtol,mode_rtol,step_cap,mass_rtol,residual_tol)<=0:
+            raise ValueError("v5 tolerances must be positive")
+        if center_order not in (0,2):
+            raise ValueError("center_order must be 0 or 2")
+        if p_cut_pa is None:
+            p_cut_pa=_surface_pressure(eos)
+        if not np.isfinite(p_cut_pa) or p_cut_pa<=0 or pc_pa<=p_cut_pa:
+            raise ValueError("require finite 0 < surface pressure cutoff < central pressure")
+        if pc_bracket_pa is None:
+            pc_lo_pa,pc_hi_pa=0.65*pc_pa,1.45*pc_pa
+        else:
+            if len(pc_bracket_pa)!=2:
+                raise ValueError("pc_bracket_pa must have two entries")
+            pc_lo_pa,pc_hi_pa=map(float,pc_bracket_pa)
+            if not np.all(np.isfinite([pc_lo_pa,pc_hi_pa])) or pc_lo_pa<=0 or pc_hi_pa<=pc_lo_pa:
+                raise ValueError("invalid explicit central-pressure bracket")
+        lo=list(map(float,frequency_lo_hz));hi=list(map(float,frequency_hi_hz))
+        if len(lo)!=2 or len(hi)!=2 or not np.all(np.isfinite(lo+hi)):
+            raise ValueError("frequency brackets must be two finite values for f and p1")
+        with tempfile.TemporaryDirectory(prefix='v5-cell-solve-') as td0:
+            td=Path(td0);table=_normalised_file(eos,td)
+            prefix=td/'v5_result';nml=td/'v5_request.nml'
+            nml.write_text(
+                "&precision\n"
+                f" table_path='{table}'\n task='{task}'\n method='dopri'\n shooting='matched'\n"
+                f" match_index={int(match_index)}\n split_index=69\n alpha=0.0\n"
+                f" pc_pa={float(pc_pa):.17e}\n p_cut_pa={float(p_cut_pa):.17e}\n"
+                f" r0_m={float(r0_m):.17e}\n r_limit_m={float(r_limit_m):.17e}\n"
+                f" target_mass_kg={float(target_mass_kg):.17e}\n"
+                f" pc_lo_pa={pc_lo_pa:.17e}\n pc_hi_pa={pc_hi_pa:.17e}\n"
+                f" rtol={float(rtol):.17e}\n mode_rtol={float(mode_rtol):.17e}\n"
+                f" step_cap={float(step_cap):.17e}\n mass_rtol={float(mass_rtol):.17e}\n"
+                f" frequency_lo={lo[0]:.17e},{lo[1]:.17e}\n"
+                f" frequency_hi={hi[0]:.17e},{hi[1]:.17e}\n"
+                f" frequency_hz={float(frequency_hz):.17e}\n"
+                " root_atol_hz=1.0e-8\n"
+                f" residual_tol={float(residual_tol):.17e}\n nmode=2\n center_order={center_order}\n/\n"
+            )
+            run=subprocess.run([str(executable),str(nml),str(prefix)],capture_output=True,text=True)
+            result_path=prefix.with_suffix('.json')
+            if not result_path.is_file():
+                raise NativeExecutionError(f"v5 cell_solve produced no JSON: {run.stdout}\n{run.stderr}")
+            result=json.loads(result_path.read_text())
+            if run.returncode or result.get('status')!='ok':
+                raise NativeExecutionError(f"v5 cell_solve {task} failed: {result}; {run.stderr}")
+            result['backend']='v5_release_calculation_methods_support'
+            result['backend_build_key']=build_key
+            result['center_order']=center_order
+            result['r_limit_m']=float(r_limit_m)
+            if background_output_path is not None:
+                if task != 'star':
+                    raise ValueError("background export is available only for TOV task='star'")
+                source_profile=Path(str(prefix)+'_background.csv')
+                if not source_profile.is_file():
+                    raise NativeExecutionError("v5 TOV run did not emit its requested background profile")
+                destination=Path(background_output_path)
+                if destination.exists():
+                    raise FileExistsError(destination)
+                destination.parent.mkdir(parents=True,exist_ok=True)
+>               shutil.copyfile(source_profile,destination)
+                ^^^^^^
+E               NameError: name 'shutil' is not defined. Did you forget to import 'shutil'
+
+python_frontend/compose_cowling/solver.py:152: NameError
+=========================== short test summary info ============================
+SKIPPED [2] python_frontend/tests/test_cowling_end_to_end.py:41: inputs/raw_compose/BBB_BHF2 not staged (M0 not run)
+SKIPPED [1] python_frontend/tests/test_cowling_end_to_end.py:41: inputs/raw_compose/APR_APR not staged (M0 not run)
+SKIPPED [1] python_frontend/tests/test_e390_10b_tensor_model.py:97: inputs/raw_compose not staged (E390-00)
+SKIPPED [1] python_frontend/tests/test_m10_generic_axes.py:212: inputs/raw_compose not staged (M0 not run in this environment)
+SKIPPED [1] python_frontend/tests/test_m10_generic_axes.py:227: inputs/raw_compose not staged (M0 not run in this environment)
+SKIPPED [1] python_frontend/tests/test_m7_fail_closed.py:214: inputs/raw_compose not staged (M0 not run in this environment)
+SKIPPED [2] python_frontend/tests/test_wigner_seitz_reconstruction.py:78: inputs/raw_compose/SPG_M1 not staged (M0 not run in this environment)
+19 failed, 2581 passed, 9 skipped, 4 subtests passed in 1635.95s (0:27:15)

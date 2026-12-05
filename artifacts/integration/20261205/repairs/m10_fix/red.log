@@ -1,0 +1,71 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+________ test_m10_axis_metadata_round_trips_through_internal_directory _________
+python_frontend/tests/test_m10_axis_roundtrip.py:73: in test_m10_axis_metadata_round_trips_through_internal_directory
+    np.testing.assert_array_equal(again.yq_axis, eos.yq_axis, err_msg="yq_axis lost")
+E   AssertionError: 
+E   Arrays are not equal
+E   yq_axis lost
+E   (shapes (0,), (3,) mismatch)
+E    ACTUAL: array([], dtype=float64)
+E    DESIRED: array([0.  , 0.05, 0.1 ])
+_________ test_partial_axis_native_roundtrip_has_no_invented_tensor[0] _________
+python_frontend/tests/test_m10_axis_roundtrip.py:165: in test_partial_axis_native_roundtrip_has_no_invented_tensor
+    assert "q_full_allocated=F" in result.stdout
+E   AssertionError: assert 'q_full_allocated=F' in 'q_full_allocated=T\nq_extra_full_allocated=T\n'
+E    +  where 'q_full_allocated=T\nq_extra_full_allocated=T\n' = CompletedProcess(args=['/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/red_tmp/native_internal..._partial_axis_native_round0/native'], returncode=0, stdout='q_full_allocated=T\nq_extra_full_allocated=T\n', stderr='').stdout
+_________ test_partial_axis_native_roundtrip_has_no_invented_tensor[1] _________
+python_frontend/tests/test_m10_axis_roundtrip.py:165: in test_partial_axis_native_roundtrip_has_no_invented_tensor
+    assert "q_full_allocated=F" in result.stdout
+E   AssertionError: assert 'q_full_allocated=F' in 'q_full_allocated=T\nq_extra_full_allocated=T\n'
+E    +  where 'q_full_allocated=T\nq_extra_full_allocated=T\n' = CompletedProcess(args=['/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/m10_fix/red_tmp/native_internal..._partial_axis_native_round1/native'], returncode=0, stdout='q_full_allocated=T\nq_extra_full_allocated=T\n', stderr='').stdout
+_____ test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value0] _____
+python_frontend/tests/test_m10_axis_roundtrip.py:228: in test_invalid_explicit_axis_is_rejected_before_export
+    with pytest.raises(ValueError, match="axis"):
+E   Failed: DID NOT RAISE ValueError
+_____ test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value1] _____
+python_frontend/tests/test_m10_axis_roundtrip.py:228: in test_invalid_explicit_axis_is_rejected_before_export
+    with pytest.raises(ValueError, match="axis"):
+E   Failed: DID NOT RAISE ValueError
+_____ test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value2] _____
+python_frontend/tests/test_m10_axis_roundtrip.py:228: in test_invalid_explicit_axis_is_rejected_before_export
+    with pytest.raises(ValueError, match="axis"):
+E   Failed: DID NOT RAISE ValueError
+_____ test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value3] _____
+python_frontend/tests/test_m10_axis_roundtrip.py:228: in test_invalid_explicit_axis_is_rejected_before_export
+    with pytest.raises(ValueError, match="axis"):
+E   Failed: DID NOT RAISE ValueError
+_____ test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value4] _____
+python_frontend/tests/test_m10_axis_roundtrip.py:228: in test_invalid_explicit_axis_is_rejected_before_export
+    with pytest.raises(ValueError, match="axis"):
+E   Failed: DID NOT RAISE ValueError
+_____ test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value5] _____
+python_frontend/tests/test_m10_axis_roundtrip.py:228: in test_invalid_explicit_axis_is_rejected_before_export
+    with pytest.raises(ValueError, match="axis"):
+E   Failed: DID NOT RAISE ValueError
+_______ test_invalid_explicit_axis_is_rejected_before_export[yq_last-4] ________
+python_frontend/tests/test_m10_axis_roundtrip.py:228: in test_invalid_explicit_axis_is_rejected_before_export
+    with pytest.raises(ValueError, match="axis"):
+E   Failed: DID NOT RAISE ValueError
+_____ test_invalid_explicit_axis_is_rejected_before_export[selected_iYq-3] _____
+python_frontend/tests/test_m10_axis_roundtrip.py:228: in test_invalid_explicit_axis_is_rejected_before_export
+    with pytest.raises(ValueError, match="axis"):
+E   Failed: DID NOT RAISE ValueError
+_ test_invalid_explicit_axis_is_rejected_before_export[charge_fraction_grid-0.0] _
+python_frontend/tests/test_m10_axis_roundtrip.py:228: in test_invalid_explicit_axis_is_rejected_before_export
+    with pytest.raises(ValueError, match="axis"):
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_m10_axis_metadata_round_trips_through_internal_directory
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_partial_axis_native_roundtrip_has_no_invented_tensor[0]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_partial_axis_native_roundtrip_has_no_invented_tensor[1]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value0]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value1]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value2]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value3]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value4]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_invalid_explicit_axis_is_rejected_before_export[yq_axis-value5]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_invalid_explicit_axis_is_rejected_before_export[yq_last-4]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_invalid_explicit_axis_is_rejected_before_export[selected_iYq-3]
+FAILED python_frontend/tests/test_m10_axis_roundtrip.py::test_invalid_explicit_axis_is_rejected_before_export[charge_fraction_grid-0.0]
+12 failed, 17 deselected in 50.31s

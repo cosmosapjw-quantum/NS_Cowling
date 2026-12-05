@@ -1,0 +1,61 @@
+{
+  "schema": "ns_cowling.archive_integration_receipt.v1",
+  "status": "scoped_validation_passed",
+  "integration_parent": "f6d390af783c763f85fec682c2f60daa321c8bdd",
+  "source_zip_sha256": "fd2258bfd38f99e82b81d03bb6196d6d8555ee434c5fe1fc9b35d6bd45eedf3f",
+  "import_map": "artifacts/integration/20261205/attachment_original/IMPORT_MAP.json",
+  "import_count": 323,
+  "counts": {
+    "exact_archive_bytes": 319,
+    "adapted_for_merged_source": 4
+  },
+  "modified_portable_files": [
+    "python_frontend/compose_cowling/cli.py",
+    "python_frontend/compose_eos/api.py",
+    "python_frontend/compose_eos/bbb_uniform.py",
+    "python_frontend/compose_eos/e390_m8_validation.py",
+    "python_frontend/compose_eos/generation_dispatch.py",
+    "python_frontend/compose_eos/independent_reference.py",
+    "python_frontend/compose_eos/native.py",
+    "python_frontend/compose_eos/outer_crust.py",
+    "python_frontend/compose_eos/rkte_bridge.py",
+    "python_frontend/compose_eos/rkte_internal_validation.py",
+    "python_frontend/compose_modes/provenance.py"
+  ],
+  "new_test": "python_frontend/tests/production/test_archive_integration.py",
+  "preflight_event": "Whole-file identity assertion detected API/generation_dispatch changes from branch merges before any writes; context patches were checked and applied, preserving those changes.",
+  "parsed_active_python_files": 18,
+  "git_index_or_refs_modified": false,
+  "scientific_campaigns_executed": false,
+  "tests": [
+    {
+      "name": "archive_provenance_tests",
+      "argv": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "python_frontend/tests/production/test_archive_integration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.34863788401708007,
+      "stdout_path": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/archive_provenance_tests.stdout.log",
+      "stderr_path": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/archive_provenance_tests.stderr.log"
+    },
+    {
+      "name": "archive_api_smoke",
+      "argv": [
+        "python3",
+        "package_driver.py",
+        "check",
+        "api"
+      ],
+      "exit_code": 0,
+      "seconds": 4.623730680003064,
+      "stdout_path": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/archive_api_smoke.stdout.log",
+      "stderr_path": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/archive_api_smoke.stderr.log"
+    }
+  ]
+}

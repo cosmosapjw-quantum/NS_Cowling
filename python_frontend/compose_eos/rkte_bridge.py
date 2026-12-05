@@ -12,6 +12,8 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from .native import project_root as _package_source_root
+from .package_provenance import execution_identity as _package_execution_identity
 import platform
 import subprocess
 import time
@@ -56,7 +58,7 @@ def load_source(key, repository=None):
     from .whole_crust import WholeCrustBarotrope
     from .stellar_sharp import SharpContractEnthalpyEOS
     cfg = MODELS[key]
-    root = Path(repository) if repository else Path(__file__).resolve().parents[2]
+    root = Path(repository) if repository else _package_source_root()
     raw = (root / SOURCE_RELATIVE).read_bytes()
     if _digest(raw) != SOURCE_SHA256:
         raise ValueError("source archive byte identity mismatch")
@@ -227,7 +229,7 @@ def run_anchor(key, output, refined=False):
     from .stellar_cowling import CowlingSettings
     cfg = MODELS[key]
     eos, source = load_source(key)
-    source.update(execution_commit=subprocess.check_output(["git", "-C", str(Path(__file__).resolve().parents[2]), "rev-parse", "HEAD"], text=True).strip(),
+    source.update(**_package_execution_identity(),
                   bridge_sha256=_digest(Path(__file__).read_bytes()),
                   native_source_commit="c87cb20c991e63f24503a7bfa2225d96af83a5a2",
                   tov_contract_commit="85dcc8395398735523dfd60a914cf895e515af90")

@@ -1,0 +1,25 @@
+--- HEAD/python_frontend/compose_eos/rkte_internal_validation.py
++++ ARCHIVE/python_frontend/compose_eos/rkte_internal_validation.py
+@@ -5,6 +5,8 @@
+ import hashlib
+ import json
+ from pathlib import Path
++from .native import project_root as _package_source_root
++from .package_provenance import execution_identity as _package_execution_identity
+ import platform
+ import subprocess
+ import time
+@@ -23,11 +25,11 @@
+     output = Path(output)
+     output.mkdir(parents=True, exist_ok=False)
+     started = time.perf_counter()
+-    root = Path(__file__).resolve().parents[2]
++    root = _package_source_root()
+     library = _native_library()  # Serial source prebuild, before any worker.
+     reference = IndependentReference(build_directory)
+     result = dict(schema='rkte.internal03.integration.v1',
+-                  execution_commit=subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip(),
++                  **_package_execution_identity(),
+                   source_parents=dict(N02='c87cb20c991e63f24503a7bfa2225d96af83a5a2',
+                                       N03='85dcc8395398735523dfd60a914cf895e515af90',
+                                       RKTE02='d4ae08ada3e29752985275c02ac92ed8cefe2fae',

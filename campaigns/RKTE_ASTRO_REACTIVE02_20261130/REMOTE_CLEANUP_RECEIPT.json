@@ -1,0 +1,439 @@
+{
+  "schema": "rkte.remote_cleanup_receipt.v1",
+  "utc_started": "2026-11-30T08:19:29.050858+00:00",
+  "authorized_scope": "Remove only this task-created ns_bridge worktree after six deliverables saved and final PDF/source ZIP verified by parent.",
+  "target": "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge",
+  "expected_head": "d4ae08ada3e29752985275c02ac92ed8cefe2fae",
+  "commands": [
+    {
+      "label": "protected_head_before",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "9179edda9d18ab508b1a9f09cf3d4923d903c58a",
+      "stderr": ""
+    },
+    {
+      "label": "protected_head_before",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/ns_cowling_wt/cowling_c20_native_tov_pchip_20261123",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "b49d44bc0b2c774f4bd81ed6753f3795abddca6b",
+      "stderr": ""
+    },
+    {
+      "label": "protected_head_before",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/ns_cowling_wt/repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "546435b5bb2687283fea165357f0a01b3b662532",
+      "stderr": ""
+    },
+    {
+      "label": "target_head",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "d4ae08ada3e29752985275c02ac92ed8cefe2fae",
+      "stderr": ""
+    },
+    {
+      "label": "target_branch",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge",
+        "symbolic-ref",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "refs/heads/research/rkte-reactive02-20261130",
+      "stderr": ""
+    },
+    {
+      "label": "target_clean",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "worktree_list_before",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout": "worktree /home/cosmosapjw/Dropbox/NS_Cowling\nHEAD 9179edda9d18ab508b1a9f09cf3d4923d903c58a\nbranch refs/heads/remediation/2026-11-15-m5a-maxwell-eos-contracts\n\nworktree /home/cosmosapjw/ns_cowling_wt/cowling_c20_native_tov_pchip_20261123\nHEAD b49d44bc0b2c774f4bd81ed6753f3795abddca6b\nbranch refs/heads/research/nv1972-dme-hartree-fock-20261123\n\nworktree /home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge\nHEAD d4ae08ada3e29752985275c02ac92ed8cefe2fae\nbranch refs/heads/research/rkte-reactive02-20261130",
+      "stderr": ""
+    },
+    {
+      "label": "remote_branch_head",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/research/rkte-reactive02-20261130"
+      ],
+      "exit_code": 0,
+      "stdout": "d4ae08ada3e29752985275c02ac92ed8cefe2fae\trefs/heads/research/rkte-reactive02-20261130",
+      "stderr": ""
+    },
+    {
+      "label": "bundle_verify",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "bundle",
+        "verify",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/NS_Cowling_rkte_reactive02.bundle"
+      ],
+      "exit_code": 0,
+      "stdout": "The bundle contains this ref:\nd4ae08ada3e29752985275c02ac92ed8cefe2fae refs/heads/research/rkte-reactive02-20261130\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1",
+      "stderr": "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/NS_Cowling_rkte_reactive02.bundle is okay"
+    },
+    {
+      "label": "bundle_target_ref",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "bundle",
+        "list-heads",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/NS_Cowling_rkte_reactive02.bundle",
+        "refs/heads/research/rkte-reactive02-20261130"
+      ],
+      "exit_code": 0,
+      "stdout": "d4ae08ada3e29752985275c02ac92ed8cefe2fae refs/heads/research/rkte-reactive02-20261130",
+      "stderr": ""
+    },
+    {
+      "label": "fresh_target_head",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "d4ae08ada3e29752985275c02ac92ed8cefe2fae",
+      "stderr": ""
+    },
+    {
+      "label": "fresh_target_clean",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "fresh_target_branch",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge",
+        "symbolic-ref",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "refs/heads/research/rkte-reactive02-20261130",
+      "stderr": ""
+    },
+    {
+      "label": "fresh_remote_ref",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/research/rkte-reactive02-20261130"
+      ],
+      "exit_code": 0,
+      "stdout": "d4ae08ada3e29752985275c02ac92ed8cefe2fae\trefs/heads/research/rkte-reactive02-20261130",
+      "stderr": ""
+    },
+    {
+      "label": "fresh_full_history_verify",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "bundle",
+        "verify",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/NS_Cowling_rkte_reactive02.bundle"
+      ],
+      "exit_code": 0,
+      "stdout": "The bundle contains this ref:\nd4ae08ada3e29752985275c02ac92ed8cefe2fae refs/heads/research/rkte-reactive02-20261130\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1",
+      "stderr": "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/NS_Cowling_rkte_reactive02.bundle is okay"
+    },
+    {
+      "label": "worktree_remove",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "worktree",
+        "remove",
+        "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "worktree_list_after",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stdout": "worktree /home/cosmosapjw/Dropbox/NS_Cowling\nHEAD 9179edda9d18ab508b1a9f09cf3d4923d903c58a\nbranch refs/heads/remediation/2026-11-15-m5a-maxwell-eos-contracts\n\nworktree /home/cosmosapjw/ns_cowling_wt/cowling_c20_native_tov_pchip_20261123\nHEAD b49d44bc0b2c774f4bd81ed6753f3795abddca6b\nbranch refs/heads/research/nv1972-dme-hartree-fock-20261123",
+      "stderr": ""
+    },
+    {
+      "label": "protected_head_after",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "9179edda9d18ab508b1a9f09cf3d4923d903c58a",
+      "stderr": ""
+    },
+    {
+      "label": "protected_head_after",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/ns_cowling_wt/cowling_c20_native_tov_pchip_20261123",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "b49d44bc0b2c774f4bd81ed6753f3795abddca6b",
+      "stderr": ""
+    },
+    {
+      "label": "protected_head_after",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/ns_cowling_wt/repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "546435b5bb2687283fea165357f0a01b3b662532",
+      "stderr": ""
+    },
+    {
+      "label": "retained_local_branch",
+      "argv": [
+        "git",
+        "-C",
+        "/home/cosmosapjw/Dropbox/NS_Cowling",
+        "rev-parse",
+        "refs/heads/research/rkte-reactive02-20261130"
+      ],
+      "exit_code": 0,
+      "stdout": "d4ae08ada3e29752985275c02ac92ed8cefe2fae",
+      "stderr": ""
+    }
+  ],
+  "removed_paths": [
+    "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge"
+  ],
+  "protected_paths": [
+    "/home/cosmosapjw/Dropbox/NS_Cowling",
+    "/home/cosmosapjw/ns_cowling_wt/production_n02_20261130",
+    "/home/cosmosapjw/ns_cowling_wt/cowling_c20_native_tov_pchip_20261123",
+    "/home/cosmosapjw/ns_cowling_wt/repo"
+  ],
+  "other_historical_runs": "Preserved; no command targets them.",
+  "excluded_actions": [
+    "force deletion",
+    "branch deletion",
+    "gc",
+    "prune",
+    "process termination",
+    "shared infrastructure changes"
+  ],
+  "delivery_evidence_received": {
+    "integrated_pdf_sha256": "7360be97067db7415ba8b4694033edb8fa5bca169d30deabdf10baddbb557dc0",
+    "source_zip_bytes": 384922798,
+    "source_zip_sha256": "40e4b3209a789ffc03280d5e755b4214cc9e5ef85ddf139a36ee07c6fea02b44",
+    "verified_zip_payload_count": 2356
+  },
+  "prior_precheck_attempt": {
+    "result": "aborted_before_git_commands",
+    "reason": "Historically protected production_n02_20261130 directory was already absent on fresh inspection.",
+    "git_commands_run": 0,
+    "cleanup_mutation_performed": false
+  },
+  "protected_before": [
+    {
+      "path": "/home/cosmosapjw/Dropbox/NS_Cowling",
+      "head": "9179edda9d18ab508b1a9f09cf3d4923d903c58a",
+      "exists": true
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/production_n02_20261130",
+      "exists": false,
+      "note": "Already absent before this cleanup; not modified by this task."
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/cowling_c20_native_tov_pchip_20261123",
+      "head": "b49d44bc0b2c774f4bd81ed6753f3795abddca6b",
+      "exists": true
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/repo",
+      "head": "546435b5bb2687283fea165357f0a01b3b662532",
+      "exists": true
+    }
+  ],
+  "bundle": {
+    "path": "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/NS_Cowling_rkte_reactive02.bundle",
+    "bytes": 547496697,
+    "sha256": "f1a0a972b7c11217f666828071b5cd5820fded000332a15fcbc1b430330e7718",
+    "sha256_reconfirmed": "f1a0a972b7c11217f666828071b5cd5820fded000332a15fcbc1b430330e7718"
+  },
+  "process_cwd_pre_remove": {
+    "matching_processes": [],
+    "scanned_readable_cwds": 515,
+    "unreadable_same_uid_processes": [
+      1523,
+      1606,
+      2187,
+      2206
+    ]
+  },
+  "result": "removed_verified",
+  "exit_code": 0,
+  "utc_finished": "2026-11-30T08:21:46.816820+00:00",
+  "remote_receipt": "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/REMOTE_CLEANUP_RECEIPT.json",
+  "resume_utc": "2026-11-30T08:21:43.071031+00:00",
+  "previous_process_guard": {
+    "result": "aborted_before_remove",
+    "reason": "Four pre-existing Nov20 system agents have OS-restricted cwd observation; their identity is now recorded explicitly.",
+    "cleanup_mutation_performed": false
+  },
+  "process_cwd_final": {
+    "matching_processes": [],
+    "readable_cwds_scanned": 515,
+    "protected_preexisting_system_agents": [
+      {
+        "pid": 1523,
+        "metadata": "(sd-pam)        Fri Nov 20 18:37:41 2026",
+        "cwd_status": "OS-restricted; not probed with elevated access or terminated."
+      },
+      {
+        "pid": 1606,
+        "metadata": "(sd-pam)        Fri Nov 20 18:37:41 2026",
+        "cwd_status": "OS-restricted; not probed with elevated access or terminated."
+      },
+      {
+        "pid": 2187,
+        "metadata": "ssh-agent       Fri Nov 20 18:37:43 2026",
+        "cwd_status": "OS-restricted; not probed with elevated access or terminated."
+      },
+      {
+        "pid": 2206,
+        "metadata": "gpg-agent       Fri Nov 20 18:37:43 2026",
+        "cwd_status": "OS-restricted; not probed with elevated access or terminated."
+      }
+    ],
+    "unknown_same_uid_processes": [],
+    "observation_limit": "Four pre-existing Nov20 system agents have OS-restricted cwd; no matching accessible process cwd, and no elevated probing or process termination was performed."
+  },
+  "protected_after": [
+    {
+      "path": "/home/cosmosapjw/Dropbox/NS_Cowling",
+      "exists": true,
+      "head": "9179edda9d18ab508b1a9f09cf3d4923d903c58a"
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/production_n02_20261130",
+      "exists": false,
+      "note": "Already absent before any cleanup mutation; no command targeted it."
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/cowling_c20_native_tov_pchip_20261123",
+      "exists": true,
+      "head": "b49d44bc0b2c774f4bd81ed6753f3795abddca6b"
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/repo",
+      "exists": true,
+      "head": "546435b5bb2687283fea165357f0a01b3b662532"
+    }
+  ],
+  "recovery": {
+    "remote_branch": "https://github.com/cosmosapjw-quantum/NS_Cowling/tree/research/rkte-reactive02-20261130",
+    "commit": "d4ae08ada3e29752985275c02ac92ed8cefe2fae",
+    "retained_local_ref": "refs/heads/research/rkte-reactive02-20261130",
+    "bundle_path": "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/NS_Cowling_rkte_reactive02.bundle",
+    "bundle_sha256": "f1a0a972b7c11217f666828071b5cd5820fded000332a15fcbc1b430330e7718",
+    "restore_example": [
+      "git",
+      "-C",
+      "/home/cosmosapjw/Dropbox/NS_Cowling",
+      "worktree",
+      "add",
+      "/home/cosmosapjw/research_runs/RKTE_ASTRO_REACTIVE02_20261130/ns_bridge",
+      "research/rkte-reactive02-20261130"
+    ]
+  }
+}

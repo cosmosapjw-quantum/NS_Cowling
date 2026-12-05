@@ -8,6 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from .native import project_root as _package_source_root
 import csv
 import math
 import numpy as np
@@ -24,7 +25,7 @@ E2 = ALPHA * HBARC
 BCC = 0.895929255682
 U1 = 0.5113875
 SOURCE = "Pearson2018 Sec2.1, AppendixB; Pearson2011 Eqs16-22; AME2016/HFB22/Welker2017"
-MASS_PATH = Path(__file__).resolve().parents[2] / "data/outer_crust/hfb22_ame2016_cu.csv"
+MASS_PATH = _package_source_root() / "data/outer_crust/hfb22_ame2016_cu.csv"
 
 @dataclass(frozen=True)
 class MassCatalogue:

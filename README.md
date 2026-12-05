@@ -1,4 +1,72 @@
-# Integrated CompOSE EOS and relativistic Cowling pipeline v4
+# NS_Cowling: unified research source
+
+The 2026-12-05 integration brings the EOS/Cowling development branches, full-GR
+branch, RKTE reaction and neutrino-transport code, and the attached NS_URCA sources
+into one `main` history. The integration record is
+[docs/integration/2026-12-05/REPORT.md](docs/integration/2026-12-05/REPORT.md).
+Source integration preserves each component's physical scope and acceptance gates;
+it does not establish a coupled full-GR–RKTE–NS_URCA dynamical model.
+
+## Components and scope
+
+| Component | Active source | Scope and authority |
+|---|---|---|
+| EOS generation and matching | `fortran_eos/`, `python_frontend/compose_eos/` | Native Fortran production path; original-model fidelity and continuous full-crust coverage remain separately qualified. |
+| Relativistic Cowling | `oscillation_source/`, `python_frontend/compose_cowling/` | Scoped production-v1 TOV/Cowling path, sharp-interface contracts, native and independent reference checks. |
+| Full GR | `fortran_modes/`, `python_frontend/compose_modes/` | [Specification](docs/full_gr/SPEC.md), [claims](docs/full_gr/SPHERICAL_RELEASE_CLAIMS.md) and epoch DAG govern use. G21 remains `PARTIAL_SCOPED`; G23 remains `BLOCKED_DEPENDENCY`. |
+| RKTE reactions and neutrino transport | `python_frontend/compose_eos/rkte_*.py`, `validation/rkte_internal*/`, `campaigns/` | Source-locked finite-domain response/transport checks through Internal15 and AngularNC; saved campaign outputs remain historical evidence. |
+| NS_URCA | `legacy_ns_urca/` | Preserved standalone C++/Python cold HHJ npeμ radial reaction model; [original scope](legacy_ns_urca/README.md). |
+
+The current packages have one canonical source tree under `python_frontend/`.
+`eos_generator/compose_eos_pkg/` is a separate historical differential reference.
+Superseded cloud CSS and frozen-parity implementations and their original tests are
+preserved under `research/historical/`, with pinned source commits and replay notes.
+They do not override the current phase-aware matching contracts.
+
+## Install and reproduce integration checks
+
+The closed production-v1 contract requires Linux x86_64, Python 3.12.3,
+NumPy 2.4.2, SciPy 1.17.0 and GNU Fortran 13.3. The `integration` extra pins
+the two numerical Python packages, and CI uses Ubuntu 24.04/Python 3.12.3.
+A C++17 compiler, Make, BLAS and LAPACK are also required. From a
+fresh checkout:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[integration]'
+python scripts/run_unified_regression.py --suite all --output build/unified
+```
+
+The runner builds the native kernels, supplies the attached source-locked RKTE
+fixtures, and records commands, exit codes, versions, source hashes and JUnit
+results. Individual suites are `frontend`, `full-gr`, `rkte`, `legacy` and
+`native-maxwell`. The `legacy` suite allocates a new `legacy-N` subdirectory on each repeated
+run so previous numerical results cannot be reused.
+
+The full-GR suite reports six explicit skips when optional external G22 source
+packets are absent. Set `G22_PACKET_ROOT` to an existing validated packet collection
+to run those checks. RKTE fixture-dependent checks must execute; three tests that
+only inspect absent historical campaign outputs are explicitly deselected.
+These distinctions are recorded in each run's `receipt.json`.
+
+`unified-main.yml` runs these integration suites. The complementary
+`fortran-eos-ci.yml` runs native EOS, matching and legacy-generator regressions.
+Older large model-generation and census commands are preserved as historical
+workflows; this integration does not start a new research campaign.
+
+`python package_driver.py check api` reports current Git HEAD/tree/dirty state and
+an execution-source fingerprint. The attached ZIP's earlier component heads are
+reported separately as historical provenance. A source export without Git does
+not claim those older heads as its execution commit.
+
+The frozen full-GR epoch validator checks historical source bytes, including the
+G26 packaging hash. Replay it at the pinned full-GR head documented in the
+[integration report](docs/integration/2026-12-05/REPORT.md); its default and
+`--live` modes are not acceptance commands for the merged tree. Use the unified
+runner for current-source regressions. The original epoch claims remain unchanged.
+
+## EOS/Cowling background
 
 ## Scoped production-v1 research solver
 
@@ -8,10 +76,7 @@ The default numerical path is Fortran. The Python frontend exposes CompOSE readi
 
 The 2026-11-23 EOS generator and matching re-audit, expanded all-source campaign, numerical scope, and delivery instructions are documented in [the current audit report](docs/EOS_REAUDIT_ALL_PAIRS_20261123.md). Earlier native generation work is documented in [the 2026-11-17 research report](docs/research_matching_20261117/REPORT_KO.md), [the 18-model closure matrix](data/research_matching_20261117/generator/RETAINED_COHORT_MATRIX.json), and [reproduction and handoff instructions](docs/research_matching_20261117/HANDOFF_KO.md). Production model evaluation, minimization and matching run in Fortran; Python validates requests, transports data and decodes reports. Independent research oracles and the legacy Python implementation remain explicitly separate. Original-source fidelity, independent physical validation, numerical support and CompOSE comparison are separate judgments; exact CompOSE agreement is not an unconditional pass criterion.
 
-Install and test:
-
-    python -m pip install -e .
-    python -m pytest -q python_frontend/tests
+For installation and the integrated regression entry point, use the commands above.
 
 Native EOS executable:
 
@@ -35,12 +100,12 @@ Python API:
 
 The legacy Python implementation in eos_generator/compose_eos_pkg/ is preserved as a read-only characterization and differential reference; it is not a production calculation path. Production EOS generation, thermodynamic conversion, matching and physical verification run in Fortran. Python handles requests, file transport, native invocation, report aggregation and presentation. The seven canonical matching methods and their exact contracts are described in [the current matching specification](docs/FORTRAN_EOS_CRUST_CORE_MATCHING_V1.md). The native API includes a genuine sharp Maxwell transition; it does not route that name to the historical zero-jump pressure plateau. Matching views preserve physical columns and phase labels, and any removal of auxiliary columns or abundances is explicit and recorded. No abundances are fabricated.
 
-The stellar solver is nonrotating, spherical, perfect-fluid ell=2 polar modes in the relativistic Cowling approximation, with cold barotropic perturbations and a finite positive pressure surface cutoff. It is not a full-GR metric-perturbation calculation and does not compute gravitational-wave damping.
+The `compose_cowling` stellar solver is nonrotating, spherical, perfect-fluid ell=2 polar modes in the relativistic Cowling approximation, with cold barotropic perturbations and a finite positive pressure surface cutoff. It is not a full-GR metric-perturbation calculation and does not compute gravitational-wave damping.
 
 
 ## Native crust-core matching
 
-The native API exposes `cubic_F`, `quintic_F`, `cubic_P`, `quintic_P`, `first_law_constrained_hermite_pressure_bridge`, `css`, and `maxwell`. The first five construct continuous bridges; CSS can carry a crust-side density jump, and Maxwell solves equality of pressure and chemical potential with a nonzero density jump. The old Python pressure-plateau alias remains confined to the legacy package.
+The current `match_crust_core` API exposes `cubic_F`, `quintic_F`, `cubic_P`, `quintic_P`, `first_law_constrained_hermite_pressure_bridge` and `css`. The first five construct continuous bridges; CSS can carry a crust-side density jump. The separate sharp-Maxwell native kernel solves equality of pressure and chemical potential with a nonzero density jump; the generic `match_crust_core(method="maxwell")` entry currently rejects that request, so it must not be used as a shortcut to the sharp-interface path. The old Python pressure-plateau alias remains confined to the legacy package.
 
 The 2026-11-23 matcher retries rejected construction windows and exhausts the supplied eligible endpoint grid before declaring that search unsuccessful. Polynomial pieces are checked at their floating-point extrema; the first-law pressure bridge uses its analytic interval certificate as well as diagnostic samples. These are floating-point certificates, not rigorous interval-arithmetic proofs. Retained source domains and serialized outputs receive separate checks. Failed construction, unsupported multiple coexistence roots, missing source inputs, and post-construction admission failures remain distinct outcomes.
 

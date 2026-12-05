@@ -26,6 +26,8 @@ SOURCE_SHA="299de43bb4f0a87ebfc4f1139ab3c8b51c344937ec3637cdff644e9ca8ab2c04"
 
 @pytest.fixture(scope="module")
 def maxwell():
+    # The frozen Nov20 PCHIP root anchor uses the Python source/grid backend.
+    # N02's native source-exact migration is tested separately in production/.
     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==SOURCE_SHA
     with zipfile.ZipFile(SOURCE) as z:
         with zipfile.ZipFile(io.BytesIO(
@@ -34,7 +36,7 @@ def maxwell():
     eos=SharpContractEnthalpyEOS(WholeCrustBarotrope.from_contract(json.loads(raw)))
     bg=solve_sharp_background_native(eos,.30385128926615257,
          surface_h=3e-8,rtol=3e-10,atol=3e-11,
-         max_step_h=.004,native_samples=2049)
+         max_step_h=.004,native_samples=2049,source_backend="python_reference")
     st=CowlingSettings(surface_h=3e-8,rtol=1e-9,atol=1e-12,
                        max_step_h=.002,root_xtol_hz=1e-6)
     return NativeSharpCowlingDVODE(bg,st,samples=8193,
@@ -114,6 +116,8 @@ def test_phasewise_root_restores_smooth_native_setup_identity(maxwell):
 
 @pytest.mark.slow
 def test_css_slow_pchip_remains_numerically_unresolved_not_admitted():
+    # Preserve the observed legacy Python-grid rejection; it is not a claim
+    # that every later PCHIP discretization must fail or has source-exact accuracy.
     with zipfile.ZipFile(SOURCE) as z:
         with zipfile.ZipFile(io.BytesIO(
                 z.read("05_SPG5_PK1_10_WHOLE_STARS.zip"))) as inner:
@@ -121,7 +125,7 @@ def test_css_slow_pchip_remains_numerically_unresolved_not_admitted():
     eos=SharpContractEnthalpyEOS(WholeCrustBarotrope.from_contract(json.loads(raw)))
     bg=solve_sharp_background_native(eos,.192510767556007,
          surface_h=3e-8,rtol=3e-10,atol=3e-11,
-         max_step_h=.004,native_samples=2049)
+         max_step_h=.004,native_samples=2049,source_backend="python_reference")
     st=CowlingSettings(surface_h=3e-8,rtol=1e-9,
         atol=1e-12,max_step_h=.002)
     solver=NativeSharpCowlingDVODE(bg,st,samples=4097,

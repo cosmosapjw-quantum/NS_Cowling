@@ -1,0 +1,80 @@
+--- a/python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py
++++ b/python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py
+@@ -113,10 +113,13 @@
+ 
+ @pytest.mark.slow
+ def test_native_direct_source_restarts_at_resolved_sound_speed_jumps():
++    # These fixed tolerance controls use the original Python source grid.
++    # N02 changed the default source/grid backend; preserve this historical
++    # comparison without relaxing the 1e-5 physical admission gate.
+     eos=source_eos()
+     bg=solve_sharp_background_native(eos,.192510767556007,
+         surface_h=3e-8,rtol=3e-10,atol=3e-11,
+-        max_step_h=.004,native_samples=2049)
++        max_step_h=.004,native_samples=2049,source_backend="python_reference")
+     settings=[CowlingSettings(surface_h=3e-8,rtol=r,
+                  atol=r*1e-3,max_step_h=step)
+               for r,step in ((1e-8,.002),(1e-9,.001),(1e-10,.0005))]
+--- a/python_frontend/tests/test_sharp_native_onejump_root_20261120.py
++++ b/python_frontend/tests/test_sharp_native_onejump_root_20261120.py
+@@ -26,6 +26,8 @@
+ 
+ @pytest.fixture(scope="module")
+ def maxwell():
++    # The frozen Nov20 PCHIP root anchor uses the Python source/grid backend.
++    # N02's native source-exact migration is tested separately in production/.
+     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==SOURCE_SHA
+     with zipfile.ZipFile(SOURCE) as z:
+         with zipfile.ZipFile(io.BytesIO(
+@@ -34,7 +36,7 @@
+     eos=SharpContractEnthalpyEOS(WholeCrustBarotrope.from_contract(json.loads(raw)))
+     bg=solve_sharp_background_native(eos,.30385128926615257,
+          surface_h=3e-8,rtol=3e-10,atol=3e-11,
+-         max_step_h=.004,native_samples=2049)
++         max_step_h=.004,native_samples=2049,source_backend="python_reference")
+     st=CowlingSettings(surface_h=3e-8,rtol=1e-9,atol=1e-12,
+                        max_step_h=.002,root_xtol_hz=1e-6)
+     return NativeSharpCowlingDVODE(bg,st,samples=8193,
+@@ -114,6 +116,8 @@
+ 
+ @pytest.mark.slow
+ def test_css_slow_pchip_remains_numerically_unresolved_not_admitted():
++    # Preserve the observed legacy Python-grid rejection; it is not a claim
++    # that every later PCHIP discretization must fail or has source-exact accuracy.
+     with zipfile.ZipFile(SOURCE) as z:
+         with zipfile.ZipFile(io.BytesIO(
+                 z.read("05_SPG5_PK1_10_WHOLE_STARS.zip"))) as inner:
+@@ -121,7 +125,7 @@
+     eos=SharpContractEnthalpyEOS(WholeCrustBarotrope.from_contract(json.loads(raw)))
+     bg=solve_sharp_background_native(eos,.192510767556007,
+          surface_h=3e-8,rtol=3e-10,atol=3e-11,
+-         max_step_h=.004,native_samples=2049)
++         max_step_h=.004,native_samples=2049,source_backend="python_reference")
+     st=CowlingSettings(surface_h=3e-8,rtol=1e-9,
+         atol=1e-12,max_step_h=.002)
+     solver=NativeSharpCowlingDVODE(bg,st,samples=4097,
+--- a/python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py
++++ b/python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py
+@@ -127,13 +127,18 @@
+         atol=1e-12,max_step_h=.002)
+     hybrid=NativeSharpCowlingDVODE(bg,settings,samples=129,
+         coefficient_backend="hybrid_cs2")
+-    original=eos.state_at_enthalpy
+-    def corrupted_source(h,side="high"):
++    # N02 wraps eos, and N05 validates source states before registering a C
++    # callback. Inject at the callback coefficient seam, after that preflight.
++    original=hybrid._source_coefficients
++    callback_entries=[]
++    def corrupted_source(phase,svalue):
++        callback_entries.append(float(svalue))
+         raise ValueError("INJECTED_HYBRID_SOURCE_FAILURE")
+-    monkeypatch.setattr(eos,"state_at_enthalpy",corrupted_source)
++    monkeypatch.setattr(hybrid,"_source_coefficients",corrupted_source)
+     with pytest.raises(RuntimeError,match="INJECTED_HYBRID_SOURCE_FAILURE"):
+         hybrid.matching_residual(3736.2,conversion="slow")
+-    monkeypatch.setattr(eos,"state_at_enthalpy",original)
++    assert callback_entries
++    monkeypatch.setattr(hybrid,"_source_coefficients",original)
+     # The F90 C callback pointer must be reset even on a physics source
+     # exception: a new default PCHIP mode must not reuse stale callbacks.
+     default=NativeSharpCowlingDVODE(bg,settings,samples=1025)

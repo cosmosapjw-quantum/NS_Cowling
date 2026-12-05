@@ -1,0 +1,83 @@
+{
+  "schema": "ns_cowling.final_bounded_change_review.v1",
+  "reviewer": "history_audit",
+  "created_utc": "2026-12-05T04:47:12.432301+00:00",
+  "scope": "Read-only review of sharp historical test patch and applied solver/generator repair diff. No test execution or active source edits by reviewer.",
+  "status": "no_new_blocker_static_review_complete",
+  "sharp_patch": {
+    "path": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/sharp_contract/sharp_historical_contract.patch",
+    "sha256": "0fe5da2404e55ba8a556304bd3e006db25772bdea6169b2465f54866397fbd6a",
+    "files": [
+      {
+        "path": "python_frontend/tests/test_sharp_cowling_exact_source_callback_20261119.py",
+        "base_sha256": "dc7e886bbd0b4260410a26076ecee1f24ae25c153ec04d0b0a2e485e0f3e5773",
+        "candidate_sha256": "f1a4473c091f7a1e075273486e7fcbe1a85c60a86421848dedc659622257407b",
+        "active_sha256_at_review": "f1a4473c091f7a1e075273486e7fcbe1a85c60a86421848dedc659622257407b",
+        "all_numeric_literals_unchanged": true,
+        "all_existing_assertions_preserved": true,
+        "pytest_raises_contracts_unchanged": true
+      },
+      {
+        "path": "python_frontend/tests/test_sharp_native_onejump_root_20261120.py",
+        "base_sha256": "b44857d46a1c9e8d9ca93e297afc70af82860dbbe656ea70b95e1ef6ec443ace",
+        "candidate_sha256": "8a1f1dabb6f2a68ffdaa4645d63143461f31cb97fa64b3451a472bb47c4694d4",
+        "active_sha256_at_review": "8a1f1dabb6f2a68ffdaa4645d63143461f31cb97fa64b3451a472bb47c4694d4",
+        "all_numeric_literals_unchanged": true,
+        "all_existing_assertions_preserved": true,
+        "pytest_raises_contracts_unchanged": true
+      },
+      {
+        "path": "python_frontend/tests/test_sharp_cowling_hybrid_cs2_20261120.py",
+        "base_sha256": "3cbd73439fbb6f70013bbbf4e8817304d9115b4a7433e1948b8cd38c32435c6e",
+        "candidate_sha256": "10c6a60dac5b35e92bd459514781b209addb005fd76a4bdeae3f938691da6e67",
+        "active_sha256_at_review": "10c6a60dac5b35e92bd459514781b209addb005fd76a4bdeae3f938691da6e67",
+        "all_numeric_literals_unchanged": true,
+        "all_existing_assertions_preserved": true,
+        "pytest_raises_contracts_unchanged": true
+      }
+    ],
+    "decision": "Explicit python_reference restores the declared historical source/grid configuration while preserving existing frequencies, tolerances, profiles and expected legacy rejection. No migration or accuracy threshold was widened.",
+    "callback_fault_injection": {
+      "target": "hybrid._source_coefficients",
+      "supporting_source": "python_frontend/compose_eos/stellar_sharp_native.py",
+      "supporting_source_sha256": "dd28b3c1b79460c709e90745b98f2379ca864cb4939fbc245e5219048354b60a",
+      "reason": "The sole runtime call to this method in the implementation is inside ctypes CFUNCTYPE exact_background, registered with cowling_native_set_source_callback before native segment integration. callback_entries is populated there, establishing fault injection after source preflight. The callback records the injected exception, registration is cleared in finally, and RuntimeError propagates afterward; the following PCHIP shot asserts finite output and zero callback RHS calls.",
+      "strict_admission": "Production abs(residual) and join_relative thresholds remain 1e-5."
+    }
+  },
+  "solver_generator_repairs": {
+    "proposal_manifest": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/fix_proposal_manifest.json",
+    "proposal_manifest_sha256": "61d44fc6d7385c83e9637f8716465e73c1096b4b2259b9cc146522f43cbfa4c7",
+    "files": [
+      {
+        "path": "python_frontend/compose_cowling/solver.py",
+        "active_sha256": "57bab97a18a9ce534494b256dc8e550fb20c7db2f6bdf2d031a2201963da0a47",
+        "matches_proposal_after_sha256": true,
+        "patch_sha256": "b654c02437dc4ee88cd203b5085eab2ee846898f05cfaec6320cb9c9fe5c17e2"
+      },
+      {
+        "path": "fortran_eos/run-generator.sh",
+        "active_sha256": "211391aee0ccad9af26e5a93ee260bf0cfd768ce46ff816de634762958591111",
+        "matches_proposal_after_sha256": true,
+        "patch_sha256": "b48a7d56d55b5f4f8e198d14e5866ccf89ace18ca5716f93893248ed5bd84b10"
+      },
+      {
+        "path": "python_frontend/tests/production/test_generator_executable_dispatch.py",
+        "active_sha256": "a32c7ca165e94d4b8113767d32c2a15e0db1fac838737a11cbc6788f4ef08a48",
+        "matches_proposal_after_sha256": true,
+        "patch_sha256": "ded32d9315f8ef17cabe62468c43b9a63bed1efba3001ce34ea9b1e9552d3be1"
+      }
+    ],
+    "solver_restoration": "Restored solve_cowling_spectrum executable body AST exactly matches parent 446db5565a293e1adc4d2c7c2aa2a2d447e3d942 while preserving the current integrated function signature and qualified _compile_solver path. Required hashlib, shutil and project_root imports restored.",
+    "generator_selection": "Select exactly one existing executable whose basename is compose_eos_generate from all five outputs; fail on missing/duplicate/nonexecutable match. Quoted paths and unchanged set -e behavior preserve spaces and build-helper failure propagation.",
+    "focused_test_contract": "Five subprocess cases cover named dispatch amid five artifacts with spaces, missing/duplicate/nonexecutable generator and failed ensure without dispatch. Reviewed, not rerun by this reviewer.",
+    "qualification_receipt": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_extra_diagnosis/final_candidate_validation_receipt.json"
+  },
+  "findings": [],
+  "limits": [
+    "Four-case final sharp qualification is owned by maxwell_resolution and was still running at the last read; this static review does not claim its completion.",
+    "Historical PCHIP rejection remains scoped to its original configuration and does not assert failure of every later discretization.",
+    "Source-exact B09/B10 migration tolerances are not reclassified as PCHIP absolute-accuracy tolerances."
+  ],
+  "review_artifact_only_written": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/final_change_review.json"
+}

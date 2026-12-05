@@ -47,7 +47,8 @@ REQUIRED_SYMBOLS=(
     "source_density_h","source_phase_grid","source_state_batch","source_validate","tov_native_geometry",
     "tov_native_pchip_slopes","tov_native_phase_values","tov_native_profile","tov_native_two_phase_sweep")
 TARGETS={"cowling":("libcowling.so",),"solver":("case_driver","cell_solve"),
-         "eos":("compose_eos_fortran","compose_eos_generate")}
+         "eos":("compose_eos_fortran","compose_eos_generate",
+                "compose_eos_import_cold_table","nv_hf_probe","nv_profile_verify")}
 EOS_FLAGS="-std=f2018 -O2 -ffree-line-length-none -fimplicit-none -fcheck=all"
 LEGACY_FLAGS="-std=legacy -O2 -ffixed-line-length-none"
 SHARED_FLAGS="-O2 -fPIC -shared -ffree-line-length-none"
@@ -89,7 +90,12 @@ def libraries(path):
     return out
 def profile(target):
     if target=="eos":
-        return {"compile":(os.environ.get("FFLAGS") or EOS_FLAGS).split(),
+        openmp=os.environ.get("COMPOSE_EOS_OPENMP","0")
+        if openmp not in ("0","1"):
+            raise BuildError("COMPOSE_EOS_OPENMP must be 0 or 1","INVALID_BUILD_REQUEST")
+        compile_flags=(os.environ.get("FFLAGS") or EOS_FLAGS).split()
+        if openmp=="1":compile_flags.append("-fopenmp")
+        return {"compile":compile_flags,
             "legacy":(os.environ.get("SLSQP_FFLAGS") or LEGACY_FLAGS).split(),
             "link":os.environ.get("LDFLAGS","").split(),
             "libs":(os.environ.get("NATIVE_LIBS") or "-llapack -lblas").split()}
@@ -130,6 +136,8 @@ def identity(root,target):
     tools={k:file_id(executable(run([fc,"-print-prog-name="+k]).strip())) for k in ("f951","as","ld","collect2")}
     libnames=["libgfortran.so","libquadmath.so","libgcc_s.so.1","libm.so.6","libc.so.6"]
     linkargs=flags["compile"]+flags["link"]+flags["libs"]
+    # GNU OpenMP implicitly links its runtime; include its bytes in the key.
+    if "-fopenmp" in linkargs:libnames.append("libgomp.so")
     search=[]
     for i,x in enumerate(linkargs):
         if x=="-L" and i+1<len(linkargs):search.append(linkargs[i+1])

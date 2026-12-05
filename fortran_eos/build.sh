@@ -10,6 +10,11 @@ esac
 BUILD="${1:-$ROOT/build/compose_eos_fortran}"
 FC="${FC:-gfortran}"
 FLAGS="${FFLAGS:--std=f2018 -O2 -ffree-line-length-none -fimplicit-none -fcheck=all}"
+case "${COMPOSE_EOS_OPENMP-0}" in
+  0) ;;
+  1) FLAGS="$FLAGS -fopenmp" ;;
+  *) echo 'COMPOSE_EOS_OPENMP must be 0 or 1' >&2; exit 2 ;;
+esac
 LEGACY_FLAGS="${SLSQP_FFLAGS:--std=legacy -O2 -ffixed-line-length-none}"
 LINK_FLAGS="${LDFLAGS:-}"
 NATIVE_LIBS="${NATIVE_LIBS:--llapack -lblas}"
@@ -64,6 +69,9 @@ done
 NATIVE_MODULES=(
   compose_eos_optimize_native compose_eos_core_native compose_eos_core_domain compose_eos_gdfm_native
   compose_eos_lower_crust_native compose_eos_crust_attachment compose_eos_tf_models compose_eos_spg_native compose_eos_spatial_tf
+  compose_eos_bps_primary compose_eos_bbp_primary compose_eos_nv_primary
+  compose_eos_bbp_original compose_eos_nv_original compose_eos_myers1966
+  compose_eos_nv_dme compose_eos_nv_hf
 )
 NATIVE_OBJECTS=()
 for name in "${NATIVE_MODULES[@]}"; do
@@ -74,6 +82,19 @@ compile compose_eos_generate app
 "$FC" "${FARGS[@]}" "$STAGE/obj/compose_eos_types.o" "$STAGE/obj/compose_eos_io.o" \
   "${NATIVE_OBJECTS[@]}" "$STAGE/obj/slsqp_optmz.o" "$STAGE/obj/compose_eos_generate.o" \
   "${LINK_ARGS[@]}" "${LIB_ARGS[@]}" -o "$STAGE/compose_eos_generate"
+compile nv_hf_probe app
+# The HF diagnostic is independent of legacy TF/SPG optimizers. Link only its
+# actual dependency closure, avoiding unused code and SPG trampoline metadata.
+"$FC" "${FARGS[@]}" "$STAGE/obj/compose_eos_types.o" \
+  "$STAGE/obj/compose_eos_nv_primary.o" "$STAGE/obj/compose_eos_nv_original.o" \
+  "$STAGE/obj/compose_eos_nv_dme.o" "$STAGE/obj/compose_eos_nv_hf.o" "$STAGE/obj/nv_hf_probe.o" \
+  "${LINK_ARGS[@]}" "${LIB_ARGS[@]}" -o "$STAGE/nv_hf_probe"
+compile compose_eos_import_cold_table app
+"$FC" "${FARGS[@]}" "$STAGE/obj/compose_eos_types.o" "$STAGE/obj/compose_eos_io.o" \
+  "$STAGE/obj/compose_eos_import_cold_table.o" "${LINK_ARGS[@]}" -o "$STAGE/compose_eos_import_cold_table"
+compile nv_profile_verify app
+"$FC" "${FARGS[@]}" "$STAGE/obj/compose_eos_types.o" "$STAGE/obj/compose_eos_io.o" \
+  "$STAGE/obj/nv_profile_verify.o" "${LINK_ARGS[@]}" -o "$STAGE/nv_profile_verify"
 AFTER="$(signature)"
 if [[ "$BEFORE" != "$AFTER" ]]; then
   printf '%s\n' 'Fortran sources or build configuration changed during compilation; refusing to publish a stale build.' >&2
@@ -81,12 +102,15 @@ if [[ "$BEFORE" != "$AFTER" ]]; then
 fi
 # Verify complete staged output before changing the explicit build directory.
 "$BUILD_PYTHON" "$SRC/build_support.py" record eos --root "$ROOT" --directory "$STAGE" --expected "$AFTER"
-# Publish only after both executables have compiled successfully.
+# Publish only after all five executables have compiled successfully.
 mkdir -p "$BUILD/mod" "$BUILD/obj"
 cp "$STAGE/mod/"*.mod "$BUILD/mod/"
 cp "$STAGE/obj/"*.o "$BUILD/obj/"
 mv "$STAGE/compose_eos_fortran" "$BUILD/compose_eos_fortran"
 mv "$STAGE/compose_eos_generate" "$BUILD/compose_eos_generate"
+mv "$STAGE/compose_eos_import_cold_table" "$BUILD/compose_eos_import_cold_table"
+mv "$STAGE/nv_hf_probe" "$BUILD/nv_hf_probe"
+mv "$STAGE/nv_profile_verify" "$BUILD/nv_profile_verify"
 # Commit-point is a complete manifest, not executable existence.
 printf '%s\n' "$AFTER" > "$STAGE/.source-signature"
 mv "$STAGE/.source-signature" "$BUILD/.source-signature"

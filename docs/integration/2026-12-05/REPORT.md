@@ -244,3 +244,24 @@ The original root checksum manifest is preserved byte-for-byte as
 The active manifest preserves exactly that path set and refreshes 33 changed
 entries for the integrated bytes. Both active and legacy checksum commands
 exited zero. The historical snapshot remains byte-identical.
+
+## Remote integration and CI follow-up
+
+The first normal push delivered commit
+`97a0aaf79cd0647feb0333244c52a9912171faee`, tree
+`794244d293d7590be42881cc3f33783b2530e0c2`. GitHub marked PRs #1 and #16
+merged automatically. The other 20 originally open PRs targeted older development
+branches. Their exact heads were already ancestors of main; GitHub refused
+retargeting with HTTP 422 because no new commits remained. They were closed
+after integration, not represented as GitHub `merged` states. No open PR remained
+and no PR head changed. The [remote receipt](../../../artifacts/integration/20261205/remote/first_main_delivery_and_prs.json)
+records each disposition; previously closed #8 also has its head in main.
+
+The first native EOS CI completed successfully. Maxwell CI passed its 126 native
+checks and eight Python reference tests, then its plain `fpm run` rebuilt with
+default flags and rejected a long Fortran line. The follow-up gives all four
+run sites the same compiler and runtime-check flags as the successful test/build
+steps. YAML and all nine shell blocks were checked. Physics sources, solver
+parameters, numerical thresholds and the 1,368-file local execution fingerprint
+remain unchanged. Current full-suite and repaired Maxwell results are available
+in GitHub Actions for the latest main commit; the original failure is retained.

@@ -1,0 +1,105 @@
+{
+  "schema": "ns_cowling.maxwell_ci_flag_consistency_fix.v1",
+  "created_utc": "2026-12-05T05:03:41.777131+00:00",
+  "status": "off_tree_candidate_ready",
+  "source_commit": "97a0aaf79cd0647feb0333244c52a9912171faee",
+  "workflow_path": ".github/workflows/maxwell-native-fortran.yml",
+  "before_sha256": "57c87620ced9840a904973efcbf3ce64ffe435ef6b2e4cf902eabd6addd30c14",
+  "candidate_path": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/maxwell_ci_fix.yml",
+  "candidate_sha256": "90d5261109dccd531756271bacbc61575ce065c102bc0495100d8000be77dfbe",
+  "patch_path": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/maxwell_ci_fix.patch",
+  "patch_sha256": "02180be7b1481b52b8d576314a06f968a5736a2133faf585e5445606a21bb245",
+  "initial_failure": {
+    "run_id": 47481318356,
+    "job_id": 145552703623,
+    "job_url": "https://github.com/cosmosapjw-quantum/NS_Cowling/actions/runs/47481318356/job/145552703623",
+    "step": "Exercise normalized-table production case driver",
+    "file": "oscillation_source/solutions/src/eos/ns_table_eos.f90",
+    "line": 295,
+    "error": "Error: Line truncated at (1) [-Werror=line-truncation]",
+    "reason": "Plain fpm run starts a new build without the compiler flags already used by the successful fpm test/build steps."
+  },
+  "change": "Add identical explicit compiler/flags to all four fpm run sites, including run_spectrum_case. No physics, solver inputs, validation assertions or tolerance changes.",
+  "compiler": "gfortran",
+  "flags": "-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none",
+  "affected_run_sites": 4,
+  "affected_runtime_invocations": 7,
+  "all_fpm_compile_commands": [
+    {
+      "operation": "test",
+      "step": "Run native Fortran tests with runtime checks",
+      "line": "fpm test --compiler gfortran --flag \"-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none\" 2>&1 | tee ../../dist/maxwell-native-fpm-test.log"
+    },
+    {
+      "operation": "build",
+      "step": "Build production case driver",
+      "line": "fpm build --compiler gfortran --flag \"-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none\" 2>&1 | tee ../../dist/maxwell-native-fpm-build.log"
+    },
+    {
+      "operation": "run",
+      "step": "Exercise normalized-table production case driver",
+      "line": "fpm run --compiler gfortran --flag \"-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none\" --target case_driver -- maxwell_table_cowling ../../dist/maxwell_table_fixture.nml 2>&1 | tee ../../dist/maxwell-table-cli.log"
+    },
+    {
+      "operation": "run",
+      "step": "Exercise normalized-table production case driver",
+      "line": "fpm run --compiler gfortran --flag \"-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none\" --target case_driver -- maxwell_table_spectrum ../../dist/maxwell_table_fixture.nml 2>&1 | tee ../../dist/maxwell-spectrum-cli.log"
+    },
+    {
+      "operation": "run",
+      "step": "Exercise normalized-table production case driver",
+      "line": "fpm run --compiler gfortran --flag \"-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none\" --target case_driver -- maxwell_table_spectrum ../../dist/maxwell_table_rapid_fixture.nml 2>&1 | tee ../../dist/maxwell-rapid-spectrum-cli.log"
+    },
+    {
+      "operation": "run",
+      "step": "Exercise normalized-table production case driver",
+      "line": "fpm run --compiler gfortran --flag \"-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none\" --target case_driver -- maxwell_table_spectrum \"../../dist/${nml}\" 2>&1 | tee \"../../dist/${log}\""
+    }
+  ],
+  "verification": {
+    "yaml_parse": "passed",
+    "bash_syntax_steps": [
+      {
+        "step": "Install native compiler",
+        "exit_code": 0
+      },
+      {
+        "step": "Install Fortran Package Manager",
+        "exit_code": 0
+      },
+      {
+        "step": "Run native Fortran tests with runtime checks",
+        "exit_code": 0
+      },
+      {
+        "step": "Build production case driver",
+        "exit_code": 0
+      },
+      {
+        "step": "Run Python Maxwell reference tests",
+        "exit_code": 0
+      },
+      {
+        "step": "Exercise normalized-table production case driver",
+        "exit_code": 0
+      },
+      {
+        "step": "Run independent Python/SciPy phase-aware reference validation",
+        "exit_code": 0
+      },
+      {
+        "step": "Record imported phase-aware and EOS source identities",
+        "exit_code": 0
+      },
+      {
+        "step": "Record exact source identity",
+        "exit_code": 0
+      }
+    ],
+    "all_six_compile_commands_use_identical_compiler_flags": true,
+    "git_apply_check_exit": 0,
+    "active_workflow_unchanged": true,
+    "new_physics_or_solver_execution": false,
+    "remote_execution_of_fix": "not yet executed; parent applies and pushes"
+  }
+}

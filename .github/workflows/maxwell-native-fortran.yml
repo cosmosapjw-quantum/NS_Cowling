@@ -87,17 +87,17 @@ jobs:
         working-directory: oscillation_source/solutions
         run: |
           set -euo pipefail
-          fpm run --target case_driver -- maxwell_table_cowling ../../dist/maxwell_table_fixture.nml 2>&1 | tee ../../dist/maxwell-table-cli.log
+          fpm run --compiler gfortran --flag "-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none" --target case_driver -- maxwell_table_cowling ../../dist/maxwell_table_fixture.nml 2>&1 | tee ../../dist/maxwell-table-cli.log
           grep -E '^result_valid[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-table-cli.log
           grep -E '^cowling_shot_valid[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-table-cli.log
-          fpm run --target case_driver -- maxwell_table_spectrum ../../dist/maxwell_table_fixture.nml 2>&1 | tee ../../dist/maxwell-spectrum-cli.log
+          fpm run --compiler gfortran --flag "-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none" --target case_driver -- maxwell_table_spectrum ../../dist/maxwell_table_fixture.nml 2>&1 | tee ../../dist/maxwell-spectrum-cli.log
           grep -E '^spectrum_scan_valid[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-spectrum-cli.log
           grep -E '^spectrum_all_trials_succeeded[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-spectrum-cli.log
           grep -E '^spectrum_valid[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-spectrum-cli.log
           grep -E '^spectrum_roots_found[[:space:]]+int[[:space:]]+2$' ../../dist/maxwell-spectrum-cli.log
           grep -E '^spectrum_root_valid_00001[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-spectrum-cli.log
           grep -E '^spectrum_root_valid_00002[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-spectrum-cli.log
-          fpm run --target case_driver -- maxwell_table_spectrum ../../dist/maxwell_table_rapid_fixture.nml 2>&1 | tee ../../dist/maxwell-rapid-spectrum-cli.log
+          fpm run --compiler gfortran --flag "-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none" --target case_driver -- maxwell_table_spectrum ../../dist/maxwell_table_rapid_fixture.nml 2>&1 | tee ../../dist/maxwell-rapid-spectrum-cli.log
           grep -E '^spectrum_scan_valid[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-rapid-spectrum-cli.log
           grep -E '^spectrum_all_trials_succeeded[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-rapid-spectrum-cli.log
           grep -E '^spectrum_valid[[:space:]]+bool[[:space:]]+true$' ../../dist/maxwell-rapid-spectrum-cli.log
@@ -107,7 +107,7 @@ jobs:
           run_spectrum_case() {
             local nml="$1"
             local log="$2"
-            fpm run --target case_driver -- maxwell_table_spectrum "../../dist/${nml}" 2>&1 | tee "../../dist/${log}"
+            fpm run --compiler gfortran --flag "-std=f2018 -O0 -g -fcheck=all -ffree-line-length-none -fimplicit-none" --target case_driver -- maxwell_table_spectrum "../../dist/${nml}" 2>&1 | tee "../../dist/${log}"
             grep -E '^spectrum_scan_valid[[:space:]]+bool[[:space:]]+true$' "../../dist/${log}"
             grep -E '^spectrum_all_trials_succeeded[[:space:]]+bool[[:space:]]+true$' "../../dist/${log}"
             grep -E '^spectrum_valid[[:space:]]+bool[[:space:]]+true$' "../../dist/${log}"

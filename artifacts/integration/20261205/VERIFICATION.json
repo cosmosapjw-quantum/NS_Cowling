@@ -139,8 +139,9 @@
     "refreshed_entries": 33,
     "legacy_entries": 439,
     "both_sha256sum_commands_exit_code": 0,
-    "root_manifest_sha256": "765f8e35b80d3b188fde2313938d86936ed705c83c400f083cf0c9c8217e63ad",
-    "receipt": "checksums/refresh.json"
+    "root_manifest_sha256": "0ce85028d45d83516f5441ee4d89f0462e3f4542b9d930d366869d2f06b35e9c",
+    "receipt": "checksums/refresh.json",
+    "followup_receipt": "checksums/after_ci_repair.json"
   },
   "historical_epoch": {
     "head": "69da77d85c3791554d1e9ac7d934e2a59aa53f55",
@@ -178,5 +179,16 @@
     "remote_sha_pr_disposition_and_cleanup": "Verify from GitHub and final task delivery; this file is recorded before pushing and does not predict remote outcomes"
   },
   "scientific_claims_changed": false,
-  "staging": "checksums/staging.json"
+  "staging": "checksums/staging.json",
+  "first_remote_delivery": "remote/first_main_delivery_and_prs.json",
+  "ci_followup": {
+    "source_parent": "97a0aaf79cd0647feb0333244c52a9912171faee",
+    "changed_executable_workflow": ".github/workflows/maxwell-native-fortran.yml",
+    "reason": "fpm run rebuilt with default flags and rejected a long Fortran line; all4run sites now preserve successfully tested compiler/runtime flags",
+    "candidate_workflow_sha256": "90d5261109dccd531756271bacbc61575ce065c102bc0495100d8000be77dfbe",
+    "physics_runtime_source_fingerprint_unchanged": true,
+    "receipt": "repairs/maxwell_ci_fix_receipt.json",
+    "initial_ci_status": "remote/first_native_ci.json",
+    "latest_complete_suite_authority": "GitHub Actions at latest containing main commit"
+  }
 }

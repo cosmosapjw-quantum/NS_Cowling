@@ -1,0 +1,409 @@
+diff --git a/data/ns_cowling_cloud_agent_dag.v1.json b/data/ns_cowling_cloud_agent_dag.v1.json
+index 7c2be186f..52fc0aa2b 100644
+--- a/data/ns_cowling_cloud_agent_dag.v1.json
++++ b/data/ns_cowling_cloud_agent_dag.v1.json
+@@ -151,7 +151,10 @@
+       "depends_on": [
+         "CLOUD-00"
+       ],
+-      "status": "PARTIAL",
++      "status": "PASS_SCOPED",
++      "status_scope": "EOS-01 source-authority-and-provenance-registry contract (the 4 acceptance criteria) pinned by dedicated tests on the cloud-registry path (code_and_registry_only). The registry data and hashing code already existed and were CI-verified at the EOS PR #13 baseline (08fe5b8); this node adds the verification tests. The Dropbox byte-hash re-hash (recomputing source_manifest.sha256 against the live /home/cosmosapjw/Dropbox tree) is contract-blocked (no mount in the cloud env) and is asserted as a documented block (criterion 3 explicitly states 'Dropbox byte hashes require mounted environment'), NOT performed here. The replacement-zip byte identity (E390-00 BLOCKED_REPLACEMENT_ZIP_NOT_STAGED; provenance.lost_tar_byte_identity='UNPROVABLE') is NOT claimed. See data/receipts/eos390_m0/E390-01_SOURCE_REGISTRY_VERIFICATION_20261113.json.",
++      "verification_receipt": "data/receipts/eos390_m0/E390-01_SOURCE_REGISTRY_VERIFICATION_20261113.json",
++      "dependency_note": "CLOUD-00 is IN_PROGRESS; EOS-01 is cloud_action='code_and_registry_only' and the verification pins the registry data + hashing code that already exist at the EOS PR #13 baseline, independent of the CLOUD-00 Dropbox-mount orchestration. The Dropbox byte-hash re-hash itself is the CLOUD-00-mounted-environment concern (criterion 3 records the requirement, CLOUD-00 delivers the mount); EOS-01's job is the registry + the record that the mount is required, both of which are now test-pinned.",
+       "cloud_action": "code_and_registry_only",
+       "acceptance": [
+         "hash exact source files and paper registry metadata",
+@@ -167,7 +170,10 @@
+       "depends_on": [
+         "CLOUD-00"
+       ],
+-      "status": "IN_PROGRESS",
++      "status": "PASS",
++      "status_scope": "Composition-I/O contract only (the 7 acceptance criteria). NOT a 390-generation PASS; no complete-combined-EOS or Dropbox claim. See data/receipts/eos390_m0/E390-02A_PRESENCE_SPARSE_IO_VERIFICATION_20261113.json.",
++      "verification_receipt": "data/receipts/eos390_m0/E390-02A_PRESENCE_SPARSE_IO_VERIFICATION_20261113.json",
++      "prior_receipt": "data/receipts/eos390_m0/E390-02_M2A_presence_masks_20261111.json",
+       "cloud_action": true,
+       "acceptance": [
+         "preserve each particle/group presence mask",
+@@ -204,7 +210,10 @@
+       "depends_on": [
+         "EOS-02A"
+       ],
+-      "status": "NOT_RUN",
++      "status": "PASS",
++      "status_scope": "Generic CompOSE I/O contract (the 5 acceptance criteria). NOT a 390-generation PASS; NOT full 2D/3D table support (reader remains single cold-slice). See data/receipts/eos390_m0/E390-10_MULTIDIM_COMPOSE_IO_VERIFICATION_20261113.json.",
++      "verification_receipt": "data/receipts/eos390_m0/E390-10_MULTIDIM_COMPOSE_IO_VERIFICATION_20261113.json",
++      "prior_receipt": "data/receipts/eos390_m0/E390-02_M10_generic_axes_20261111.json",
+       "cloud_action": true,
+       "acceptance": [
+         "T/nB/Yq axes and index bounds preserved",
+@@ -221,7 +230,10 @@
+       "depends_on": [
+         "EOS-01"
+       ],
+-      "status": "PARTIAL_OR_SOURCE_BLOCKED",
++      "status": "PASS_OR_BLOCKED_SCOPED",
++      "status_scope": "EOS-03 core-model-couplings contract on the NATIVE rmf_solver path. PASS for 6 RESOLVED models (DD2, DDME2, TW, SPG_M1/M2/M4): criteria 1-3 satisfied (paper-linked, unit-reconciled, Euler/first-law saturation reproduction via solve_homogeneous). BLOCKED for 6 source-blocked models per contract criterion 4 ('ambiguous coupling source remains blocked'): GPPVA_FSU2/FSU2H/NL3wrL55/TM1e (Lalazissis 1997 PRC 55 540 PDF not in upload/, Walecca convention conversion blocked per M3-M receipt) and SPG_M3/M5 (Scurto 2024 posterior-extreme isovector-fit accuracy limit per M3-I/J/K receipts). The block is documented and pinned by a regression test against silent lifting. This mixed PASS+BLOCKED is the contract-permitted terminal state, NOT a defect. See data/receipts/eos390_m0/E390-03_CORE_COUPLINGS_THERMO_RECONSTRUCT_VERIFICATION_20261113.json.",
++      "verification_receipt": "data/receipts/eos390_m0/E390-03_CORE_COUPLINGS_THERMO_RECONSTRUCT_VERIFICATION_20261113.json",
++      "dependency_note": "EOS-01 (registry) is PARTIAL; the rmf_solver and parameter-set manifest are independent of the registry's provider-semantics layer, so EOS-03 verification does not require EOS-01 to PASS. Coupling parameters were extracted from original-paper PDFs per the M3-L/M3-K/M3-M receipts; the solver verification is the independent Euler/first-law check.",
+       "cloud_action": true,
+       "acceptance": [
+         "each parameter is linked to correct original paper/data sheet",
+@@ -238,7 +250,10 @@
+         "EOS-02A",
+         "EOS-03"
+       ],
+-      "status": "PARTIAL",
++      "status": "PASS",
++      "status_scope": "EOS-04 crust-reconstruction-and-splice contract (the 5 acceptance criteria) on the NATIVE Fortran path: native interpolation/derivative/reconstruction, the assembled crust+core table passing the full C1-C11 consistency gate (closing the legacy M4 receipt's C6/C10/C11 gap on the native path), no interpolation of categorical columns, one-sided discontinuities retained, source columns/knots preserved. NOT a 390-batch PASS, NOT a complete crust-core-CSS EOS PASS, NOT a cell-level CLD beta-equilibrium reconstruction PASS (EOS-03 source-blocked). Native matcher remains strict-thermo-only. See data/receipts/eos390_m0/E390-04_CRUST_RECONSTRUCT_SPLICE_VERIFICATION_20261113.json.",
++      "verification_receipt": "data/receipts/eos390_m0/E390-04_CRUST_RECONSTRUCT_SPLICE_VERIFICATION_20261113.json",
++      "dependency_note": "EOS-02A PASS; EOS-03 (Core model couplings and thermodynamic reconstruction) remains PARTIAL_OR_SOURCE_BLOCKED. The EOS-04 splice works on the strict-thermo-only barotrope and does NOT require EOS-03's coupling-resolution or cell-level CLD beta-equilibrium. The legacy M4 receipt's C6/C10/C11 assembled-table failures (attributed to coarse CLD pressure on the Python path) do not occur on the native matching path because Q1 is reconstructed from the first law and closure is enforced; the assembled crust+core table passes the full consistency gate (verified for all 5 methods). EOS-03 source-blocked items remain out of scope for EOS-04.",
+       "cloud_action": true,
+       "acceptance": [
+         "native Fortran interpolation/derivative/reconstruction",
+@@ -255,7 +270,10 @@
+       "depends_on": [
+         "EOS-04"
+       ],
+-      "status": "NOT_RUN",
++      "status": "PASS",
++      "status_scope": "Native Hermite kernel contract (the 5 acceptance criteria): the four cubic/quintic F/P kernels exist natively in Fortran, compute analytic derivatives, match frozen legacy parity fixtures, reject invalid/nonmonotone/nonfinite inputs, no Python production fallback. NOT a 390-generation PASS; NOT a splice completion (EOS-04 remains PARTIAL — EOS-05 supplies only the kernels EOS-04 invokes). See data/receipts/eos390_m0/E390-05_NATIVE_HERMITE_KERNELS_VERIFICATION_20261113.json.",
++      "verification_receipt": "data/receipts/eos390_m0/E390-05_NATIVE_HERMITE_KERNELS_VERIFICATION_20261113.json",
++      "dependency_note": "EOS-04 (dependency) remains PARTIAL; the kernels EOS-05 specifies were already implemented and invoked by the native match/reconstruct paths. This node verifies the kernel contract in isolation; it does NOT close EOS-04.",
+       "cloud_action": true,
+       "acceptance": [
+         "native cubic/quintic F/P kernels",
+@@ -273,7 +291,10 @@
+         "EOS-03",
+         "EOS-04"
+       ],
+-      "status": "PARTIAL_NATIVE_KERNEL_JOIN_NOT_RUN",
++      "status": "PASS_SCOPED",
++      "status_scope": "EOS-06 native CSS parameterized high-density branch and join contract (the 6 acceptance criteria) on the benchmark GPPVA_FSU2H crust + GM_GM1 core + Alford-Han-Prakash conformal first-order CSS segment. The analytic CSS kernel (compose_eos_css.f90) already existed and passed CI (M5A / E390-05A); this node closes the PARTIAL_NATIVE_KERNEL_JOIN_NOT_RUN remainder by adding the join subroutine (compose_eos_css_join.f90), the 'css-join' CLI action, the source-backed parameter manifest (eos390_css_segments.v1.json), the Python API (join_crust_core_css), and verification tests for all 6 criteria. The joined crust+core+CSS table is NOT sidecar-only, the Delta_epsilon first-law jump is verified at machine precision, the assembled sound speed is causal across the whole join, and the joined table is written to a CompOSE dir and read back losslessly. NOT a 390-batch PASS (EOS-07), NOT a complete-EOS PASS for the 6 EOS-03 source-blocked models. See data/receipts/eos390_m0/E390-06_CSS_BRANCH_JOIN_VERIFICATION_20261113.json.",
++      "verification_receipt": "data/receipts/eos390_m0/E390-06_CSS_BRANCH_JOIN_VERIFICATION_20261113.json",
++      "dependency_note": "EOS-03 is PASS_OR_BLOCKED_SCOPED (6 resolved models usable, 6 source-blocked); EOS-04 is PASS. The CSS join uses the EOS-04 match_crust_core output (matched crust+core table) as its base and the EOS-03-resolved core model (GM_GM1) for the benchmark. The 6 EOS-03 source-blocked models (GPPVA_FSU2/FSU2H/NL3wrL55/TM1e Walecca-blocked, SPG_M3/M5 posterior-extreme) are NOT in the EOS-06 PASS scope: their CSS branches remain out of scope until EOS-03's blocks are lifted (Lalazissis 1997 PDF; posterior-fit-J acceptance). The CSS parameter manifest documents these as blocked_segments.",
+       "cloud_action": true,
+       "acceptance": [
+         "per-task source-backed parameter manifest",
+diff --git a/fortran_eos/app/compose_eos_fortran.f90 b/fortran_eos/app/compose_eos_fortran.f90
+index c817e0064..441a86eed 100644
+--- a/fortran_eos/app/compose_eos_fortran.f90
++++ b/fortran_eos/app/compose_eos_fortran.f90
+@@ -5,25 +5,28 @@ program compose_eos_fortran
+   use compose_eos_reconstruct, only: fill_density_gap, reconstruct_master
+   use compose_eos_causality, only: causal_complete, causal_completion_report_t
+   use compose_eos_matching, only: match_crust_core, match_report_t
++  use compose_eos_css_join, only: join_crust_core_css, css_join_report_t
+   use compose_eos_phase_transition, only: construct_maxwell_transition, maxwell_transition_report_t
+   implicit none
+-  type(eos_data_t)::eos,out,crust,core,phase_low,phase_high
++  type(eos_data_t)::eos,out,crust,core,phase_low,phase_high,matched
+   type(verify_report_t)::report
+   type(causal_completion_report_t)::causal_report
+   type(match_report_t)::match_report
+   type(maxwell_transition_report_t)::phase_report
++  type(css_join_report_t)::css_join_report
+   character(len=32)::action
+   character(len=2048)::arg1,arg2,arg3
+-  character(len=128)::arg4,arg5,arg6,arg7
++  character(len=128)::arg4,arg5,arg6,arg7,arg8
+   character(len=512)::status
+-  integer::narg,ios,n_fill,fit_points,gap_phase,n_points,n_bridge
++  integer::narg,ios,n_fill,fit_points,gap_phase,n_points,n_bridge,n_css
+   real(wp)::cs2_extension,n_max_requested,smooth_sigma,dissolution_tol
++  real(wp)::css_p_transition,css_epsilon_low,css_nb_low,css_delta_epsilon,css_cs2
+   logical::has_gap_phase,drop_composition,local_neutrality_confirmed
+   logical::smooth_master_flag,fix_dissolution,recompute_extra_cs2,outer_crust_corrected
+-  action='';arg1='';arg2='';arg3='';arg4='';arg5='';arg6='';arg7=''
++  action='';arg1='';arg2='';arg3='';arg4='';arg5='';arg6='';arg7='';arg8=''
+   narg=command_argument_count()
+   if(narg<2)then
+-    write(*,'(a)')'usage: compose_eos_fortran {read|verify|verify-csv|normalize|write|fill-gap|reconstruct-master|causal-complete|match-core|maxwell-transition} INPUT OUTPUT [OPTIONS]'
++    write(*,'(a)')'usage: compose_eos_fortran {read|verify|verify-csv|normalize|write|fill-gap|reconstruct-master|causal-complete|match-core|maxwell-transition|css-join} INPUT OUTPUT [OPTIONS]'
+     stop 2
+   endif
+   call get_command_argument(1,action,status=ios)
+@@ -34,6 +37,7 @@ program compose_eos_fortran
+   if(narg>=6)call get_command_argument(6,arg5,status=ios)
+   if(narg>=7)call get_command_argument(7,arg6,status=ios)
+   if(narg>=8)call get_command_argument(8,arg7,status=ios)
++  if(narg>=9)call get_command_argument(9,arg8,status=ios)
+   select case(trim(action))
+   case('read')
+     if(narg/=3)then;call emit_failure('read requires input CompOSE directory and output directory');stop 2;endif
+@@ -177,6 +181,49 @@ program compose_eos_fortran
+       ',"composition_dropped":'//logical_text(match_report%composition_dropped)// &
+       ',"is_exact_maxwell":'//logical_text(match_report%is_exact_maxwell)// &
+       ',"seidov_applicable":'//logical_text(match_report%seidov_applicable)//'}'
++  case('css-join')
++    if(narg/=9)then
++      call emit_failure('css-join requires MATCHED_INTERNAL OUTPUT_INTERNAL P_TRANSITION EPSILON_LOW NB_LOW DELTA_EPSILON CS2 N_CSS');stop 2
++    endif
++    read(arg3,*,iostat=ios)css_p_transition
++    if(ios/=0)then;call emit_failure('invalid P_TRANSITION');stop 2;endif
++    read(arg4,*,iostat=ios)css_epsilon_low
++    if(ios/=0)then;call emit_failure('invalid EPSILON_LOW');stop 2;endif
++    read(arg5,*,iostat=ios)css_nb_low
++    if(ios/=0)then;call emit_failure('invalid NB_LOW');stop 2;endif
++    read(arg6,*,iostat=ios)css_delta_epsilon
++    if(ios/=0)then;call emit_failure('invalid DELTA_EPSILON');stop 2;endif
++    read(arg7,*,iostat=ios)css_cs2
++    if(ios/=0)then;call emit_failure('invalid CS2');stop 2;endif
++    read(arg8,*,iostat=ios)n_css
++    if(ios/=0)then;call emit_failure('invalid N_CSS');stop 2;endif
++    call read_internal_csv(trim(arg1)//'/eos_data.csv',trim(arg1)//'/eos_data.nml',matched,status)
++    if(status/='ok')then;call emit_failure('invalid matched crust+core input: '//trim(status));stop 3;endif
++    call join_crust_core_css(matched,css_p_transition,css_epsilon_low,css_nb_low, &
++      css_delta_epsilon,css_cs2,n_css,out,css_join_report,status)
++    if(status/='ok')then;call emit_failure(trim(status));stop 3;endif
++    call write_internal_csv(trim(arg2)//'/eos_data.csv',out,status)
++    if(status/='ok')then;call emit_failure(trim(status));stop 3;endif
++    call write_metadata(trim(arg2)//'/eos_data.nml',out,status)
++    if(status/='ok')then;call emit_failure(trim(status));stop 3;endif
++    write(*,'(a)')'{"status":"ok","operation":"css-join","n_matched":'//integer_text(css_join_report%n_matched)// &
++      ',"n_css":'//integer_text(css_join_report%n_css)//',"n_total":'//integer_text(css_join_report%n_total)// &
++      ',"interface_class":'//integer_text(css_join_report%interface_class)// &
++      ',"p_transition":'//real_text(css_join_report%p_transition)// &
++      ',"epsilon_low":'//real_text(css_join_report%epsilon_low)// &
++      ',"nb_low":'//real_text(css_join_report%nb_low)// &
++      ',"delta_epsilon":'//real_text(css_join_report%delta_epsilon)// &
++      ',"cs2":'//real_text(css_join_report%cs2)// &
++      ',"mu_transition":'//real_text(css_join_report%mu_transition)// &
++      ',"epsilon_high":'//real_text(css_join_report%epsilon_high)// &
++      ',"nb_high":'//real_text(css_join_report%nb_high)// &
++      ',"first_law_jump_residual":'//real_text(css_join_report%first_law_jump_residual)// &
++      ',"cs2_min":'//real_text(css_join_report%cs2_min)// &
++      ',"cs2_max":'//real_text(css_join_report%cs2_max)// &
++      ',"nb_max":'//real_text(css_join_report%nb_max)// &
++      ',"jump_verified":'//logical_text(css_join_report%jump_verified)// &
++      ',"causal":'//logical_text(css_join_report%causal)// &
++      ',"pressure_strictly_increasing":'//logical_text(css_join_report%pressure_strictly_increasing)//'}'
+   case('reconstruct-master')
+     if(narg/=8)then
+       call emit_failure('reconstruct-master requires INPUT_INTERNAL OUTPUT_INTERNAL SMOOTH SMOOTH_SIGMA FIX_DISSOLUTION DISSOLUTION_TOL RECOMPUTE_EXTRA_CS2');stop 2
+diff --git a/fortran_eos/build.sh b/fortran_eos/build.sh
+index df0388f08..1cfefe8c7 100644
+--- a/fortran_eos/build.sh
++++ b/fortran_eos/build.sh
+@@ -10,10 +10,11 @@ FLAGS="${FFLAGS:--std=f2018 -O2 -ffree-line-length-none -fimplicit-none -fcheck=
+ "$FC" $FLAGS -J"$BUILD/mod" -I"$BUILD/mod" -c "$SRC/src/compose_eos_css.f90" -o "$BUILD/obj/compose_eos_css.o"
+ "$FC" $FLAGS -J"$BUILD/mod" -I"$BUILD/mod" -c "$SRC/src/compose_eos_phase_transition.f90" -o "$BUILD/obj/compose_eos_phase_transition.o"
+ "$FC" $FLAGS -J"$BUILD/mod" -I"$BUILD/mod" -c "$SRC/src/compose_eos_matching.f90" -o "$BUILD/obj/compose_eos_matching.o"
++"$FC" $FLAGS -J"$BUILD/mod" -I"$BUILD/mod" -c "$SRC/src/compose_eos_css_join.f90" -o "$BUILD/obj/compose_eos_css_join.o"
+ "$FC" $FLAGS -J"$BUILD/mod" -I"$BUILD/mod" -c "$SRC/src/compose_eos_reconstruct.f90" -o "$BUILD/obj/compose_eos_reconstruct.o"
+ "$FC" $FLAGS -J"$BUILD/mod" -I"$BUILD/mod" -c "$SRC/src/compose_eos_causality.f90" -o "$BUILD/obj/compose_eos_causality.o"
+ "$FC" $FLAGS -J"$BUILD/mod" -I"$BUILD/mod" -c "$SRC/src/compose_eos_io.f90" -o "$BUILD/obj/compose_eos_io.o"
+ "$FC" $FLAGS -J"$BUILD/mod" -I"$BUILD/mod" -c "$SRC/src/compose_eos_verify.f90" -o "$BUILD/obj/compose_eos_verify.o"
+ "$FC" $FLAGS -J"$BUILD/mod" -I"$BUILD/mod" -c "$SRC/app/compose_eos_fortran.f90" -o "$BUILD/obj/compose_eos_fortran.o"
+-"$FC" $FLAGS "$BUILD/obj/compose_eos_types.o" "$BUILD/obj/compose_eos_css.o" "$BUILD/obj/compose_eos_phase_transition.o" "$BUILD/obj/compose_eos_matching.o" "$BUILD/obj/compose_eos_reconstruct.o" "$BUILD/obj/compose_eos_causality.o" "$BUILD/obj/compose_eos_io.o" "$BUILD/obj/compose_eos_verify.o" "$BUILD/obj/compose_eos_fortran.o" -o "$BUILD/compose_eos_fortran"
++"$FC" $FLAGS "$BUILD/obj/compose_eos_types.o" "$BUILD/obj/compose_eos_css.o" "$BUILD/obj/compose_eos_phase_transition.o" "$BUILD/obj/compose_eos_matching.o" "$BUILD/obj/compose_eos_css_join.o" "$BUILD/obj/compose_eos_reconstruct.o" "$BUILD/obj/compose_eos_causality.o" "$BUILD/obj/compose_eos_io.o" "$BUILD/obj/compose_eos_verify.o" "$BUILD/obj/compose_eos_fortran.o" -o "$BUILD/compose_eos_fortran"
+ echo "$BUILD/compose_eos_fortran"
+diff --git a/python_frontend/compose_eos/__init__.py b/python_frontend/compose_eos/__init__.py
+index 629157769..315ba9b6d 100644
+--- a/python_frontend/compose_eos/__init__.py
++++ b/python_frontend/compose_eos/__init__.py
+@@ -1,7 +1,7 @@
+ """Fortran-backed Python frontend for cold CompOSE EOS handling."""
+ from .eos_data import EOSData
+-from .api import read_compose,write_compose,check_consistency,normalize_compose,find_density_gap,fill_density_gap,causal_completion,construct_maxwell_transition,reconstruct_master,match_crust_core
++from .api import read_compose,write_compose,check_consistency,normalize_compose,find_density_gap,fill_density_gap,causal_completion,construct_maxwell_transition,reconstruct_master,match_crust_core,join_crust_core_css
+ from .native import NativeExecutionError,NativeFeatureUnavailable,executable
+ __all__=["EOSData","read_compose","write_compose","check_consistency","normalize_compose",
+-         "find_density_gap","fill_density_gap","causal_completion","construct_maxwell_transition","reconstruct_master","match_crust_core",
++         "find_density_gap","fill_density_gap","causal_completion","construct_maxwell_transition","reconstruct_master","match_crust_core","join_crust_core_css",
+          "NativeExecutionError","NativeFeatureUnavailable","executable"]
+diff --git a/python_frontend/compose_eos/api.py b/python_frontend/compose_eos/api.py
+index c8f04fb6d..dacf75ad2 100644
+--- a/python_frontend/compose_eos/api.py
++++ b/python_frontend/compose_eos/api.py
+@@ -391,3 +391,87 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
+         "native_report": payload,
+     }
+     return matched, info
++
++
++def join_crust_core_css(matched: EOSData, *,
++                        p_transition: float, epsilon_low: float, nb_low: float,
++                        delta_epsilon: float, cs2: float, n_css: int = 8):
++    """EOS-06 native CSS parameterized high-density branch JOIN.
++
++    Append a source-backed CSS (Alford-Han-Prakash) high-density branch to a
++    matched crust+core table, producing a three-segment crust+core+CSS table.
++    The matched table (the output of match_crust_core) supplies the crust+core
++    base; the CSS parameters (p_transition, epsilon_low, nb_low, delta_epsilon,
++    cs2) describe the constant-sound-speed high-density phase and its optional
++    first-order jump at the transition. The joined table is NOT sidecar-only:
++    the CSS high-density branch is concatenated into the main EOSData and
++    written/read as a single CompOSE table.
++
++    The transition jump identity Delta_epsilon = mu_t * Delta_n_B is verified
++    by the Fortran kernel (compose_eos_css.f90 initialize_css_segment); the
++    joined table's pressure/density grids are asserted strictly increasing;
++    the assembled sound speed is checked causal (0 < cs2 <= 1) across the
++    whole join; and the joined table is re-read from the Fortran internal
++    representation to confirm native read-back.
++
++    Returns (joined, info) where info carries the css_join_report and the
++    native consistency record.
++    """
++    import math
++    if not isinstance(matched, EOSData):
++        raise TypeError("matched must be an EOSData instance (the output of match_crust_core)")
++    if matched.n < 2:
++        raise ValueError("matched crust+core table has fewer than 2 rows")
++    if not math.isfinite(float(p_transition)) or p_transition < 0:
++        raise ValueError("p_transition must be finite and nonnegative")
++    if epsilon_low <= 0 or nb_low <= 0:
++        raise ValueError("epsilon_low and nb_low must be positive")
++    if not math.isfinite(float(delta_epsilon)) or delta_epsilon < 0:
++        raise ValueError("delta_epsilon must be finite and nonnegative")
++    if not (0 < cs2 <= 1):
++        raise ValueError("cs2 must satisfy 0 < cs2 <= 1 (causal)")
++    if not isinstance(n_css, int) or isinstance(n_css, bool) or n_css < 4:
++        raise ValueError("n_css must be an integer >= 4")
++
++    with tempfile.TemporaryDirectory(prefix="compose-eos-css-join-") as td:
++        root = Path(td)
++        matched_dir = root / "matched"
++        joined_dir = root / "joined"
++        matched_dir.mkdir()
++        joined_dir.mkdir()
++        matched.write_internal_directory(matched_dir)
++        payload = run_native(
++            "css-join", matched_dir, joined_dir,
++            f"{p_transition:.16e}", f"{epsilon_low:.16e}", f"{nb_low:.16e}",
++            f"{delta_epsilon:.16e}", f"{cs2:.16e}", str(n_css),
++        )
++        joined = EOSData.from_internal_directory(joined_dir, source_dir=matched.source_dir)
++
++    consistency = check_consistency(joined)
++    info = {
++        "operation": "css-join",
++        "n_matched": int(payload["n_matched"]),
++        "n_css": int(payload["n_css"]),
++        "n_total": int(payload["n_total"]),
++        "interface_class": int(payload["interface_class"]),
++        "interface_class_name": ("first_order" if int(payload["interface_class"]) == 1
++                                 else "continuous_unclassified"),
++        "p_transition": float(payload["p_transition"]),
++        "epsilon_low": float(payload["epsilon_low"]),
++        "nb_low": float(payload["nb_low"]),
++        "delta_epsilon": float(payload["delta_epsilon"]),
++        "cs2": float(payload["cs2"]),
++        "mu_transition": float(payload["mu_transition"]),
++        "epsilon_high": float(payload["epsilon_high"]),
++        "nb_high": float(payload["nb_high"]),
++        "first_law_jump_residual": float(payload["first_law_jump_residual"]),
++        "jump_verified": bool(payload["jump_verified"]),
++        "cs2_min": float(payload["cs2_min"]),
++        "cs2_max": float(payload["cs2_max"]),
++        "nb_max": float(payload["nb_max"]),
++        "causal": bool(payload["causal"]),
++        "pressure_strictly_increasing": bool(payload["pressure_strictly_increasing"]),
++        "consistency": consistency,
++        "native_report": payload,
++    }
++    return joined, info
+diff --git a/python_frontend/compose_eos/eos_data.py b/python_frontend/compose_eos/eos_data.py
+index ea2359264..4da1d2cd5 100644
+--- a/python_frontend/compose_eos/eos_data.py
++++ b/python_frontend/compose_eos/eos_data.py
+@@ -29,6 +29,28 @@ def _read_metadata(path: Path) -> dict[str, Any]:
+                 result[key] = value.strip("'\"")
+     return result
+ 
++
++def _read_m10_axes_sidecar(path: Path) -> dict[str, Any]:
++    """Read the Python-only M10 axes JSON sidecar. Missing file -> the
++    EOSData defaults (legacy internal directory written before M10)."""
++    import json as _json
++    if not path.is_file():
++        return {}
++    payload = _json.loads(path.read_text(encoding="utf-8"))
++    return {
++        "nT": int(payload.get("nT", 0)),
++        "nYq": int(payload.get("nYq", 0)),
++        "t_first": int(payload.get("t_first", 0)),
++        "t_last": int(payload.get("t_last", -1)),
++        "yq_first": int(payload.get("yq_first", 0)),
++        "yq_last": int(payload.get("yq_last", -1)),
++        "selected_iT": int(payload.get("selected_iT", 0)),
++        "selected_iYq": int(payload.get("selected_iYq", 0)),
++        "t_axis": np.asarray(payload.get("t_axis", []), dtype=float),
++        "yq_axis": np.asarray(payload.get("yq_axis", []), dtype=float),
++    }
++
++
+ @dataclass
+ class EOSData:
+     nb: np.ndarray
+@@ -206,6 +228,11 @@ class EOSData:
+             Yh_present=col("yh_present", bool, default=False),
+             C3_applicable=col("c3_applicable", bool, default=False),
+             C4_applicable=col("c4_applicable", bool, default=False),
++            # M10 generic CompOSE axes: read from the Python-only JSON sidecar
++            # (m10_axes.json), NOT the shared Fortran namelist. A legacy internal
++            # directory written before M10 has no sidecar -> defaults, so the
++            # old internal-dir round-trip is unchanged.
++            **_read_m10_axes_sidecar(directory / "m10_axes.json"),
+             source_dir=source_dir,
+         )
+ 
+@@ -273,6 +300,12 @@ class EOSData:
+                     else:
+                         row.append(format(float(a[i]), ".17e"))
+                 writer.writerow(row)
++        # The internal-directory metadata namelist (eos_data.nml) is a SHARED
++        # Python-writer / Fortran-reader format: Fortran's read_internal_csv
++        # uses a strict Fortran NAMELIST that rejects undeclared keys. Do NOT
++        # add the M10 axis fields there; store them in a separate Python-only
++        # JSON sidecar so the generic CompOSE axis layout round-trips losslessly
++        # without changing the Fortran/Python shared-format contract.
+         (directory / "eos_data.nml").write_text(
+             "&metadata\n"
+             f" mn={self.mn:.17e}\n mp={self.mp:.17e}\n il={self.Il}\n iT={self.iT}\n"
+@@ -284,6 +317,28 @@ class EOSData:
+             f" beta_equilibrated={'.true.' if self.beta_equilibrated else '.false.'}\n/\n",
+             encoding="utf-8",
+         )
++        # M10 generic CompOSE axes: a Python-only JSON sidecar holds the axis
++        # scalar metadata (nT, nYq, t_first/t_last, yq_first/yq_last,
++        # selected_iT/iYq) and the axis value arrays (t_axis, yq_axis). A
++        # legacy reader that ignores this sidecar still works; a reader that
++        # needs the generic 1D/2D/3D layout finds it. The Fortran internal-dir
++        # reader never sees this file, so the shared namelist contract is
++        # unchanged.
++        import json as _json
++        _json.dump(
++            {
++                "schema": "ns-cowling.m10-axes",
++                "schema_version": "1.0.0",
++                "nT": int(self.nT), "nYq": int(self.nYq),
++                "t_first": int(self.t_first), "t_last": int(self.t_last),
++                "yq_first": int(self.yq_first), "yq_last": int(self.yq_last),
++                "selected_iT": int(self.selected_iT),
++                "selected_iYq": int(self.selected_iYq),
++                "t_axis": np.asarray(self.t_axis, dtype=float).tolist(),
++                "yq_axis": np.asarray(self.yq_axis, dtype=float).tolist(),
++            },
++            (directory / "m10_axes.json").open("w", encoding="utf-8"),
++        )
+         return directory
+ 
+     def copy(self) -> "EOSData":
+@@ -303,4 +358,13 @@ class EOSData:
+             charge_fraction_grid=self.charge_fraction_grid, q_extra_count=self.q_extra_count,
+             composition_file_present=self.composition_file_present,
+             composition_available=self.composition_available,
+-            beta_equilibrated=self.beta_equilibrated, source_dir=self.source_dir)
++            beta_equilibrated=self.beta_equilibrated,
++            # M10 generic CompOSE axes: copy the scalar metadata and the axis
++            # value arrays so copy() is lossless for the generic layout.
++            nT=self.nT, nYq=self.nYq,
++            t_first=self.t_first, t_last=self.t_last,
++            yq_first=self.yq_first, yq_last=self.yq_last,
++            selected_iT=self.selected_iT, selected_iYq=self.selected_iYq,
++            t_axis=np.array(self.t_axis, copy=True),
++            yq_axis=np.array(self.yq_axis, copy=True),
++            source_dir=self.source_dir)

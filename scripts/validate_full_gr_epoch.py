@@ -1912,6 +1912,98 @@ def verify_g23_nonpoly(root,state):
     # These are finite forced experiments. No new homogeneous pole or physical AC is promoted.
 
 
+G23_STABILITY = "artifacts/full_gr/G23_stability/record.json"
+
+
+def verify_g23_stability(root,state):
+    import numpy as np
+    r=read(root/G23_STABILITY)
+    require(r["node"]=="G23" and state["nodes"]["G23"]=="BLOCKED_DEPENDENCY"
+            and state["nodes"]["G21"]=="PARTIAL_SCOPED" and state["next_node"] is None
+            and not r["accepted_rapid_full_gr_poles"],"field stability claim boundary")
+    require(git(root,"rev-parse",r["parent"]+"^{tree}")==r["parent_tree"],"field stability parent tree")
+    for path,expected in r["sha256"].items():
+        require(sha(root/path)==expected,"changed stability evidence "+path)
+    d=(root/G23_STABILITY).parent
+    a=read(d/"stability.json");prev=read(root/"artifacts/full_gr/G23_nonpoly/convergence.json")
+    require(a["schema"]=="G23.stability.v1" and all(a[k]==prev[k] for k in ("packet","packet_sha256","interpolation_identity","exterior","W","m","sampling"))
+            and a["first_jet_matrix_jump"]<1e-10,"same source background and sampling contract")
+    tags={"base","Euler_x0.1","Euler_x10","Euler_x100","no_reduced","gauge_x10","Einstein_x10"}
+    require(set(a["variants"])==tags and a["variants"]["base"]=={}
+            and a["variants"]["Euler_x10"]=={"Euler":10.} and a["variants"]["Euler_x100"]=={"Euler":100.}
+            and a["variants"]["Euler_x0.1"]=={"Euler":.1}
+            and a["variants"]["no_reduced"]=={"reduced":0.}
+            and a["variants"]["gauge_x10"]=={"gauge":10.}
+            and a["variants"]["Einstein_x10"]=={"Einstein":10.},"predeclared residual variants")
+    groups={"Einstein","reduced","gauge","Euler"}
+    require(set(a["groups"])==groups,"residual decomposition groups")
+    cases=[("radial",6),("radial",8),("angular",8)]
+    require([(x["kind"],x["p"]) for x in a["rows"]]==cases,"stability case coverage")
+    old={(x["kind"],x["L"],x["p"]):x for x in prev["rows"]}
+    ex=read(root/a["exterior"]["6"]["path"]);require(sha(root/a["exterior"]["6"]["path"])==a["exterior"]["6"]["sha256"],"exterior byte identity")
+    o=ex["row"]["operators"];dec=lambda x:np.array(x["real"])+1j*np.array(x["imag"])
+    T,H,TH,C=[dec(o[k]) for k in ("corrected_inner_DtN","inner_constraint_basis","restricted_inner_DtN","projected_inner_gauge_map")]
+    ell=np.array([v[1] for v in ex["row"]["modes_order"]]);K=len(ell);Q=K+15
+    with np.load(d/"solutions.npz",allow_pickle=False) as z, np.load(root/"artifacts/full_gr/G23_nonpoly/solutions.npz",allow_pickle=False) as zp:
+        require(len(z.files)==51 and all(np.isfinite(z[k]).all() for k in z.files),"stability raw array coverage")
+        for v in a["rows"]:
+            p=v["p"];kind=v["kind"];key=f"{kind}_L6_p{p}";n=p*(Q+K);h=v["hard"]
+            require(v["L"]==6 and v["unknowns"]==n and h["rank"]==h["rows"]==113 and h["rank"]+h["nullity"]==n
+                    and h["scaled_particular"]<1e-8 and h["scaled_null"]<1e-8,"hard space")
+            require(v["whitening"]["qr_reconstruction"]<1e-10 and v["whitening"]["orthonormal_error"]<1e-2
+                    and v["whitening"]["min_sv"]>0,"finite full-rank field whitening")
+            require(v["predecessor_metric_replay"]<1e-6
+                    and max(v["preconditioner_comparison"]["field_relative_difference"].values())<1e-6
+                    and max(v["predecessor_replay"]["field_relative_difference"].values())<1e-6,
+                    "equivalent basis reproduces previous field solution")
+            gains=v["gains"];pt=v["perturbation"]
+            require(gains["displacement"]>gains["metric"] and
+                    abs(v["original_coordinate_displacement_gain"]/gains["displacement"]-1)<1e-5
+                    and abs(pt["input_norm"]-1)<1e-10 and pt["relative_error"]<1e-4 and pt["hard_residual"]<1e-7,
+                    "coordinate-invariant output gain and RHS perturbation")
+            require(v["decomposition_relative_error"]<1e-4 and v["hard_feasible_field_fit"]["hard_residual"]<1e-7,
+                    "hard feasible field diagnostic and group correction")
+            require(set(v["variants"])==tags and set(v["correction_decomposition"])==groups,"variant coverage")
+            for tag in tags:
+                w=v["variants"][tag];f=w["fit"];x=z[key+"_"+tag]
+                require(x.shape==(n,) and f["rank"]==h["nullity"] and f["stationarity"]<1e-5
+                        and w["hard_residual"]<1e-7 and w["outer_constraint"]<1e-7 and w["outer_DtN"]<1e-7,
+                        "finite constrained residual variant")
+                b=x[:K*p].reshape(K,p)+x[Q*p:].reshape(K,p)
+                u=b.sum(axis=1);du=np.sum(b*(ell[:,None]+4*np.arange(p)[None,:]**2)/1.25,axis=1)
+                require(np.linalg.norm(C@u)<1e-7 and np.linalg.norm(du-TH@(H.conj().T@u))<1e-7
+                        and abs(np.linalg.norm(u)-w["outer_trace_norm"])<1e-8,"analytic raw endpoint identity")
+            x=z[key+"_base"];xf=z[key+"_field_fit"]
+            dd=sum((z[key+"_delta_"+g] for g in groups))
+            require(np.linalg.norm(dd-(x-xf))/max(np.linalg.norm(x-xf),1e-30)<1e-4,
+                    "raw residual decomposition")
+            require(z[key+"_spectrum_field"].shape==z[key+"_spectrum_column"].shape==(h["nullity"],)
+                    and np.all(z[key+"_spectrum_field"]>0) and np.all(z[key+"_spectrum_column"]>0),
+                    "positive finite singular spectra")
+            for name in ("column","field"):
+                ss=z[key+"_spectrum_"+name]
+                require(abs(ss[0]/ss[-1]/v[name+"_scaled"]["condition"]-1)<1e-10,"spectrum condition")
+            require(np.linalg.norm(x-zp[key])/max(np.linalg.norm(zp[key]),1e-30)<.01,
+                    "coefficient replay diagnostic")
+            rb=read(d/f"readback_{kind}_p{p}.json")
+            require(rb["identity"]==a["interpolation_identity"] and rb["kind"]==kind and rb["p"]==p
+                    and rb["max_field_error_difference"]<1e-7 and rb["perturbation_gain_relative_difference"]<1e-5
+                    and rb["correction_norm_difference"]<1e-7,
+                    "independent actual field recovery")
+            require(set(rb["third_strong"])==({"base","Euler_x10"} if p==8 else {"base"})
+                    and all(w["first_jet_jump"]<1e-8 for w in rb["third_strong"].values()),"third grid strong checks")
+    q=read(d/"controls.json")
+    require(len(q["rows"])==3 and all(v["coordinate_agreement"]<1e-9 and v["gain_relative_error"]<1e-9
+                and v["perturbation_relative_error"]<1e-6 for v in q["rows"])
+            and q["row_weight_negative_control"]["difference"]>.1,"independent algebra controls")
+    for kind in ("radial","angular"):
+        v=read(d/f"matter_{kind}.json")
+        require(v["kind"]==kind and v["identity"]==a["interpolation_identity"] and v["sample_count"]==114
+                and len(v["checks"])==342 and max(q["velocity_identity_error"] for q in v["checks"])<1e-8
+                and max(q["stress_split_error"] for q in v["checks"])<1e-7,"matter output identities")
+    # This verifies the finite experiments, not spectral convergence, gauge classification or physical poles.
+
+
 def verify_current_overlay(dag,state):
     """Supports scoped repairs and historical assessment."""
     if state.get("repair_round") == "AFTER_G26":
@@ -1966,6 +2058,9 @@ def verify_current_overlay(dag,state):
         if "g23_nonpoly_evidence" in state:
             require("g23_physical_radius_evidence" in state, "missing physical radius precursor")
             expected["g23_nonpoly_evidence"] = G23_NONPOLY
+        if "g23_stability_evidence" in state:
+            require("g23_nonpoly_evidence" in state, "missing nonpolynomial precursor")
+            expected["g23_stability_evidence"] = G23_STABILITY
         require(state == expected, "post-G26 overlay mismatch")
         return state
     if state.get("superfluid_execution"):
@@ -2159,6 +2254,10 @@ def main():
         verify_g23_nonpoly(a.root,state)
         res.update(status="G23_NONPOLYNOMIAL_CONVERGENCE_DEVELOPMENT",
                    scope="Fixed-target nonpolynomial BU8 radial/angular refinement with direct source readback; residual and displacement conditioning limitations, curved radiation and G21 unresolved.")
+    if "g23_stability_evidence" in state:
+        verify_g23_stability(a.root,state)
+        res.update(status="G23_FIELD_STABILITY_DEVELOPMENT",
+                   scope="Fixed-target field-normalized conditioning, output gains, residual-block variants and matter readback; general fluid convergence, curved radiation and G21 unresolved.")
     if a.output:a.output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+"\n")
     print(state["next_node"] if a.next else json.dumps(res,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()

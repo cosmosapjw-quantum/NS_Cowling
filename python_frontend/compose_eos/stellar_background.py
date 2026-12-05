@@ -142,7 +142,7 @@ class StellarBackground:
                     mass_geom_km=self.mass_geom_km,
                     compactness=self.mass_geom_km/self.radius_km,
                     nfev=self.solution.nfev,config=self.config,
-                    backend="Python exact-contract enthalpy DOP853 reference")
+                    backend=self.config.get("backend", "Python exact-contract enthalpy DOP853 reference"))
 
 def solve_background(eos, central_density_fm3, *, r0_km=.001,rtol=1e-9,
                      atol=1e-11,surface_h=0.,max_step_h=.005,

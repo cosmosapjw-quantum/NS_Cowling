@@ -1,0 +1,49 @@
+{
+  "code_commit": "7216bb7e160df3cbf24611493d750fbfea9202c0",
+  "stages": [
+    {
+      "name": "serial_prebuild",
+      "command": [
+        "python3",
+        "-c",
+        "from compose_eos.stellar_cowling_native import _native_library; print(_native_library()._name)"
+      ],
+      "exit": 0,
+      "wall_seconds": 2.681516013923101,
+      "log_sha256": "29256d86044241a76a226bf63e8bc64daeeac022b152e6f4ffb01976eabc3303"
+    },
+    {
+      "name": "targeted_tests",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "python_frontend/tests/test_internal_response.py",
+        "python_frontend/tests/test_independent_reference.py",
+        "python_frontend/tests/test_rkte_bridge.py",
+        "python_frontend/tests/production/test_tov_contract.py::test_invalid_native_phase_near_boundary",
+        "python_frontend/tests/production/test_tov_contract.py::test_invalid_smooth_grid_near_boundary"
+      ],
+      "exit": 0,
+      "wall_seconds": 0.9626300949603319,
+      "log_sha256": "9593a0289af490bed4fbfd8f720192ea65bec0ba274e6974ab15aca092e0771a"
+    },
+    {
+      "name": "anchors_and_independent",
+      "command": [
+        "python3",
+        "-m",
+        "compose_eos.rkte_internal_validation",
+        "/home/cosmosapjw/research_runs/RKTE_INTERNAL03_20261130/ns_bridge/artifacts/rkte_internal03/outputs",
+        "--build-directory",
+        "/home/cosmosapjw/research_runs/RKTE_INTERNAL03_20261130/independent_build"
+      ],
+      "exit": 0,
+      "wall_seconds": 14.473103511962108,
+      "log_sha256": "c0201a0e3a2bf63dbec9aeca26ef84119a2e51699907c6ccefdc406f6b3bfdaf"
+    }
+  ],
+  "bounded_seconds_per_stage": 600,
+  "threads": 1
+}

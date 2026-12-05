@@ -80,3 +80,20 @@ See [the interface derivation](docs/MAXWELL_TOV_COWLING_INTERFACE_V1.md), [the i
 ## Native physical EOS generation (2026-11-16)
 
 The public generator now runs core5, SPG5 and spatial TF8 physics in Fortran, with a Python frontend. See [native regeneration and limits](docs/research_native_20261116/REPRODUCE.md), [scientific report](docs/research_native_20261116/REPORT_KO.md), and [local handoff](docs/research_native_20261116/HANDOFF_KO.md). Native execution for all18 models does not certify unresolved author surface fits, full microscopic BHF/ETFSI reproduction, or continuous mesh-converged crust support.
+
+## RKTE source-locked bridge (2026-11-30)
+
+The additive `python -m compose_eos.rkte_bridge OUTPUT_DIRECTORY` consumer exports phase-aware SI profiles, twelve bounded mass-radius points, source-exact M2/M3 Cowling anchor/refinement runs, and same-background physical kinetic overlaps. See [implementation, equations and measured results](docs/RKTE_NS_BRIDGE_REACTIVE02_20261130.md). The existing production plan and its physical acceptance remain unchanged.
+
+
+## RKTE INTERNAL03: native contracts and chemical response
+
+The integration combines production N02/N03 with the source-locked RKTE bridge.
+`compose_eos.internal_response.passive_response` provides a separate passive
+internal-composition modulus and constrained DU limit with explicit lapse and
+units. Native nonradial Cowling remains barotropic. See
+[contract](docs/RKTE_INTERNAL03_20261130.md) and
+[measured results](docs/RKTE_INTERNAL03_RESULTS_20261130.md).
+The independent pinned Fortran reference and bounded CLI
+`python -m compose_eos.rkte_internal_validation OUTPUT --build-directory BUILD`
+validate two current anchors and same-cutoff static backgrounds.

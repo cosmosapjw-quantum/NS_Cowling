@@ -1,0 +1,261 @@
+{
+  "model": "M2",
+  "refined": true,
+  "background": {
+    "schema": "rkte.ns_background.v1",
+    "model": "M2",
+    "source": {
+      "archive_sha256": "299de43bb4f0a87ebfc4f1139ab3c8b51c344937ec3637cdff644e9ca8ab2c04",
+      "member": "FRESH_5x2_WHOLE_STARS/SPG_M2/maxwell/REPRESENTATION.json",
+      "representation_sha256": "59b7cb4671347c33c25133e6497e8be346b4e5b4f871eece9bcaf59155fd8765",
+      "base_commit": "863d35f2d1adc9a31b667fbba60962917c1dd08b",
+      "execution_commit": "7216bb7e160df3cbf24611493d750fbfea9202c0",
+      "bridge_sha256": "6ae4fbfd5561d00f36748cd924726da8567804ea7ae13580899dc79c51451ce0",
+      "native_source_commit": "c87cb20c991e63f24503a7bfa2225d96af83a5a2",
+      "tov_contract_commit": "85dcc8395398735523dfd60a914cf895e515af90"
+    },
+    "central_baryon_density_fm3": 0.30385128926615257,
+    "mass_msun_nominal": 1.4000000069504561,
+    "mass_kg": 2.783773832797627e+30,
+    "radius_km": 14.420419548460725,
+    "radius_m": 14420.419548460724,
+    "compactness_GM_over_Rc2": 0.1433574839196727,
+    "two_GM_over_Rc2": 0.2867149678393454,
+    "surface_redshift": 0.18404564462894046,
+    "surface_h": 3e-08,
+    "surface_pressure_pa": 11688134769375.635,
+    "backend": "Fortran DVODE phasewise TOV",
+    "controls": {
+      "r0_km": 0.001,
+      "rtol": 1e-10,
+      "atol": 1e-11,
+      "surface_h": 3e-08,
+      "max_step_h": 0.002,
+      "native_samples": 4097,
+      "native_fortran_tov": true,
+      "original_python_eos_source": false,
+      "source_state_backend": "fortran_state",
+      "source_grid_backend": "fortran_state",
+      "method": "adams",
+      "no_phase_interpolation": true,
+      "tov_eos_slopes_backend": "fortran_pchip",
+      "tov_dense_output_backend": "fortran_pchip_2field",
+      "backend": "Fortran DVODE phasewise TOV",
+      "surface_definition": {
+        "policy": "finite_enthalpy_cutoff",
+        "requested_cutoff": {
+          "value": 3e-08,
+          "unit": "1"
+        },
+        "actual_h": 3e-08,
+        "actual_pressure_pa": 11688134769375.635,
+        "actual_pressure_geom_km2": 9.6575757334088e-26,
+        "time_normalization": "finite_cutoff_schwarzschild_time",
+        "vacuum_matching": false
+      },
+      "center_expansion": {
+        "order": "leading h(r^2), m(r^3); next terms diagnostic only",
+        "h_c": 0.18034044994562265,
+        "r0_km": 0.001,
+        "m3": 0.0016881552656188498,
+        "a": 0.0022521899703840153,
+        "p2": -5.043800142090695e-07,
+        "m5": -4.315256917162192e-06,
+        "h4": 7.623475977084076e-07,
+        "pressure4": 1.5921915522741248e-09,
+        "omitted_h4_term": 7.623475977084077e-19,
+        "omitted_m5_km": -4.315256917162192e-21,
+        "note": "local Taylor coefficients in a smooth central phase; not rigorous error bounds"
+      },
+      "source_jump_count": 1,
+      "crossed_jump_count": 1,
+      "background_contract": "ns_cowling.tov_state.v1"
+    },
+    "interfaces": [
+      {
+        "h": 0.014277916557077035,
+        "r_km": 13.476434146312634,
+        "m_geom_km": 2.064566866104693,
+        "r_jump_km": 0.0,
+        "m_jump_km": 0.0,
+        "p_MeV_fm3": 0.014307398278768153,
+        "n_low_fm3": 0.00910421053824687,
+        "n_high_fm3": 0.01733874533390184,
+        "epsilon_low_MeV_fm3": 8.572084498151984,
+        "epsilon_high_MeV_fm3": 16.33826505200197
+      }
+    ],
+    "metric_signature": "(-,+,+,+)",
+    "radius_definition": "areal",
+    "surface_model": "finite_positive_pressure_cutoff",
+    "closure": "Gamma1=Gamma_eq",
+    "rotation": "nonrotating",
+    "vacuum_matching": false,
+    "optical_contract": "conditional Schwarzschild exterior normalized at finite positive-pressure cutoff; no physical vacuum junction supplied; emission supplied separately",
+    "background_id": "39e8bbef4db672a37bd72612d8d7f282f6b6fe70207f0f3d55c1fab2f6c64eca"
+  },
+  "modes": {
+    "f": {
+      "frequency_hz": 1842.3116672703366,
+      "bracket_hz": [
+        1800.0,
+        1850.0
+      ],
+      "conversion": "rapid",
+      "ell": 2,
+      "perturbation_closure": "GAMMA1_EQUALS_GAMMA_EQ",
+      "frozen_composition_gamma1": "NOT_DERIVABLE_FROM_EQUILIBRIUM_BAROTROPE",
+      "bulk_composition_g_modes_supported": false,
+      "root_converged": true,
+      "root_iterations": 6,
+      "root_backend": "fortran_source_exact",
+      "root_native_rhs_calls": 49808,
+      "root_fortran_restart_count": 39,
+      "matching_residual": -4.3211961678856575e-08,
+      "relative_join_mismatch": 4.321196159562372e-08,
+      "surface_BC_relative": 0.0,
+      "interface_junctions": [
+        {
+          "traction_relative_residual": 3.2403378782971582e-15,
+          "kinematic_relative_residual": 0.0,
+          "native_traction_relative_residual": 3.2403378782971582e-15,
+          "native_kinematic_relative_residual": 0.0,
+          "before": [
+            0.7817314473043809,
+            -0.3583987965235707
+          ],
+          "after": [
+            0.7717974723891224,
+            -0.3583987965235707
+          ],
+          "conversion": "rapid",
+          "h_ratio": 0.5250789698402066,
+          "h": 0.014277916557077035,
+          "r_km": 13.476434146312632,
+          "direction": "outer_to_inner"
+        }
+      ],
+      "W_nodes_per_phase": 0,
+      "V_nodes_per_phase": 0,
+      "node_count_backend": "fortran_phasewise",
+      "nfev": 6230,
+      "backend": "Fortran DVODE sharp Adams",
+      "coefficient_backend": "native_source_cs2",
+      "geometry_interpolation_backend": "fortran_pchip",
+      "strong_knot_selector_backend": "fortran_source_exact",
+      "source_callback_rhs_calls": 0,
+      "source_restart_count": 39,
+      "source_restart_relative_jump": 0.01,
+      "knot_waypoints_used": false,
+      "source_break_waypoint_count": 0,
+      "background_backend": "Fortran DVODE phasewise TOV",
+      "identity_expected_nodes": [
+        0,
+        0
+      ],
+      "identity_admitted": true,
+      "inherited_anchor_difference_hz": 7.908603720352403e-06
+    },
+    "p1": {
+      "frequency_hz": 5143.719678850496,
+      "bracket_hz": [
+        5100.0,
+        5150.0
+      ],
+      "conversion": "rapid",
+      "ell": 2,
+      "perturbation_closure": "GAMMA1_EQUALS_GAMMA_EQ",
+      "frozen_composition_gamma1": "NOT_DERIVABLE_FROM_EQUILIBRIUM_BAROTROPE",
+      "bulk_composition_g_modes_supported": false,
+      "root_converged": true,
+      "root_iterations": 6,
+      "root_backend": "fortran_source_exact",
+      "root_native_rhs_calls": 87680,
+      "root_fortran_restart_count": 39,
+      "matching_residual": -1.624140511466816e-08,
+      "relative_join_mismatch": 1.6241405095717767e-08,
+      "surface_BC_relative": 0.0,
+      "interface_junctions": [
+        {
+          "traction_relative_residual": 2.9105589648191726e-16,
+          "kinematic_relative_residual": 0.0,
+          "native_traction_relative_residual": 2.9105589648191726e-16,
+          "native_kinematic_relative_residual": 0.0,
+          "before": [
+            0.1987205227846701,
+            -0.009450212848035261
+          ],
+          "after": [
+            0.17861227329529558,
+            -0.009450212848035261
+          ],
+          "conversion": "rapid",
+          "h_ratio": 0.5250789698402066,
+          "h": 0.014277916557077035,
+          "r_km": 13.476434146312632,
+          "direction": "outer_to_inner"
+        }
+      ],
+      "W_nodes_per_phase": 1,
+      "V_nodes_per_phase": 1,
+      "node_count_backend": "fortran_phasewise",
+      "nfev": 10884,
+      "backend": "Fortran DVODE sharp Adams",
+      "coefficient_backend": "native_source_cs2",
+      "geometry_interpolation_backend": "fortran_pchip",
+      "strong_knot_selector_backend": "fortran_source_exact",
+      "source_callback_rhs_calls": 0,
+      "source_restart_count": 39,
+      "source_restart_relative_jump": 0.01,
+      "knot_waypoints_used": false,
+      "source_break_waypoint_count": 0,
+      "background_backend": "Fortran DVODE phasewise TOV",
+      "identity_expected_nodes": [
+        1,
+        1
+      ],
+      "identity_admitted": true,
+      "inherited_anchor_difference_hz": 5.503306056198198e-06
+    }
+  },
+  "kinetic": {
+    "Kaa_kg_m2": 2.7774819490641444e+30,
+    "Kbb_kg_m2": 2.505668761712458e+28,
+    "Kab_kg_m2": 3.882434307599893e+25,
+    "signed_normalized_overlap": 0.00014716911021198204,
+    "absolute_normalized_overlap": 0.00014716911021198204,
+    "per_phase": [
+      {
+        "phase_index": 0,
+        "Kaa_kg_m2": 2.76531817323904e+30,
+        "Kbb_kg_m2": 2.4550918684426606e+28,
+        "Kab_kg_m2": 1.8624457819139543e+27,
+        "fraction_a": 0.9956205743014088,
+        "fraction_b": 0.9798150122463787
+      },
+      {
+        "phase_index": 1,
+        "Kaa_kg_m2": 1.2163775825104602e+28,
+        "Kbb_kg_m2": 5.05768932697975e+26,
+        "Kab_kg_m2": -1.8236214388379554e+27,
+        "fraction_a": 0.004379425698591169,
+        "fraction_b": 0.020184987753621337
+      }
+    ],
+    "max_relative_duplicate_disagreement": 6.786443685562104e-09,
+    "amplitude_convention": "arbitrary max|W_phys|=1 km^3 for each mode; absolute excitation energy not inferred",
+    "quadrature": "phasewise common-grid positive trapezoid; no integral spans a density jump",
+    "inference": "diagnostic only; original root/node/branch gates unchanged"
+  },
+  "wall_seconds": 0.48537330189719796,
+  "source": {
+    "archive_sha256": "299de43bb4f0a87ebfc4f1139ab3c8b51c344937ec3637cdff644e9ca8ab2c04",
+    "member": "FRESH_5x2_WHOLE_STARS/SPG_M2/maxwell/REPRESENTATION.json",
+    "representation_sha256": "59b7cb4671347c33c25133e6497e8be346b4e5b4f871eece9bcaf59155fd8765",
+    "base_commit": "863d35f2d1adc9a31b667fbba60962917c1dd08b",
+    "execution_commit": "7216bb7e160df3cbf24611493d750fbfea9202c0",
+    "bridge_sha256": "6ae4fbfd5561d00f36748cd924726da8567804ea7ae13580899dc79c51451ce0",
+    "native_source_commit": "c87cb20c991e63f24503a7bfa2225d96af83a5a2",
+    "tov_contract_commit": "85dcc8395398735523dfd60a914cf895e515af90"
+  }
+}

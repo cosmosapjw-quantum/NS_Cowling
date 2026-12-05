@@ -1,0 +1,7 @@
+# RKTE Internal14
+Scoped static spherical spectral transport, frozen-geometry material/radiation evolution and equilibrium collision cells.
+Base: deff2697675a2f719265c79c259afa4fa9a573c3 (Internal13).
+Inputs: exact prior sfho_slices.npy, beta_slices.json, micro_slice.npy, npemu_129.npz, npemu_129_core.json, npemu_129_N128_O4_E12_cluster_tail.npz, stellar_results.json, cell_1.npz, cell_2.npz. Run from an independent data directory containing these inputs and the preserved input_sha256.txt.
+Set PYTHONPATH=<checkout>/python_frontend:<checkout>:<checkout>/validation/rkte_internal13:<checkout>/validation/rkte_internal14, OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1.
+Run the validation drivers run_nc.py, run_ray.py, run_transient.py (16 2;16 4;16 8;32 4), run_cell.py, crosschecks.py and plots.py in that order. See each driver's CLI. Plot outputs use ../report/figures. Exact raw inputs and results are in the authorized workstation archive, not this public Git branch.
+The 8 new tests and prior 20 targeted tests passed together after refinement of the analytic sphere fixture. These tests do not establish full microphysical accuracy, dynamical GR transport, or stellar damping. The angular closure matches the first cosine moment; it is not the full kernel. MU is a Fermi-surface approximation. Frozen metric and material density are held fixed during transient calculations. The outer boundary is the inherited n=0.22 fm^-3 core cutoff.

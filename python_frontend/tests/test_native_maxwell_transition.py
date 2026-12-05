@@ -251,3 +251,65 @@ def test_native_maxwell_respects_il0_compose_q3_charge_potential_convention():
     assert verification["C2"]["pass_"] is True
     assert verification["overall"]["pass_"] is True
 
+
+
+def pmu_phase(pressure_of_u, density_of_u, *, u_min: float, u_max: float, count: int = 121) -> EOSData:
+    """Il=1 phase defined by P(mu) with mu = 940 + u; n=dP/dmu, eps=mu n - P."""
+    u = np.linspace(u_min, u_max, count)
+    mu = 940.0 + u
+    nb = density_of_u(u)
+    pressure = pressure_of_u(u)
+    epsilon = mu * nb - pressure
+    zeros = np.zeros_like(nb)
+    q7 = epsilon / (nb * 939.0) - 1.0
+    return EOSData(
+        nb=nb, mn=939.0, mp=939.0,
+        Q1=pressure / nb, Q2=zeros.copy(), Q3=mu / 939.0 - 1.0,
+        Q4=zeros.copy(), Q5=zeros.copy(), Q6=q7.copy(), Q7=q7.copy(),
+        q_extra=zeros.copy(), Iphase=np.zeros(nb.size, dtype=int),
+        Yn=zeros.copy(), Yp=zeros.copy(), Ye=zeros.copy(), Ymu=zeros.copy(),
+        Aav=zeros.copy(), Zav=zeros.copy(), Yh=zeros.copy(),
+        Il=1, iT=1, iYq=1, inb_start=1, temperature_mev=0.0,
+        charge_fraction_grid=0.0, q_extra_count=0,
+        composition_file_present=False, composition_available=False,
+        beta_equilibrated=True,
+    )
+
+
+def _topology_pair(k: float, centers):
+    """P_L=u^2/2; P_H=P_L+k*prod(u-c): crossings at centers."""
+    low = pmu_phase(lambda u: 0.5 * u**2, lambda u: u, u_min=0.3, u_max=3.0)
+    c = list(centers)
+    if len(c) == 2:
+        pd = lambda u: k * (u - c[0]) * (u - c[1])
+        dd = lambda u: k * (2 * u - c[0] - c[1])
+    else:
+        pd = lambda u: k * (u - c[0]) ** 2
+        dd = lambda u: 2 * k * (u - c[0])
+    high = pmu_phase(lambda u: 0.5 * u**2 + pd(u), lambda u: u + dd(u), u_min=0.3, u_max=3.0)
+    return low, high
+
+
+def test_native_maxwell_multiple_pressure_roots_are_explicit_not_selected():
+    low, high = _topology_pair(0.1, (1.0, 2.0))
+    with pytest.raises(NativeExecutionError, match="multiple pressure-equality roots"):
+        construct_maxwell_transition(low, high, assume_local_charge_neutrality=True)
+
+
+def test_native_maxwell_tangential_pressure_root_is_not_accepted_as_valid_transition():
+    low, high = _topology_pair(0.1, (1.5,))
+    try:
+        _, report = construct_maxwell_transition(low, high, assume_local_charge_neutrality=True, return_report=True)
+    except NativeExecutionError:
+        return
+    assert report.get("status") != "ok", "tangential touching was silently accepted as a Maxwell transition"
+
+
+def test_native_maxwell_no_pressure_root_is_explicit():
+    low, high = _topology_pair(0.1, (1.5,))
+    # shift the whole high phase above the low phase: pressure curves never cross
+    high.Q1 = high.Q1 * 1.0
+    low2 = pmu_phase(lambda u: 0.5 * u**2, lambda u: u, u_min=0.3, u_max=3.0)
+    high2 = pmu_phase(lambda u: 0.5 * u**2 + 0.5, lambda u: u, u_min=0.3, u_max=3.0)
+    with pytest.raises(NativeExecutionError, match="no pressure|did not find|no .*root"):
+        construct_maxwell_transition(low2, high2, assume_local_charge_neutrality=True)

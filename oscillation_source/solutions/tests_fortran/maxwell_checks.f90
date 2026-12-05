@@ -2,7 +2,7 @@ program maxwell_checks
     use ns_precision, only: wp
     use ns_status
     use ns_physical_constants, only: two_pi
-    use ns_eos_types, only: eos_state_t,SIDE_REGULAR
+    use ns_eos_types, only: eos_state_t,SIDE_REGULAR,SIDE_OUTER
     use ns_background_records, only: star_options_t,star_profile_t
     use ns_maxwell_tov, only: maxwell_star_t,integrate_maxwell_tov
     use ns_maxwell_cowling, only: maxwell_cowling_shot_t,shoot_maxwell_cowling
@@ -19,10 +19,10 @@ program maxwell_checks
     real(wp) :: jump_eta,pt,pc,pcut,rel_m,rel_r,dp_rel,freq_grid(3)
     integer :: checks
     type(star_options_t) :: star_options
-    type(maxwell_star_t) :: star
+    type(maxwell_star_t) :: star,wrong_side_star
     type(star_profile_t) :: smooth_profile
     type(cowling_options_t) :: cowling_options
-    type(maxwell_cowling_shot_t) :: slow_shot,rapid_shot
+    type(maxwell_cowling_shot_t) :: slow_shot,rapid_shot,overflow_shot
     type(mode_options_t) :: mode_options
     type(mode_spectrum_t) :: smooth_spectrum
     type(maxwell_mode_spectrum_t) :: slow_spectrum,rapid_spectrum
@@ -78,6 +78,12 @@ program maxwell_checks
     star_options%ode%h_max=0.05_wp
     star_options%ode%max_steps=100000
 
+    ! A callback that ignores the requested core side must never be admitted.
+    call solve_tov_star(eos_wrong_core_side,eos_low,pc,pt,star_options,wrong_side_star)
+    call require(.not.wrong_side_star%valid.and. &
+        wrong_side_star%status%code==NS_MATCHING_INCONSISTENT, &
+        'wrong one-sided core EOS callback fails closed')
+
     ! A finite but small first-order density jump, below the Seidov rapid-onset
     ! threshold. This fixture tests a true nonzero discontinuity.
     jump_eta=5e-5_wp
@@ -118,6 +124,13 @@ program maxwell_checks
         max(abs(rapid_shot%delta_p_inner_pa),abs(rapid_shot%delta_p_outer_pa),tiny(1._wp))
     call require(dp_rel<1e-9_wp,'rapid interface conserves Delta P')
     call require(size(slow_shot%r_m)>=4.and.size(rapid_shot%r_m)>=4,'piecewise Cowling profiles retained')
+
+    ! Finite input amplitudes must not silently overflow the returned profile.
+    cowling_options%amplitude=huge(1._wp)
+    call shoot_maxwell_cowling(star,two_pi*1800._wp,'slow',cowling_options,overflow_shot)
+    call require(.not.overflow_shot%valid.and.overflow_shot%status%code==NS_RANGE_ERROR, &
+        'unrepresentable Maxwell Cowling output amplitude fails closed')
+    cowling_options%amplitude=1._wp
 
     ! The production spectrum facade dispatches smooth profiles and a true
     ! phase-segmented Maxwell star without flattening the interface.
@@ -163,6 +176,14 @@ contains
             stop 1
         end if
         checks=checks+1
+    end subroutine
+
+    subroutine eos_wrong_core_side(p,side,state,st)
+        real(wp),intent(in) :: p
+        integer,intent(in) :: side
+        type(eos_state_t),intent(out) :: state
+        type(status_t),intent(out) :: st
+        call quadratic_eos(p,1._wp,939._wp,SIDE_OUTER,state,st)
     end subroutine
 
     subroutine eos_low(p,side,state,st)

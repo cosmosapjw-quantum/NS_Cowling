@@ -97,3 +97,7 @@ units. Native nonradial Cowling remains barotropic. See
 The independent pinned Fortran reference and bounded CLI
 `python -m compose_eos.rkte_internal_validation OUTPUT --build-directory BUILD`
 validate two current anchors and same-cutoff static backgrounds.
+
+## Native sharp-Maxwell implementation and regression contract
+
+The phase-segmented Fortran implementation and its generated analytic regression fixtures are documented in [MAXWELL_NATIVE_FORTRAN_V1](docs/MAXWELL_NATIVE_FORTRAN_V1.md), [the native audit](docs/ADVERSARIAL_AUDIT_MAXWELL_NATIVE_FORTRAN_20261109.md), and [the historical research DAG](docs/MAXWELL_NATIVE_FORTRAN_DAG_20261109.md). The native one-sided EOS callbacks reject mismatched phase tags; Cowling shots reject output amplitudes that cannot be represented. The production-v1 qualification above remains the current claim boundary.

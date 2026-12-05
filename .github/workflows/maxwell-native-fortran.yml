@@ -3,7 +3,9 @@ name: Native Fortran sharp-Maxwell TOV/Cowling validation
 on:
   push:
     branches:
+      - main
       - research/fortran-eos-gap-fill-v1
+      - research/maxwell-native-fortran-v1
     paths:
       - .github/workflows/maxwell-native-fortran.yml
       - oscillation_source/solutions/**
@@ -123,7 +125,7 @@ jobs:
 
       - name: Run independent Python/SciPy phase-aware reference validation
         env:
-          PYTHONPATH: \${{ github.workspace }}/python_frontend
+          PYTHONPATH: python_frontend
         run: |
           set -euo pipefail
           python -m compileall -q python_frontend/compose_cowling scripts/validate_maxwell_interface.py

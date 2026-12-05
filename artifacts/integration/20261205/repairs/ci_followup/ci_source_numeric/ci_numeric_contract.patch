@@ -1,0 +1,102 @@
+--- a/python_frontend/compose_eos/stellar_background.py
++++ b/python_frontend/compose_eos/stellar_background.py
+@@ -7,6 +7,7 @@
+ from __future__ import annotations
+ from dataclasses import dataclass
+ import json
++import math
+ from pathlib import Path
+ import numpy as np
+ from scipy.integrate import solve_ivp
+@@ -51,7 +52,9 @@
+         if not np.isfinite(h) or h < 0 or h > self.h_max:
+             raise ValueError("enthalpy outside actual contract support")
+         b = self.barotrope
+-        mu = self.a*np.exp(h)
++        # Scalar libm matches the native h-to-mu coordinate: a SIMD exp
++        # rounding by one ULP can select the other derivative at a source knot.
++        mu = self.a*math.exp(h)
+         if h <= self.h_surface_anchor:
+             s = b.surface
+             q = self.a*np.expm1(h)*(s.gamma-1)/s.gamma
+--- a/python_frontend/compose_eos/stellar_sharp.py
++++ b/python_frontend/compose_eos/stellar_sharp.py
+@@ -6,6 +6,7 @@
+ """
+ from __future__ import annotations
+ from dataclasses import dataclass, field
++import math
+ import numpy as np
+ from scipy.integrate import solve_ivp
+ from scipy.optimize import brentq
+@@ -58,7 +59,8 @@
+         if t is not None:
+             s=self.barotrope._sharp_state(t["index"],t["p"],side)
+         else:
+-            mu=self.a*np.exp(h)
++            # Use the same scalar coordinate as the native source evaluator.
++            mu=self.a*math.exp(h)
+             i=int(np.clip(np.searchsorted(self._mu_search,mu,side="right")-1,
+                           0,len(self.barotrope.upper_intervals)-1))
+             interval=self.barotrope.upper_intervals[i]
+--- a/python_frontend/tests/production/test_native_source_state.py
++++ b/python_frontend/tests/production/test_native_source_state.py
+@@ -58,7 +58,7 @@
+         P=p0*mp.power(rho/n0,g);q=p0/n0*mp.power(rho/n0,g-1)
+         mu=a+g*q/(g-1);eps=a*rho+P/(g-1);chi=g*q/mu
+         return np.array(list(map(float,(rho,P,eps,mu,chi))))
+-    mu64=float(e.a*np.exp(h))
++    mu64=float(e.a*math.exp(h))
+     if h<=e.h_outer_end:
+         i=int(np.clip(np.searchsorted(b.outer.mu,mu64,side="right")-1,0,len(b.outer.gamma)-1))
+         g=M(b.outer.gamma[i]);P0=M(b.outer.p[i]);n0=M(b.outer.nb[i]);q=P0/n0
+@@ -252,3 +252,24 @@
+         parallel=list(pool.map(run_star,("M2","M3","M2")))
+     assert serial==parallel and serial[0]==serial[2]
+     print("N02_PROCESS_ISOLATION",json.dumps({"jobs":3,"workers":2,"payload_equal":True}),flush=True)
++
++
++@pytest.mark.parametrize("name,h",[
++    ("M2",0.43850250151112147),
++    ("M3",0.3369624850378134),
++    ("smooth",0.2888365786194799),
++])
++def test_reference_coordinate_ignores_numpy_exp_rounding(name,h,monkeypatch):
++    """One-ULP SIMD-exp drift must not select an adjacent source derivative."""
++    e,_=load(name)
++    n=NativeSourceEOS(e)
++    got,_=n.evaluate_many([h])
++    original_exp=np.exp
++    def lower_rounded_exp(x,*args,**kwargs):
++        return np.nextafter(original_exp(x,*args,**kwargs),0.)
++    monkeypatch.setattr(np,"exp",lower_rounded_exp)
++    ref=np.array([[e.state_at_enthalpy(h)[key]] for key in KEYS])
++    mx=errors(got,ref)
++    assert np.max(mx)<=2e-10,(name,h,mx)
++    truth=oracle(e,n,h)[:,None]
++    assert np.max(errors(got,truth))<=2e-10
+--- a/python_frontend/tests/production/test_public_solver_contract.py
++++ b/python_frontend/tests/production/test_public_solver_contract.py
+@@ -76,7 +76,21 @@
+     assert z["result"]["modes"]["p1"]["frequency"]["value"] is None
+     assert z["result"]["modes"]["p1"]["reason"]=="NO_IDENTIFIED_PREDECESSOR"
+     w=read_json(tmp_path/"mixed"/z["attempt"]/"worker_result.json")
+-    assert any(q["frequency_hz"] and abs(q["frequency_hz"]-2314)<1 for q in w["evidence"]["candidates"])
++    # N06 root_contract R10 records this candidate crossing local admission
++    # under control variation; N07 forbids promoting it to an identified p1.
++    # Preserve the attempted root and its actual disposition, including rejection.
++    diagnostics = w["evidence"]["candidates"]
++    q = next(q for q in diagnostics if q["bracket_hz"][0] < 2314 < q["bracket_hz"][1])
++    root = q["root_evidence"]
++    assert root["mode_identity"] == "NOT_EVALUATED_N07"
++    assert q["numerical_status"] == root["status"]
++    assert root["trial_frequency_hz"] is not None and abs(root["trial_frequency_hz"]-2314)<1
++    if q["numerical_status"] == "LOCAL_ROOT_DIAGNOSTIC_ADMITTED":
++        assert q["frequency_hz"] == root["frequency_hz"] == root["trial_frequency_hz"]
++    else:
++        assert q["numerical_status"] == "NUMERICALLY_UNRESOLVED"
++        assert q["frequency_hz"] is root["frequency_hz"] is None
++        assert root["reason"]
+     evidence("mixed",dict(summary=a,run_dir=str(tmp_path/"mixed")))
+ 
+ def test_finite_window_miss(tmp_path):

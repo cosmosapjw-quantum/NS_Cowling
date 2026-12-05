@@ -1,8 +1,8 @@
 {
   "schema": "ns_cowling.integration.verification.v1",
-  "recorded_utc": "2026-12-05T04:54:38.032797+00:00",
+  "recorded_utc": "2026-12-05T05:45:53.217245+00:00",
   "integration_date_kst": "2026-12-05",
-  "status": "LOCAL_INTEGRATION_AND_REPAIR_GATES_PASSED",
+  "status": "LOCAL_UNIFIED_CI_REPAIRS_PASSED_REMOTE_REPLAY_PENDING",
   "scope": "History/source integration and replay of existing checks. New physics research paused.",
   "history": {
     "original_main": "546435b5bb2687283fea165357f0a01b3b662532",
@@ -136,12 +136,13 @@
   "checksum_gates": {
     "root_entries": 16863,
     "root_path_set_unchanged": true,
-    "refreshed_entries": 33,
+    "refreshed_entries": 35,
     "legacy_entries": 439,
     "both_sha256sum_commands_exit_code": 0,
-    "root_manifest_sha256": "0ce85028d45d83516f5441ee4d89f0462e3f4542b9d930d366869d2f06b35e9c",
+    "root_manifest_sha256": "795171d47128783a9cd3ff8aee7871dd675f37c3e4757be8011cff1f46f99d89",
     "receipt": "checksums/refresh.json",
-    "followup_receipt": "checksums/after_ci_repair.json"
+    "followup_receipt": "checksums/after_ci_repair.json",
+    "unified_followup_receipt": "checksums/after_unified_ci_repairs.json"
   },
   "historical_epoch": {
     "head": "69da77d85c3791554d1e9ac7d934e2a59aa53f55",
@@ -190,5 +191,46 @@
     "receipt": "repairs/maxwell_ci_fix_receipt.json",
     "initial_ci_status": "remote/first_native_ci.json",
     "latest_complete_suite_authority": "GitHub Actions at latest containing main commit"
+  },
+  "unified_ci_followup": {
+    "source_parent": "00a15610fa4126c0f8d548dc51b487cbc87ad6b3",
+    "failed_remote_run": 47481989977,
+    "failed_remote_artifact": "remote/00a15610_unified_failure/receipt.json",
+    "original_frontend_failures": 12,
+    "prior_remote_other_components": "full-GR 407 passed / 6 explicit G22 skips; RKTE 68 passed / 3 historical-output deselections; NS_URCA 1284 checks; native Maxwell 12+35+79 checks",
+    "repairs": [
+      "Native admission corrupts serialized input after valid Python export, preserving actual native rejection coverage",
+      "NUDA exact historical archive is repository-relative and SHA-locked; all 23 records retain their classifications",
+      "pdftotext dependency is installed explicitly",
+      "Gibbs finite difference uses returned density coordinates with original h and accuracy gates",
+      "Scalar reference h-to-mu uses math.exp, matching native libm semantics; three injected-rounding controls retain 2e-10 bounds",
+      "B13 preserves unresolved diagnostic trial/status/null fields without demanding local admission or promoting p1"
+    ],
+    "local_replay": {
+      "receipt": "ci_followup_local/receipt.json",
+      "result": {
+        "tests": 126,
+        "skipped": [],
+        "failures": 0,
+        "errors": 0,
+        "junit": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_followup_local/frontend.xml",
+        "passed": 126,
+        "deselected": 0
+      },
+      "source_files": 1369,
+      "changed_inputs": [],
+      "former_ci_failures_executed_and_passed": 12
+    },
+    "independent_reviews": [
+      "review/ci_portability_independent_review.json",
+      "review/ci_followup_review.json"
+    ],
+    "limits": [
+      "Original failed CI NumPy dispatch and B13 worker rejection reason were not retained",
+      "One-ULP exp perturbation exactly reproduces all three source-conformance errors; revised remote replay remains the platform check",
+      "Scalar reference arithmetic is qualified to the tested runtime/compiler/libm; no universal cross-platform bit-identity claim"
+    ],
+    "latest_complete_suite_authority": "GitHub Actions at the containing pushed main commit; no future result predicted",
+    "staging_receipt": "review/ci_followup_staging.json"
   }
 }

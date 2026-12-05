@@ -64,7 +64,11 @@ def test_gibbs_energy_envelope_derivative_and_pressure(coexistence):
         for h in (1e-5,3e-6):
             left=gibbs_equilibrium_state(n-h,phase,muons)
             right=gibbs_equilibrium_state(n+h,phase,muons)
-            derivative=(right["epsilon"]-left["epsilon"])/(2*h)
+            # The inversion returns approximate density coordinates. Use those
+            # coordinates so their tiny solve errors are not amplified by 1/h.
+            assert left["n_b"]==pytest.approx(n-h,rel=0,abs=1e-12)
+            assert right["n_b"]==pytest.approx(n+h,rel=0,abs=1e-12)
+            derivative=(right["epsilon"]-left["epsilon"])/(right["n_b"]-left["n_b"])
             assert derivative==pytest.approx(state["mu_n"],rel=2e-9)
             assert n*derivative-state["epsilon"]==pytest.approx(state["pressure"],abs=3e-7)
             assert (right["pressure"]-left["pressure"])/(right["epsilon"]-left["epsilon"])>0

@@ -8,10 +8,11 @@ benchmark from the attachment. The local acceptance record is
 [VERIFICATION.json](../../../artifacts/integration/20261205/VERIFICATION.json),
 with source fingerprints, failed diagnostics and post-repair evidence.
 
-This record is made before the normal fast-forward push. The containing `main`
-commit, its GitHub Actions runs and the PR pages are the authority for final
-remote delivery and complete-suite status. Local focused repair checks are
-explicitly distinguished from whole-suite execution.
+The history import and first CI repair were delivered by normal fast-forward
+pushes. This revision records the subsequent unified-CI fixes and their local
+replay. The containing `main` commit, its GitHub Actions runs and the PR pages
+are the authority for final remote delivery and complete-suite status. Local
+focused checks are explicitly distinguished from whole-suite execution.
 
 New research is paused. This work combines existing code, resolves implementation
 conflicts and replays existing tests. It does not certify a new full-GR–RKTE
@@ -186,7 +187,7 @@ source fingerprint are recorded in `VERIFICATION.json`.
 | Check | Actual local result |
 |---|---|
 | Complete qualified frontend before repairs | 2,581 passed, 19 failed, nine optional raw-input skips |
-| Final affected modules and freshly built install artifacts | 163 passed, 3 explicit optional raw-input skips, zero failures/errors |
+| First local repair replay and freshly built install artifacts | 163 passed, 3 explicit optional raw-input skips, zero failures/errors |
 | Formerly failing cases | All 19 executed and passed in the final local replay |
 | Full-GR component with existing G22 packets | 413 passed, zero skips |
 | RKTE component | 68 passed, three historical-output lookups deselected, zero skips |
@@ -241,9 +242,10 @@ The original root checksum manifest is preserved byte-for-byte as
 `research/historical/eos_ci/SHA256SUMS_v4.pre_unification_20261205.txt`:
 16,863 entries, 2,681,527 bytes, SHA-256
 `7274f38f73dbe111ef908d1ecb02b91282bd49fb29aadb50b32f576a37c9da9d`.
-The active manifest preserves exactly that path set and refreshes 33 changed
-entries for the integrated bytes. Both active and legacy checksum commands
-exited zero. The historical snapshot remains byte-identical.
+The first source integration preserved exactly that path set and refreshed 33
+entries for the integrated bytes. Both checksum commands exited zero at that
+stage. Subsequent CI repairs are recorded below; the historical snapshot
+remains byte-identical.
 
 ## Remote integration and CI follow-up
 
@@ -265,3 +267,38 @@ steps. YAML and all nine shell blocks were checked. Physics sources, solver
 parameters, numerical thresholds and the 1,368-file local execution fingerprint
 remain unchanged. Current full-suite and repaired Maxwell results are available
 in GitHub Actions for the latest main commit; the original failure is retained.
+
+## Unified CI failure and bounded repairs
+
+At `00a15610fa4126c0f8d548dc51b487cbc87ad6b3`, both native EOS and Maxwell
+workflows completed successfully. Unified CI completed the other components
+(full-GR 407 passed with six declared G22 skips, RKTE 68 passed with three
+historical-output deselections, NS_URCA 1,284 checks, and native Maxwell
+12 + 35 + 79 checks) but its frontend reported 2,625 passed, 12 failed and nine
+declared raw-input skips. The [original downloaded artifact](../../../artifacts/integration/20261205/remote/00a15610_unified_failure/receipt.json),
+JUnit failures and logs are retained without changing their status.
+
+The twelve failures have the following bounded repairs:
+
+| Failure | Repair and preserved contract |
+|---|---|
+| Four native admission tests | Serialize valid axes, then corrupt the native input. Assert the actual earlier native-axis rejection and absence of output; Python preflight is no longer mistaken for native execution. |
+| Two origin-catalog tests | Read the exact historical NUDA wheel from a repository-relative, SHA-locked data path. All 23 source records and existing blocked/readiness classifications are unchanged. The wheel is read as ZIP data, without installation or execution; its original license and metadata remain intact. |
+| BBP source check | Install `poppler-utils`, which provides the required `pdftotext` executable. |
+| Gibbs derivative check | Use the returned density separation in the secant and check both returned coordinates against the requested densities. All original spacings and accuracy thresholds remain unchanged. |
+| Three native/reference source checks | Use scalar `math.exp` for the reference and oracle h-to-mu coordinate. Keep knot arrays, nextafter probes, side rules, native equations and `2e-10` limits. |
+| B13 raw diagnostic check | Keep the attempted near-2314 Hz root and its actual status. A numerically unresolved candidate retains a finite trial, null accepted-frequency fields and a reason; public p1 remains null and unpromoted. |
+
+A downward one-ULP exp perturbation reproduces the three CI cs-squared errors
+exactly: `1.2294645398683282e-8`, `8.866133414858056e-9` and
+`3.7107474314699476e-8`. The original source fails all three injected controls;
+the corrected source passes them without relaxing tolerance. The original CI
+did not record its exact NumPy dispatch, so the runtime implementation that
+produced the last-bit difference remains unobserved. The runner now records
+exp/log dispatch without forcing it. B13's original remote rejection reason
+was also not retained; four pre-existing unresolved N06 records independently
+confirm that the revised assertion preserves the documented R10/N07 contract.
+
+The actual integrated-source replay executed **126 passing tests, 0 skips and zero failures/errors** across all six previously failing modules and the affected scalar-reference consumers. All twelve former CI failures executed and passed. The 1369-file scoped source/input fingerprint was unchanged during the run, including the sealed NUDA archive. The [local receipt](../../../artifacts/integration/20261205/ci_followup_local/receipt.json) records the exact commands, environment, source identities and case comparison. These focused results do not predict the complete post-push CI outcome; GitHub Actions at the containing main commit records that result.
+
+After these repairs, both checksum commands passed with the original 16,863/439 path sets. The active root manifest has 35 entries refreshed relative to the preserved original; the latest exact delta is in [the checksum receipt](../../../artifacts/integration/20261205/checksums/after_unified_ci_repairs.json). No new physical mode, closure or research-node completion is claimed.

@@ -76,7 +76,21 @@ def test_real_partial_success_no_promoted_B13(tmp_path):
     assert z["result"]["modes"]["p1"]["frequency"]["value"] is None
     assert z["result"]["modes"]["p1"]["reason"]=="NO_IDENTIFIED_PREDECESSOR"
     w=read_json(tmp_path/"mixed"/z["attempt"]/"worker_result.json")
-    assert any(q["frequency_hz"] and abs(q["frequency_hz"]-2314)<1 for q in w["evidence"]["candidates"])
+    # N06 root_contract R10 records this candidate crossing local admission
+    # under control variation; N07 forbids promoting it to an identified p1.
+    # Preserve the attempted root and its actual disposition, including rejection.
+    diagnostics = w["evidence"]["candidates"]
+    q = next(q for q in diagnostics if q["bracket_hz"][0] < 2314 < q["bracket_hz"][1])
+    root = q["root_evidence"]
+    assert root["mode_identity"] == "NOT_EVALUATED_N07"
+    assert q["numerical_status"] == root["status"]
+    assert root["trial_frequency_hz"] is not None and abs(root["trial_frequency_hz"]-2314)<1
+    if q["numerical_status"] == "LOCAL_ROOT_DIAGNOSTIC_ADMITTED":
+        assert q["frequency_hz"] == root["frequency_hz"] == root["trial_frequency_hz"]
+    else:
+        assert q["numerical_status"] == "NUMERICALLY_UNRESOLVED"
+        assert q["frequency_hz"] is root["frequency_hz"] is None
+        assert root["reason"]
     evidence("mixed",dict(summary=a,run_dir=str(tmp_path/"mixed")))
 
 def test_finite_window_miss(tmp_path):

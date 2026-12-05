@@ -1,0 +1,76 @@
+--- a/scripts/all_origin_maxwell_css_20261118.py
++++ b/scripts/all_origin_maxwell_css_20261118.py
+@@ -18,7 +18,8 @@
+ ROOT=Path(__file__).resolve().parents[1]
+ OLD=ROOT/"data/maxwell_three_families_20261117/prepared_v2/MANIFEST.json"
+ NEW=ROOT/"data/new_model_maxwell_20261117/prepared/MANIFEST.json"
+-NUDA=Path("/home/cosmosapjw/ns_cowling_wt/scratch/all_origin_maxwell_css_20261118/nuda/nucleardatapy-1.0.2-py3-none-any.whl")
++NUDA=ROOT/"data/all_origin_maxwell_css_20261118/source_reference/nucleardatapy-1.0.2-py3-none-any.whl"
++NUDA_SHA256="6d8f57cf056696f39ee45fe4d516bc4eae7a2461c9aba5d83c2012b499116d61"
+ OUT=ROOT/"data/all_origin_maxwell_css_20261118"
+ SOURCES_NUDA={
+  "1973-Negele-Vautherin":"BLOCKED_MISSING_PRESSURE",
+@@ -74,6 +75,9 @@
+ def read_nuda():
+     if not NUDA.is_file():
+         return dict(status="BLOCKED_ARCHIVE_MISSING",models=[],sha256=None)
++    archive_sha256=sha(NUDA)
++    if archive_sha256!=NUDA_SHA256:
++        raise ValueError("NUDA reference archive SHA256 does not match the sealed source")
+     files=[]
+     with zipfile.ZipFile(NUDA) as z:
+         for k in sorted(x for x in z.namelist() if x.startswith("nucleardatapy/data/crust/") and x.endswith(".dat")):
+@@ -91,7 +95,7 @@
+                status=status,full_outer_inner=False,outer_present=False,inner_present=True,
+                priority=0,core_independent_model=True,same_functional_core_exists=same_functional_existence(stem),
+                nuclear_functional=stem))
+-    return dict(status="COMPLETE_RAW_CENSUS",models=files,sha256=sha(NUDA),
++    return dict(status="COMPLETE_RAW_CENSUS",models=files,sha256=archive_sha256,
+                 package="nucleardatapy 1.0.2",origin="https://pypi.org/project/nucleardatapy/1.0.2/")
+ def catalog():
+     old=json.loads(OLD.read_text());new=json.loads(NEW.read_text())
+--- a/python_frontend/tests/test_apr_gibbs.py
++++ b/python_frontend/tests/test_apr_gibbs.py
+@@ -64,7 +64,11 @@
+         for h in (1e-5,3e-6):
+             left=gibbs_equilibrium_state(n-h,phase,muons)
+             right=gibbs_equilibrium_state(n+h,phase,muons)
+-            derivative=(right["epsilon"]-left["epsilon"])/(2*h)
++            # The inversion returns approximate density coordinates. Use those
++            # coordinates so their tiny solve errors are not amplified by 1/h.
++            assert left["n_b"]==pytest.approx(n-h,rel=0,abs=1e-12)
++            assert right["n_b"]==pytest.approx(n+h,rel=0,abs=1e-12)
++            derivative=(right["epsilon"]-left["epsilon"])/(right["n_b"]-left["n_b"])
+             assert derivative==pytest.approx(state["mu_n"],rel=2e-9)
+             assert n*derivative-state["epsilon"]==pytest.approx(state["pressure"],abs=3e-7)
+             assert (right["pressure"]-left["pressure"])/(right["epsilon"]-left["epsilon"])>0
+--- a/.github/workflows/unified-main.yml
++++ b/.github/workflows/unified-main.yml
+@@ -29,7 +29,7 @@
+       - name: Install native compilers and libraries
+         run: |
+           sudo apt-get update
+-          sudo apt-get install -y gfortran g++ liblapack-dev libblas-dev
++          sudo apt-get install -y gfortran g++ liblapack-dev libblas-dev poppler-utils
+       - name: Install package and regression dependencies
+         run: |
+           python -m pip install --upgrade pip
+--- /dev/null
++++ b/data/all_origin_maxwell_css_20261118/source_reference/README.md
+@@ -0,0 +1,16 @@
++# Sealed NUDA reference archive
++
++`nucleardatapy-1.0.2-py3-none-any.whl` is the unchanged source archive used
++by the historical origin census. The census reads its crust data with `zipfile`;
++it does not install or execute the package.
++
++- Upstream: https://pypi.org/project/nucleardatapy/1.0.2/
++- Size: 6,386,993 bytes
++- SHA256: `6d8f57cf056696f39ee45fe4d516bc4eae7a2461c9aba5d83c2012b499116d61`
++- Historical identity: `../SOURCE_CATALOG.json`, `nuda_evidence.sha256`
++- Original license metadata: Attribution-NonCommercial-NoDerivatives 4.0 International
++- Full original license: `nucleardatapy-1.0.2.dist-info/licenses/LICENSE` inside the unchanged archive
++
++The archive retains all upstream metadata and license bytes. Existing census
++classifications, including missing-pressure and unverified-column blocks, remain
++unchanged; package inclusion does not establish thermodynamic readiness.

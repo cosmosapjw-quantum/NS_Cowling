@@ -1,0 +1,116 @@
+{
+  "schema": "ns_cowling.ci_numeric_contract_resolution.v1",
+  "remote_head": "00a15610fa4126c0f8d548dc51b487cbc87ad6b3",
+  "remote_run_id": 47481989977,
+  "status": "isolated_candidate_verified_not_applied",
+  "scope": "Two Python reference h-to-mu scalar conversions; same-coordinate high-precision oracle; three injected-rounding tests; B13 diagnostic test. Native equations, source data, physical admission and all tolerances unchanged.",
+  "versions": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+  },
+  "sources": {
+    "patch_sha256": "a21ab030a25402f2fbb531661eb5cc9034759bb891aead5e57cd844ae1d4adcb",
+    "sources": {
+      "python_frontend/compose_eos/stellar_background.py": {
+        "old_sha256": "7539d122a4e0f4608727878f5906e4538419024aa48f0e03bbc259ba2032ba9c",
+        "candidate_sha256": "71d29ecaa3215af35c2c478f4604764eea44e1bfcf5621a91179656d93f3cabf"
+      },
+      "python_frontend/compose_eos/stellar_sharp.py": {
+        "old_sha256": "d7df33bf540612e6bac557b53e4d4bddd589d6caed2f7f42bbeb9e07bedb0837",
+        "candidate_sha256": "940e80604984937269e54240a679166c7a65ecd22303baf32127a28a4ce2c332"
+      },
+      "python_frontend/tests/production/test_native_source_state.py": {
+        "old_sha256": "41e84b86f594739f53e46a3a7a36adbd1f6441c70dc041cfb2d91745f69453db",
+        "candidate_sha256": "145309cbca250cde305d2e3ae75fb77cce54f8f6bdb060cd8f41010c192aa373"
+      },
+      "python_frontend/tests/production/test_public_solver_contract.py": {
+        "old_sha256": "9249ee7d4d65c45ee3fd0754507c2d6eecad380a3835d2701a56cd4549de57d0",
+        "candidate_sha256": "1e9efe3e4cc1d80cdd4615df1c2dc171c4576fc61620ebdce1db1c50a1a7449e"
+      }
+    }
+  },
+  "changed_active_sources": [],
+  "original_local": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_reference_blas": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "injected_old_red": {
+    "tests": 3,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "candidate_source": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "candidate_b13": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "historical_unresolved_cases": 4,
+  "exact_ci_error_reproduction": {
+    "M2": {
+      "h": 0.43850250151112147,
+      "native_piece": 3517,
+      "reference_piece": 3516,
+      "native_mu": 1441.473990172011,
+      "lower_rounded_mu": 1441.4739901720109,
+      "relative_cs2": 1.2294645398683282e-08
+    },
+    "M3": {
+      "h": 0.3369624850378134,
+      "native_piece": 2161,
+      "reference_piece": 2160,
+      "native_mu": 1302.292506435716,
+      "lower_rounded_mu": 1302.2925064357157,
+      "relative_cs2": 8.866133414858056e-09
+    },
+    "smooth": {
+      "h": 0.2888365786194799,
+      "native_piece": 250,
+      "reference_piece": 249,
+      "native_mu": 1241.1027159063285,
+      "lower_rounded_mu": 1241.1027159063283,
+      "relative_cs2": 3.7107474314699476e-08
+    }
+  },
+  "limitations": [
+    "Actual CI NumPy CPU dispatch was not recorded; its exact implementation is unobserved. The one-ULP coordinate/side mechanism reproduces all three exact CI errors.",
+    "CI worker_result was not retained, so the exact B13 rejection reason is unobserved. Historical N06 records and actual qualified local public run validate both diagnostic dispositions.",
+    "Candidate validation uses isolated Python package overlay, with original R native source root and actual qualified interpreter. Active R has not been patched by this agent."
+  ],
+  "artifacts": {
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/ci_numeric_contract.patch": "a21ab030a25402f2fbb531661eb5cc9034759bb891aead5e57cd844ae1d4adcb",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/candidate_sources.json": "ad3393b54640be67b1f02d99948f5d93760dfdee36650e4dac93f7996c569ae7",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/candidate_commands.json": "8574556738e6095720ee7aed92c6b437a454e67f6ed9b736a1e32e130c294332",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/local_original_receipt.json": "b7a0b74784fc00734ba125169d2351560981c4c18fe458d4f02477f8844eea70",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/reference_blas_original_receipt.json": "43ae88b6313ad8af23913b4568a9e8806269acc9c8308788597521e6b16f17e3",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/upper_rounding_probe.json": "c7ad303518d204cbe459173f6f35249d5cf4a3a5e4bf9805bf7f39e2fd456b41",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/b13_historical_diagnostic_replay.json": "bc4a5c91bdb537e2a6aac542dd36cf9ddb71c5901db5af8d0a84a4de74d5106e",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/local_original.log": "591d20e72a88fcc904b9f7bc3e3a42ed22011a8f4446ca46a69046c64b5a02a1",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/local_original.xml": "b3574540713ff646efe6f44f5877f8af897fa7b29ecbbf3b57eb22bf42d0d8de",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/reference_blas_original.log": "2dc43981933fe0faf0acf65e27c8e1eb764a477aaf0c13de056f1428a6d10cc2",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/reference_blas_original.xml": "3a70ba7bae9c4ad6b86a12f3044b2281efb808271de73c682530d13990c5b76f",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/injected_old_red.log": "0b02e854e2b51a25e45ed999ce42d644797258a30a74db01bbae0b9fea6b186a",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/injected_old_red.xml": "fadb189946761e12ed0b43e32bb2401f07cc91587ac3faeaac8ab0c86e077fd8",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/candidate_source_green.log": "cefcb1a0c67f3d27d8fba3baba523f79911192e3e507c730fde475c7a9a53411",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/candidate_source_green.xml": "9d8656cbf116f736b310e6c3324159fffc44e43a85f29ca6271b6b535f137966",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/candidate_b13_green.log": "67d50eedf32abd790dc91828d51dfde01fecbe1b644102388465eeef9d99eb3c",
+    "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/candidate_b13_green.xml": "cff1088ecd253a7ab83ea14e9c59308191d9c2c70398483ca58ccf4aacb5b879"
+  }
+}

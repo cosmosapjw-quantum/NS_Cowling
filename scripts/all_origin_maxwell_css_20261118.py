@@ -18,7 +18,8 @@ from scipy.optimize import brentq
 ROOT=Path(__file__).resolve().parents[1]
 OLD=ROOT/"data/maxwell_three_families_20261117/prepared_v2/MANIFEST.json"
 NEW=ROOT/"data/new_model_maxwell_20261117/prepared/MANIFEST.json"
-NUDA=Path("/home/cosmosapjw/ns_cowling_wt/scratch/all_origin_maxwell_css_20261118/nuda/nucleardatapy-1.0.2-py3-none-any.whl")
+NUDA=ROOT/"data/all_origin_maxwell_css_20261118/source_reference/nucleardatapy-1.0.2-py3-none-any.whl"
+NUDA_SHA256="6d8f57cf056696f39ee45fe4d516bc4eae7a2461c9aba5d83c2012b499116d61"
 OUT=ROOT/"data/all_origin_maxwell_css_20261118"
 SOURCES_NUDA={
  "1973-Negele-Vautherin":"BLOCKED_MISSING_PRESSURE",
@@ -74,6 +75,9 @@ def source(entry,tier=None,origin=None):
 def read_nuda():
     if not NUDA.is_file():
         return dict(status="BLOCKED_ARCHIVE_MISSING",models=[],sha256=None)
+    archive_sha256=sha(NUDA)
+    if archive_sha256!=NUDA_SHA256:
+        raise ValueError("NUDA reference archive SHA256 does not match the sealed source")
     files=[]
     with zipfile.ZipFile(NUDA) as z:
         for k in sorted(x for x in z.namelist() if x.startswith("nucleardatapy/data/crust/") and x.endswith(".dat")):
@@ -91,7 +95,7 @@ def read_nuda():
                status=status,full_outer_inner=False,outer_present=False,inner_present=True,
                priority=0,core_independent_model=True,same_functional_core_exists=same_functional_existence(stem),
                nuclear_functional=stem))
-    return dict(status="COMPLETE_RAW_CENSUS",models=files,sha256=sha(NUDA),
+    return dict(status="COMPLETE_RAW_CENSUS",models=files,sha256=archive_sha256,
                 package="nucleardatapy 1.0.2",origin="https://pypi.org/project/nucleardatapy/1.0.2/")
 def catalog():
     old=json.loads(OLD.read_text());new=json.loads(NEW.read_text())

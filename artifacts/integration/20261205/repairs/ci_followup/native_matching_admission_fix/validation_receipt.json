@@ -1,0 +1,158 @@
+{
+  "schema": "ns_cowling.integration.native_matching_test_validation.v1",
+  "status": "expected_red_reproduced_then_green_passed",
+  "cwd": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONPATH": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/python_frontend:/home/cosmosapjw/ns_cowling_wt/integration_main_20261205:/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/scripts",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "COMPOSE_EOS_NATIVE_CACHE": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/native_cache",
+    "COMPOSE_EOS_FORTRAN_EXE": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/final_local/native_cache/eos/7404afbe1300744b0c4b473e8c285791de5f4c9908729b5e7600adf8bac20e86/compose_eos_fortran",
+    "COMPOSE_EOS_FORTRAN_ROOT": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205",
+    "TMPDIR": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/tmp"
+  },
+  "native_executable": {
+    "path": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/final_local/native_cache/eos/7404afbe1300744b0c4b473e8c285791de5f4c9908729b5e7600adf8bac20e86/compose_eos_fortran",
+    "sha256": "40cb8a0b10ca371e170961fb64fbd45f3e29afbaaf7365880bd826536c88d1df",
+    "build_key": "7404afbe1300744b0c4b473e8c285791de5f4c9908729b5e7600adf8bac20e86",
+    "manifest_sha256": "9bd9c88bc298df96bbabe5bad6ed6376919201b831fdda5d1e9ad6f00e4badcd",
+    "source_files_checked": 68,
+    "current_source_mismatches": []
+  },
+  "active_source_sha256_before": {
+    "python_frontend/tests/test_native_matching_admission.py": "d33e4a3a09476d9883d9c6d3a6504693c96bdd22e9f544f4e8ca4601a35de918",
+    "python_frontend/compose_eos/eos_data.py": "6ae611ded54b0b976e1cb7c25cb118f78c9b2f24f6552cc2de5b9ed2c879c86b"
+  },
+  "proposal": {
+    "schema": "ns_cowling.integration.native_matching_test_proposal.v1",
+    "path": "python_frontend/tests/test_native_matching_admission.py",
+    "before_sha256": "d33e4a3a09476d9883d9c6d3a6504693c96bdd22e9f544f4e8ca4601a35de918",
+    "after_sha256": "cdf8e6950d3bea39ac559d0a0134f6527311dc2f4323e6f9e79ceb0b0e232597",
+    "patch": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/test_native_matching_admission.patch",
+    "only_changed_function": "test_native_matching_rejects_invalid_cold_metadata",
+    "all_other_function_asts_unchanged": true,
+    "production_axis_validation_edited": false,
+    "source_changes_applied": false,
+    "ci_artifact_evidence": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_failure_00a15610",
+    "native_exception_type_and_no_output_assertions_unchanged": true,
+    "native_diagnostic_assertion": "Exact side-specific invalid internal axis metadata diagnostic; no generic exception or broad error acceptance",
+    "initial_serialized_candidate_evidence": "initial_serialized_candidate/attempt_summary.json"
+  },
+  "native_cli_mocked": false,
+  "active_source_edits_applied": false,
+  "runs": [
+    {
+      "label": "red",
+      "command": [
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/red_pytest_tmp",
+        "--junitxml",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/red.xml",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/python_frontend/tests/test_native_matching_admission.py::test_native_matching_rejects_invalid_cold_metadata[temperature-crust]",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/python_frontend/tests/test_native_matching_admission.py::test_native_matching_rejects_invalid_cold_metadata[temperature-core]",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/python_frontend/tests/test_native_matching_admission.py::test_native_matching_rejects_invalid_cold_metadata[charge_fraction-crust]",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205/python_frontend/tests/test_native_matching_admission.py::test_native_matching_rejects_invalid_cold_metadata[charge_fraction-core]"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.465,
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "skips": 0,
+      "log_sha256": "ff69fd8c2e92a249ec0b759724b38e3d988efc5f39308fa6c1e8228bd72f1ad7",
+      "failure_is_python_axis_scalar_guard": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "label": "green",
+      "command": [
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/qualified_venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/green_pytest_tmp",
+        "--junitxml",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/green.xml",
+        "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/candidate/python_frontend/tests/test_native_matching_admission.py::test_native_matching_rejects_invalid_cold_metadata"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.565,
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "log_sha256": "2c74781560d9b77662946a06816fc3615b8619d49214a4ad88a2bab70a7ff2ce"
+    }
+  ],
+  "serialized_invalid_metadata_cases": [
+    {
+      "test_directory": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/green_pytest_tmp/test_native_matching_rejects_i0",
+      "corrupt_fields": [
+        {
+          "side": "crust",
+          "field": "temperature_mev",
+          "namelist_sha256": "858f7d0336949b8898633bd4b5f6e2238279293095134e294271011228cf188e"
+        }
+      ],
+      "native_output_csv_absent": true
+    },
+    {
+      "test_directory": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/green_pytest_tmp/test_native_matching_rejects_i1",
+      "corrupt_fields": [
+        {
+          "side": "core",
+          "field": "temperature_mev",
+          "namelist_sha256": "3027b6b58924c08389e726ba3293342e123bfc3e4a4ba0813639cbab6c2d3092"
+        }
+      ],
+      "native_output_csv_absent": true
+    },
+    {
+      "test_directory": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/green_pytest_tmp/test_native_matching_rejects_i2",
+      "corrupt_fields": [
+        {
+          "side": "crust",
+          "field": "charge_fraction_grid",
+          "namelist_sha256": "ef3e04816e6efa3c47b0a2395bc94a8616436fdd91ce3bf3f9bfe046549a9bec"
+        }
+      ],
+      "native_output_csv_absent": true
+    },
+    {
+      "test_directory": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/native_matching_admission_fix/green_pytest_tmp/test_native_matching_rejects_i3",
+      "corrupt_fields": [
+        {
+          "side": "core",
+          "field": "charge_fraction_grid",
+          "namelist_sha256": "5e4ffbb676de6b614be9720e631dbbe0d9bf09d20a631d586381d1f66a83625b"
+        }
+      ],
+      "native_output_csv_absent": true
+    }
+  ],
+  "active_source_bytes_unchanged": {
+    "python_frontend/tests/test_native_matching_admission.py": true,
+    "python_frontend/compose_eos/eos_data.py": true
+  },
+  "native_executable_bytes_unchanged": true
+}

@@ -1,0 +1,31 @@
+--- a/scripts/run_unified_regression.py
++++ b/scripts/run_unified_regression.py
+@@ -36,6 +36,7 @@
+     paths.update(p for p in (ROOT / "package_inputs").rglob("*") if p.is_file())
+     paths.add(ROOT / "validation/rkte_internal10/rkte_helm_eval.cpp")
+     paths.add(ROOT / "research_artifacts/mass_response/independent_scipy_tov_reference.py")
++    paths.add(ROOT / "data/all_origin_maxwell_css_20261118/source_reference/nucleardatapy-1.0.2-py3-none-any.whl")
+     return {str(p.relative_to(ROOT)): sha(p) for p in sorted(paths) if p.is_file()}
+ 
+ 
+@@ -49,6 +50,11 @@
+     for name in ("git", "gfortran", "g++", "make"):
+         found = shutil.which(name)
+         data[name] = subprocess.check_output([found, "--version"], text=True).splitlines()[0] if found else None
++    import numpy as np
++    data["numpy_exp_log_dispatch"] = np.lib.introspect.opt_func_info(func_name="^(exp|log)$")
++    pdftotext = shutil.which("pdftotext")
++    data["pdftotext"] = (subprocess.run([pdftotext, "-v"], check=True, capture_output=True,
++                                       text=True).stderr.splitlines()[0] if pdftotext else None)
+     data["git_head"] = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+     data["git_status"] = subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True)
+     return data
+@@ -88,7 +94,7 @@
+         self.env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + self.env.get("PATH", "")
+         self.receipt = {"schema": "ns_cowling.unified_regression.v1", "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                         "root": str(ROOT), "output": str(self.out), "versions": versions(),
+-                        "source_sha256": sources(), "source_scope": "Executable sources in python_frontend, fortran_eos, fortran_modes, oscillation_source, legacy_ns_urca, pipeline, scripts, verification, validation and eos_generator; root packaging/launcher and unified workflow; independent mass-response TOV reference; schemas and full-GR specs; package_inputs. Historical campaign outputs, bulk EOS tables and external G22 packets are outside this fingerprint.",
++                        "source_sha256": sources(), "source_scope": "Executable sources in python_frontend, fortran_eos, fortran_modes, oscillation_source, legacy_ns_urca, pipeline, scripts, verification, validation and eos_generator; root packaging/launcher and unified workflow; independent mass-response TOV reference; schemas and full-GR specs; package_inputs; sealed NUDA reference archive. Historical campaign outputs, bulk EOS tables and external G22 packets are outside this fingerprint.",
+                         "commands": [], "suites": {},
+                         "G22_PACKET_ROOT": self.env.get("G22_PACKET_ROOT")}
+ 

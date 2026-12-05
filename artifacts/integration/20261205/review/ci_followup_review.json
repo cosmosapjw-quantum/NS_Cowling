@@ -1,0 +1,84 @@
+{
+  "active_head_at_review": "00a15610fa4126c0f8d548dc51b487cbc87ad6b3",
+  "blockers": [],
+  "created_utc": "2026-12-05T05:42:46.996498+00:00",
+  "findings": [
+    {
+      "assessment": "Python converts h to float and retains finite/domain checks. Only h-to-mu exp changes to scalar math.exp, matching the existing scalar Fortran libm path in the qualified runtime. Existing h values, nextafter probes, searchsorted side=right, surface expm1, sharp interface selection, and interval clipping are unchanged. No snapping, altered tolerance, or native equation change is introduced.",
+      "disposition": "accepted",
+      "evidence": [
+        "stellar_background.py state_at_enthalpy",
+        "stellar_sharp.py state_at_enthalpy",
+        "compose_eos_source_state.f90:185",
+        "compose_eos_cowling_source_exact.f90:162"
+      ],
+      "id": "scalar_coordinate"
+    },
+    {
+      "assessment": "The oracle keeps its declared binary64 piece choice followed by 60-digit independent analytic arithmetic. Selecting the piece with the same scalar h-to-mu coordinate avoids comparing opposite derivatives at a rounded source knot. The added three explicit one-ULP np.exp perturbations keep 2e-10 conformance thresholds and the existing one-sided nextafter coverage remains intact.",
+      "disposition": "accepted",
+      "id": "oracle_and_fault_injection"
+    },
+    {
+      "assessment": "Public exit 4, accepted-count, accepted f, null p1 frequency and NO_IDENTIFIED_PREDECESSOR assertions remain unchanged. Raw evidence must preserve a near-2314 Hz finite trial with NOT_EVALUATED_N07 identity. Only LOCAL_ROOT_DIAGNOSTIC_ADMITTED with equal accepted/trial frequencies or NUMERICALLY_UNRESOLVED with both accepted frequencies null and an explicit reason is permitted. This implements the recorded control-sensitive candidate contract and does not relax the 1e-5 admission gate or promote a p1 label.",
+      "authority": [
+        "specs/production/root_contract.md R10 and C2",
+        "specs/production/mode_identity.md R8"
+      ],
+      "disposition": "accepted",
+      "id": "b13_raw_diagnostic"
+    },
+    {
+      "assessment": "NumPy opt_func_info reports the actual exp/log dispatch dictionary. Installed pinned NumPy exposes this documented introspection function. The patch sets no CPU-dispatch, compiler, BLAS, thread or numerical environment override. pdftotext version is recorded when present; the separate approved workflow dependency supplies it in CI.",
+      "disposition": "accepted",
+      "id": "dispatch_receipt"
+    },
+    {
+      "assessment": "sources() hashes the exact repo-relative sealed NUDA wheel as bytes and source_scope names that archive. This is a fingerprint/data dependency; neither this patch nor the catalog repair installs or executes the wheel.",
+      "disposition": "accepted",
+      "id": "nuda_fingerprint"
+    }
+  ],
+  "limits": [
+    "This is a static independent review, not an additional test run or proof of unobserved CI success.",
+    "Scalar coordinate equality is qualified to the tested runtime/compiler/libm combination; no universal cross-platform libm bit-identity is asserted.",
+    "The old failed CI did not record actual NumPy CPU dispatch or retain B13 worker_result; the exact old CPU implementation and rejection reason remain unobserved. The separate receipt reproduces the coordinate mechanism and preserves this limitation."
+  ],
+  "mutations_by_reviewer": [
+    "This off-tree review receipt only"
+  ],
+  "new_tests_run_by_reviewer": [],
+  "patch_sha256": {
+    "ci_source_numeric/ci_numeric_contract.patch": "a21ab030a25402f2fbb531661eb5cc9034759bb891aead5e57cd844ae1d4adcb",
+    "runner_ci_followup/runner_ci_followup.patch": "a8ab977786c1d5ffc81cfe4936e52e532ed99ca5c9860e3d0b44c53e2bde54d9"
+  },
+  "preserved_conditions": [
+    "All original numerical tolerances, native sources, physical admission gates and public no-promotion assertions remain unchanged by the reviewed patches.",
+    "Historical failed CI evidence remains valid and distinct from subsequent candidate verification."
+  ],
+  "reviewed_active_source_sha256": {
+    "fortran_eos/src/compose_eos_cowling_source_exact.f90": "b9cf08d25b5a63389159ace96efd2ce5d62c671e86b497445b53874ce467f4fd",
+    "fortran_eos/src/compose_eos_source_state.f90": "a8b3cd635f3a5f3ca7d0beb85d72499baaafb551abbfa41a48842e50ee6731c7",
+    "python_frontend/compose_eos/stellar_background.py": "71d29ecaa3215af35c2c478f4604764eea44e1bfcf5621a91179656d93f3cabf",
+    "python_frontend/compose_eos/stellar_sharp.py": "940e80604984937269e54240a679166c7a65ecd22303baf32127a28a4ce2c332",
+    "python_frontend/tests/production/test_native_source_state.py": "145309cbca250cde305d2e3ae75fb77cce54f8f6bdb060cd8f41010c192aa373",
+    "python_frontend/tests/production/test_public_solver_contract.py": "1e9efe3e4cc1d80cdd4615df1c2dc171c4576fc61620ebdce1db1c50a1a7449e",
+    "scripts/run_unified_regression.py": "89a25d10a187a6983351db12d51cea1a04ec6ef6779110e7758faf2a58e2498e",
+    "specs/production/mode_identity.md": "1b22f244e9baaba45d891d50d2652ce9d944be844d90b19e9ea4181205bb0c86",
+    "specs/production/root_contract.md": "f565d28a3324c8e2fcb924f78e39278f9a64071c5e94af5740c4bac8e6a04664"
+  },
+  "reviewer": "history_audit",
+  "schema": "ns_cowling.ci_followup_independent_review.v1",
+  "scope": "Bounded read-only semantic review of the two specified patches, their current contexts, and R10/R8 contracts. No independent test execution and no source edits.",
+  "sealed_reference": {
+    "bytes": 6386993,
+    "path": "data/all_origin_maxwell_css_20261118/source_reference/nucleardatapy-1.0.2-py3-none-any.whl",
+    "sha256": "6d8f57cf056696f39ee45fe4d516bc4eae7a2461c9aba5d83c2012b499116d61"
+  },
+  "source_numeric_execution_receipt": {
+    "authorship": "Separate implementing agent; results read, not rerun by reviewer",
+    "path": "/home/cosmosapjw/ns_cowling_wt/integration_main_20261205_state/ci_source_numeric/resolution_receipt.json",
+    "sha256": "b49930527dd89fff075dede57139ba0d1ac43bbb489f5d14ac8f390d08657aeb"
+  },
+  "verdict": "NO_BLOCKERS_FOUND_IN_BOUNDED_REVIEW"
+}

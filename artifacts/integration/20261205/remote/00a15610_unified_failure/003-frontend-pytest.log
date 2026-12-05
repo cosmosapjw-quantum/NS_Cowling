@@ -1,0 +1,666 @@
+........................................................................ [  2%]
+.........................FFF.............................F.............. [  5%]
+........................................................................ [  8%]
+...........................................F.F.......................... [ 10%]
+F....................................................................... [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+.......sss...............F.............................................. [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................s............................... [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+..............ss.........................s.............................. [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+......................................................FFFF.............. [ 65%]
+........................................................................ [ 68%]
+.................................................................... [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+................................................................ss...... [ 95%]
+........................................................................ [ 97%]
+..........................................................               [100%]
+=================================== FAILURES ===================================
+_____________________________ test_conformance[M2] _____________________________
+
+source = ('M2', <compose_eos.stellar_sharp.SharpContractEnthalpyEOS object at 0x7f8bac8a84a0>, <compose_eos.native_source_state.NativeSourceEOS object at 0x7f8bac8a8a70>, '59b7cb4671347c33c25133e6497e8be346b4e5b4f871eece9bcaf59155fd8765')
+
+    def test_conformance(source):
+>       print("N02_CONFORMANCE",json.dumps(conformance(source),allow_nan=False),flush=True)
+                                           ^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/production/test_native_source_state.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = ('M2', <compose_eos.stellar_sharp.SharpContractEnthalpyEOS object at 0x7f8bac8a84a0>, <compose_eos.native_source_state.NativeSourceEOS object at 0x7f8bac8a8a70>, '59b7cb4671347c33c25133e6497e8be346b4e5b4f871eece9bcaf59155fd8765')
+
+    def conformance(source):
+        name,e,n,digest=source
+        cuts=e.break_h
+        rng=np.random.default_rng(4202)
+        h=np.unique(np.r_[cuts,np.nextafter(cuts,0),np.nextafter(cuts,np.inf),
+                         .5*(cuts[:-1]+cuts[1:]),rng.uniform(0,e.h_max,257),
+                         np.geomspace(1e-20,e.h_surface_anchor,50)])
+        # h=nextafter(0,+inf) underflows P,n in binary64, explicitly rejected.
+        h=h[(h==0)|((h>=1e-20)&(h<=e.h_max))]
+        start=time.perf_counter();got,reg=n.evaluate_many(h);nt=time.perf_counter()-start
+        start=time.perf_counter()
+        ref=np.array([[e.state_at_enthalpy(float(q))[key] for key in KEYS] for q in h]).T
+        pt=time.perf_counter()-start
+        mx=errors(got,ref)
+>       assert np.max(mx)<=2e-10,(name,mx)
+E       AssertionError: ('M2', array([3.15104912e-13, 4.27009770e-13, 3.15019358e-13, 2.43330407e-16,
+E                1.22946454e-08]))
+E       assert np.float64(1.2294645398683282e-08) <= 2e-10
+E        +  where np.float64(1.2294645398683282e-08) = <function max at 0x7f8bbedb86f0>(array([3.15104912e-13, 4.27009770e-13, 3.15019358e-13, 2.43330407e-16,\n       1.22946454e-08]))
+E        +    where <function max at 0x7f8bbedb86f0> = np.max
+
+python_frontend/tests/production/test_native_source_state.py:120: AssertionError
+_____________________________ test_conformance[M3] _____________________________
+
+source = ('M3', <compose_eos.stellar_sharp.SharpContractEnthalpyEOS object at 0x7f8bacfc59d0>, <compose_eos.native_source_state.NativeSourceEOS object at 0x7f8bac957800>, 'f23fb7020c9de1b65c99ac37690840f7a4d6611f3372409b015d8c3bd7e32f3b')
+
+    def test_conformance(source):
+>       print("N02_CONFORMANCE",json.dumps(conformance(source),allow_nan=False),flush=True)
+                                           ^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/production/test_native_source_state.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = ('M3', <compose_eos.stellar_sharp.SharpContractEnthalpyEOS object at 0x7f8bacfc59d0>, <compose_eos.native_source_state.NativeSourceEOS object at 0x7f8bac957800>, 'f23fb7020c9de1b65c99ac37690840f7a4d6611f3372409b015d8c3bd7e32f3b')
+
+    def conformance(source):
+        name,e,n,digest=source
+        cuts=e.break_h
+        rng=np.random.default_rng(4202)
+        h=np.unique(np.r_[cuts,np.nextafter(cuts,0),np.nextafter(cuts,np.inf),
+                         .5*(cuts[:-1]+cuts[1:]),rng.uniform(0,e.h_max,257),
+                         np.geomspace(1e-20,e.h_surface_anchor,50)])
+        # h=nextafter(0,+inf) underflows P,n in binary64, explicitly rejected.
+        h=h[(h==0)|((h>=1e-20)&(h<=e.h_max))]
+        start=time.perf_counter();got,reg=n.evaluate_many(h);nt=time.perf_counter()-start
+        start=time.perf_counter()
+        ref=np.array([[e.state_at_enthalpy(float(q))[key] for key in KEYS] for q in h]).T
+        pt=time.perf_counter()-start
+        mx=errors(got,ref)
+>       assert np.max(mx)<=2e-10,(name,mx)
+E       AssertionError: ('M3', array([3.15104912e-13, 4.27009770e-13, 3.15019358e-13, 2.43330407e-16,
+E                8.86613341e-09]))
+E       assert np.float64(8.866133414858056e-09) <= 2e-10
+E        +  where np.float64(8.866133414858056e-09) = <function max at 0x7f8bbedb86f0>(array([3.15104912e-13, 4.27009770e-13, 3.15019358e-13, 2.43330407e-16,\n       8.86613341e-09]))
+E        +    where <function max at 0x7f8bbedb86f0> = np.max
+
+python_frontend/tests/production/test_native_source_state.py:120: AssertionError
+___________________________ test_conformance[smooth] ___________________________
+
+source = ('smooth', <compose_eos.stellar_background.ContractEnthalpyEOS object at 0x7f8bacf28770>, <compose_eos.native_source_state.NativeSourceEOS object at 0x7f8bacf93560>, '591ac27aa99448512e291684c98f8273efc729d17c63be88e331c20e83bd2653')
+
+    def test_conformance(source):
+>       print("N02_CONFORMANCE",json.dumps(conformance(source),allow_nan=False),flush=True)
+                                           ^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/production/test_native_source_state.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = ('smooth', <compose_eos.stellar_background.ContractEnthalpyEOS object at 0x7f8bacf28770>, <compose_eos.native_source_state.NativeSourceEOS object at 0x7f8bacf93560>, '591ac27aa99448512e291684c98f8273efc729d17c63be88e331c20e83bd2653')
+
+    def conformance(source):
+        name,e,n,digest=source
+        cuts=e.break_h
+        rng=np.random.default_rng(4202)
+        h=np.unique(np.r_[cuts,np.nextafter(cuts,0),np.nextafter(cuts,np.inf),
+                         .5*(cuts[:-1]+cuts[1:]),rng.uniform(0,e.h_max,257),
+                         np.geomspace(1e-20,e.h_surface_anchor,50)])
+        # h=nextafter(0,+inf) underflows P,n in binary64, explicitly rejected.
+        h=h[(h==0)|((h>=1e-20)&(h<=e.h_max))]
+        start=time.perf_counter();got,reg=n.evaluate_many(h);nt=time.perf_counter()-start
+        start=time.perf_counter()
+        ref=np.array([[e.state_at_enthalpy(float(q))[key] for key in KEYS] for q in h]).T
+        pt=time.perf_counter()-start
+        mx=errors(got,ref)
+>       assert np.max(mx)<=2e-10,(name,mx)
+E       AssertionError: ('smooth', array([3.15104912e-13, 4.27009770e-13, 3.15019358e-13, 2.43330407e-16,
+E                3.71074743e-08]))
+E       assert np.float64(3.7107474314699476e-08) <= 2e-10
+E        +  where np.float64(3.7107474314699476e-08) = <function max at 0x7f8bbedb86f0>(array([3.15104912e-13, 4.27009770e-13, 3.15019358e-13, 2.43330407e-16,\n       3.71074743e-08]))
+E        +    where <function max at 0x7f8bbedb86f0> = np.max
+
+python_frontend/tests/production/test_native_source_state.py:120: AssertionError
+__________________ test_real_partial_success_no_promoted_B13 ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_real_partial_success_no_p0')
+
+    def test_real_partial_success_no_promoted_B13(tmp_path):
+        d=conf("mixed");code,a,_=cli("run","--config",EX/"mixed_request.json","--output-dir",tmp_path/"mixed")
+        check_batch(a);assert code==a["exit_code"]==4 and a["counts"]["accepted"]==2
+        z=next(q for q in a["case_results"] if q["case_id"]=="B13")
+        assert z["result"]["modes"]["f"]["science_status"]=="accepted"
+        assert z["result"]["modes"]["p1"]["frequency"]["value"] is None
+        assert z["result"]["modes"]["p1"]["reason"]=="NO_IDENTIFIED_PREDECESSOR"
+        w=read_json(tmp_path/"mixed"/z["attempt"]/"worker_result.json")
+>       assert any(q["frequency_hz"] and abs(q["frequency_hz"]-2314)<1 for q in w["evidence"]["candidates"])
+E       assert False
+E        +  where False = any(<generator object test_real_partial_success_no_promoted_B13.<locals>.<genexpr> at 0x7f8baf07d000>)
+
+python_frontend/tests/production/test_public_solver_contract.py:79: AssertionError
+______________ test_full_origin_catalog_and_no_cross_tier_pairing ______________
+
+    def test_full_origin_catalog_and_no_cross_tier_pairing():
+        m=mod()
+        catalog=m.catalog()
+        src=catalog["sources"]
+>       assert len(src)==95
+E       AssertionError: assert 72 == 95
+E        +  where 72 = len([{'id': 'native_generated:APR_APR', 'model': 'APR_APR', 'family': 'native_generated', 'role': 'core', ...}, {'id': 'na...', ...}, {'id': 'native_generated:SPG_M1', 'model': 'SPG_M1', 'family': 'native_generated', 'role': 'crust', ...}, ...])
+
+python_frontend/tests/test_all_origin_maxwell_css_20261118.py:15: AssertionError
+_____ test_independent_external_crust_included_as_not_ready_without_thermo _____
+
+    def test_independent_external_crust_included_as_not_ready_without_thermo():
+        m=mod()
+        d={x["source_id"]:x for x in m.catalog()["sources"]}
+>       assert d["external_nuda:1973-Negele-Vautherin:crust"]["status"]=="BLOCKED_MISSING_PRESSURE"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'external_nuda:1973-Negele-Vautherin:crust'
+
+python_frontend/tests/test_all_origin_maxwell_css_20261118.py:33: KeyError
+___________ test_gibbs_energy_envelope_derivative_and_pressure[True] ___________
+
+coexistence = (True, {'construction': 'bulk_two_charge_Gibbs', 'species': 'npemu', 'left': {'n_b': 0.20439495489345738, 'epsilon': 1....2373842489373486, 'epsilon': 229.01409162245344, 'pressure': 5.902854828556434, 'mu_n': 989.6062923408623, ...}, ...})
+
+    def test_gibbs_energy_envelope_derivative_and_pressure(coexistence):
+        muons,phase=coexistence
+        for fraction in (.2,.5,.8):
+            n=phase["left"]["n_b"]+fraction*(phase["right"]["n_b"]-phase["left"]["n_b"])
+            state=gibbs_equilibrium_state(n,phase,muons)
+            assert state["n_b"]==pytest.approx(n,abs=1e-12)
+            for h in (1e-5,3e-6):
+                left=gibbs_equilibrium_state(n-h,phase,muons)
+                right=gibbs_equilibrium_state(n+h,phase,muons)
+                derivative=(right["epsilon"]-left["epsilon"])/(2*h)
+                assert derivative==pytest.approx(state["mu_n"],rel=2e-9)
+>               assert n*derivative-state["epsilon"]==pytest.approx(state["pressure"],abs=3e-7)
+E               assert 5.870898231336525 == 5.8708979266294925 ± 3.0e-07
+E                 
+E                 comparison failed
+E                 Obtained: 5.870898231336525
+E                 Expected: 5.8708979266294925 ± 3.0e-07
+
+python_frontend/tests/test_apr_gibbs.py:69: AssertionError
+____________ test_bbp_table_origin_and_low_density_bridge_precision ____________
+
+    def test_bbp_table_origin_and_low_density_bridge_precision():
+>       n,p,e,receipt=read_bbp_secondary()
+                      ^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/test_cowling_maxwell_sources_20261119.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/run_bbp_bps_matched_core_20261119.py:50: in read_bbp_secondary
+    source=subprocess.run(["pdftotext","-f","109","-l","109","-layout",str(PDF),"-"],
+/opt/hostedtoolcache/Python/3.12.3/x64/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.3/x64/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['pdftotext', '-f', '109', '-l', '109', '-layo...>
+args = ['pdftotext', '-f', '109', '-l', '109', '-layout', ...]
+executable = b'pdftotext', preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = None, env = None, startupinfo = None, creationflags = 0, shell = False
+p2cread = -1, p2cwrite = -1, c2pread = 11, c2pwrite = 12, errread = 13
+errwrite = 14, restore_signals = True, gid = None, gids = None, uid = None
+umask = -1, start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn, _USE_VFORK)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'pdftotext'
+
+/opt/hostedtoolcache/Python/3.12.3/x64/lib/python3.12/subprocess.py:1955: FileNotFoundError
+____ test_native_matching_rejects_invalid_cold_metadata[temperature-crust] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_native_matching_rejects_i0')
+side = 'crust', invalid = 'temperature'
+
+    @pytest.mark.parametrize("side", ["crust", "core"])
+    @pytest.mark.parametrize("invalid", ["temperature", "charge_fraction", "lepton_potential"])
+    def test_native_matching_rejects_invalid_cold_metadata(tmp_path, side, invalid):
+        """Bypass Python preflight: the native CLI must reject, never reset to zero."""
+        crust, core = read_compose(CRUST), read_compose(CORE)
+        data = crust if side == "crust" else core
+        if invalid == "temperature":
+            data.temperature_mev = float("nan")
+            message = "finite.*metadata|metadata.*finite"
+        elif invalid == "charge_fraction":
+            data.charge_fraction_grid = float("nan")
+            message = "finite.*metadata|metadata.*finite"
+        else:
+            assert data.Il == 1
+            data.Q5[:] = 0.1
+            data.beta_equilibrated = True  # contradictory flag must not override Q5
+            message = "Q5|lepton potential"
+        paths = [tmp_path / name for name in ("crust", "core", "output")]
+        for path in paths:
+            path.mkdir()
+>       crust.write_internal_directory(paths[0])
+
+python_frontend/tests/test_native_matching_admission.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_eos/eos_data.py:514: in write_internal_directory
+    _check_export_layout(self)
+python_frontend/compose_eos/eos_data.py:163: in _check_export_layout
+    _check_axis(eos, name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+eos = EOSData(nb=array([4.6796200e-10, 5.8496400e-10, 7.3384600e-10, 9.2229000e-10,
+       1.1613300e-09, 1.4652400e-09, 1.8... 2., 2., 2., 2., 2., 2., 2., 2., 2., 3., 3.,
+          3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3.]]]]))
+name = 't'
+
+    def _check_axis(eos, name: str) -> np.ndarray:
+        """Validate supplied coordinate values, without inventing absent grids."""
+        is_t = name == "t"
+        n = int(eos.nT if is_t else eos.nYq)
+        if n < 0:
+            raise ValueError(f"invalid {name} axis length")
+        n = n or 1
+        a = np.asarray(eos.t_axis if is_t else eos.yq_axis, dtype=float)
+        scalar = eos.temperature_mev if is_t else eos.charge_fraction_grid
+        first = eos.t_first if is_t else eos.yq_first
+        last = eos.t_last if is_t else eos.yq_last
+        selected = eos.selected_iT if is_t else eos.selected_iYq
+        label = eos.iT if is_t else eos.iYq
+        if last >= first and last - first + 1 != n:
+            raise ValueError(f"{name} axis bounds disagree with its length")
+        if a.size == 0:
+            return a
+        if a.shape != (n,) or not np.all(np.isfinite(a)):
+            raise ValueError(f"invalid {name} axis shape or nonfinite values")
+        if n == 1:
+            if a[0] != scalar:
+>               raise ValueError(f"{name} axis value disagrees with scalar slice metadata")
+E               ValueError: t axis value disagrees with scalar slice metadata
+
+python_frontend/compose_eos/eos_data.py:54: ValueError
+_____ test_native_matching_rejects_invalid_cold_metadata[temperature-core] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_native_matching_rejects_i1')
+side = 'core', invalid = 'temperature'
+
+    @pytest.mark.parametrize("side", ["crust", "core"])
+    @pytest.mark.parametrize("invalid", ["temperature", "charge_fraction", "lepton_potential"])
+    def test_native_matching_rejects_invalid_cold_metadata(tmp_path, side, invalid):
+        """Bypass Python preflight: the native CLI must reject, never reset to zero."""
+        crust, core = read_compose(CRUST), read_compose(CORE)
+        data = crust if side == "crust" else core
+        if invalid == "temperature":
+            data.temperature_mev = float("nan")
+            message = "finite.*metadata|metadata.*finite"
+        elif invalid == "charge_fraction":
+            data.charge_fraction_grid = float("nan")
+            message = "finite.*metadata|metadata.*finite"
+        else:
+            assert data.Il == 1
+            data.Q5[:] = 0.1
+            data.beta_equilibrated = True  # contradictory flag must not override Q5
+            message = "Q5|lepton potential"
+        paths = [tmp_path / name for name in ("crust", "core", "output")]
+        for path in paths:
+            path.mkdir()
+        crust.write_internal_directory(paths[0])
+>       core.write_internal_directory(paths[1])
+
+python_frontend/tests/test_native_matching_admission.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_eos/eos_data.py:514: in write_internal_directory
+    _check_export_layout(self)
+python_frontend/compose_eos/eos_data.py:163: in _check_export_layout
+    _check_axis(eos, name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+eos = EOSData(nb=array([7.92405960e-15, 2.50580766e-14, 7.92405960e-14, 2.50580766e-13,
+       7.92405960e-13, 2.50580766e-1...s=array([0.]), yq_axis=array([0.]), nadd_max=0, q_full=array([], dtype=float64), q_extra_full=array([], dtype=float64))
+name = 't'
+
+    def _check_axis(eos, name: str) -> np.ndarray:
+        """Validate supplied coordinate values, without inventing absent grids."""
+        is_t = name == "t"
+        n = int(eos.nT if is_t else eos.nYq)
+        if n < 0:
+            raise ValueError(f"invalid {name} axis length")
+        n = n or 1
+        a = np.asarray(eos.t_axis if is_t else eos.yq_axis, dtype=float)
+        scalar = eos.temperature_mev if is_t else eos.charge_fraction_grid
+        first = eos.t_first if is_t else eos.yq_first
+        last = eos.t_last if is_t else eos.yq_last
+        selected = eos.selected_iT if is_t else eos.selected_iYq
+        label = eos.iT if is_t else eos.iYq
+        if last >= first and last - first + 1 != n:
+            raise ValueError(f"{name} axis bounds disagree with its length")
+        if a.size == 0:
+            return a
+        if a.shape != (n,) or not np.all(np.isfinite(a)):
+            raise ValueError(f"invalid {name} axis shape or nonfinite values")
+        if n == 1:
+            if a[0] != scalar:
+>               raise ValueError(f"{name} axis value disagrees with scalar slice metadata")
+E               ValueError: t axis value disagrees with scalar slice metadata
+
+python_frontend/compose_eos/eos_data.py:54: ValueError
+__ test_native_matching_rejects_invalid_cold_metadata[charge_fraction-crust] ___
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_native_matching_rejects_i2')
+side = 'crust', invalid = 'charge_fraction'
+
+    @pytest.mark.parametrize("side", ["crust", "core"])
+    @pytest.mark.parametrize("invalid", ["temperature", "charge_fraction", "lepton_potential"])
+    def test_native_matching_rejects_invalid_cold_metadata(tmp_path, side, invalid):
+        """Bypass Python preflight: the native CLI must reject, never reset to zero."""
+        crust, core = read_compose(CRUST), read_compose(CORE)
+        data = crust if side == "crust" else core
+        if invalid == "temperature":
+            data.temperature_mev = float("nan")
+            message = "finite.*metadata|metadata.*finite"
+        elif invalid == "charge_fraction":
+            data.charge_fraction_grid = float("nan")
+            message = "finite.*metadata|metadata.*finite"
+        else:
+            assert data.Il == 1
+            data.Q5[:] = 0.1
+            data.beta_equilibrated = True  # contradictory flag must not override Q5
+            message = "Q5|lepton potential"
+        paths = [tmp_path / name for name in ("crust", "core", "output")]
+        for path in paths:
+            path.mkdir()
+>       crust.write_internal_directory(paths[0])
+
+python_frontend/tests/test_native_matching_admission.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_eos/eos_data.py:514: in write_internal_directory
+    _check_export_layout(self)
+python_frontend/compose_eos/eos_data.py:163: in _check_export_layout
+    _check_axis(eos, name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+eos = EOSData(nb=array([4.6796200e-10, 5.8496400e-10, 7.3384600e-10, 9.2229000e-10,
+       1.1613300e-09, 1.4652400e-09, 1.8... 2., 2., 2., 2., 2., 2., 2., 2., 2., 3., 3.,
+          3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3., 3.]]]]))
+name = 'yq'
+
+    def _check_axis(eos, name: str) -> np.ndarray:
+        """Validate supplied coordinate values, without inventing absent grids."""
+        is_t = name == "t"
+        n = int(eos.nT if is_t else eos.nYq)
+        if n < 0:
+            raise ValueError(f"invalid {name} axis length")
+        n = n or 1
+        a = np.asarray(eos.t_axis if is_t else eos.yq_axis, dtype=float)
+        scalar = eos.temperature_mev if is_t else eos.charge_fraction_grid
+        first = eos.t_first if is_t else eos.yq_first
+        last = eos.t_last if is_t else eos.yq_last
+        selected = eos.selected_iT if is_t else eos.selected_iYq
+        label = eos.iT if is_t else eos.iYq
+        if last >= first and last - first + 1 != n:
+            raise ValueError(f"{name} axis bounds disagree with its length")
+        if a.size == 0:
+            return a
+        if a.shape != (n,) or not np.all(np.isfinite(a)):
+            raise ValueError(f"invalid {name} axis shape or nonfinite values")
+        if n == 1:
+            if a[0] != scalar:
+>               raise ValueError(f"{name} axis value disagrees with scalar slice metadata")
+E               ValueError: yq axis value disagrees with scalar slice metadata
+
+python_frontend/compose_eos/eos_data.py:54: ValueError
+___ test_native_matching_rejects_invalid_cold_metadata[charge_fraction-core] ___
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_native_matching_rejects_i3')
+side = 'core', invalid = 'charge_fraction'
+
+    @pytest.mark.parametrize("side", ["crust", "core"])
+    @pytest.mark.parametrize("invalid", ["temperature", "charge_fraction", "lepton_potential"])
+    def test_native_matching_rejects_invalid_cold_metadata(tmp_path, side, invalid):
+        """Bypass Python preflight: the native CLI must reject, never reset to zero."""
+        crust, core = read_compose(CRUST), read_compose(CORE)
+        data = crust if side == "crust" else core
+        if invalid == "temperature":
+            data.temperature_mev = float("nan")
+            message = "finite.*metadata|metadata.*finite"
+        elif invalid == "charge_fraction":
+            data.charge_fraction_grid = float("nan")
+            message = "finite.*metadata|metadata.*finite"
+        else:
+            assert data.Il == 1
+            data.Q5[:] = 0.1
+            data.beta_equilibrated = True  # contradictory flag must not override Q5
+            message = "Q5|lepton potential"
+        paths = [tmp_path / name for name in ("crust", "core", "output")]
+        for path in paths:
+            path.mkdir()
+        crust.write_internal_directory(paths[0])
+>       core.write_internal_directory(paths[1])
+
+python_frontend/tests/test_native_matching_admission.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_eos/eos_data.py:514: in write_internal_directory
+    _check_export_layout(self)
+python_frontend/compose_eos/eos_data.py:163: in _check_export_layout
+    _check_axis(eos, name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+eos = EOSData(nb=array([7.92405960e-15, 2.50580766e-14, 7.92405960e-14, 2.50580766e-13,
+       7.92405960e-13, 2.50580766e-1...s=array([0.]), yq_axis=array([0.]), nadd_max=0, q_full=array([], dtype=float64), q_extra_full=array([], dtype=float64))
+name = 'yq'
+
+    def _check_axis(eos, name: str) -> np.ndarray:
+        """Validate supplied coordinate values, without inventing absent grids."""
+        is_t = name == "t"
+        n = int(eos.nT if is_t else eos.nYq)
+        if n < 0:
+            raise ValueError(f"invalid {name} axis length")
+        n = n or 1
+        a = np.asarray(eos.t_axis if is_t else eos.yq_axis, dtype=float)
+        scalar = eos.temperature_mev if is_t else eos.charge_fraction_grid
+        first = eos.t_first if is_t else eos.yq_first
+        last = eos.t_last if is_t else eos.yq_last
+        selected = eos.selected_iT if is_t else eos.selected_iYq
+        label = eos.iT if is_t else eos.iYq
+        if last >= first and last - first + 1 != n:
+            raise ValueError(f"{name} axis bounds disagree with its length")
+        if a.size == 0:
+            return a
+        if a.shape != (n,) or not np.all(np.isfinite(a)):
+            raise ValueError(f"invalid {name} axis shape or nonfinite values")
+        if n == 1:
+            if a[0] != scalar:
+>               raise ValueError(f"{name} axis value disagrees with scalar slice metadata")
+E               ValueError: yq axis value disagrees with scalar slice metadata
+
+python_frontend/compose_eos/eos_data.py:54: ValueError
+=========================== short test summary info ============================
+SKIPPED [2] python_frontend/tests/test_cowling_end_to_end.py:41: inputs/raw_compose/BBB_BHF2 not staged (M0 not run)
+SKIPPED [1] python_frontend/tests/test_cowling_end_to_end.py:41: inputs/raw_compose/APR_APR not staged (M0 not run)
+SKIPPED [1] python_frontend/tests/test_e390_10b_tensor_model.py:97: inputs/raw_compose not staged (E390-00)
+SKIPPED [1] python_frontend/tests/test_m10_generic_axes.py:212: inputs/raw_compose not staged (M0 not run in this environment)
+SKIPPED [1] python_frontend/tests/test_m10_generic_axes.py:227: inputs/raw_compose not staged (M0 not run in this environment)
+SKIPPED [1] python_frontend/tests/test_m7_fail_closed.py:214: inputs/raw_compose not staged (M0 not run in this environment)
+SKIPPED [2] python_frontend/tests/test_wigner_seitz_reconstruction.py:78: inputs/raw_compose/SPG_M1 not staged (M0 not run in this environment)
+12 failed, 2625 passed, 9 skipped, 4 subtests passed in 681.43s (0:11:21)

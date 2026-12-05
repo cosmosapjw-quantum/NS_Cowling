@@ -7,6 +7,7 @@ This reference does not replace the native Fortran/table backend.
 from __future__ import annotations
 from dataclasses import dataclass
 import json
+import math
 from pathlib import Path
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -51,7 +52,9 @@ class ContractEnthalpyEOS:
         if not np.isfinite(h) or h < 0 or h > self.h_max:
             raise ValueError("enthalpy outside actual contract support")
         b = self.barotrope
-        mu = self.a*np.exp(h)
+        # Scalar libm matches the native h-to-mu coordinate: a SIMD exp
+        # rounding by one ULP can select the other derivative at a source knot.
+        mu = self.a*math.exp(h)
         if h <= self.h_surface_anchor:
             s = b.surface
             q = self.a*np.expm1(h)*(s.gamma-1)/s.gamma

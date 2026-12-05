@@ -58,7 +58,7 @@ def oracle(e,n,h,side="high"):
         P=p0*mp.power(rho/n0,g);q=p0/n0*mp.power(rho/n0,g-1)
         mu=a+g*q/(g-1);eps=a*rho+P/(g-1);chi=g*q/mu
         return np.array(list(map(float,(rho,P,eps,mu,chi))))
-    mu64=float(e.a*np.exp(h))
+    mu64=float(e.a*math.exp(h))
     if h<=e.h_outer_end:
         i=int(np.clip(np.searchsorted(b.outer.mu,mu64,side="right")-1,0,len(b.outer.gamma)-1))
         g=M(b.outer.gamma[i]);P0=M(b.outer.p[i]);n0=M(b.outer.nb[i]);q=P0/n0
@@ -252,3 +252,24 @@ def test_process_isolation():
         parallel=list(pool.map(run_star,("M2","M3","M2")))
     assert serial==parallel and serial[0]==serial[2]
     print("N02_PROCESS_ISOLATION",json.dumps({"jobs":3,"workers":2,"payload_equal":True}),flush=True)
+
+
+@pytest.mark.parametrize("name,h",[
+    ("M2",0.43850250151112147),
+    ("M3",0.3369624850378134),
+    ("smooth",0.2888365786194799),
+])
+def test_reference_coordinate_ignores_numpy_exp_rounding(name,h,monkeypatch):
+    """One-ULP SIMD-exp drift must not select an adjacent source derivative."""
+    e,_=load(name)
+    n=NativeSourceEOS(e)
+    got,_=n.evaluate_many([h])
+    original_exp=np.exp
+    def lower_rounded_exp(x,*args,**kwargs):
+        return np.nextafter(original_exp(x,*args,**kwargs),0.)
+    monkeypatch.setattr(np,"exp",lower_rounded_exp)
+    ref=np.array([[e.state_at_enthalpy(h)[key]] for key in KEYS])
+    mx=errors(got,ref)
+    assert np.max(mx)<=2e-10,(name,h,mx)
+    truth=oracle(e,n,h)[:,None]
+    assert np.max(errors(got,truth))<=2e-10

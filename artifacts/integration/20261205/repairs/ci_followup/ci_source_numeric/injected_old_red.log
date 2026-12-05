@@ -1,0 +1,94 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_reference_coordinate_ignores_numpy_exp_rounding[M2-0.43850250151112147] _
+
+name = 'M2', h = 0.43850250151112147
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x727961f42c60>
+
+    @pytest.mark.parametrize("name,h",[
+        ("M2",0.43850250151112147),
+        ("M3",0.3369624850378134),
+        ("smooth",0.2888365786194799),
+    ])
+    def test_reference_coordinate_ignores_numpy_exp_rounding(name,h,monkeypatch):
+        """One-ULP SIMD-exp drift must not select an adjacent source derivative."""
+        e,_=load(name)
+        n=NativeSourceEOS(e)
+        got,_=n.evaluate_many([h])
+        original_exp=np.exp
+        def lower_rounded_exp(x,*args,**kwargs):
+            return np.nextafter(original_exp(x,*args,**kwargs),0.)
+        monkeypatch.setattr(np,"exp",lower_rounded_exp)
+        ref=np.array([[e.state_at_enthalpy(h)[key]] for key in KEYS])
+        mx=errors(got,ref)
+>       assert np.max(mx)<=2e-10,(name,h,mx)
+E       AssertionError: ('M2', 0.43850250151112147, array([3.83260739e-16, 7.94195560e-16, 5.19756089e-16, 1.57736926e-16,
+E                1.22946454e-08]))
+E       assert np.float64(1.2294645398683282e-08) <= 2e-10
+E        +  where np.float64(1.2294645398683282e-08) = <function max at 0x727961a86af0>(array([3.83260739e-16, 7.94195560e-16, 5.19756089e-16, 1.57736926e-16,\n       1.22946454e-08]))
+E        +    where <function max at 0x727961a86af0> = np.max
+
+../integration_main_20261205_state/ci_source_numeric/test_native_source_state_candidate.py:273: AssertionError
+_ test_reference_coordinate_ignores_numpy_exp_rounding[M3-0.3369624850378134] __
+
+name = 'M3', h = 0.3369624850378134
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7279543146b0>
+
+    @pytest.mark.parametrize("name,h",[
+        ("M2",0.43850250151112147),
+        ("M3",0.3369624850378134),
+        ("smooth",0.2888365786194799),
+    ])
+    def test_reference_coordinate_ignores_numpy_exp_rounding(name,h,monkeypatch):
+        """One-ULP SIMD-exp drift must not select an adjacent source derivative."""
+        e,_=load(name)
+        n=NativeSourceEOS(e)
+        got,_=n.evaluate_many([h])
+        original_exp=np.exp
+        def lower_rounded_exp(x,*args,**kwargs):
+            return np.nextafter(original_exp(x,*args,**kwargs),0.)
+        monkeypatch.setattr(np,"exp",lower_rounded_exp)
+        ref=np.array([[e.state_at_enthalpy(h)[key]] for key in KEYS])
+        mx=errors(got,ref)
+>       assert np.max(mx)<=2e-10,(name,h,mx)
+E       AssertionError: ('M3', 0.3369624850378134, array([3.60152260e-16, 9.33835580e-16, 5.73420045e-16, 1.74594935e-16,
+E                8.86613341e-09]))
+E       assert np.float64(8.866133414858056e-09) <= 2e-10
+E        +  where np.float64(8.866133414858056e-09) = <function max at 0x727961a86af0>(array([3.60152260e-16, 9.33835580e-16, 5.73420045e-16, 1.74594935e-16,\n       8.86613341e-09]))
+E        +    where <function max at 0x727961a86af0> = np.max
+
+../integration_main_20261205_state/ci_source_numeric/test_native_source_state_candidate.py:273: AssertionError
+_ test_reference_coordinate_ignores_numpy_exp_rounding[smooth-0.2888365786194799] _
+
+name = 'smooth', h = 0.2888365786194799
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x727954300230>
+
+    @pytest.mark.parametrize("name,h",[
+        ("M2",0.43850250151112147),
+        ("M3",0.3369624850378134),
+        ("smooth",0.2888365786194799),
+    ])
+    def test_reference_coordinate_ignores_numpy_exp_rounding(name,h,monkeypatch):
+        """One-ULP SIMD-exp drift must not select an adjacent source derivative."""
+        e,_=load(name)
+        n=NativeSourceEOS(e)
+        got,_=n.evaluate_many([h])
+        original_exp=np.exp
+        def lower_rounded_exp(x,*args,**kwargs):
+            return np.nextafter(original_exp(x,*args,**kwargs),0.)
+        monkeypatch.setattr(np,"exp",lower_rounded_exp)
+        ref=np.array([[e.state_at_enthalpy(h)[key]] for key in KEYS])
+        mx=errors(got,ref)
+>       assert np.max(mx)<=2e-10,(name,h,mx)
+E       AssertionError: ('smooth', 0.2888365786194799, array([3.69538999e-16, 1.21291406e-15, 5.42591040e-16, 1.83202947e-16,
+E                3.71074743e-08]))
+E       assert np.float64(3.7107474314699476e-08) <= 2e-10
+E        +  where np.float64(3.7107474314699476e-08) = <function max at 0x727961a86af0>(array([3.69538999e-16, 1.21291406e-15, 5.42591040e-16, 1.83202947e-16,\n       3.71074743e-08]))
+E        +    where <function max at 0x727961a86af0> = np.max
+
+../integration_main_20261205_state/ci_source_numeric/test_native_source_state_candidate.py:273: AssertionError
+=========================== short test summary info ============================
+FAILED ../integration_main_20261205_state/ci_source_numeric/test_native_source_state_candidate.py::test_reference_coordinate_ignores_numpy_exp_rounding[M2-0.43850250151112147]
+FAILED ../integration_main_20261205_state/ci_source_numeric/test_native_source_state_candidate.py::test_reference_coordinate_ignores_numpy_exp_rounding[M3-0.3369624850378134]
+FAILED ../integration_main_20261205_state/ci_source_numeric/test_native_source_state_candidate.py::test_reference_coordinate_ignores_numpy_exp_rounding[smooth-0.2888365786194799]
+3 failed in 4.67s

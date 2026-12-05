@@ -6,6 +6,7 @@ Gamma_1=Gamma_eq. Interface conversion is an explicit modeling choice.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
+import math
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
@@ -58,7 +59,8 @@ class SharpContractEnthalpyEOS(ContractEnthalpyEOS):
         if t is not None:
             s=self.barotrope._sharp_state(t["index"],t["p"],side)
         else:
-            mu=self.a*np.exp(h)
+            # Use the same scalar coordinate as the native source evaluator.
+            mu=self.a*math.exp(h)
             i=int(np.clip(np.searchsorted(self._mu_search,mu,side="right")-1,
                           0,len(self.barotrope.upper_intervals)-1))
             interval=self.barotrope.upper_intervals[i]

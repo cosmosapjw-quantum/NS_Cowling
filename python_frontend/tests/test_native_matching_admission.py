@@ -48,12 +48,9 @@ def test_native_matching_rejects_invalid_cold_metadata(tmp_path, side, invalid):
     """Bypass Python preflight: the native CLI must reject, never reset to zero."""
     crust, core = read_compose(CRUST), read_compose(CORE)
     data = crust if side == "crust" else core
-    if invalid == "temperature":
-        data.temperature_mev = float("nan")
-        message = "finite.*metadata|metadata.*finite"
-    elif invalid == "charge_fraction":
-        data.charge_fraction_grid = float("nan")
-        message = "finite.*metadata|metadata.*finite"
+    if invalid in ("temperature", "charge_fraction"):
+        # Native axis admission precedes the matcher's finite-metadata gate.
+        message = f"invalid {side} input: invalid internal axis metadata"
     else:
         assert data.Il == 1
         data.Q5[:] = 0.1
@@ -64,6 +61,15 @@ def test_native_matching_rejects_invalid_cold_metadata(tmp_path, side, invalid):
         path.mkdir()
     crust.write_internal_directory(paths[0])
     core.write_internal_directory(paths[1])
+    if invalid in ("temperature", "charge_fraction"):
+        # Keep Python's axis-aware export valid; corrupt only the native input.
+        key = "temperature_mev" if invalid == "temperature" else "charge_fraction_grid"
+        metadata = (paths[0] if side == "crust" else paths[1]) / "eos_data.nml"
+        lines = metadata.read_text().splitlines(keepends=True)
+        matches = [i for i, line in enumerate(lines) if line.lstrip().startswith(f"{key}=")]
+        assert len(matches) == 1
+        lines[matches[0]] = f" {key}=nan\n"
+        metadata.write_text("".join(lines))
     with pytest.raises(NativeExecutionError, match=message):
         run_native("match-core", *paths, "css", "8", "true")
     assert not (paths[2] / "eos_data.csv").exists()

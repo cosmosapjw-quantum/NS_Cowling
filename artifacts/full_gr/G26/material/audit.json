@@ -1,0 +1,6292 @@
+{
+  "scope": "local longitudinal uniform comoving backgrounds in a locally inertial frame; two independent conserved currents",
+  "compiled": [
+    {
+      "tag": "optimized",
+      "argv": [
+        "gfortran",
+        "-O2",
+        "-shared",
+        "-fPIC",
+        "-o",
+        "/home/cosmosapjw/ns_cowling_wt/scratch/g26_superfluid_20261202/material/optimized.so",
+        "/home/cosmosapjw/ns_cowling_wt/g26_superfluid_20261202/fortran_modes/src/matter/multifluid.f90"
+      ],
+      "sha256": "3de94d3f1f85e063a4e2179b25a908db1cf35dca87d5dea0a537bd0429f5a37f"
+    },
+    {
+      "tag": "checked",
+      "argv": [
+        "gfortran",
+        "-O0",
+        "-fcheck=all",
+        "-shared",
+        "-fPIC",
+        "-o",
+        "/home/cosmosapjw/ns_cowling_wt/scratch/g26_superfluid_20261202/material/checked.so",
+        "/home/cosmosapjw/ns_cowling_wt/g26_superfluid_20261202/fortran_modes/src/matter/multifluid.f90"
+      ],
+      "sha256": "06e19c1dc9959a5681f24cc36cdb11fc09e1f7977257e74b25eaa21be0a16f17"
+    }
+  ],
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "source": "8932391d67450691869e3bbee1b4d52e78d5cfa4d379f904a6631feece9588bd",
+  "python": "bd747cc2678b30b9f4d04e749b716c7facb62d704e5d04a380401f5718d4cd3d",
+  "bridge": {
+    "background": {
+      "schema": "ns_cowling.full_gr.background.v1",
+      "identity": "708a33293fd6cdc85fdb43d62aad92abccf17d2c56fee0d830f4a1a414ba6305",
+      "model": {
+        "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+        "kind": "analytic",
+        "complete_to_vacuum": true,
+        "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+        "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+        "completion": "declared_analytic_to_zero",
+        "css_parameters": null,
+        "h_min": 0.0,
+        "h_max": 0.5197315350473791,
+        "transitions": [],
+        "source_breaks": [
+          0.04171616332224751
+        ]
+      },
+      "central_h": 0.15,
+      "surface_h": 0.0,
+      "h_start": 0.14999999947631185,
+      "radius_km": 21.5373932286261,
+      "mass_geom_km": 2.373356952710285,
+      "mass_msun": 1.6072847822249379,
+      "compactness": 0.11019703858848495,
+      "r0_km": 0.001,
+      "center_coefficients": [
+        0.0008552949650907,
+        0.0010473763146904955,
+        -2.07379320614189e-06,
+        -1.7264760899191784e-06
+      ],
+      "controls": {
+        "surface_policy": "vacuum",
+        "requested_r0_km": 0.001,
+        "center_order": 4,
+        "rtol": 1e-10,
+        "atol": 1e-12,
+        "max_step_h": 0.01,
+        "method": "DOP853",
+        "backend": "python_point",
+        "native_sha256": null,
+        "max_evaluations": 200000,
+        "source_knot_policy": "all_declared_knots",
+        "split_source_knots": false
+      },
+      "nfev": 736,
+      "interfaces": [],
+      "surface": {
+        "vacuum_matched": true,
+        "surface_policy": "vacuum",
+        "surface_type": "vanishing_density",
+        "time_normalization": "infinity_normalized",
+        "r_km": 21.5373932286261,
+        "m_geom_km": 2.373356952710285,
+        "interior": {
+          "r_km": 21.5373932286261,
+          "m_geom_km": 2.373356952710285,
+          "h": 0.0,
+          "pressure": 0.0,
+          "epsilon": 0.0,
+          "n": 0.0,
+          "mu": 939.0,
+          "chi_eq": 0.0,
+          "chi_frozen": 0.0,
+          "Phi": -0.12448335705935051,
+          "Lambda": 0.12448335705935054,
+          "dPhi_dr": 0.006562988695531057,
+          "dLambda_dr": -0.006562988695531057,
+          "dm_dr": 0.0,
+          "dP_dr": -0.0,
+          "de_dr": -7.660659272685561e-06,
+          "dn_dr": -0.006162646385103662,
+          "d2Phi_dr2": -0.0006955962489168607,
+          "phase": 0,
+          "side": "interior",
+          "scope": "VANISHING_DENSITY_LIMIT"
+        },
+        "exterior": {
+          "r_km": 21.5373932286261,
+          "m_geom_km": 2.373356952710285,
+          "h": null,
+          "pressure": 0.0,
+          "epsilon": 0.0,
+          "n": 0.0,
+          "mu": null,
+          "chi_eq": null,
+          "chi_frozen": null,
+          "Phi": -0.12448335705935054,
+          "Lambda": 0.12448335705935054,
+          "dPhi_dr": 0.006562988695531057,
+          "dLambda_dr": -0.006562988695531057,
+          "dm_dr": 0.0,
+          "dP_dr": -0.0,
+          "de_dr": 0.0,
+          "dn_dr": 0.0,
+          "d2Phi_dr2": -0.0006955962489168607,
+          "phase": null,
+          "side": "exterior",
+          "scope": "VACUUM"
+        },
+        "residuals": {
+          "r_km": 0.0,
+          "m_geom_km": 0.0,
+          "pressure": 0.0,
+          "Phi": 2.7755575615628914e-17,
+          "Lambda": 0.0,
+          "dPhi_dr": 0.0,
+          "lapse": 0.0,
+          "normal_curvature": 0.0
+        }
+      }
+    },
+    "model": {
+      "rest_energies_mev": [
+        939.0,
+        939.0
+      ],
+      "hessian_mev_fm3": [
+        [
+          1024.0,
+          904.0
+        ],
+        [
+          904.0,
+          1384.0
+        ]
+      ],
+      "entrainment_mev_fm3": 80.0,
+      "critical_temperature_k": 800000000.0
+    },
+    "id": "ddb22f27a1d3334d09ff8de14cb819c95c9504ee6e5fff556932dda604f15ed8",
+    "fraction": [
+      0.8,
+      0.2
+    ],
+    "stiffness_units": "MeV fm^3",
+    "samples": [
+      {
+        "h": 0.00015,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.0017093750000000002,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.00326875,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.004828125,
+        "errors": {
+          "energy": 3.3306690738754696e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.0063875,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.007946874999999999,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 4.440892098500626e-16
+        }
+      },
+      {
+        "h": 0.009506249999999999,
+        "errors": {
+          "energy": 4.440892098500626e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.011065625,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.012624999999999999,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 1.1102230246251565e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.014184374999999999,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.01574375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 6.661338147750939e-16,
+          "ordinary_eig": 4.440892098500626e-16,
+          "chemical": 0.0,
+          "native": 4.440892098500626e-16
+        }
+      },
+      {
+        "h": 0.017303125,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.0188625,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.020421875,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.02198125,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 3.3306690738754696e-16,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.023540625,
+        "errors": {
+          "energy": 1.1102230246251565e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.0251,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.026659375,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 1.1102230246251565e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.028218749999999997,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.029778125,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.0313375,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.032896875,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 4.440892098500626e-16
+        }
+      },
+      {
+        "h": 0.03445625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.036015625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.037575,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 4.440892098500626e-16,
+          "ordinary_eig": 6.661338147750939e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.039134375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.040693749999999994,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.042253124999999996,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 4.440892098500626e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.043812500000000004,
+        "errors": {
+          "energy": 1.1102230246251565e-16,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.045371875,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.04693125,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 3.3306690738754696e-16
+        }
+      },
+      {
+        "h": 0.048490625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.05005,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.051609375,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 1.1102230246251565e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.053168749999999994,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.054728124999999996,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.05628749999999999,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.057846875,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.05940625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 1.1102230246251565e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.060965624999999996,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.062525,
+        "errors": {
+          "energy": 4.440892098500626e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.064084375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 1.1102230246251565e-16,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.06564375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.06720312499999999,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.0687625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.070321875,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 4.440892098500626e-16,
+          "ordinary_eig": 4.440892098500626e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.07188125,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.073440625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.075,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.076559375,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.07811875,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.079678125,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.08123749999999999,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.082796875,
+        "errors": {
+          "energy": 1.1102230246251565e-16,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.08435625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.085915625,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.08747500000000001,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.089034375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.09059375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 1.1102230246251565e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.09215312499999999,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 3.3306690738754696e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.0937125,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.09527187499999999,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 2.220446049250313e-16,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.09683125,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 1.1102230246251565e-16,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.098390625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.09995,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 1.1102230246251565e-16,
+          "ordinary_eig": 4.440892098500626e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.101509375,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.10306875,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 1.1102230246251565e-16,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.104628125,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.10618749999999999,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.107746875,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.10930625,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.110865625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.11242499999999998,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 4.440892098500626e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.113984375,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.11554375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 1.1102230246251565e-16
+        }
+      },
+      {
+        "h": 0.11710312499999999,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 3.3306690738754696e-16
+        }
+      },
+      {
+        "h": 0.1186625,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.12022187499999999,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 1.1102230246251565e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.12178125,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.12334062499999998,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 4.440892098500626e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 5.551115123125783e-16
+        }
+      },
+      {
+        "h": 0.1249,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 1.1102230246251565e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.126459375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.12801875,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.129578125,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.1311375,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.132696875,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.13425625,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.135815625,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.137375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.138934375,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.14049375,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 4.440892098500626e-16,
+          "locked_speed": 4.440892098500626e-16,
+          "ordinary_eig": 4.440892098500626e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.142053125,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.1436125,
+        "errors": {
+          "energy": 2.220446049250313e-16,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.14517187499999998,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 0.0,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.14673125,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      },
+      {
+        "h": 0.14829062499999998,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 0.0,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 0.0,
+          "chemical": 0.0,
+          "native": 2.220446049250313e-16
+        }
+      },
+      {
+        "h": 0.14984999999999998,
+        "errors": {
+          "energy": 0.0,
+          "pressure": 2.220446049250313e-16,
+          "locked_speed": 2.220446049250313e-16,
+          "ordinary_eig": 2.220446049250313e-16,
+          "chemical": 0.0,
+          "native": 0.0
+        }
+      }
+    ]
+  },
+  "local_strip": {
+    "control": "chemical cross susceptibility K_np in MeV fm^3; fixed proper densities 0.08 fm^-3 each",
+    "low_branch_co_fraction": [
+      0.9964980725598678,
+      0.0034950480313073237
+    ],
+    "minimum_gap_speed_over_c": 0.003498053517556221,
+    "kcross_at_minimum": 0.48992442036397327,
+    "sensitivity": [
+      {
+        "points": 21,
+        "min_gap_grid": 0.0035026899427901548,
+        "kernel_disagreement": 2.7755575615628914e-17,
+        "lowest_neighbor_overlap": 0.9359686547444804
+      },
+      {
+        "points": 41,
+        "min_gap_grid": 0.0035026899427901548,
+        "kernel_disagreement": 2.7755575615628914e-17,
+        "lowest_neighbor_overlap": 0.9795775788275157
+      },
+      {
+        "points": 81,
+        "min_gap_grid": 0.0035026899427901548,
+        "kernel_disagreement": 2.7755575615628914e-17,
+        "lowest_neighbor_overlap": 0.9945514617585128
+      },
+      {
+        "points": 161,
+        "min_gap_grid": 0.0035026899427901548,
+        "kernel_disagreement": 2.7755575615628914e-17,
+        "lowest_neighbor_overlap": 0.9986215793932519
+      }
+    ],
+    "rows": [
+      {
+        "parameter": -80.0,
+        "material_id": "cd2718d203283c72340b2c497791c955b3f016f429fa213e4889643275025697",
+        "speed_over_c": [
+          0.20585591359207098,
+          0.23582193742131732
+        ],
+        "co_kinetic_fraction": [
+          0.9964980725598678,
+          0.0035019274401321752
+        ],
+        "counter_kinetic_fraction": [
+          0.0035019274401322242,
+          0.9964980725598678
+        ],
+        "neighboring_overlap": null,
+        "gap": 0.029966023829246347,
+        "raw_velocity_columns": [
+          [
+            -0.0749708102593739,
+            -0.0844196877517682
+          ],
+          [
+            -0.08442735267464593,
+            0.07510100783636006
+          ]
+        ]
+      },
+      {
+        "parameter": -79.0,
+        "material_id": "56484eb32837e16c13a4eb5ace960129b657a7ac74d0e521727787e6bc761cb1",
+        "speed_over_c": [
+          0.20604418207414513,
+          0.23564020076582426
+        ],
+        "co_kinetic_fraction": [
+          0.9964109281014873,
+          0.0035890718985131685
+        ],
+        "counter_kinetic_fraction": [
+          0.0035890718985126524,
+          0.9964109281014868
+        ],
+        "neighboring_overlap": [
+          0.9999997313006826,
+          0.999999731246385
+        ],
+        "gap": 0.029596018691679132,
+        "raw_velocity_columns": [
+          [
+            -0.07490584841177249,
+            -0.08447117892222207
+          ],
+          [
+            -0.08447893834206797,
+            0.0750360243910133
+          ]
+        ]
+      },
+      {
+        "parameter": -78.0,
+        "material_id": "684ad3888f1887941548b6f4e7a27957342ae64e281522320bb1ddde97bd19bd",
+        "speed_over_c": [
+          0.20623221309582823,
+          0.23545838415465642
+        ],
+        "co_kinetic_fraction": [
+          0.9963204870404242,
+          0.0036795129595757234
+        ],
+        "counter_kinetic_fraction": [
+          0.0036795129595758036,
+          0.9963204870404243
+        ],
+        "neighboring_overlap": [
+          0.9999997176322722,
+          0.9999997175765545
+        ],
+        "gap": 0.029226171058828188,
+        "raw_velocity_columns": [
+          [
+            -0.07483929531508586,
+            -0.08452399875140648
+          ],
+          [
+            -0.08453185503754095,
+            0.07496944948662075
+          ]
+        ]
+      },
+      {
+        "parameter": -77.0,
+        "material_id": "306aec1bb11f1190711d169fb61644487da295f8d09c7b10b6a6a0dc73a523a3",
+        "speed_over_c": [
+          0.20642000599114907,
+          0.2352764885553553
+        ],
+        "co_kinetic_fraction": [
+          0.9962265814330173,
+          0.003773418566982865
+        ],
+        "counter_kinetic_fraction": [
+          0.003773418566982656,
+          0.9962265814330171
+        ],
+        "neighboring_overlap": [
+          0.9999997030863191,
+          0.9999997030291257
+        ],
+        "gap": 0.028856482564206226,
+        "raw_velocity_columns": [
+          [
+            -0.07477108896478896,
+            -0.08457819580836362
+          ],
+          [
+            -0.08458615141982838,
+            0.07490122110777366
+          ]
+        ]
+      },
+      {
+        "parameter": -76.0,
+        "material_id": "6c170c6df61c8b7d1db6a66fd18012159403db4914ab87d8f39ac0e1fd349360",
+        "speed_over_c": [
+          0.206607560027921,
+          0.2350945149979743
+        ],
+        "co_kinetic_fraction": [
+          0.9961290325410134,
+          0.0038709674589869525
+        ],
+        "counter_kinetic_fraction": [
+          0.0038709674589866294,
+          0.996129032541013
+        ],
+        "neighboring_overlap": [
+          0.9999996875945583,
+          0.9999996875358299
+        ],
+        "gap": 0.028486954970053296,
+        "raw_velocity_columns": [
+          [
+            -0.0747011641133608,
+            -0.08463382104005705
+          ],
+          [
+            -0.0846418785301759,
+            0.07483127399536632
+          ]
+        ]
+      },
+      {
+        "parameter": -75.0,
+        "material_id": "2b00b445127fbbddf530ddce49cb8032dacbd7580741004eab99592dc90a5386",
+        "speed_over_c": [
+          0.20679487440364894,
+          0.23491246457918458
+        ],
+        "co_kinetic_fraction": [
+          0.9960276499914382,
+          0.003972350008562074
+        ],
+        "counter_kinetic_fraction": [
+          0.003972350008561776,
+          0.9960276499914379
+        ],
+        "neighboring_overlap": [
+          0.9999996710824679,
+          0.9999996710221422
+        ],
+        "gap": 0.02811759017553564,
+        "raw_velocity_columns": [
+          [
+            -0.07462945205679339,
+            -0.0846909279173857
+          ],
+          [
+            -0.08469908993861713,
+            0.07475953943305047
+          ]
+        ]
+      },
+      {
+        "parameter": -74.0,
+        "material_id": "a261f23016cf7649e3ebd68d51254e770c2a0f600ce34b8dfbc57bed4fbe7f47",
+        "speed_over_c": [
+          0.20698194824111366,
+          0.2347303384667034
+        ],
+        "co_kinetic_fraction": [
+          0.9959222308594984,
+          0.004077769140501383
+        ],
+        "counter_kinetic_fraction": [
+          0.004077769140501619,
+          0.9959222308594986
+        ],
+        "neighboring_overlap": [
+          0.9999996534686091,
+          0.9999996534066204
+        ],
+        "gap": 0.027748390225589753,
+        "raw_velocity_columns": [
+          [
+            -0.07455588040411874,
+            -0.08474957259198242
+          ],
+          [
+            -0.08475784190108628,
+            0.0746859450167024
+          ]
+        ]
+      },
+      {
+        "parameter": -73.0,
+        "material_id": "61d45d24cbcacc60163f5837afcca3c9f7f4c4c13bd4829fa5afb47f23de8337",
+        "speed_over_c": [
+          0.20716878058360416,
+          0.23454813790407392
+        ],
+        "co_kinetic_fraction": [
+          0.9958125586663975,
+          0.004187441333602758
+        ],
+        "counter_kinetic_fraction": [
+          0.004187441333602493,
+          0.9958125586663973
+        ],
+        "neighboring_overlap": [
+          0.9999996346638839,
+          0.9999996346001627
+        ],
+        "gap": 0.027379357320469755,
+        "raw_velocity_columns": [
+          [
+            -0.07448037282836943,
+            -0.08480981406472388
+          ],
+          [
+            -0.08481819352826674,
+            0.07461041440531836
+          ]
+        ]
+      },
+      {
+        "parameter": -72.0,
+        "material_id": "4b9604b2925ac5f23a57f5f0482cb258da8586654211198ab0496207a46390d5",
+        "speed_over_c": [
+          0.2073553703897653,
+          0.2343658642158302
+        ],
+        "co_kinetic_fraction": [
+          0.9956984022829524,
+          0.004301597717047793
+        ],
+        "counter_kinetic_fraction": [
+          0.004301597717047634,
+          0.9956984022829523
+        ],
+        "neighboring_overlap": [
+          0.9999996145707053,
+          0.9999996145051785
+        ],
+        "gap": 0.027010493826064907,
+        "raw_velocity_columns": [
+          [
+            -0.07440284879721486,
+            -0.08487171436697487
+          ],
+          [
+            -0.08488020696720128,
+            0.0745328670515793
+          ]
+        ]
+      },
+      {
+        "parameter": -71.0,
+        "material_id": "2e21a804f211fdd4ffe18fae5139188dbd6bc0ae20b5f28a22a24f1ec490d07c",
+        "speed_over_c": [
+          0.20754171652802364,
+          0.23418351881308272
+        ],
+        "co_kinetic_fraction": [
+          0.9955795147288201,
+          0.004420485271180269
+        ],
+        "counter_kinetic_fraction": [
+          0.004420485271179886,
+          0.9955795147288198
+        ],
+        "neighboring_overlap": [
+          0.9999995930820621,
+          0.9999995930146524
+        ],
+        "gap": 0.02664180228505908,
+        "raw_velocity_columns": [
+          [
+            -0.0743232232813247,
+            -0.08493533875568977
+          ],
+          [
+            -0.08494394759678835,
+            0.07445321791013626
+          ]
+        ]
+      },
+      {
+        "parameter": -70.0,
+        "material_id": "2a4f4005bc7dc7cd40930709b9e92f91321dddc39b7f9be9513408d4879794ef",
+        "speed_over_c": [
+          0.207727817770552,
+          0.23400110319956602
+        ],
+        "co_kinetic_fraction": [
+          0.9954556318558553,
+          0.004544368144145483
+        ],
+        "counter_kinetic_fraction": [
+          0.004544368144144717,
+          0.9954556318558545
+        ],
+        "neighboring_overlap": [
+          0.9999995700804699,
+          0.9999995700110953
+        ],
+        "gap": 0.026273285429014026,
+        "raw_velocity_columns": [
+          [
+            -0.07424140643829745,
+            -0.0850007559236068
+          ],
+          [
+            -0.08500948423840309,
+            0.07437137712145282
+          ]
+        ]
+      },
+      {
+        "parameter": -69.0,
+        "material_id": "86ec9e32f8fe68d54df029314e1eb98cef6334e09d0e31ba6ed424cdb7b6f622",
+        "speed_over_c": [
+          0.20791367278672745,
+          0.23381861897819264
+        ],
+        "co_kinetic_fraction": [
+          0.9953264709027223,
+          0.0046735290972781335
+        ],
+        "counter_kinetic_fraction": [
+          0.0046735290972776955,
+          0.9953264709027219
+        ],
+        "neighboring_overlap": [
+          0.9999995454367868,
+          0.9999995453653614
+        ],
+        "gap": 0.02590494619146519,
+        "raw_velocity_columns": [
+          [
+            -0.07415730326975013,
+            -0.08506803822589527
+          ],
+          [
+            -0.08507688938300699,
+            0.07428724966880083
+          ]
+        ]
+      },
+      {
+        "parameter": -68.0,
+        "material_id": "71227660a850837911bd34683bb68237d891977dad4ec8674614848734a19f8b",
+        "speed_over_c": [
+          0.20809928013603238,
+          0.2336360678581627
+        ],
+        "co_kinetic_fraction": [
+          0.9951917289062433,
+          0.004808271093757158
+        ],
+        "counter_kinetic_fraction": [
+          0.0048082710937567,
+          0.9951917289062429
+        ],
+        "neighboring_overlap": [
+          0.9999995190088786,
+          0.9999995189353104
+        ],
+        "gap": 0.025536787722130333,
+        "raw_velocity_columns": [
+          [
+            -0.07407081324889155,
+            -0.08513726192475843
+          ],
+          [
+            -0.08514623943625128,
+            0.07420073500572995
+          ]
+        ]
+      },
+      {
+        "parameter": -67.0,
+        "material_id": "01525c194ec33acda8c89e7987caaa82768768062e0f99792c471af9adbf1fd7",
+        "speed_over_c": [
+          0.20828463826034424,
+          0.23345345166268652
+        ],
+        "co_kinetic_fraction": [
+          0.9950510809530995,
+          0.004948919046900754
+        ],
+        "counter_kinetic_fraction": [
+          0.004948919046900535,
+          0.9950510809530992
+        ],
+        "neighboring_overlap": [
+          0.9999994906401097,
+          0.9999994905643013
+        ],
+        "gap": 0.025168813402342283,
+        "raw_velocity_columns": [
+          [
+            -0.07398182991559615,
+            -0.08520850745364894
+          ],
+          [
+            -0.08521761498323525,
+            0.07411172665102736
+          ]
+        ]
+      },
+      {
+        "parameter": -66.0,
+        "material_id": "35dac87f52eb46716b4b8068d3f1603ab09ef29c49e74ef8f897edf511bf6a21",
+        "speed_over_c": [
+          0.20846974547555078,
+          0.23327077233737942
+        ],
+        "co_kinetic_fraction": [
+          0.9949041782534043,
+          0.005095821746595841
+        ],
+        "counter_kinetic_fraction": [
+          0.00509582174659573,
+          0.9949041782534042
+        ],
+        "neighboring_overlap": [
+          0.9999994601576333,
+          0.9999994600794818
+        ],
+        "gap": 0.02480102686182864,
+        "raw_velocity_columns": [
+          [
+            -0.0738902404356491,
+            -0.08528185970292641
+          ],
+          [
+            -0.0852911010747533,
+            0.0740201117478373
+          ]
+        ]
+      },
+      {
+        "parameter": -65.0,
+        "material_id": "422e6a122df16aae846a3668b60afec0ce15a3b7badde93dbb2b6b2891676f44",
+        "speed_over_c": [
+          0.20865459996242253,
+          0.23308803195940084
+        ],
+        "co_kinetic_fraction": [
+          0.9947506460152049,
+          0.005249353984795098
+        ],
+        "counter_kinetic_fraction": [
+          0.005249353984795091,
+          0.9947506460152049
+        ],
+        "neighboring_overlap": [
+          0.9999994273704563,
+          0.9999994272898526
+        ],
+        "gap": 0.02443343199697831,
+        "raw_velocity_columns": [
+          [
+            -0.07379592512043838,
+            -0.08535740832898535
+          ],
+          [
+            -0.08536678753706328,
+            0.07392577058321433
+          ]
+        ]
+      },
+      {
+        "parameter": -64.0,
+        "material_id": "d74417760caca8bbf6f94cc7238a126033e9c88223c936ed6b4cc0babfac68f9",
+        "speed_over_c": [
+          0.2088391997566649,
+          0.23290523274741287
+        ],
+        "co_kinetic_fraction": [
+          0.9945900810962031,
+          0.005409918903796517
+        ],
+        "counter_kinetic_fraction": [
+          0.00540991890379694,
+          0.9945900810962035
+        ],
+        "neighboring_overlap": [
+          0.9999993920672391,
+          0.9999993919840664
+        ],
+        "gap": 0.02406603299074797,
+        "raw_velocity_columns": [
+          [
+            -0.07369875690292796,
+            -0.08543524808909392
+          ],
+          [
+            -0.08544476930742209,
+            0.073828576063943
+          ]
+        ]
+      },
+      {
+        "parameter": -63.0,
+        "material_id": "4586634f7680625e315bd834123bb59d15350e4da7a64a42dba0911da82c7045",
+        "speed_over_c": [
+          0.20902354273806292,
+          0.23272237707244597
+        ],
+        "co_kinetic_fraction": [
+          0.9944220494057693,
+          0.005577950594230873
+        ],
+        "counter_kinetic_fraction": [
+          0.005577950594230718,
+          0.9944220494057692
+        ],
+        "neighboring_overlap": [
+          0.9999993540137904,
+          0.9999993539279255
+        ],
+        "gap": 0.02369883433438305,
+        "raw_velocity_columns": [
+          [
+            -0.07359860076524044,
+            -0.08551547920443014
+          ],
+          [
+            -0.08552514679788105,
+            0.07372839314395105
+          ]
+        ]
+      },
+      {
+        "parameter": -62.0,
+        "material_id": "f868c722d40434cb0807c5e8809cf249519840875d7b73c47c07a6aa7482779f",
+        "speed_over_c": [
+          0.20920762661862188,
+          0.23253946746976872
+        ],
+        "co_kinetic_fraction": [
+          0.9942460830266204,
+          0.005753916973380017
+        ],
+        "counter_kinetic_fraction": [
+          0.005753916973379569,
+          0.99424608302662
+        ],
+        "neighboring_overlap": [
+          0.9999993129502147,
+          0.999999312861526
+        ],
+        "gap": 0.02333184085114684,
+        "raw_velocity_columns": [
+          [
+            -0.07349531311260037,
+            -0.08559820775407649
+          ],
+          [
+            -0.08560802629010786,
+            0.07362507819806435
+          ]
+        ]
+      },
+      {
+        "parameter": -61.0,
+        "material_id": "98dffe930aa710679d372d9412554d12889e2290c1923413ec20eb930020c37a",
+        "speed_over_c": [
+          0.2093914489295947,
+          0.23235650665187074
+        ],
+        "co_kinetic_fraction": [
+          0.9940616770213048,
+          0.005938322978695563
+        ],
+        "counter_kinetic_fraction": [
+          0.005938322978695232,
+          0.9940616770213044
+        ],
+        "neighboring_overlap": [
+          0.9999992685876549,
+          0.9999992684960025
+        ],
+        "gap": 0.022965057722276055,
+        "raw_velocity_columns": [
+          [
+            -0.07338874108774293,
+            -0.08568354610303386
+          ],
+          [
+            -0.08569352036430428,
+            0.07351847833620698
+          ]
+        ]
+      },
+      {
+        "parameter": -60.0,
+        "material_id": "5ae9ef2146e56d8499f1604bbad0b88e9603f5acf954ccb4e24547cf04788970",
+        "speed_over_c": [
+          0.20957500700727272,
+          0.23217349752268207
+        ],
+        "co_kinetic_fraction": [
+          0.9938682858836739,
+          0.006131714116326648
+        ],
+        "counter_kinetic_fraction": [
+          0.00613171411632607,
+          0.9938682858836734
+        ],
+        "neighboring_overlap": [
+          0.9999992206045633,
+          0.9999992205097972
+        ],
+        "gap": 0.022598490515409353,
+        "raw_velocity_columns": [
+          [
+            -0.07327872181913846,
+            -0.08577161336766662
+          ],
+          [
+            -0.08578174836563869,
+            0.07340843065139345
+          ]
+        ]
+      },
+      {
+        "parameter": -59.0,
+        "material_id": "55e0aaa00fab91a38d39f358e71d20c395a4ae20a75bfba243c916e996a2fc05",
+        "speed_over_c": [
+          0.20975829797740156,
+          0.23199044319316683
+        ],
+        "co_kinetic_fraction": [
+          0.9936653195898457,
+          0.006334680410154314
+        ],
+        "counter_kinetic_fraction": [
+          0.006334680410154281,
+          0.9936653195898457
+        ],
+        "neighboring_overlap": [
+          0.9999991686424277,
+          0.9999991685443888
+        ],
+        "gap": 0.022232145215765275,
+        "raw_velocity_columns": [
+          [
+            -0.07316508159553763,
+            -0.08586253592236996
+          ],
+          [
+            -0.08587283691199425,
+            0.0732947613940156
+          ]
+        ]
+      },
+      {
+        "parameter": -58.0,
+        "material_id": "38c5eb575e35a2a406ac41537213cdfde6de5f00be8740351b2ef83a540b6118",
+        "speed_over_c": [
+          0.20994131873806635,
+          0.23180734699844838
+        ],
+        "co_kinetic_fraction": [
+          0.9934521391965468,
+          0.006547860803453069
+        ],
+        "counter_kinetic_fraction": [
+          0.006547860803453154,
+          0.993452139196547
+        ],
+        "neighboring_overlap": [
+          0.9999991123008634,
+          0.9999991121993809
+        ],
+        "gap": 0.02186602826038203,
+        "raw_velocity_columns": [
+          [
+            -0.0730476349583634,
+            -0.08595644795168815
+          ],
+          [
+            -0.08596692044727151,
+            0.07317728506394633
+          ]
+        ]
+      },
+      {
+        "parameter": -57.0,
+        "material_id": "1d9dd854ccf11de165d2925a9aaef504347652d44708eddd460f7232320efe8f",
+        "speed_over_c": [
+          0.21012406594086785,
+          0.2316242125166421
+        ],
+        "co_kinetic_fraction": [
+          0.9932280519270054,
+          0.006771948072994531
+        ],
+        "counter_kinetic_fraction": [
+          0.006771948072994638,
+          0.9932280519270055
+        ],
+        "neighboring_overlap": [
+          0.999999051131963,
+          0.9999990510268544
+        ],
+        "gap": 0.02150014657577423,
+        "raw_velocity_columns": [
+          [
+            -0.07292618370235575,
+            -0.08605349205260127
+          ],
+          [
+            -0.08606414184497466,
+            0.07305580341086236
+          ]
+        ]
+      },
+      {
+        "parameter": -56.0,
+        "material_id": "d35eaed6d1d5ce6b7cd8a4a355270556f3539748c13978cd1fee076562414b71",
+        "speed_over_c": [
+          0.21030653597019022,
+          0.23144104358959686
+        ],
+        "co_kinetic_fraction": [
+          0.9929923056756295,
+          0.007007694324370494
+        ],
+        "counter_kinetic_fraction": [
+          0.007007694324370539,
+          0.9929923056756295
+        ],
+        "neighboring_overlap": [
+          0.9999989846337798,
+          0.9999989845248501
+        ],
+        "gap": 0.021134507619406634,
+        "raw_velocity_columns": [
+          [
+            -0.0728005157735907,
+            -0.08615381989224656
+          ],
+          [
+            -0.08616465306736049,
+            0.07293010433190322
+          ]
+        ]
+      },
+      {
+        "parameter": -55.0,
+        "material_id": "993756e89c3425d1bd435598182d7e1030acf398ad354cf3f3be739dc2467a93",
+        "speed_over_c": [
+          0.21048872492033296,
+          0.23125784434577343
+        ],
+        "co_kinetic_fraction": [
+          0.9927440828522155,
+          0.007255917147784977
+        ],
+        "counter_kinetic_fraction": [
+          0.0072559171477845075,
+          0.992744082852215
+        ],
+        "neighboring_overlap": [
+          0.9999989122427965,
+          0.9999989121298359
+        ],
+        "gap": 0.020769119425440463,
+        "raw_velocity_columns": [
+          [
+            -0.07267040405251321,
+            -0.08625759292696383
+          ],
+          [
+            -0.0862686158860545,
+            0.07279996065430032
+          ]
+        ]
+      },
+      {
+        "parameter": -54.0,
+        "material_id": "0af325c42457bc5a56e91a7fc8c23dd810d25ba769dd6d2361e8f6d2a0a1f909",
+        "speed_over_c": [
+          0.2106706285702466,
+          0.23107461922551642
+        ],
+        "co_kinetic_fraction": [
+          0.9924824934741825,
+          0.007517506525817183
+        ],
+        "counter_kinetic_fraction": [
+          0.007517506525817508,
+          0.9924824934741828
+        ],
+        "neighboring_overlap": [
+          0.999998833325196,
+          0.9999988332079798
+        ],
+        "gap": 0.02040399065526982,
+        "raw_velocity_columns": [
+          [
+            -0.07253560500791462,
+            -0.08636498318925279
+          ],
+          [
+            -0.08637620267073909,
+            0.07266512878890134
+          ]
+        ]
+      },
+      {
+        "parameter": -53.0,
+        "material_id": "18315d3cae0e7d62413ee3ea2f1825fb7a2a5df6d704031679e799464988e409",
+        "speed_over_c": [
+          0.2108522423555785,
+          0.23089137300901824
+        ],
+        "co_kinetic_fraction": [
+          0.9922065674009614,
+          0.007793432599038802
+        ],
+        "counter_kinetic_fraction": [
+          0.007793432599038641,
+          0.9922065674009612
+        ],
+        "neighboring_overlap": [
+          0.9999987471667321,
+          0.999998747045019
+        ],
+        "gap": 0.020039130653439735,
+        "raw_velocity_columns": [
+          [
+            -0.07239585720580868,
+            -0.08647617415002748
+          ],
+          [
+            -0.08648759725331698,
+            0.07252534723853624
+          ]
+        ]
+      },
+      {
+        "parameter": -52.0,
+        "material_id": "4376e75d54e9fded7f91693516ef90d86390358b96625a9bdbdd58e2e875a0bd",
+        "speed_over_c": [
+          0.21103356133769133,
+          0.23070811084730922
+        ],
+        "co_kinetic_fraction": [
+          0.9919152455877412,
+          0.00808475441225882
+        ],
+        "counter_kinetic_fraction": [
+          0.008084754412258754,
+          0.9919152455877411
+        ],
+        "neighboring_overlap": [
+          0.9999986529609344,
+          0.9999986528344649
+        ],
+        "gap": 0.01967454950961789,
+        "raw_velocity_columns": [
+          [
+            -0.07225087965487487,
+            -0.0865913616644393
+          ],
+          [
+            -0.08660299587584418,
+            0.07238033494288608
+          ]
+        ]
+      },
+      {
+        "parameter": -51.0,
+        "material_id": "9aa0a485876e1607730347fb947bf093f916af16288f0d98c307ee97e62b4ea7",
+        "speed_over_c": [
+          0.2112145801692675,
+          0.23052483829666126
+        ],
+        "co_kinetic_fraction": [
+          0.9916073702158988,
+          0.008392629784101059
+        ],
+        "counter_kinetic_fraction": [
+          0.008392629784101158,
+          0.991607370215899
+        ],
+        "neighboring_overlap": [
+          0.9999985497953503,
+          0.999998549663844
+        ],
+        "gap": 0.01931025812739376,
+        "raw_velocity_columns": [
+          [
+            -0.07210036996747812,
+            -0.08671075501056015
+          ],
+          [
+            -0.0867226082315478,
+            0.07222978943885391
+          ]
+        ]
+      },
+      {
+        "parameter": -50.0,
+        "material_id": "0e1747ef1ef1721bfe21c3fa5ef96b402e577181c507dc8a01fc9b0436ecb077",
+        "speed_over_c": [
+          0.21139529305605945,
+          0.23034156135684683
+        ],
+        "co_kinetic_fraction": [
+          0.9912816735338539,
+          0.008718326466146316
+        ],
+        "counter_kinetic_fraction": [
+          0.00871832646614612,
+          0.9912816735338537
+        ],
+        "neighboring_overlap": [
+          0.9999984366354511,
+          0.9999984364986062
+        ],
+        "gap": 0.018946268300787383,
+        "raw_velocity_columns": [
+          [
+            -0.0719440023121867,
+            -0.08683457803135605
+          ],
+          [
+            -0.08684665860938734,
+            0.0720733848123484
+          ]
+        ]
+      },
+      {
+        "parameter": -49.0,
+        "material_id": "80640ca69561bae36ee8896e6e8bcc60647a1635832c41b89c2ae99090107329",
+        "speed_over_c": [
+          0.21157569371427465,
+          0.23015828651376122
+        ],
+        "co_kinetic_fraction": [
+          0.9909367652142531,
+          0.009063234785746924
+        ],
+        "counter_kinetic_fraction": [
+          0.009063234785746888,
+          0.9909367652142531
+        ],
+        "neighboring_overlap": [
+          0.9999983123057611,
+          0.9999983121632516
+        ],
+        "gap": 0.01858259279948657,
+        "raw_velocity_columns": [
+          [
+            -0.07178142513010546,
+            -0.08696307039167724
+          ],
+          [
+            -0.0869753871539173,
+            0.07191076941378492
+          ]
+        ]
+      },
+      {
+        "parameter": -48.0,
+        "material_id": "4fb91ea6987d642e0e26b12348c0ca8ad67f08b9471aaad825f68bcbed026d1a",
+        "speed_over_c": [
+          0.21175577532301207,
+          0.22997502078699467
+        ],
+        "co_kinetic_fraction": [
+          0.9905711180002822,
+          0.009428881999717881
+        ],
+        "counter_kinetic_fraction": [
+          0.009428881999717809,
+          0.9905711180002821
+        ],
+        "neighboring_overlap": [
+          0.9999981754676702,
+          0.9999981753191438
+        ],
+        "gap": 0.018219245463982597,
+        "raw_velocity_columns": [
+          [
+            -0.07161225858313514,
+            -0.08709648896345454
+          ],
+          [
+            -0.08710905125367763,
+            0.07174156330539865
+          ]
+        ]
+      },
+      {
+        "parameter": -47.0,
+        "material_id": "2f0f9971968fe2966cb935157c14bb7afed3d284851c7a684413816bca4ae223",
+        "speed_over_c": [
+          0.2119355304710729,
+          0.22979177178302942
+        ],
+        "co_kinetic_fraction": [
+          0.9901830513744948,
+          0.009816948625505383
+        ],
+        "counter_kinetic_fraction": [
+          0.009816948625505195,
+          0.9901830513744946
+        ],
+        "neighboring_overlap": [
+          0.9999980245932759,
+          0.9999980244383503
+        ],
+        "gap": 0.01785624131195651,
+        "raw_velocity_columns": [
+          [
+            -0.07143609169733928,
+            -0.08723510935394346
+          ],
+          [
+            -0.08724792707299545,
+            0.07156535540353495
+          ]
+        ]
+      },
+      {
+        "parameter": -46.0,
+        "material_id": "c4e0a6ff4036f419e42c00888ddc4b7a4fb6b0595d15af9afe1583c43b9466e9",
+        "speed_over_c": [
+          0.2121149510973636,
+          0.2296085477548448
+        ],
+        "co_kinetic_fraction": [
+          0.9897707129365227,
+          0.010229287063477307
+        ],
+        "counter_kinetic_fraction": [
+          0.010229287063477255,
+          0.9897707129365227
+        ],
+        "neighboring_overlap": [
+          0.9999978579344563,
+          0.9999978577727178
+        ],
+        "gap": 0.01749359665748118,
+        "raw_velocity_columns": [
+          [
+            -0.07125247915881251,
+            -0.0873792275937317
+          ],
+          [
+            -0.08739231124396121,
+            0.07138170027328791
+          ]
+        ]
+      },
+      {
+        "parameter": -45.0,
+        "material_id": "80dac034c89aa15b8ed9ed6cb23057f06c103d9746447f5437adbde6a4a642bc",
+        "speed_over_c": [
+          0.2122940284239827,
+          0.22942535766883707
+        ],
+        "co_kinetic_fraction": [
+          0.9893320571197505,
+          0.010667942880249213
+        ],
+        "counter_kinetic_fraction": [
+          0.010667942880249526,
+          0.9893320571197508
+        ],
+        "neighboring_overlap": [
+          0.9999976734862038,
+          0.9999976733172019
+        ],
+        "gap": 0.01713132924485436,
+        "raw_velocity_columns": [
+          [
+            -0.07106093771264597,
+            -0.08752916200332571
+          ],
+          [
+            -0.08754252273745146,
+            0.07119011452605974
+          ]
+        ]
+      },
+      {
+        "parameter": -44.0,
+        "material_id": "21855a11e90e26842b735cc5360d1134e55f8c2d669ad7105dc9132f1fc81b8b",
+        "speed_over_c": [
+          0.21247275288093762,
+          0.22924221128011124
+        ],
+        "co_kinetic_fraction": [
+          0.9888648208094644,
+          0.011135179190535437
+        ],
+        "counter_kinetic_fraction": [
+          0.011135179190535638,
+          0.9888648208094646
+        ],
+        "neighboring_overlap": [
+          0.9999974689430162,
+          0.9999974687662619
+        ],
+        "gap": 0.016769458399173626,
+        "raw_velocity_columns": [
+          [
+            -0.07086094210755639,
+            -0.0876852552595136
+          ],
+          [
+            -0.08769890493445803,
+            0.07099007276257711
+          ]
+        ]
+      },
+      {
+        "parameter": -43.0,
+        "material_id": "93b9c6dc50189931f46f6573ccbd4758d3839a425ffe9110a44a4b8b2680629a",
+        "speed_over_c": [
+          0.21265111402125852,
+          0.22905911921737357
+        ],
+        "co_kinetic_fraction": [
+          0.988366495343674,
+          0.011633504656326002
+        ],
+        "counter_kinetic_fraction": [
+          0.011633504656325955,
+          0.988366495343674
+        ],
+        "neighboring_overlap": [
+          0.999997241646883,
+          0.9999972414618427
+        ],
+        "gap": 0.016408005196115044,
+        "raw_velocity_columns": [
+          [
+            -0.0706519205192612,
+            -0.08784787668536845
+          ],
+          [
+            -0.0878618279216622,
+            0.07078100299441209
+          ]
+        ]
+      },
+      {
+        "parameter": -42.0,
+        "material_id": "4966746e6d3e6f42be5dc8072f661695f7bb768a9c485a65beac9aef41b38e22",
+        "speed_over_c": [
+          0.21282910042507225,
+          0.22887609307886506
+        ],
+        "co_kinetic_fraction": [
+          0.9878342942796865,
+          0.012165705720313749
+        ],
+        "counter_kinetic_fraction": [
+          0.012165705720313502,
+          0.9878342942796863
+        ],
+        "neighboring_overlap": [
+          0.9999969885250377,
+          0.999996988331129
+        ],
+        "gap": 0.016046992653792808,
+        "raw_velocity_columns": [
+          [
+            -0.07043324937445526,
+            -0.0880174247907385
+          ],
+          [
+            -0.08803169103818505,
+            0.070562281465822
+          ]
+        ]
+      },
+      {
+        "parameter": -41.0,
+        "material_id": "c98d3507b67ba241e96e47c1a88fc0a4dda0a608d43de1d762ffa161dfad0b4e",
+        "speed_over_c": [
+          0.21300669959094834,
+          0.22869314554102244
+        ],
+        "co_kinetic_fraction": [
+          0.9872651161906654,
+          0.012734883809334855
+        ],
+        "counter_kinetic_fraction": [
+          0.01273488380933463,
+          0.9872651161906651
+        ],
+        "neighboring_overlap": [
+          0.999996706015232,
+          0.9999967058118187
+        ],
+        "gap": 0.015686445950074096,
+        "raw_velocity_columns": [
+          [
+            -0.07020424748388938,
+            -0.08819433009341204
+          ],
+          [
+            -0.08820892570380083,
+            0.07033322678435816
+          ]
+        ]
+      },
+      {
+        "parameter": -40.0,
+        "material_id": "b9635c07a676174bb98d1b9c6cdc30977b338cd6135049a4f32252353cbc2004",
+        "speed_over_c": [
+          0.21318389781253552,
+          0.22851029048184865
+        ],
+        "co_kinetic_fraction": [
+          0.9866555016122073,
+          0.013344498387792678
+        ],
+        "counter_kinetic_fraction": [
+          0.013344498387792725,
+          0.9866555016122073
+        ],
+        "neighboring_overlap": [
+          0.999996389975722,
+          0.9999963897621061
+        ],
+        "gap": 0.015326392669313127,
+        "raw_velocity_columns": [
+          [
+            -0.06996416937718135,
+            -0.08837905825482631
+          ],
+          [
+            -0.08839399856259698,
+            0.07009309325281524
+          ]
+        ]
+      },
+      {
+        "parameter": -39.0,
+        "material_id": "26af2a0a0fb1daf8aa41a4b9766a4561ced561f65497512cafac3787156dae63",
+        "speed_over_c": [
+          0.21336068003815045,
+          0.2283275431213302
+        ],
+        "co_kinetic_fraction": [
+          0.9860015830832999,
+          0.013998416916700172
+        ],
+        "counter_kinetic_fraction": [
+          0.013998416916700118,
+          0.9860015830832999
+        ],
+        "neighboring_overlap": [
+          0.9999960355764687,
+          0.9999960353518853
+        ],
+        "gap": 0.014966863083179738,
+        "raw_velocity_columns": [
+          [
+            -0.06971219771303044,
+            -0.0885721135682548
+          ],
+          [
+            -0.08858741498014848,
+            0.06984106327611966
+          ]
+        ]
+      },
+      {
+        "parameter": -38.0,
+        "material_id": "c5e13b9f56f210da1d3e16627b6bb21ad2215e74de145cf10d965494d1102da2",
+        "speed_over_c": [
+          0.21353702971055707,
+          0.22814492018166502
+        ],
+        "co_kinetic_fraction": [
+          0.9852990270115257,
+          0.014700972988474122
+        ],
+        "counter_kinetic_fraction": [
+          0.014700972988474281,
+          0.9852990270115258
+        ],
+        "neighboring_overlap": [
+          0.9999956371671616,
+          0.9999956369307692
+        ],
+        "gap": 0.014607890471107943,
+        "raw_velocity_columns": [
+          [
+            -0.06944743461584935,
+            -0.08877404284181258
+          ],
+          [
+            -0.08878972293670151,
+            0.06957623869408552
+          ]
+        ]
+      },
+      {
+        "parameter": -37.0,
+        "material_id": "b1b6efdfcc6476ea54ac9ea9f375e5d9cda1a996e96e67c2ec1e2fca84c6978f",
+        "speed_over_c": [
+          0.21371292858365828,
+          0.22796244007057664
+        ],
+        "co_kinetic_fraction": [
+          0.9845429658295988,
+          0.015457034170401424
+        ],
+        "counter_kinetic_fraction": [
+          0.01545703417040123,
+          0.9845429658295985
+        ],
+        "neighboring_overlap": [
+          0.9999951881165515,
+          0.9999951878674233
+        ],
+        "gap": 0.01424951148691836,
+        "raw_velocity_columns": [
+          [
+            -0.06916889176266029,
+            -0.08898543972333803
+          ],
+          [
+            -0.08900151736360565,
+            0.06929763086377914
+          ]
+        ]
+      },
+      {
+        "parameter": -36.0,
+        "material_id": "01763baf39d4ddeb7d816a23677c31a4a316968661a947de22ddb137a64e8822",
+        "speed_over_c": [
+          0.21388835651220445,
+          0.2277801230916119
+        ],
+        "co_kinetic_fraction": [
+          0.9837279185874324,
+          0.016272081412567318
+        ],
+        "counter_kinetic_fraction": [
+          0.01627208141256764,
+          0.9837279185874327
+        ],
+        "neighboring_overlap": [
+          0.9999946806161137,
+          0.9999946803532264
+        ],
+        "gap": 0.013891766579407466,
+        "raw_velocity_columns": [
+          [
+            -0.06887547901146994,
+            -0.089206949519146
+          ],
+          [
+            -0.0892234449752012,
+            0.06900414928258036
+          ]
+        ]
+      },
+      {
+        "parameter": -35.0,
+        "material_id": "7bdb7fee8c0d47ccef300d91ec20cdcfab235c3c437704f113b09f49a776386a",
+        "speed_over_c": [
+          0.21406329120986883,
+          0.22759799168607198
+        ],
+        "co_kinetic_fraction": [
+          0.9828476977261285,
+          0.017152302273872183
+        ],
+        "counter_kinetic_fraction": [
+          0.017152302273871545,
+          0.9828476977261278
+        ],
+        "neighboring_overlap": [
+          0.9999941054392051,
+          0.9999941051614266
+        ],
+        "gap": 0.013534700476203143,
+        "raw_velocity_columns": [
+          [
+            -0.06856599132306977,
+            -0.08943927456362669
+          ],
+          [
+            -0.08945620965338345,
+            0.06869458850373206
+          ]
+        ]
+      },
+      {
+        "parameter": -34.0,
+        "material_id": "60feb406d3888ad5cd7a91bacec2d21fa041b4aca8fc3d30576db24063e852e2",
+        "speed_over_c": [
+          0.21423770797012412,
+          0.22741607071214118
+        ],
+        "co_kinetic_fraction": [
+          0.9818952992885145,
+          0.018104700711485306
+        ],
+        "counter_kinetic_fraction": [
+          0.01810470071148551,
+          0.9818952992885147
+        ],
+        "neighboring_overlap": [
+          0.9999934516444631,
+          0.999993451350539
+        ],
+        "gap": 0.013178362742017058,
+        "raw_velocity_columns": [
+          [
+            -0.06823909368083537,
+            -0.08968318020144142
+          ],
+          [
+            -0.08970057844688459,
+            0.06836761304876172
+          ]
+        ]
+      },
+      {
+        "parameter": -33.0,
+        "material_id": "9618947808adb9c8775c4b3f5ff6a9e5d782d3e3d4bd69ac6b9d9e10980e34e3",
+        "speed_over_c": [
+          0.21441157934324034,
+          0.2272343877678953
+        ],
+        "co_kinetic_fraction": [
+          0.9808627732115934,
+          0.019137226788406844
+        ],
+        "counter_kinetic_fraction": [
+          0.01913722678840657,
+          0.9808627732115932
+        ],
+        "neighboring_overlap": [
+          0.9999927062090619,
+          0.9999927058975978
+        ],
+        "gap": 0.012822808424654969,
+        "raw_velocity_columns": [
+          [
+            -0.06789330365590332,
+            -0.08993950144817447
+          ],
+          [
+            -0.08995738825147208,
+            0.06802173996392154
+          ]
+        ]
+      },
+      {
+        "parameter": -32.0,
+        "material_id": "2cf1970237d934e5a136664541956d27d794e8a786f6544c498c2465d7849e13",
+        "speed_over_c": [
+          0.21458487476135366,
+          0.22705297356623794
+        ],
+        "co_kinetic_fraction": [
+          0.9797410695889808,
+          0.020258930411019036
+        ],
+        "counter_kinetic_fraction": [
+          0.020258930411019227,
+          0.979741069588981
+        ],
+        "neighboring_overlap": [
+          0.9999918535733731,
+          0.9999918532428166
+        ],
+        "gap": 0.012468098804884281,
+        "raw_velocity_columns": [
+          [
+            -0.0675269711959057,
+            -0.09020915039810533
+          ],
+          [
+            -0.09022755324012514,
+            0.06765531859854017
+          ]
+        ]
+      },
+      {
+        "parameter": -31.0,
+        "material_id": "a91d54fa41b1ecc22859d2f68ee1b54e0277b946c4e5f12de8e7efb5e4bbf3fc",
+        "speed_over_c": [
+          0.2147575601018812,
+          0.2268718623714916
+        ],
+        "co_kinetic_fraction": [
+          0.9785198558483489,
+          0.0214801441516515
+        ],
+        "counter_kinetic_fraction": [
+          0.021480144151651115,
+          0.9785198558483486
+        ],
+        "neighboring_overlap": [
+          0.9999908750732622,
+          0.9999908747218813
+        ],
+        "gap": 0.012114302269610383,
+        "raw_velocity_columns": [
+          [
+            -0.06713825513170288,
+            -0.09049312444821929
+          ],
+          [
+            -0.09051207311277412,
+            0.06726650709937321
+          ]
+        ]
+      },
+      {
+        "parameter": -30.0,
+        "material_id": "5460101e1e612fb05365ab2c949c23ba596d0660a514a019c0d5bad8514eff88",
+        "speed_over_c": [
+          0.21492959717748766,
+          0.22669109250943595
+        ],
+        "co_kinetic_fraction": [
+          0.9771872986113487,
+          0.022812701388651352
+        ],
+        "counter_kinetic_fraction": [
+          0.022812701388651324,
+          0.9771872986113487
+        ],
+        "neighboring_overlap": [
+          0.9999897482292848,
+          0.9999897478551402
+        ],
+        "gap": 0.011761495331948285,
+        "raw_velocity_columns": [
+          [
+            -0.06672509579512555,
+            -0.0907925154041835
+          ],
+          [
+            -0.09081204223187453,
+            0.06685324501352452
+          ]
+        ]
+      },
+      {
+        "parameter": -29.0,
+        "material_id": "c95680d223d6e04ee7bf06a1f95e9aba231b429202020cc00bdea7d7a531764c",
+        "speed_over_c": [
+          0.21510094313826092,
+          0.22651070696513734
+        ],
+        "co_kinetic_fraction": [
+          0.9757298025310821,
+          0.024270197468917683
+        ],
+        "counter_kinetic_fraction": [
+          0.024270197468917898,
+          0.9757298025310823
+        ],
+        "neighboring_overlap": [
+          0.9999884458528853,
+          0.9999884454538025
+        ],
+        "gap": 0.011409763826876418,
+        "raw_velocity_columns": [
+          [
+            -0.06628518301799234,
+            -0.0911085195244781
+          ],
+          [
+            -0.09112865970064334,
+            0.06641322126965785
+          ]
+        ]
+      },
+      {
+        "parameter": -28.0,
+        "material_id": "0b705363aece3f363887388ce5e3d98f86311711af621ad24dbdae5cccd98b19",
+        "speed_over_c": [
+          0.21527154976859483,
+          0.22633075408607176
+        ],
+        "co_kinetic_fraction": [
+          0.9741316965582408,
+          0.025868303441759312
+        ],
+        "counter_kinetic_fraction": [
+          0.025868303441759166,
+          0.9741316965582407
+        ],
+        "neighboring_overlap": [
+          0.99998693491766,
+          0.9999869344911944
+        ],
+        "gap": 0.011059204317476923,
+        "raw_velocity_columns": [
+          [
+            -0.06581591863428797,
+            -0.09144244853985799
+          ],
+          [
+            -0.0914632404218749,
+            0.06594383665870253
+          ]
+        ]
+      },
+      {
+        "parameter": -27.0,
+        "material_id": "7a4ae083f213d9058d28caee55bb548b359cd4978370ae5c2a5b58e29be414e5",
+        "speed_over_c": [
+          0.2154413626573581,
+          0.2261512884119597
+        ],
+        "co_kinetic_fraction": [
+          0.9723748557767484,
+          0.027625144223251706
+        ],
+        "counter_kinetic_fraction": [
+          0.027625144223251574,
+          0.9723748557767483
+        ],
+        "neighboring_overlap": [
+          0.9999851751278053,
+          0.999985174671201
+        ],
+        "gap": 0.010709925754601585,
+        "raw_velocity_columns": [
+          [
+            -0.06531437242853878,
+            -0.09179574165188377
+          ],
+          [
+            -0.09181722714193549,
+            0.06544215975623545
+          ]
+        ]
+      },
+      {
+        "parameter": -26.0,
+        "material_id": "daa29cf3572d3ef8bb1446aecfee1a17ec2270d448f3f9b4e3ab440ee1eee710",
+        "speed_over_c": [
+          0.2156103202150596,
+          0.2259723716576064
+        ],
+        "co_kinetic_fraction": [
+          0.9704382440560729,
+          0.02956175594392707
+        ],
+        "counter_kinetic_fraction": [
+          0.02956175594392707,
+          0.9704382440560729
+        ],
+        "neighboring_overlap": [
+          0.99998311709485,
+          0.9999831166049918
+        ],
+        "gap": 0.010362051442546788,
+        "raw_velocity_columns": [
+          [
+            -0.06477723025885623,
+            -0.092169978459158
+          ],
+          [
+            -0.09219220342956114,
+            0.06490487501393696
+          ]
+        ]
+      },
+      {
+        "parameter": -25.0,
+        "material_id": "7733d97f275ea7684379c56e88d774a8fb6fa1cc492fb0fa7e011468a3254b76",
+        "speed_over_c": [
+          0.21577835250565527,
+          0.22579407388109904
+        ],
+        "co_kinetic_fraction": [
+          0.9682973591490581,
+          0.0317026408509418
+        ],
+        "counter_kinetic_fraction": [
+          0.03170264085094188,
+          0.9682973591490582
+        ],
+        "neighboring_overlap": [
+          0.9999807000059686,
+          0.9999806994793282
+        ],
+        "gap": 0.010015721375443765,
+        "raw_velocity_columns": [
+          [
+            -0.06420073282758197,
+            -0.09256689267255454
+          ],
+          [
+            -0.09258990745187277,
+            0.06432822149170389
+          ]
+        ]
+      },
+      {
+        "parameter": -24.0,
+        "material_id": "8ecd39ce0da05035746a787acfd537fb1a08ad18339c7beb95c85f7e7f1331ee",
+        "speed_over_c": [
+          0.21594537985309134,
+          0.2256164748772682
+        ],
+        "co_kinetic_fraction": [
+          0.9659235573553746,
+          0.03407644264462533
+        ],
+        "counter_kinetic_fraction": [
+          0.03407644264462539,
+          0.9659235573553747
+        ],
+        "neighboring_overlap": [
+          0.9999778486304985,
+          0.9999778480630672
+        ],
+        "gap": 0.009671095024176873,
+        "raw_velocity_columns": [
+          [
+            -0.06358060327156109,
+            -0.0929883863457023
+          ],
+          [
+            -0.09301224627512945,
+            0.06370792040074125
+          ]
+        ]
+      },
+      {
+        "parameter": -23.0,
+        "material_id": "1ef92b009a1c33aada97597d1bd3ec4cfd693fed3a8443a935d63bda417fbc6c",
+        "speed_over_c": [
+          0.21611131117327692,
+          0.2254396658457193
+        ],
+        "co_kinetic_fraction": [
+          0.9632832292862733,
+          0.036716770713726234
+        ],
+        "counter_kinetic_fraction": [
+          0.0367167707137267,
+          0.9632832292862737
+        ],
+        "neighboring_overlap": [
+          0.9999744694630759,
+          0.9999744688502902
+        ],
+        "gap": 0.00932835467244239,
+        "raw_velocity_columns": [
+          [
+            -0.0629119613958489,
+            -0.0934365441418095
+          ],
+          [
+            -0.09346131021268071,
+            0.06303908927928498
+          ]
+        ]
+      },
+      {
+        "parameter": -22.0,
+        "material_id": "8e2704a8d7317182f6f941d08d73bcbbe9816fd71da2aa5ac717a67a6ba2b705",
+        "speed_over_c": [
+          0.2162760419704987,
+          0.22526375139442212
+        ],
+        "co_kinetic_fraction": [
+          0.9603367914172436,
+          0.03966320858275705
+        ],
+        "counter_kinetic_fraction": [
+          0.039663208582756404,
+          0.9603367914172429
+        ],
+        "neighboring_overlap": [
+          0.9999704457389157,
+          0.999970445075567
+        ],
+        "gap": 0.008987709423923407,
+        "raw_velocity_columns": [
+          [
+            -0.062189221982517646,
+            -0.09391364685002243
+          ],
+          [
+            -0.0939393864347567,
+            0.0623161402299016
+          ]
+        ]
+      },
+      {
+        "parameter": -21.0,
+        "material_id": "836124096b936c13cef298e2943badb8adf39d857822e112505cdb48f654d5c5",
+        "speed_over_c": [
+          0.21643945192283193,
+          0.22508885195430392
+        ],
+        "co_kinetic_fraction": [
+          0.9570374498443905,
+          0.042962550155609146
+        ],
+        "counter_kinetic_fraction": [
+          0.04296255015560946,
+          0.9570374498443909
+        ],
+        "neighboring_overlap": [
+          0.9999656309756347,
+          0.9999656302557655
+        ],
+        "gap": 0.008649400031471993,
+        "raw_velocity_columns": [
+          [
+            -0.06140597418393365,
+            -0.09442218290692081
+          ],
+          [
+            -0.0944489705971101,
+            0.06153265922430007
+          ]
+        ]
+      },
+      {
+        "parameter": -20.0,
+        "material_id": "6b31194306fbdfe0228b72ae9de35106eae3aa7d80f18c3faf3b171721a33066",
+        "speed_over_c": [
+          0.21660140196333252,
+          0.22491510669806092
+        ],
+        "co_kinetic_fraction": [
+          0.9533296829176487,
+          0.04667031708235169
+        ],
+        "counter_kinetic_fraction": [
+          0.046670317082351254,
+          0.9533296829176483
+        ],
+        "neighboring_overlap": [
+          0.9999598405934675,
+          0.9999598398102515
+        ],
+        "gap": 0.008313704734728394,
+        "raw_velocity_columns": [
+          [
+            -0.060554838590467286,
+            -0.09496485600395477
+          ],
+          [
+            -0.09499277457052269,
+            0.060681263061297175
+          ]
+        ]
+      },
+      {
+        "parameter": -19.0,
+        "material_id": "e3fc8b472c4a001145001168c7e062048507caa2fe8a6dcf5c352c02969ccedb",
+        "speed_over_c": [
+          0.21676173074219543,
+          0.22474267707800402
+        ],
+        "co_kinetic_fraction": [
+          0.9491473784068749,
+          0.05085262159312543
+        ],
+        "counter_kinetic_fraction": [
+          0.05085262159312509,
+          0.9491473784068746
+        ],
+        "neighboring_overlap": [
+          0.9999528410401859,
+          0.9999528401857902
+        ],
+        "gap": 0.007980946335808592,
+        "raw_velocity_columns": [
+          [
+            -0.05962729821288778,
+            -0.09554458587383499
+          ],
+          [
+            -0.09557372736487328,
+            0.059753430212782135
+          ]
+        ]
+      },
+      {
+        "parameter": -18.0,
+        "material_id": "0bff9313e53a225323931b33932aa42ecdaa61f5b8e6cee68d1d069a2f68daa3",
+        "speed_over_c": [
+          0.21692025032927387,
+          0.22457175112354236
+        ],
+        "co_kinetic_fraction": [
+          0.944411549276053,
+          0.05558845072394748
+        ],
+        "counter_kinetic_fraction": [
+          0.055588450723947025,
+          0.9444115492760525
+        ],
+        "neighboring_overlap": [
+          0.9999443357018082,
+          0.9999443347672359
+        ],
+        "gap": 0.00765150079426849,
+        "raw_velocity_columns": [
+          [
+            -0.05861349946509881,
+            -0.09616449791376062
+          ],
+          [
+            -0.09619496490529891,
+            0.05873930163664115
+          ]
+        ]
+      },
+      {
+        "parameter": -17.0,
+        "material_id": "014c8bf643960de16e6cb5e7d3ec0823ea1dbfd53562b80416ac0ee22538bae6",
+        "speed_over_c": [
+          0.21707674098644036,
+          0.2244025486688265
+        ],
+        "co_kinetic_fraction": [
+          0.9390275416910331,
+          0.06097245830896717
+        ],
+        "counter_kinetic_fraction": [
+          0.060972458308966915,
+          0.9390275416910329
+        ],
+        "neighboring_overlap": [
+          0.999933946729748,
+          0.9999339457046645
+        ],
+        "gap": 0.007325807682386137,
+        "raw_velocity_columns": [
+          [
+            -0.05750201949743326,
+            -0.0968278952367762
+          ],
+          [
+            -0.09685980224949246,
+            0.05762744789870445
+          ]
+        ]
+      },
+      {
+        "parameter": -16.0,
+        "material_id": "d4f32f7e6b17a7159f98108c741a33c2a2fc4e40fb50816a09e80f753e8ef570",
+        "speed_over_c": [
+          0.2172309448062113,
+          0.22423532771412671
+        ],
+        "co_kinetic_fraction": [
+          0.9328816430733782,
+          0.0671183569266218
+        ],
+        "counter_kinetic_fraction": [
+          0.06711835692662182,
+          0.9328816430733782
+        ],
+        "neighboring_overlap": [
+          0.9999211917971984,
+          0.9999211906697437
+        ],
+        "gap": 0.007004382907915413,
+        "raw_velocity_columns": [
+          [
+            -0.05627959730155872,
+            -0.0975382038006362
+          ],
+          [
+            -0.09757167889000959,
+            0.056404600015095105
+          ]
+        ]
+      },
+      {
+        "parameter": -15.0,
+        "material_id": "4a3718ed2ab7746512092997e44161c7dd68146e23375cf6b6d89077dd38f5ed",
+        "speed_over_c": [
+          0.2173825579796692,
+          0.22407039215791377
+        ],
+        "co_kinetic_fraction": [
+          0.9258370035550999,
+          0.07416299644490051
+        ],
+        "counter_kinetic_fraction": [
+          0.0741629964449001,
+          0.9258370035550995
+        ],
+        "neighboring_overlap": [
+          0.9999054547964041,
+          0.9999054535530023
+        ],
+        "gap": 0.006687834178244562,
+        "raw_velocity_columns": [
+          [
+            -0.05493082853581016,
+            -0.0982988771416939
+          ],
+          [
+            -0.09833406365819712,
+            0.05505534395283264
+          ]
+        ]
+      },
+      {
+        "parameter": -14.0,
+        "material_id": "f4254b13f2649e25b67905e48967ac2911bede79dcdd1a268b2076b26995216d",
+        "speed_over_c": [
+          0.2175312214292002,
+          0.2239081011641247
+        ],
+        "co_kinetic_fraction": [
+          0.9177288133159687,
+          0.08227118668403113
+        ],
+        "counter_kinetic_fraction": [
+          0.08227118668403133,
+          0.9177288133159689
+        ],
+        "neighboring_overlap": [
+          0.9998859497752703,
+          0.9998859484004542
+        ],
+        "gap": 0.006376879734924512,
+        "raw_velocity_columns": [
+          [
+            -0.053437829068883676,
+            -0.09911324159887235
+          ],
+          [
+            -0.09915030009521612,
+            0.05356178377518321
+          ]
+        ]
+      },
+      {
+        "parameter": -13.0,
+        "material_id": "2b8a8e3195b1d469d6b786d4fb5ca1529edaf59eded6ea11ac215e6dea03e575",
+        "speed_over_c": [
+          0.2176765095321576,
+          0.2237488804385018
+        ],
+        "co_kinetic_fraction": [
+          0.9083587523250978,
+          0.09164124767490202
+        ],
+        "counter_kinetic_fraction": [
+          0.09164124767490223,
+          0.908358752325098
+        ],
+        "neighboring_overlap": [
+          0.9998616783145481,
+          0.9998616767908324
+        ],
+        "gap": 0.006072370906344188,
+        "raw_velocity_columns": [
+          [
+            -0.05177988149861975,
+            -0.09998425545893758
+          ],
+          [
+            -0.10002336568823214,
+            0.051903187678511445
+          ]
+        ]
+      },
+      {
+        "parameter": -12.0,
+        "material_id": "918a8d0c36f5e987cd97305b341bb0808587f76a7146fbd515b1fe1f5468a29e",
+        "speed_over_c": [
+          0.21781791669278397,
+          0.22359323565667324
+        ],
+        "co_kinetic_fraction": [
+          0.8974888835594237,
+          0.10251111644057612
+        ],
+        "counter_kinetic_fraction": [
+          0.10251111644057631,
+          0.8974888835594239
+        ],
+        "neighboring_overlap": [
+          0.9998313826595853,
+          0.9998313809674463
+        ],
+        "gap": 0.0057753189638892755,
+        "raw_velocity_columns": [
+          [
+            -0.04993309494134425,
+            -0.10091414616424717
+          ],
+          [
+            -0.1009555090592399,
+            0.05005564721160817
+          ]
+        ]
+      },
+      {
+        "parameter": -11.0,
+        "material_id": "4b75a9299db268589e6742c1aa68cfeb8272efee5311322cfbdf4f784f5b1161",
+        "speed_over_c": [
+          0.21795484163078274,
+          0.22344176817558437
+        ],
+        "co_kinetic_fraction": [
+          0.8848354521104542,
+          0.1151645478895456
+        ],
+        "counter_kinetic_fraction": [
+          0.11516454788954578,
+          0.8848354521104544
+        ],
+        "neighboring_overlap": [
+          0.9997935012517439,
+          0.9997934993697967
+        ],
+        "gap": 0.0054869265448016236,
+        "raw_velocity_columns": [
+          [
+            -0.04787013488755355,
+            -0.10190387930796316
+          ],
+          [
+            -0.10194771874785291,
+            0.0479918064818428
+          ]
+        ]
+      },
+      {
+        "parameter": -10.0,
+        "material_id": "4e18996e2ffd7a497290327d1e88a9a0c1f245299bd5b034daf06ba02b95cabc",
+        "speed_over_c": [
+          0.21808656951038863,
+          0.22329519290442898
+        ],
+        "co_kinetic_fraction": [
+          0.8700635629095216,
+          0.12993643709047825
+        ],
+        "counter_kinetic_fraction": [
+          0.12993643709047842,
+          0.8700635629095217
+        ],
+        "neighboring_overlap": [
+          0.9997461414157613,
+          0.9997461393212741
+        ],
+        "gap": 0.0052086233940403515,
+        "raw_velocity_columns": [
+          [
+            -0.04556012163339104,
+            -0.10295240396149875
+          ],
+          [
+            -0.10299896800787448,
+            0.045680759892549105
+          ]
+        ]
+      },
+      {
+        "parameter": -9.0,
+        "material_id": "3f49148f0362e44335957b394863f2357e8625ead9671071a08c55ae71222fb4",
+        "speed_over_c": [
+          0.21821225253295295,
+          0.22315435771206713
+        ],
+        "co_kinetic_fraction": [
+          0.8527845437210638,
+          0.14721545627893667
+        ],
+        "counter_kinetic_fraction": [
+          0.14721545627893617,
+          0.8527845437210633
+        ],
+        "neighboring_overlap": [
+          0.9996870979090684,
+          0.9996870955790262
+        ],
+        "gap": 0.00494210517911417,
+        "raw_velocity_columns": [
+          [
+            -0.042968857648547173,
+            -0.10405561655397658
+          ],
+          [
+            -0.10410517766041948,
+            0.043088278855537926
+          ]
+        ]
+      },
+      {
+        "parameter": -8.0,
+        "material_id": "a7837b92c57ac874bbc73230bb3fd2e0c33ca442a11e5426b6d37119e3a85102",
+        "speed_over_c": [
+          0.21833089049684357,
+          0.22302026286712656
+        ],
+        "co_kinetic_fraction": [
+          0.8325590540370007,
+          0.16744094596299974
+        ],
+        "counter_kinetic_fraction": [
+          0.1674409459629993,
+          0.8325590540370003
+        ],
+        "neighboring_overlap": [
+          0.9996139676237923,
+          0.9996139650367822
+        ],
+        "gap": 0.004689372370282996,
+        "raw_velocity_columns": [
+          [
+            -0.040059628353948676,
+            -0.10520500133697218
+          ],
+          [
+            -0.10525785480447222,
+            0.040177612116431644
+          ]
+        ]
+      },
+      {
+        "parameter": -7.0,
+        "material_id": "35d965ec08d5a1cb9490adbd94f27fdc05c3067f0882cca0ca5bcb9212f6d670",
+        "speed_over_c": [
+          0.21844131424988156,
+          0.2228940775855684
+        ],
+        "co_kinetic_fraction": [
+          0.8089106690016671,
+          0.1910893309983337
+        ],
+        "counter_kinetic_fraction": [
+          0.19108933099833292,
+          0.8089106690016663
+        ],
+        "neighboring_overlap": [
+          0.9995244389464316,
+          0.9995244360856839
+        ],
+        "gap": 0.004452763335686838,
+        "raw_velocity_columns": [
+          [
+            -0.03679491937779171,
+            -0.10638595899366003
+          ],
+          [
+            -0.10644241867511278,
+            0.036911203049102934
+          ]
+        ]
+      },
+      {
+        "parameter": -6.0,
+        "material_id": "afe0303cd3820eec1fd3623a61f4f9f56d92d5e0288ad75d210b37766ef122fe",
+        "speed_over_c": [
+          0.21854217702993747,
+          0.22277714869009277
+        ],
+        "co_kinetic_fraction": [
+          0.7813564325913711,
+          0.21864356740862925
+        ],
+        "counter_kinetic_fraction": [
+          0.2186435674086289,
+          0.7813564325913708
+        ],
+        "neighboring_overlap": [
+          0.9994168593323329,
+          0.9994168561902216
+        ],
+        "gap": 0.004234971660155296,
+        "raw_velocity_columns": [
+          [
+            -0.03313947514410286,
+            -0.10757595432870881
+          ],
+          [
+            -0.10763634434750513,
+            0.03325374922428315
+          ]
+        ]
+      },
+      {
+        "parameter": -5.0,
+        "material_id": "eed7dfcdf4eaa308126d5f7817309d1c48c422b4da8a0fc19e7844c05b4863f3",
+        "speed_over_c": [
+          0.2186319612898212,
+          0.2226709937852503
+        ],
+        "co_kinetic_fraction": [
+          0.7494617477565668,
+          0.25053825224343323
+        ],
+        "counter_kinetic_fraction": [
+          0.2505382522434332,
+          0.7494617477565668
+        ],
+        "neighboring_overlap": [
+          0.9992911777116642,
+          0.9992911742957458
+        ],
+        "gap": 0.004039032495429085,
+        "raw_velocity_columns": [
+          [
+            -0.02906511406678833,
+            -0.10874282722567633
+          ],
+          [
+            -0.10880746841613752,
+            0.02917702014131232
+          ]
+        ]
+      },
+      {
+        "parameter": -4.0,
+        "material_id": "8ab2355960ffc494be3580dde40df57e23b5275dea4799837b929b1cd021b03d",
+        "speed_over_c": [
+          0.21870901106665996,
+          0.222577268888066
+        ],
+        "co_kinetic_fraction": [
+          0.7129249171201637,
+          0.2870750828798363
+        ],
+        "counter_kinetic_fraction": [
+          0.2870750828798363,
+          0.7129249171201637
+        ],
+        "neighboring_overlap": [
+          0.9991502624120078,
+          0.9991502587521164
+        ],
+        "gap": 0.0038682578214060404,
+        "raw_velocity_columns": [
+          [
+            -0.02455748240089858,
+            -0.10984391708090571
+          ],
+          [
+            -0.10991310723882111,
+            0.024666615849645888
+          ]
+        ]
+      },
+      {
+        "parameter": -3.0,
+        "material_id": "9b07c2e11b984e9fd79f4100d26887bb78f8ba125652c247eca116347f5ff07d",
+        "speed_over_c": [
+          0.21877160068175833,
+          0.22249769972818073
+        ],
+        "co_kinetic_fraction": [
+          0.671688738187139,
+          0.32831126181286135
+        ],
+        "counter_kinetic_fraction": [
+          0.32831126181286097,
+          0.6716887381871386
+        ],
+        "neighboring_overlap": [
+          0.9990013393707623,
+          0.9990013355256953
+        ],
+        "gap": 0.003726099046422404,
+        "raw_velocity_columns": [
+          [
+            -0.019624308451416765,
+            -0.11082696187624225
+          ],
+          [
+            -0.11090095004408612,
+            0.019730228584038195
+          ]
+        ]
+      },
+      {
+        "parameter": -2.0,
+        "material_id": "f1a331796d00f0041e4d4e2ad037bcc87de194e72821dd72f4a32ed4a2d1ee09",
+        "speed_over_c": [
+          0.21881804694125945,
+          0.22243396954719055
+        ],
+        "co_kinetic_fraction": [
+          0.626060779501957,
+          0.3739392204980425
+        ],
+        "counter_kinetic_fraction": [
+          0.37393922049804296,
+          0.6260607795019575
+        ],
+        "neighboring_overlap": [
+          0.9988568740764018,
+          0.9988568701374997
+        ],
+        "gap": 0.0036159226059311045,
+        "raw_velocity_columns": [
+          [
+            -0.014303644033700078,
+            -0.11163381116026898
+          ],
+          [
+            -0.11171276824335186,
+            0.014405893922271583
+          ]
+        ]
+      },
+      {
+        "parameter": -1.0,
+        "material_id": "6aeaf637f18e0884bab623afdb3dcb3f30c5b01d21c7ec925f9912330d2c7765",
+        "speed_over_c": [
+          0.2188468614959536,
+          0.2223875667388403
+        ],
+        "co_kinetic_fraction": [
+          0.5768034635520046,
+          0.4231965364479956
+        ],
+        "counter_kinetic_fraction": [
+          0.4231965364479954,
+          0.5768034635520044
+        ],
+        "neighboring_overlap": [
+          0.9987338510355496,
+          0.9987338471237527
+        ],
+        "gap": 0.003540705242886716,
+        "raw_velocity_columns": [
+          [
+            -0.008669329640806068,
+            -0.11220747739242194
+          ],
+          [
+            -0.11229146807017187,
+            0.008767466103232901
+          ]
+        ]
+      },
+      {
+        "parameter": 0.0,
+        "material_id": "5956f7b705f13f0e3727f2d1c2365910eb2b69602d1b70cb33acd1dba8d71b54",
+        "speed_over_c": [
+          0.218856922873756,
+          0.22235961281654615
+        ],
+        "co_kinetic_fraction": [
+          0.5251424106633619,
+          0.47485758933663813
+        ],
+        "counter_kinetic_fraction": [
+          0.47485758933663813,
+          0.5251424106633619
+        ],
+        "neighboring_overlap": [
+          0.9986506048887023,
+          0.9986506011426333
+        ],
+        "gap": 0.0035026899427901548,
+        "raw_velocity_columns": [
+          [
+            -0.0028303178281108825,
+            -0.11250172424906701
+          ],
+          [
+            -0.11259068722500595,
+            0.0029239486347991004
+          ]
+        ]
+      },
+      {
+        "parameter": 1.0,
+        "material_id": "aa936b3a851df993b932fae3222cae5d4a9ed9a051ac3173b4077749304346bf",
+        "speed_over_c": [
+          0.2188476301963169,
+          0.22235070869678636
+        ],
+        "co_kinetic_fraction": [
+          0.4726550704425042,
+          0.5273449295574959
+        ],
+        "counter_kinetic_fraction": [
+          0.5273449295574958,
+          0.4726550704425041
+        ],
+        "neighboring_overlap": [
+          0.9986215828372786,
+          0.9986215793932519
+        ],
+        "gap": 0.0035030785004694642,
+        "raw_velocity_columns": [
+          [
+            0.0030783894078381807,
+            -0.1124906473530614
+          ],
+          [
+            -0.11258439074092513,
+            -0.002989567915841591
+          ]
+        ]
+      },
+      {
+        "parameter": 2.0,
+        "material_id": "0e953f0d1f6cbf1f52bdde97b6c7bd53118ca250552f8035485b4bb59dbdca8c",
+        "speed_over_c": [
+          0.21881899436687943,
+          0.22236084351124447
+        ],
+        "co_kinetic_fraction": [
+          0.42104845245864236,
+          0.5789515475413574
+        ],
+        "counter_kinetic_fraction": [
+          0.5789515475413576,
+          0.42104845245864264
+        ],
+        "neighboring_overlap": [
+          0.9986522105980501,
+          0.9986522075674388
+        ],
+        "gap": 0.0035418491443650335,
+        "raw_velocity_columns": [
+          [
+            0.008912308429232612,
+            -0.1121747151247608
+          ],
+          [
+            -0.11227293018444223,
+            -0.008828482271401037
+          ]
+        ]
+      },
+      {
+        "parameter": 3.0,
+        "material_id": "2aab7e586f300162837b5b2f335950d613a44dcbbb300afed8c664701ef3b864",
+        "speed_over_c": [
+          0.21877163660497342,
+          0.2223893960721157
+        ],
+        "co_kinetic_fraction": [
+          0.3718921393754994,
+          0.6281078606245006
+        ],
+        "counter_kinetic_fraction": [
+          0.6281078606245005,
+          0.37189213937549936
+        ],
+        "neighboring_overlap": [
+          0.9987367681105382,
+          0.9987367655624503
+        ],
+        "gap": 0.0036177594671422675,
+        "raw_velocity_columns": [
+          [
+            0.014537022603753188,
+            -0.11158066511096117
+          ],
+          [
+            -0.11168295576157339,
+            -0.014458247041077515
+          ]
+        ]
+      },
+      {
+        "parameter": 4.0,
+        "material_id": "d8d0e627e4b6fc38dd4642fe67d2df8f8a511c1d82facf66b274374659e7ab9b",
+        "speed_over_c": [
+          0.21870669481675922,
+          0.22243522850176392
+        ],
+        "co_kinetic_fraction": [
+          0.3263985956272389,
+          0.6736014043727613
+        ],
+        "counter_kinetic_fraction": [
+          0.6736014043727612,
+          0.3263985956272387
+        ],
+        "neighboring_overlap": [
+          0.9988606261621168,
+          0.9988606241173092
+        ],
+        "gap": 0.003728533685004698,
+        "raw_velocity_columns": [
+          [
+            0.01984457710107426,
+            -0.11075530089651986
+          ],
+          [
+            -0.1108612214930559,
+            -0.01977078185180223
+          ]
+        ]
+      },
+      {
+        "parameter": 5.0,
+        "material_id": "3079a17d8dc5cde5e84e08a59faf3a229bc77d67d1da0740c5040351c085601d",
+        "speed_over_c": [
+          0.21862566862499005,
+          0.22249684120275934
+        ],
+        "co_kinetic_fraction": [
+          0.2853155303213951,
+          0.7146844696786057
+        ],
+        "counter_kinetic_fraction": [
+          0.7146844696786049,
+          0.28531553032139434
+        ],
+        "neighboring_overlap": [
+          0.9990054234548076,
+          0.9990054218913726
+        ],
+        "gap": 0.003871172577769283,
+        "raw_velocity_columns": [
+          [
+            0.02476228473567557,
+            -0.1097558536121233
+          ],
+          [
+            -0.10986494603742054,
+            -0.02469329415116115
+          ]
+        ]
+      },
+      {
+        "parameter": 6.0,
+        "material_id": "626c4b96dbab0b5a0008d49e7bbf3442140aee5735841864f35d8d14a45e700a",
+        "speed_over_c": [
+          0.21853024736670193,
+          0.22257254486018874
+        ],
+        "co_kinetic_fraction": [
+          0.24893741575764883,
+          0.7510625842423513
+        ],
+        "counter_kinetic_fraction": [
+          0.7510625842423512,
+          0.24893741575764872
+        ],
+        "neighboring_overlap": [
+          0.9991542688911633,
+          0.9991542677576181
+        ],
+        "gap": 0.004042297493486807,
+        "raw_velocity_columns": [
+          [
+            0.02925317269455972,
+            -0.10864043644711883
+          ],
+          [
+            -0.1087522598117983,
+            -0.02918873403490256
+          ]
+        ]
+      },
+      {
+        "parameter": 7.0,
+        "material_id": "4db72026c7ee5c0ef45450112c31b0aa454b8db33b8ef67e891791229ea989f7",
+        "speed_over_c": [
+          0.21842215865065157,
+          0.22266061188421765
+        ],
+        "co_kinetic_fraction": [
+          0.21719727154654592,
+          0.7828027284534544
+        ],
+        "counter_kinetic_fraction": [
+          0.7828027284534541,
+          0.21719727154654556
+        ],
+        "neighboring_overlap": [
+          0.9992948405956779,
+          0.9992948398256354
+        ],
+        "gap": 0.004238453233566086,
+        "raw_velocity_columns": [
+          [
+            0.03331037945764653,
+            -0.10746108936415748
+          ],
+          [
+            -0.10757523950933291,
+            -0.03325019225672435
+          ]
+        ]
+      },
+      {
+        "parameter": 8.0,
+        "material_id": "05c604dffc75453bfe37dc6a99b1b364af7d79c309b6bb6a87160ccdbd184df6",
+        "speed_over_c": [
+          0.21830305741918216,
+          0.22275938734822456
+        ],
+        "co_kinetic_fraction": [
+          0.18978722599961984,
+          0.8102127740003805
+        ],
+        "counter_kinetic_fraction": [
+          0.8102127740003802,
+          0.1897872259996195
+        ],
+        "neighboring_overlap": [
+          0.9994200483037164,
+          0.99942004782793
+        ],
+        "gap": 0.0044563299290424074,
+        "raw_velocity_columns": [
+          [
+            0.03694887148979573,
+            -0.10626016530912982
+          ],
+          [
+            -0.10637628465115476,
+            -0.03689261312533867
+          ]
+        ]
+      },
+      {
+        "parameter": 9.0,
+        "material_id": "d133b725e8e6f0eaaa03d258b5536a297b428d3e9d4435b702924361ecab7cbd",
+        "speed_over_c": [
+          0.21817445844311373,
+          0.22286735649391012
+        ],
+        "co_kinetic_fraction": [
+          0.16626953867945643,
+          0.8337304613205435
+        ],
+        "counter_kinetic_fraction": [
+          0.8337304613205436,
+          0.16626953867945649
+        ],
+        "neighboring_overlap": [
+          0.9995271232568614,
+          0.9995271230110404
+        ],
+        "gap": 0.004692898050796396,
+        "raw_velocity_columns": [
+          [
+            0.04019721192383973,
+            -0.10506950501679992
+          ],
+          [
+            -0.10518728504137298,
+            -0.040144557174258334
+          ]
+        ]
+      },
+      {
+        "parameter": 10.0,
+        "material_id": "b64d94218bf34ec75df9469a661d7bc2378e1fbf776c7409d00d4f609efbc7ae",
+        "speed_over_c": [
+          0.21803770487851143,
+          0.22298317617452829
+        ],
+        "co_kinetic_fraction": [
+          0.1461602733949085,
+          0.8538397266050914
+        ],
+        "counter_kinetic_fraction": [
+          0.8538397266050914,
+          0.14616027339490856
+        ],
+        "neighboring_overlap": [
+          0.9996161764273721,
+          0.9996161763560828
+        ],
+        "gap": 0.004945471296016857,
+        "raw_velocity_columns": [
+          [
+            0.043090858180103525,
+            -0.10391135517017792
+          ],
+          [
+            -0.10403053423270199,
+            -0.04304149259605516
+          ]
+        ]
+      },
+      {
+        "parameter": 11.0,
+        "material_id": "99dbf1136c896e37a74b888fc40bb12fd6f028133e6b04822255757510d2e709",
+        "speed_over_c": [
+          0.2178939620638142,
+          0.22310568105775783
+        ],
+        "co_kinetic_fraction": [
+          0.1289833744453748,
+          0.8710166255546252
+        ],
+        "counter_kinetic_fraction": [
+          0.8710166255546252,
+          0.12898337444537478
+        ],
+        "neighboring_overlap": [
+          0.9996888890753169,
+          0.9996888891330937
+        ],
+        "gap": 0.005211718993943626,
+        "raw_velocity_columns": [
+          [
+            0.045667401635866474,
+            -0.10280007513084247
+          ],
+          [
+            -0.10292043377968858,
+            -0.045621029663911246
+          ]
+        ]
+      },
+      {
+        "parameter": 12.0,
+        "material_id": "453b7118510e41ee43cc5f5b52bbe68de0234458cc53b77fe28352cb1b5d8b0b",
+        "speed_over_c": [
+          0.2177442265463368,
+          0.22323387459919858
+        ],
+        "co_kinetic_fraction": [
+          0.1143005988406672,
+          0.8856994011593327
+        ],
+        "counter_kinetic_fraction": [
+          0.8856994011593328,
+          0.11430059884066734
+        ],
+        "neighboring_overlap": [
+          0.9997475813479936,
+          0.999747581498829
+        ],
+        "gap": 0.005489648052861784,
+        "raw_velocity_columns": [
+          [
+            0.04796355504877233,
+            -0.1017439914648609
+          ],
+          [
+            -0.10186534682605586,
+            -0.04791990420618923
+          ]
+        ]
+      },
+      {
+        "parameter": 13.0,
+        "material_id": "6af0f8cd402f9662813c7bd441e9359c2efbc6950a97c7cc840124d322237a6a",
+        "speed_over_c": [
+          0.21758934281518702,
+          0.2233669123094541
+        ],
+        "co_kinetic_fraction": [
+          0.10172468447320393,
+          0.8982753155267964
+        ],
+        "counter_kinetic_fraction": [
+          0.8982753155267961,
+          0.1017246844732036
+        ],
+        "neighboring_overlap": [
+          0.9997946537720145,
+          0.9997946539880982
+        ],
+        "gap": 0.005777569494267082,
+        "raw_velocity_columns": [
+          [
+            0.050013469125248566,
+            -0.10074706386360789
+          ],
+          [
+            -0.10086926401250097,
+            -0.0499722914579495
+          ]
+        ]
+      },
+      {
+        "parameter": 14.0,
+        "material_id": "adb4628915ae18b4445510d226607a3251dc3796f728814007e238afe6a35a23",
+        "speed_over_c": [
+          0.2174300228111182,
+          0.22350408224427826
+        ],
+        "co_kinetic_fraction": [
+          0.09092220815297353,
+          0.9090777918470265
+        ],
+        "counter_kinetic_fraction": [
+          0.9090777918470265,
+          0.09092220815297347
+        ],
+        "neighboring_overlap": [
+          0.9998323039714834,
+          0.9998323042317312
+        ],
+        "gap": 0.006074059433160056,
+        "raw_velocity_columns": [
+          [
+            0.05184795447936975,
+            -0.09981023651023282
+          ],
+          [
+            -0.09993315530948331,
+            -0.051809026292929716
+          ]
+        ]
+      },
+      {
+        "parameter": 15.0,
+        "material_id": "a77f43130a4070b26ac66d54ef21b64eadf633092423d51013686018cd14b37e",
+        "speed_over_c": [
+          0.2172668653372078,
+          0.22364478559389492
+        ],
+        "co_kinetic_fraction": [
+          0.08161081254314798,
+          0.9183891874568522
+        ],
+        "counter_kinetic_fraction": [
+          0.918389187456852,
+          0.08161081254314784
+        ],
+        "neighboring_overlap": [
+          0.9998624155054343,
+          0.9998624157940883
+        ],
+        "gap": 0.006377920256687125,
+        "raw_velocity_columns": [
+          [
+            0.053494268488255524,
+            -0.09893246598318702
+          ],
+          [
+            -0.09905599858282822,
+            -0.053457389072867664
+          ]
+        ]
+      },
+      {
+        "parameter": 16.0,
+        "material_id": "158b6efb637a80fa2682b5c6282860658606e5291825b5ccdaea97bd0481b7d1",
+        "speed_over_c": [
+          0.2171003738990272,
+          0.22378851884282758
+        ],
+        "co_kinetic_fraction": [
+          0.0735538204762922,
+          0.9264461795237083
+        ],
+        "counter_kinetic_fraction": [
+          0.9264461795237078,
+          0.07355382047629166
+        ],
+        "neighboring_overlap": [
+          0.9998865411261529,
+          0.9998865414315766
+        ],
+        "gap": 0.006688144943800378,
+        "raw_velocity_columns": [
+          [
+            0.05497622515466525,
+            -0.09811146880379064
+          ],
+          [
+            -0.09823552783781478,
+            -0.05494121499350486
+          ]
+        ]
+      },
+      {
+        "parameter": 17.0,
+        "material_id": "513d96d62de5ad653882d99b1693ddc337818c8f6da8f5fc1d35716f7db87db9",
+        "speed_over_c": [
+          0.21693097237099054,
+          0.22393485810354868
+        ],
+        "co_kinetic_fraction": [
+          0.06655401316789991,
+          0.9334459868320997
+        ],
+        "counter_kinetic_fraction": [
+          0.9334459868321001,
+          0.06655401316790033
+        ],
+        "neighboring_overlap": [
+          0.9999059308635356,
+          0.9999059311772305
+        ],
+        "gap": 0.0070038857325581405,
+        "raw_velocity_columns": [
+          [
+            0.05631446968212567,
+            -0.09734424672142125
+          ],
+          [
+            -0.09746875915403469,
+            -0.05628116845699994
+          ]
+        ]
+      },
+      {
+        "parameter": 18.0,
+        "material_id": "111704e428287fbc8ba25a4434d8086ea8f99f23037abdea65fb26f7d4b45495",
+        "speed_over_c": [
+          0.2167590183760981,
+          0.22408344573673505
+        ],
+        "co_kinetic_fraction": [
+          0.06044752548312944,
+          0.9395524745168706
+        ],
+        "counter_kinetic_fraction": [
+          0.9395524745168705,
+          0.06044752548312937
+        ],
+        "neighboring_overlap": [
+          0.9999215767074773,
+          0.9999215770233089
+        ],
+        "gap": 0.007324427360636959,
+        "raw_velocity_columns": [
+          [
+            0.05752682072950695,
+            -0.09662744511815469
+          ],
+          [
+            -0.09675234965907849,
+            -0.05749508531399531
+          ]
+        ]
+      },
+      {
+        "parameter": 19.0,
+        "material_id": "466762ce57c936d77583b701818222ef4477af92738e2ccf17e088aeb1f34985",
+        "speed_over_c": [
+          0.21658481451635386,
+          0.22423397912084816
+        ],
+        "co_kinetic_fraction": [
+          0.05509830879102877,
+          0.9449016912089712
+        ],
+        "counter_kinetic_fraction": [
+          0.9449016912089713,
+          0.05509830879102884
+        ],
+        "neighboring_overlap": [
+          0.9999342594216876,
+          0.9999342597352878
+        ],
+        "gap": 0.007649164604494302,
+        "raw_velocity_columns": [
+          [
+            0.05862862453439658,
+            -0.09595759059167065
+          ],
+          [
+            -0.09608283559197106,
+            -0.05859832708203902
+          ]
+        ]
+      },
+      {
+        "parameter": 20.0,
+        "material_id": "58f8e3c409f858dd2a7ed59ba992fee9f360030487abd06982a5ca8790635418",
+        "speed_over_c": [
+          0.21640861769903463,
+          0.22438620132586384
+        ],
+        "co_kinetic_fraction": [
+          0.0503933256845402,
+          0.94960667431546
+        ],
+        "counter_kinetic_fraction": [
+          0.9496066743154598,
+          0.050393325684540025
+        ],
+        "neighboring_overlap": [
+          0.9999445910042155,
+          0.999944591312529
+        ],
+        "gap": 0.00797758362682921,
+        "raw_velocity_columns": [
+          [
+            0.059633091236187624,
+            -0.0953312433353179
+          ],
+          [
+            -0.09545678508010177,
+            -0.05960411741831913
+          ]
+        ]
+      },
+      {
+        "parameter": 21.0,
+        "material_id": "dbb4ff26bc7d91a804c849913e2db987b41d47c400330019b46e338ff1be9b85",
+        "speed_over_c": [
+          0.21623064683346155,
+          0.22453989341649833
+        ],
+        "co_kinetic_fraction": [
+          0.046238489440224975,
+          0.9537615105597752
+        ],
+        "counter_kinetic_fraction": [
+          0.953761510559775,
+          0.046238489440224795
+        ],
+        "neighboring_overlap": [
+          0.9999530505622818,
+          0.9999530508632228
+        ],
+        "gap": 0.008309246583036778,
+        "raw_velocity_columns": [
+          [
+            0.060551599525241334,
+            -0.0947450906699805
+          ],
+          [
+            -0.09487089199443527,
+            -0.06052384694044432
+          ]
+        ]
+      },
+      {
+        "parameter": 22.0,
+        "material_id": "3b8533973e10c1b6a539fcd878c2e84e1ef12f750e710d474339b5ed62562d5f",
+        "speed_over_c": [
+          0.21605108916262786,
+          0.22469486812057854
+        ],
+        "co_kinetic_fraction": [
+          0.04255528890648632,
+          0.9574447110935138
+        ],
+        "counter_kinetic_fraction": [
+          0.9574447110935137,
+          0.04255528890648619
+        ],
+        "neighboring_overlap": [
+          0.9999600134374969,
+          0.9999600137296958
+        ],
+        "gap": 0.008643778957950682,
+        "raw_velocity_columns": [
+          [
+            0.0613939648458651,
+            -0.09419600066923917
+          ],
+          [
+            -0.09432202983600987,
+            -0.06136734160378496
+          ]
+        ]
+      },
+      {
+        "parameter": 23.0,
+        "material_id": "fa161174098c7c2f9fefa9e3aa0ca0661457d7bd092dba1b7ffca0aedcdb56ec",
+        "speed_over_c": [
+          0.21587010546611227,
+          0.2248509646261266
+        ],
+        "co_kinetic_fraction": [
+          0.039278011426910855,
+          0.9607219885730888
+        ],
+        "counter_kinetic_fraction": [
+          0.9607219885730891,
+          0.03927801142691123
+        ],
+        "neighboring_overlap": [
+          0.9999657742970816,
+          0.9999657745796906
+        ],
+        "gap": 0.008980859160014343,
+        "raw_velocity_columns": [
+          [
+            0.06216867133164906,
+            -0.09368104921700048
+          ],
+          [
+            -0.09380727900387632,
+            -0.06214309480325147
+          ]
+        ]
+      },
+      {
+        "parameter": 24.0,
+        "material_id": "18a8d4dab7fa1b4af36ee6dcefb5bd9085241e8def50129b2a590586f250b9d0",
+        "speed_over_c": [
+          0.2156878343371758,
+          0.22500804430426039
+        ],
+        "co_kinetic_fraction": [
+          0.03635147142248118,
+          0.9636485285775193
+        ],
+        "counter_kinetic_fraction": [
+          0.9636485285775188,
+          0.03635147142248074
+        ],
+        "neighboring_overlap": [
+          0.9999705651821774,
+          0.9999705654547312
+        ],
+        "gap": 0.009320209967084575,
+        "raw_velocity_columns": [
+          [
+            0.06288307011973923,
+            -0.09319752974892603
+          ],
+          [
+            -0.09332393670547232,
+            -0.0628584658407391
+          ]
+        ]
+      },
+      {
+        "parameter": 25.0,
+        "material_id": "74227acb9a14dbc308fb6fdf4d7bd5822c6dbd10c6d29a56a3a25d024520c2b9",
+        "speed_over_c": [
+          0.21550439570388086,
+          0.22516598718807215
+        ],
+        "co_kinetic_fraction": [
+          0.03372915834779409,
+          0.9662708416522059
+        ],
+        "counter_kinetic_fraction": [
+          0.9662708416522059,
+          0.03372915834779411
+        ],
+        "neighboring_overlap": [
+          0.999974569498251,
+          0.9999745697605598
+        ],
+        "gap": 0.009661591484191295,
+        "raw_velocity_columns": [
+          [
+            0.06354354772621103,
+            -0.09274295201381706
+          ],
+          [
+            -0.09286951585372484,
+            -0.06351984843825761
+          ]
+        ]
+      },
+      {
+        "parameter": 26.0,
+        "material_id": "bfa0e8a958141ce190185244da82c713722a5ed1a6b9e76379868c08d29ce44a",
+        "speed_over_c": [
+          0.21531989373421007,
+          0.22532468906750686
+        ],
+        "co_kinetic_fraction": [
+          0.03137172830808022,
+          0.9686282716919197
+        ],
+        "counter_kinetic_fraction": [
+          0.9686282716919198,
+          0.03137172830808033
+        ],
+        "neighboring_overlap": [
+          0.999977932813,
+          0.9999779330650703
+        ],
+        "gap": 0.01000479533329679,
+        "raw_velocity_columns": [
+          [
+            0.06415566840909537,
+            -0.0923150341446942
+          ],
+          [
+            -0.09244173724729213,
+            -0.06413281322301011
+          ]
+        ]
+      },
+      {
+        "parameter": 27.0,
+        "material_id": "7e7c1e68437613131f70ee0ae28310edb421694639a3e499c08dc804c4bcf349",
+        "speed_over_c": [
+          0.21513441923945784,
+          0.22548405908596783
+        ],
+        "co_kinetic_fraction": [
+          0.029245775242845648,
+          0.9707542247571542
+        ],
+        "counter_kinetic_fraction": [
+          0.9707542247571543,
+          0.029245775242845773
+        ],
+        "neighboring_overlap": [
+          0.9999807711765292,
+          0.9999807714185076
+        ],
+        "gap": 0.010349639846509995,
+        "raw_velocity_columns": [
+          [
+            0.06472429427997302,
+            -0.09191169090902183
+          ],
+          [
+            -0.09203851790877918,
+            -0.06470222794606524
+          ]
+        ]
+      },
+      {
+        "parameter": 28.0,
+        "material_id": "ef40dee55b2e0078831bb12c5b9a2ddc4cc48bac66fd6bf0f95db5c1a49f0e2c",
+        "speed_over_c": [
+          0.21494805166865044,
+          0.22564401774589396
+        ],
+        "co_kinetic_fraction": [
+          0.027322828594868814,
+          0.972677171405131
+        ],
+        "counter_kinetic_fraction": [
+          0.9726771714051312,
+          0.02732282859486901
+        ],
+        "neighboring_overlap": [
+          0.9999831775337538,
+          0.9999831777658824
+        ],
+        "gap": 0.010695966077243518,
+        "raw_velocity_columns": [
+          [
+            0.06525368656971575,
+            -0.09153102003047062
+          ],
+          [
+            -0.09165795747762244,
+            -0.06523235884143333
+          ]
+        ]
+      },
+      {
+        "parameter": 29.0,
+        "material_id": "219b07c89c24ac39d87c33f17f82272e3b9f407173d331e8be13da2eb4de5eb2",
+        "speed_over_c": [
+          0.21476086076906073,
+          0.2258044952482415
+        ],
+        "co_kinetic_fraction": [
+          0.02557853410298503,
+          0.9744214658970147
+        ],
+        "counter_kinetic_fraction": [
+          0.974421465897015,
+          0.025578534102985273
+        ],
+        "neighboring_overlap": [
+          0.9999852266740679,
+          0.9999852268966539
+        ],
+        "gap": 0.011043634479180775,
+        "raw_velocity_columns": [
+          [
+            0.06574759103201079,
+            -0.09117128780753395
+          ],
+          [
+            -0.09129832388637735,
+            -0.06572695611061277
+          ]
+        ]
+      },
+      {
+        "parameter": 30.0,
+        "material_id": "09a41fb11d4546cb9b6c0a8661ab2f8f27a6bc3526b1ebf0f3e443e24bcef44f",
+        "speed_over_c": [
+          0.21457290797349415,
+          0.225965430105195
+        ],
+        "co_kinetic_fraction": [
+          0.023991982597982568,
+          0.9760080174020174
+        ],
+        "counter_kinetic_fraction": [
+          0.9760080174020175,
+          0.02399198259798263
+        ],
+        "neighboring_overlap": [
+          0.9999869790613828,
+          0.9999869792747735
+        ],
+        "gap": 0.011392522131700833,
+        "raw_velocity_columns": [
+          [
+            0.06620931004524856,
+            -0.09083091480221386
+          ],
+          [
+            -0.09095803909633104,
+            -0.06618932609463955
+          ]
+        ]
+      },
+      {
+        "parameter": 31.0,
+        "material_id": "7bc092ae57ba29636b3232ef6f8c2bfb25619a7f80923bfd14172b18964c160d",
+        "speed_over_c": [
+          0.2143842475634013,
+          0.22612676797705153
+        ],
+        "co_kinetic_fraction": [
+          0.022545158499756066,
+          0.9774548415002442
+        ],
+        "counter_kinetic_fraction": [
+          0.977454841500244,
+          0.022545158499755802
+        ],
+        "neighboring_overlap": [
+          0.9999884838070663,
+          0.9999884840116329
+        ],
+        "gap": 0.011742520413650231,
+        "raw_velocity_columns": [
+          [
+            0.06664176358137,
+            -0.0905084620680093
+          ],
+          [
+            -0.09063566536381569,
+            -0.06662239230361733
+          ]
+        ]
+      },
+      {
+        "parameter": 32.0,
+        "material_id": "30ef0c66bb6ca0972953780feb9b99c9e1544b249ef3c72687c895cb599465d3",
+        "speed_over_c": [
+          0.21419492764751694,
+          0.2262884606935779
+        ],
+        "co_kinetic_fraction": [
+          0.02122248527051527,
+          0.9787775147294853
+        ],
+        "counter_kinetic_fraction": [
+          0.9787775147294847,
+          0.021222485270514735
+        ],
+        "neighboring_overlap": [
+          0.9999897809858649,
+          0.99998978118199
+        ],
+        "gap": 0.01209353304606095,
+        "raw_velocity_columns": [
+          [
+            0.06704754086264848,
+            -0.09020261818405255
+          ],
+          [
+            -0.09032989230576266,
+            -0.06702874712596532
+          ]
+        ]
+      },
+      {
+        "parameter": 33.0,
+        "material_id": "e6bd75d19dba4411619e226cc61f5bb9b67de58687ac075f411d12fcd119c7b1",
+        "speed_over_c": [
+          0.21400499098821638,
+          0.2264504654276506
+        ],
+        "co_kinetic_fraction": [
+          0.02001044956335297,
+          0.9799895504366477
+        ],
+        "counter_kinetic_fraction": [
+          0.979989550436647,
+          0.020010449563352295
+        ],
+        "neighboring_overlap": [
+          0.9999909034470423,
+          0.9999909036351109
+        ],
+        "gap": 0.012445474439434223,
+        "raw_velocity_columns": [
+          [
+            0.06742894422727574,
+            -0.0899121872291779
+          ],
+          [
+            -0.09003952489962626,
+            -0.06741069573938056
+          ]
+        ]
+      },
+      {
+        "parameter": 34.0,
+        "material_id": "f6677c0a3360dc72e18d32580ecf098997ea547a6b549a8f2e0573d3180891d7",
+        "speed_over_c": [
+          0.21381447570174622,
+          0.22661274399502146
+        ],
+        "co_kinetic_fraction": [
+          0.01889728940335462,
+          0.9811027105966454
+        ],
+        "counter_kinetic_fraction": [
+          0.9811027105966453,
+          0.018897289403354556
+        ],
+        "neighboring_overlap": [
+          0.999991878236572,
+          0.9999918784169644
+        ],
+        "gap": 0.012798268293275239,
+        "raw_velocity_columns": [
+          [
+            0.06778802646990428,
+            -0.08963607774376887
+          ],
+          [
+            -0.08976347246658918,
+            -0.06777029349065616
+          ]
+        ]
+      },
+      {
+        "parameter": 35.0,
+        "material_id": "c7aab6f09c5cc414ac284a091707d2eb06e2d1c55800884223cb289403640d7c",
+        "speed_over_c": [
+          0.21362341585364278,
+          0.22677526225889505
+        ],
+        "co_kinetic_fraction": [
+          0.01787273461514822,
+          0.9821272653848518
+        ],
+        "counter_kinetic_fraction": [
+          0.9821272653848517,
+          0.017872734615148156
+        ],
+        "neighboring_overlap": [
+          0.999992727718625,
+          0.9999927278917136
+        ],
+        "gap": 0.013151846405252271,
+        "raw_velocity_columns": [
+          [
+            0.06812662270951697,
+            -0.08937329267312712
+          ],
+          [
+            -0.08950073863264325,
+            -0.06810937779758651
+          ]
+        ]
+      },
+      {
+        "parameter": 36.0,
+        "material_id": "4a8984b9a6ac4d246fe419e7ce8d5c6876bbee06130c0bac8f65d6760b6e7f5d",
+        "speed_over_c": [
+          0.21343184196675336,
+          0.2269379896219034
+        ],
+        "co_kinetic_fraction": [
+          0.01692779000723991,
+          0.98307220999276
+        ],
+        "counter_kinetic_fraction": [
+          0.9830722099927601,
+          0.016927790007239985
+        ],
+        "neighboring_overlap": [
+          0.9999934704637357,
+          0.9999934706298802
+        ],
+        "gap": 0.013506147655150041,
+        "raw_velocity_columns": [
+          [
+            0.06844637765885364,
+            -0.0891229202533839
+          ],
+          [
+            -0.08925041222924392,
+            -0.06842959544793041
+          ]
+        ]
+      },
+      {
+        "parameter": 37.0,
+        "material_id": "bf64d9c56edd65f7b63f02be5fa6eb6e23eb7ff193df08a9c3f6e7d15edd65b3",
+        "speed_over_c": [
+          0.21323978145613393,
+          0.227100898591204
+        ],
+        "co_kinetic_fraction": [
+          0.016054553656110318,
+          0.9839454463438896
+        ],
+        "counter_kinetic_fraction": [
+          0.9839454463438897,
+          0.016054553656110415
+        ],
+        "neighboring_overlap": [
+          0.9999941219552049,
+          0.9999941221147522
+        ],
+        "gap": 0.013861117135070072,
+        "raw_velocity_columns": [
+          [
+            0.06874876902186727,
+            -0.08888412578246903
+          ],
+          [
+            -0.08901165907659664,
+            -0.06873242602254163
+          ]
+        ]
+      },
+      {
+        "parameter": 38.0,
+        "material_id": "fdfccddf356889b3d25c6c30f55e71ba51f98ba0a2f30c0fb110c228bc46de5c",
+        "speed_over_c": [
+          0.21304725900255952,
+          0.22726396440496494
+        ],
+        "co_kinetic_fraction": [
+          0.01524606409643957,
+          0.9847539359035601
+        ],
+        "counter_kinetic_fraction": [
+          0.9847539359035604,
+          0.015246064096439915
+        ],
+        "neighboring_overlap": [
+          0.9999946951533588,
+          0.9999946953066406
+        ],
+        "gap": 0.01421670540240541,
+        "raw_velocity_columns": [
+          [
+            0.06903512762346035,
+            -0.08865614420948512
+          ],
+          [
+            -0.08878371458336008,
+            -0.06901920204746223
+          ]
+        ]
+      },
+      {
+        "parameter": 39.0,
+        "material_id": "52d309e0ef1093d2a97ab583d07326e95dad85c12c9f8769977b621be5a683c0",
+        "speed_over_c": [
+          0.2128542968743276,
+          0.2274271647105573
+        ],
+        "co_kinetic_fraction": [
+          0.014496171393925669,
+          0.9855038286060744
+        ],
+        "counter_kinetic_fraction": [
+          0.9855038286060743,
+          0.014496171393925561
+        ],
+        "neighboring_overlap": [
+          0.999995200948174,
+          0.9999952010955063
+        ],
+        "gap": 0.014572867836229686,
+        "raw_velocity_columns": [
+          [
+            0.06930665477478545,
+            -0.08843827347270034
+          ],
+          [
+            -0.08856587709333046,
+            -0.06929112637872782
+          ]
+        ]
+      },
+      {
+        "parameter": 40.0,
+        "material_id": "60e4481b3e0bf05192fb42ea07b1add405a9df0184157c7d1f28dfdce0027376",
+        "speed_over_c": [
+          0.21266091520536495,
+          0.22759047928644313
+        ],
+        "co_kinetic_fraction": [
+          0.013799428014442948,
+          0.986200571985557
+        ],
+        "counter_kinetic_fraction": [
+          0.9862005719855571,
+          0.013799428014443005
+        ],
+        "neighboring_overlap": [
+          0.9999956485238779,
+          0.9999956486655615
+        ],
+        "gap": 0.014929564081078178,
+        "raw_velocity_columns": [
+          [
+            0.069564437294017,
+            -0.08822986851702466
+          ],
+          [
+            -0.08835750191025779,
+            -0.06954928724018923
+          ]
+        ]
+      },
+      {
+        "parameter": 41.0,
+        "material_id": "3f6fd65bceae051ba3d276abc15f92d574fb7576b9e488f93267132472898e43",
+        "speed_over_c": [
+          0.21246713223628963,
+          0.22775388980110903
+        ],
+        "co_kinetic_fraction": [
+          0.013150996155694376,
+          0.986849003844306
+        ],
+        "counter_kinetic_fraction": [
+          0.9868490038443056,
+          0.013150996155694039
+        ],
+        "neighboring_overlap": [
+          0.9999960456538501,
+          0.99999604579017
+        ],
+        "gap": 0.015286757564819398,
+        "raw_velocity_columns": [
+          [
+            0.06980946053363728,
+            -0.08803033592476438
+          ],
+          [
+            -0.08815799593481928,
+            -0.06979467126573194
+          ]
+        ]
+      },
+      {
+        "parameter": 42.0,
+        "material_id": "872e32241ad5e43c192fd9ecb7e629d46884060adb416500e57ab83c221097f8",
+        "speed_over_c": [
+          0.21227296452396685,
+          0.22791737960350472
+        ],
+        "co_kinetic_fraction": [
+          0.012546568813051115,
+          0.9874534311869484
+        ],
+        "counter_kinetic_fraction": [
+          0.9874534311869488,
+          0.012546568813051606
+        ],
+        "neighboring_overlap": [
+          0.99999639894011,
+          0.999996399071336
+        ],
+        "gap": 0.01564441507953787,
+        "raw_velocity_columns": [
+          [
+            0.07004261970832988,
+            -0.08783912909766735
+          ],
+          [
+            -0.08796681285195125,
+            -0.07002817484027586
+          ]
+        ]
+      },
+      {
+        "parameter": 43.0,
+        "material_id": "7091426b2e5c8c0b54952c5f583d91deb5f854cafc6e7105b0e9bd4774e49b54",
+        "speed_over_c": [
+          0.21207842712418865,
+          0.2280809335403592
+        ],
+        "co_kinetic_fraction": [
+          0.011982302339867522,
+          0.988017697660133
+        ],
+        "counter_kinetic_fraction": [
+          0.9880176976601325,
+          0.011982302339866968
+        ],
+        "neighboring_overlap": [
+          0.999996714008569,
+          0.999996714134956
+        ],
+        "gap": 0.016002506416170542,
+        "raw_velocity_columns": [
+          [
+            0.07026472977043427,
+            -0.08765574393310935
+          ],
+          [
+            -0.08778344881154404,
+            -0.07025061398675603
+          ]
+        ]
+      },
+      {
+        "parameter": 44.0,
+        "material_id": "4dec1f7cf6cb1f018a0fd1b01cddf8ac645210cb70732db2dcbe9f95d5cd3991",
+        "speed_over_c": [
+          0.21188353375135563,
+          0.22824453779649248
+        ],
+        "co_kinetic_fraction": [
+          0.011454758657919081,
+          0.988545241342081
+        ],
+        "counter_kinetic_fraction": [
+          0.9885452413420809,
+          0.011454758657919006
+        ],
+        "neighboring_overlap": [
+          0.99999699566883,
+          0.9999969957906187
+        ],
+        "gap": 0.01636100404513685,
+        "raw_velocity_columns": [
+          [
+            0.07047653404081963,
+            -0.08747971494230745
+          ],
+          [
+            -0.0876074385505122,
+            -0.0704627330071534
+          ]
+        ]
+      },
+      {
+        "parameter": 45.0,
+        "material_id": "c48df3cf6459497d102d684b40b5f6eb3d30e71390e5aa712288e6ccd74d7e97",
+        "speed_over_c": [
+          0.21168829691842508,
+          0.228408179754863
+        ],
+        "co_kinetic_fraction": [
+          0.010960855594460823,
+          0.9890391444055397
+        ],
+        "counter_kinetic_fraction": [
+          0.9890391444055392,
+          0.01096085559446025
+        ],
+        "neighboring_overlap": [
+          0.9999972480454598,
+          0.9999972481628772
+        ],
+        "gap": 0.01671988283643791,
+        "raw_velocity_columns": [
+          [
+            0.07067871177055551,
+            -0.08731061176342095
+          ],
+          [
+            -0.08743835190920454,
+            -0.07066521205313381
+          ]
+        ]
+      },
+      {
+        "parameter": 46.0,
+        "material_id": "a0a7d696e0486fe0a98f1321ea9928dfd6dd8b1e44306253cf407899f525468b",
+        "speed_over_c": [
+          0.2114927280598753,
+          0.22857184787359727
+        ],
+        "co_kinetic_fraction": [
+          0.010497824083526536,
+          0.9895021759164735
+        ],
+        "counter_kinetic_fraction": [
+          0.9895021759164735,
+          0.010497824083526508
+        ],
+        "neighboring_overlap": [
+          0.9999974746862221,
+          0.9999974747994828
+        ],
+        "gap": 0.017079119813721982,
+        "raw_velocity_columns": [
+          [
+            0.07087188478172064,
+            -0.0871480360271378
+          ],
+          [
+            -0.0872757906998384,
+            -0.0708586737747916
+          ]
+        ]
+      },
+      {
+        "parameter": 47.0,
+        "material_id": "16ea7d36c605f586a6ac1c25874e2e0b0960b6f1f9287eab96a3ac1f54c2a5bc",
+        "speed_over_c": [
+          0.21129683764001417,
+          0.22873553157767545
+        ],
+        "co_kinetic_fraction": [
+          0.010063171182291763,
+          0.9899368288177085
+        ],
+        "counter_kinetic_fraction": [
+          0.9899368288177083,
+          0.010063171182291497
+        ],
+        "neighboring_overlap": [
+          0.99999767865163,
+          0.9999976787609361
+        ],
+        "gap": 0.017438693937661287,
+        "raw_velocity_columns": [
+          [
+            0.07105662331312429,
+            -0.08699161853678335
+          ],
+          [
+            -0.08711938588906543,
+            -0.07104368917340487
+          ]
+        ]
+      },
+      {
+        "parameter": 48.0,
+        "material_id": "ba03e9d4ac4c37cd8801cc7c699ac5d8a69cd7447c1172801663417ad3a024a0",
+        "speed_over_c": [
+          0.21110063524860703,
+          0.228899221163298
+        ],
+        "co_kinetic_fraction": [
+          0.009654648027835375,
+          0.9903453519721646
+        ],
+        "counter_kinetic_fraction": [
+          0.9903453519721647,
+          0.009654648027835444
+        ],
+        "neighboring_overlap": [
+          0.9999978625892975,
+          0.9999978626948395
+        ],
+        "gap": 0.017798585914690968,
+        "raw_velocity_columns": [
+          [
+            0.07123345117786442,
+            -0.08684101672904357
+          ],
+          [
+            -0.0869687950608217,
+            -0.07122078276524131
+          ]
+        ]
+      },
+      {
+        "parameter": 49.0,
+        "material_id": "553a60d53111225e0e42fcd9364b0f1acad3fbfe08b71284a1933152720ba6e5",
+        "speed_over_c": [
+          0.21090412968550215,
+          0.22906290771325358
+        ],
+        "co_kinetic_fraction": [
+          0.009270222003033412,
+          0.9907297779969668
+        ],
+        "counter_kinetic_fraction": [
+          0.9907297779969666,
+          0.00927022200303318
+        ],
+        "neighboring_overlap": [
+          0.9999980287958762,
+          0.9999980288978337
+        ],
+        "gap": 0.018158778027751427,
+        "raw_velocity_columns": [
+          [
+            0.07140285032381624,
+            -0.08669591238511719
+          ],
+          [
+            -0.08682370012932443,
+            -0.07139043714760622
+          ]
+        ]
+      },
+      {
+        "parameter": 50.0,
+        "material_id": "3adc314c18577d3fde42522bf90c9ac8618a884a68ed27fe989c559f6e4d19bc",
+        "speed_over_c": [
+          0.2107073290356888,
+          0.2292265830218552
+        ],
+        "co_kinetic_fraction": [
+          0.008908052498337742,
+          0.9910919475016622
+        ],
+        "counter_kinetic_fraction": [
+          0.9910919475016623,
+          0.008908052498337815
+        ],
+        "neighboring_overlap": [
+          0.9999981792688213,
+          0.9999981793673633
+        ],
+        "gap": 0.018519253986166384,
+        "raw_velocity_columns": [
+          [
+            0.07156526487488427,
+            -0.08655600956542693
+          ],
+          [
+            -0.08668380527538821,
+            -0.0715530970450513
+          ]
+        ]
+      },
+      {
+        "parameter": 51.0,
+        "material_id": "93213f05c0436a9b68c2d91873004c4a32d6eda6412efee118769b412dd1b53d",
+        "speed_over_c": [
+          0.2105102407360125,
+          0.22939023952821855
+        ],
+        "co_kinetic_fraction": [
+          0.008566469753779287,
+          0.9914335302462209
+        ],
+        "counter_kinetic_fraction": [
+          0.9914335302462207,
+          0.00856646975377906
+        ],
+        "neighboring_overlap": [
+          0.9999983157497881,
+          0.9999983158450745
+        ],
+        "gap": 0.01887999879220606,
+        "raw_velocity_columns": [
+          [
+            0.07172110471964735,
+            -0.08642103274403169
+          ],
+          [
+            -0.08654883508223658,
+            -0.07170917290244684
+          ]
+        ]
+      },
+      {
+        "parameter": 52.0,
+        "material_id": "e1c036c6fc323a8a208b3a2ac41de7689901593fc2534b299d671df49ccef367",
+        "speed_over_c": [
+          0.2103128716345995,
+          0.22955387025683077
+        ],
+        "co_kinetic_fraction": [
+          0.008243956346319862,
+          0.99175604365368
+        ],
+        "counter_kinetic_fraction": [
+          0.9917560436536801,
+          0.008243956346320025
+        ],
+        "neighboring_overlap": [
+          0.9999984397611301,
+          0.9999984398533115
+        ],
+        "gap": 0.019240998622231276,
+        "raw_velocity_columns": [
+          [
+            0.07187074870459655,
+            -0.08629072512153972
+          ],
+          [
+            -0.08641853284963834,
+            -0.07185904408218076
+          ]
+        ]
+      },
+      {
+        "parameter": 53.0,
+        "material_id": "641fc8707110769e7685af0075994647213836c2696fd152749c4547e1140308",
+        "speed_over_c": [
+          0.2101152280438949,
+          0.22971746876450577
+        ],
+        "co_kinetic_fraction": [
+          0.007939130954837292,
+          0.9920608690451627
+        ],
+        "counter_kinetic_fraction": [
+          0.9920608690451627,
+          0.007939130954837337
+        ],
+        "neighboring_overlap": [
+          0.9999985526366815,
+          0.9999985527258999
+        ],
+        "gap": 0.01960224072061087,
+        "raw_velocity_columns": [
+          [
+            0.07201454748117209,
+            -0.08616484709770665
+          ],
+          [
+            -0.08629265906757771,
+            -0.0720030617147464
+          ]
+        ]
+      },
+      {
+        "parameter": 54.0,
+        "material_id": "d5ef74e8b72074a19b90bb176f3a667e5c04d18dae6bc5f053448c13882886e0",
+        "speed_over_c": [
+          0.20991731578809344,
+          0.22988102909294672
+        ],
+        "co_kinetic_fraction": [
+          0.007650734090978458,
+          0.9923492659090218
+        ],
+        "counter_kinetic_fraction": [
+          0.9923492659090215,
+          0.007650734090978162
+        ],
+        "neighboring_overlap": [
+          0.9999986555477974,
+          0.999998655634187
+        ],
+        "gap": 0.019963713304853276,
+        "raw_velocity_columns": [
+          [
+            0.07215282604902867,
+            -0.08604317488701083
+          ],
+          [
+            -0.08617099003277054,
+            -0.07214155124519564
+          ]
+        ]
+      },
+      {
+        "parameter": 55.0,
+        "material_id": "c069d8a26246136fc5a934783c06b9040e93c3620f2bdb0f5a39050b248422f9",
+        "speed_over_c": [
+          0.20971914024563693,
+          0.23004454572624147
+        ],
+        "co_kinetic_fraction": [
+          0.0073776155308491196,
+          0.992622384469151
+        ],
+        "counter_kinetic_fraction": [
+          0.9926223844691509,
+          0.007377615530849035
+        ],
+        "neighboring_overlap": [
+          0.9999987495254428,
+          0.9999987496091302
+        ],
+        "gap": 0.020325405480604547,
+        "raw_velocity_columns": [
+          [
+            0.0722858860322055,
+            -0.08592549926236398
+          ],
+          [
+            -0.08605331659320355,
+            -0.07227481471217631
+          ]
+        ]
+      },
+      {
+        "parameter": 56.0,
+        "material_id": "c317c9e0795334ddf2e85ea2e592180c9fb482f6759097eeec5a383033a1053a",
+        "speed_over_c": [
+          0.20952070638736148,
+          0.23020801355270826
+        ],
+        "co_kinetic_fraction": [
+          0.00711872322168665,
+          0.9928812767783135
+        ],
+        "counter_kinetic_fraction": [
+          0.9928812767783134,
+          0.007118723221686496
+        ],
+        "neighboring_overlap": [
+          0.9999988354789804,
+          0.9999988355600852
+        ],
+        "gap": 0.02068730716534678,
+        "raw_velocity_columns": [
+          [
+            0.0724140077199622,
+            -0.08581162441377534
+          ],
+          [
+            -0.08593944300752893,
+            -0.07240313279135084
+          ]
+        ]
+      },
+      {
+        "parameter": 57.0,
+        "material_id": "937e144a80bb70e94e5c752c5df5e629786c5a3117e4d782a245c4c45e522252",
+        "speed_over_c": [
+          0.2093220188108013,
+          0.23037142783058442
+        ],
+        "co_kinetic_fraction": [
+          0.006873093470550798,
+          0.9931269065294489
+        ],
+        "counter_kinetic_fraction": [
+          0.9931269065294492,
+          0.006873093470551095
+        ],
+        "neighboring_overlap": [
+          0.9999989142121957,
+          0.9999989142908308
+        ],
+        "gap": 0.02104940901978311,
+        "raw_velocity_columns": [
+          [
+            0.07253745189985575,
+            -0.08570136691024656
+          ],
+          [
+            -0.08582918590760512,
+            -0.07252676663080365
+          ]
+        ]
+      },
+      {
+        "parameter": 58.0,
+        "material_id": "0972af98e9bcab6969db9050428aef433ee7c8ed1163b089af1f28aeb9824304",
+        "speed_over_c": [
+          0.20912308177109,
+          0.23053478415711803
+        ],
+        "co_kinetic_fraction": [
+          0.006639842249776073,
+          0.9933601577502239
+        ],
+        "counter_kinetic_fraction": [
+          0.9933601577502239,
+          0.006639842249776096
+        ],
+        "neighboring_overlap": [
+          0.9999989864369965,
+          0.999998986513269
+        ],
+        "gap": 0.02141170238602802,
+        "raw_velocity_columns": [
+          [
+            0.07265646150704505,
+            -0.0855945547544707
+          ],
+          [
+            -0.08572237335376745,
+            -0.07264595950245177
+          ]
+        ]
+      },
+      {
+        "parameter": 59.0,
+        "material_id": "6280ebdc605e2cb4389398b3b544bfcdf82e1c4424507f001aeb199f7aee40be",
+        "speed_over_c": [
+          0.2089238992088431,
+          0.23069807844067747
+        ],
+        "co_kinetic_fraction": [
+          0.006418157477325632,
+          0.9935818425226742
+        ],
+        "counter_kinetic_fraction": [
+          0.9935818425226743,
+          0.00641815747732577
+        ],
+        "neighboring_overlap": [
+          0.9999990527851578,
+          0.9999990528591685
+        ],
+        "gap": 0.021774179231834362,
+        "raw_velocity_columns": [
+          [
+            0.07277126311073143,
+            -0.08549102652105188
+          ],
+          [
+            -0.0856188439735553,
+            -0.07276093829039113
+          ]
+        ]
+      },
+      {
+        "parameter": 60.0,
+        "material_id": "d4bceb6295e976cfc5b87fee2cc0462ee017d8bde790969fa60ad97c3111745c",
+        "speed_over_c": [
+          0.20872447477535813,
+          0.23086130687554313
+        ],
+        "co_kinetic_fraction": [
+          0.006207292149985955,
+          0.9937927078500141
+        ],
+        "counter_kinetic_fraction": [
+          0.9937927078500141,
+          0.0062072921499859435
+        ],
+        "neighboring_overlap": [
+          0.9999991138184117,
+          0.9999991138902562
+        ],
+        "gap": 0.022136832100184994,
+        "raw_velocity_columns": [
+          [
+            0.07288206825599884,
+            -0.08539063056997467
+          ],
+          [
+            -0.0855184461756325,
+            -0.07287191483446438
+          ]
+        ]
+      },
+      {
+        "parameter": 61.0,
+        "material_id": "33dd559a1a8f63fb2a28b58288cbd4c856d8b0139f6bd12cb68a258d40385ce3",
+        "speed_over_c": [
+          0.20852481185542718,
+          0.23102446591908793
+        ],
+        "co_kinetic_fraction": [
+          0.006006558224140501,
+          0.9939934417758599
+        ],
+        "counter_kinetic_fraction": [
+          0.9939934417758595,
+          0.0060065582241400906
+        ],
+        "neighboring_overlap": [
+          0.9999991700371397,
+          0.9999991701069085
+        ],
+        "gap": 0.02249965406366075,
+        "raw_velocity_columns": [
+          [
+            0.07298907467704005,
+            -0.08529322432794416
+          ],
+          [
+            -0.08542103743152908,
+            -0.07297908714505501
+          ]
+        ]
+      },
+      {
+        "parameter": 62.0,
+        "material_id": "22712be8098dc26b78c1ff78b3a7d990cbbd5068ff805686b483815bdafe0b1f",
+        "speed_over_c": [
+          0.2083249135880181,
+          0.23118755227108695
+        ],
+        "co_kinetic_fraction": [
+          0.005815321153156918,
+          0.9941846788468429
+        ],
+        "counter_kinetic_fraction": [
+          0.994184678846843,
+          0.0058153211531570825
+        ],
+        "neighboring_overlap": [
+          0.9999992218878739,
+          0.999999221955653
+        ],
+        "gap": 0.022862638683068842,
+        "raw_velocity_columns": [
+          [
+            0.07309246739578389,
+            -0.08519867363101236
+          ],
+          [
+            -0.08532648361862627,
+            -0.07308264050313998
+          ]
+        ]
+      },
+      {
+        "parameter": 63.0,
+        "material_id": "440d479654d520bbcd53f2d263466201de09efc4d63e211cf0bdb03706e9e884",
+        "speed_over_c": [
+          0.20812478288505337,
+          0.23135056285493102
+        ],
+        "co_kinetic_fraction": [
+          0.005632995002598087,
+          0.9943670049974015
+        ],
+        "counter_kinetic_fraction": [
+          0.9943670049974019,
+          0.0056329950025985065
+        ],
+        "neighboring_overlap": [
+          0.9999992697697899,
+          0.9999992698356603
+        ],
+        "gap": 0.023225779969877652,
+        "raw_velocity_columns": [
+          [
+            0.07319241971824082,
+            -0.08510685212260567
+          ],
+          [
+            -0.08523465841850413,
+            -0.07318274845793239
+          ]
+        ]
+      },
+      {
+        "parameter": 64.0,
+        "material_id": "e23bd6dccb80dfa7ae52beec68109687f1ea136504da708196804c0ed7ec6c9f",
+        "speed_over_c": [
+          0.20792442244848489,
+          0.2315134948005431
+        ],
+        "co_kinetic_fraction": [
+          0.005459038074881029,
+          0.9945409619251189
+        ],
+        "counter_kinetic_fraction": [
+          0.994540961925119,
+          0.0054590380748811285
+        ],
+        "neighboring_overlap": [
+          0.9999993140403322,
+          0.9999993141043712
+        ],
+        "gap": 0.023589072352058205,
+        "raw_velocity_columns": [
+          [
+            0.07328909413940438,
+            -0.08501764070168918
+          ],
+          [
+            -0.08514544276539267,
+            -0.07327957373296538
+          ]
+        ]
+      },
+      {
+        "parameter": 65.0,
+        "material_id": "a0437d068ac55fff99154c70454e91cfe198ccfc1dff6f9c766d743cbc22e3ff",
+        "speed_over_c": [
+          0.20772383478584205,
+          0.2316763454288217
+        ],
+        "co_kinetic_fraction": [
+          0.005292948983915095,
+          0.9947070510160846
+        ],
+        "counter_kinetic_fraction": [
+          0.9947070510160849,
+          0.005292948983915413
+        ],
+        "neighboring_overlap": [
+          0.9999993550201066,
+          0.9999993550823875
+        ],
+        "gap": 0.023952510642979652,
+        "raw_velocity_columns": [
+          [
+            0.07338264316626963,
+            -0.08493092701635353
+          ],
+          [
+            -0.08505872434001607,
+            -0.07337326905018965
+          ]
+        ]
+      },
+      {
+        "parameter": 66.0,
+        "material_id": "d21ac027d4e81306a42d120eda85ae392f8f63a0afdaa7d098d9ffbb8ee472ed",
+        "speed_over_c": [
+          0.20752302222440866,
+          0.2318391122374552
+        ],
+        "co_kinetic_fraction": [
+          0.005134263127907148,
+          0.9948657368720929
+        ],
+        "counter_kinetic_fraction": [
+          0.9948657368720929,
+          0.005134263127907102
+        ],
+        "neighboring_overlap": [
+          0.9999993929971372,
+          0.9999993930577288
+        ],
+        "gap": 0.02431609001304655,
+        "raw_velocity_columns": [
+          [
+            0.07347321006740956,
+            -0.08484660499860078
+          ],
+          [
+            -0.08497439710460934,
+            -0.07346397788053562
+          ]
+        ]
+      },
+      {
+        "parameter": 67.0,
+        "material_id": "cbb7ff652152c81389ea47a4f6e55653942563930fc351b7bcb9d2144dc9eb76",
+        "speed_over_c": [
+          0.20732198692416684,
+          0.23200179288796907
+        ],
+        "co_kinetic_fraction": [
+          0.004982549515091989,
+          0.9950174504849083
+        ],
+        "counter_kinetic_fraction": [
+          0.995017450484908,
+          0.004982549515091694
+        ],
+        "neighboring_overlap": [
+          0.9999994282305792,
+          0.9999994282895478
+        ],
+        "gap": 0.02467980596380223,
+        "raw_velocity_columns": [
+          [
+            0.07356092955658225,
+            -0.08476457443653618
+          ],
+          [
+            -0.084892360875318,
+            -0.07355183512842287
+          ]
+        ]
+      },
+      {
+        "parameter": 68.0,
+        "material_id": "385a9f5359bdd0550f651619738859bc37dc3c7fd57187222c653964f9db5c76",
+        "speed_over_c": [
+          0.2071207308896302,
+          0.23216438519388324
+        ],
+        "co_kinetic_fraction": [
+          0.004837407902819612,
+          0.9951625920971806
+        ],
+        "counter_kinetic_fraction": [
+          0.9951625920971804,
+          0.004837407902819391
+        ],
+        "neighboring_overlap": [
+          0.9999994609539675,
+          0.9999994610113758
+        ],
+        "gap": 0.025043654304253038,
+        "raw_velocity_columns": [
+          [
+            0.07364592841699057,
+            -0.08468474058056084
+          ],
+          [
+            -0.08481252092857791,
+            -0.07363696775684607
+          ]
+        ]
+      },
+      {
+        "parameter": 69.0,
+        "material_id": "3586eca8a95dbf3c8729f9851b84f6b610269da7ad7dec47fb9d8d7cfd4a1d9b",
+        "speed_over_c": [
+          0.20691925598067587,
+          0.23232688710987126
+        ],
+        "co_kinetic_fraction": [
+          0.00469846621532484,
+          0.9953015337846753
+        ],
+        "counter_kinetic_fraction": [
+          0.9953015337846751,
+          0.004698466215324659
+        ],
+        "neighboring_overlap": [
+          0.9999994913780584,
+          0.9999994914339659
+        ],
+        "gap": 0.02540763112919539,
+        "raw_velocity_columns": [
+          [
+            0.07372832607207333,
+            -0.08460701378050332
+          ],
+          [
+            -0.08473478763841584,
+            -0.07371949535892386
+          ]
+        ]
+      },
+      {
+        "parameter": 70.0,
+        "material_id": "c8266b0d4a3bdd25c022ac9bee2d033a3d096decb1cd17306fbc54e3ee74b6ab",
+        "speed_over_c": [
+          0.2067175639224714,
+          0.23248929672182375
+        ],
+        "co_kinetic_fraction": [
+          0.004565378209737854,
+          0.9954346217902624
+        ],
+        "counter_kinetic_fraction": [
+          0.9954346217902621,
+          0.0045653782097375695
+        ],
+        "neighboring_overlap": [
+          0.9999995196933255,
+          0.9999995197477883
+        ],
+        "gap": 0.025771732799352354,
+        "raw_velocity_columns": [
+          [
+            0.07380823510805626,
+            -0.08453130915093195
+          ],
+          [
+            -0.08465907614191431,
+            -0.07379953068114568
+          ]
+        ]
+      },
+      {
+        "parameter": 71.0,
+        "material_id": "af0e03c96f889c31fd50667fd7d94647a316dd815261d9de4af88329c711cbb3",
+        "speed_over_c": [
+          0.2065156563145833,
+          0.23265161223773004
+        ],
+        "co_kinetic_fraction": [
+          0.004437821363566471,
+          0.9955621786364333
+        ],
+        "counter_kinetic_fraction": [
+          0.9955621786364335,
+          0.004437821363566741
+        ],
+        "neighboring_overlap": [
+          0.9999995460721504,
+          0.9999995461252231
+        ],
+        "gap": 0.026135955923146742,
+        "raw_velocity_columns": [
+          [
+            0.07388576175291921,
+            -0.08445754626216387
+          ],
+          [
+            -0.08458530603035883,
+            -0.07387718010297843
+          ]
+        ]
+      },
+      {
+        "parameter": 72.0,
+        "material_id": "e5d3f6042e60a09c15c35a75d1d5fc2c65f30fb9c9edc1c97dfdb496a4ef0143",
+        "speed_over_c": [
+          0.20631353463934474,
+          0.232813831979301
+        ],
+        "co_kinetic_fraction": [
+          0.004315494960071277,
+          0.9956845050399288
+        ],
+        "counter_kinetic_fraction": [
+          0.9956845050399287,
+          0.00431549496007122
+        ],
+        "neighboring_overlap": [
+          0.9999995706707546,
+          0.9999995707224882
+        ],
+        "gap": 0.026500297339956264,
+        "raw_velocity_columns": [
+          [
+            0.07396100631593175,
+            -0.08438564885473043
+          ],
+          [
+            -0.08451340106382824,
+            -0.07395254407699053
+          ]
+        ]
+      },
+      {
+        "parameter": 73.0,
+        "material_id": "f0bbfcbf1aa73f2db25d995de739d471052cb95d5018b6133c21f685574af8e5",
+        "speed_over_c": [
+          0.20611120026955057,
+          0.23297595437426388
+        ],
+        "co_kinetic_fraction": [
+          0.0041981183507219435,
+          0.995801881649278
+        ],
+        "counter_kinetic_fraction": [
+          0.9958018816492781,
+          0.004198118350722035
+        ],
+        "neighboring_overlap": [
+          0.9999995936309013,
+          0.999999593681345
+        ],
+        "gap": 0.026864754104713312,
+        "raw_velocity_columns": [
+          [
+            0.07403406359146926,
+            -0.08431554457527209
+          ],
+          [
+            -0.08444328890720332,
+            -0.07402571753321023
+          ]
+        ]
+      },
+      {
+        "parameter": 74.0,
+        "material_id": "0a1bd0c1e0ec5fd70bbe50898b1cfc53c7e275665b80ceadf9af43460ae57013",
+        "speed_over_c": [
+          0.2059086544755421,
+          0.23313797794926724
+        ],
+        "co_kinetic_fraction": [
+          0.0040854293763504905,
+          0.9959145706236494
+        ],
+        "counter_kinetic_fraction": [
+          0.9959145706236495,
+          0.004085429376350591
+        ],
+        "neighboring_overlap": [
+          0.9999996150813998,
+          0.9999996151306001
+        ],
+        "gap": 0.027229323473725142,
+        "raw_velocity_columns": [
+          [
+            0.07410502323042671,
+            -0.08424716473203601
+          ],
+          [
+            -0.08437490088576738,
+            -0.07409679025103914
+          ]
+        ]
+      },
+      {
+        "parameter": 75.0,
+        "material_id": "5025e88da8813ebb92af2fab287d0612d5b66572080a284316e3b7a39b05d110",
+        "speed_over_c": [
+          0.20570589843173676,
+          0.23329990132334136
+        ],
+        "co_kinetic_fraction": [
+          0.003977182930719657,
+          0.9960228170692808
+        ],
+        "counter_kinetic_fraction": [
+          0.9960228170692803,
+          0.0039771829307192474
+        ],
+        "neighboring_overlap": [
+          0.9999996351394365,
+          0.9999996351874374
+        ],
+        "gap": 0.027594002891604602,
+        "raw_velocity_columns": [
+          [
+            0.07417397008220475,
+            -0.08418044406831861
+          ],
+          [
+            -0.08430817175874249,
+            -0.07416584720169979
+          ]
+        ]
+      },
+      {
+        "parameter": 76.0,
+        "material_id": "8ceee3ab7d51647cb34ce8d2e8dd0fe310537707d1e740ced99a756d912e1c70",
+        "speed_over_c": [
+          0.2055029332226522,
+          0.23346172320186329
+        ],
+        "co_kinetic_fraction": [
+          0.0038731496520753015,
+          0.9961268503479251
+        ],
+        "counter_kinetic_fraction": [
+          0.9961268503479247,
+          0.0038731496520748587
+        ],
+        "neighboring_overlap": [
+          0.9999996539117534,
+          0.9999996539585976
+        ],
+        "gap": 0.027958789979211085,
+        "raw_velocity_columns": [
+          [
+            0.07424098450993635,
+            -0.0841153205523523
+          ],
+          [
+            -0.08424303950926186,
+            -0.07423296886388879
+          ]
+        ]
+      },
+      {
+        "parameter": 77.0,
+        "material_id": "24223ff777108f31f04e82dd59d381e30ac7bca89b8320f98b0b19d946b515bf",
+        "speed_over_c": [
+          0.2052997598484701,
+          0.23362344237098243
+        ],
+        "co_kinetic_fraction": [
+          0.003773114729869376,
+          0.996226885270131
+        ],
+        "counter_kinetic_fraction": [
+          0.9962268852701306,
+          0.003773114729868965
+        ],
+        "neighboring_overlap": [
+          0.9999996714956968,
+          0.9999996715414247
+        ],
+        "gap": 0.028323682522512328,
+        "raw_velocity_columns": [
+          [
+            0.07430614268134945,
+            -0.08405173518227763
+          ],
+          [
+            -0.08417944514941966,
+            -0.07429823151503362
+          ]
+        ]
+      },
+      {
+        "parameter": 78.0,
+        "material_id": "f273ed45cedcd70f2af3312163638baa310fb2e2df0b22d096849c20497f9d95",
+        "speed_over_c": [
+          0.20509637923017932,
+          0.2337850576924667
+        ],
+        "co_kinetic_fraction": [
+          0.003676876815258532,
+          0.9963231231847419
+        ],
+        "counter_kinetic_fraction": [
+          0.9963231231847415,
+          0.003676876815258079
+        ],
+        "neighboring_overlap": [
+          0.9999996879801468,
+          0.9999996880247972
+        ],
+        "gap": 0.028688678462287398,
+        "raw_velocity_columns": [
+          [
+            0.07436951683742235,
+            -0.0839896318049652
+          ],
+          [
+            -0.08411733253916404,
+            -0.07436170750031323
+          ]
+        ]
+      },
+      {
+        "parameter": 79.0,
+        "material_id": "d9436875438dd27e15b0d37fd2f3f16c6f289ebc80a80329a342a0688dd212d7",
+        "speed_over_c": [
+          0.2048927922143352,
+          0.233946568098932
+        ],
+        "co_kinetic_fraction": [
+          0.003584247025229848,
+          0.9964157529747705
+        ],
+        "counter_kinetic_fraction": [
+          0.9964157529747701,
+          0.0035842470252295255
+        ],
+        "neighboring_overlap": [
+          0.9999997034463463,
+          0.999999703489956
+        ],
+        "gap": 0.02905377588459679,
+        "raw_velocity_columns": [
+          [
+            0.07443117554077384,
+            -0.08392895694756408
+          ],
+          [
+            -0.08405664821791048,
+            -0.07442346548138648
+          ]
+        ]
+      },
+      {
+        "parameter": 80.0,
+        "material_id": "2d8e39d8e677dca988ce7c67870d153166d6777883c36d649cbdab0c5b6f414a",
+        "speed_over_c": [
+          0.20468899957746758,
+          0.23410797258942306
+        ],
+        "co_kinetic_fraction": [
+          0.0034950480313073237,
+          0.9965049519686927
+        ],
+        "counter_kinetic_fraction": [
+          0.9965049519686927,
+          0.0034950480313072907
+        ],
+        "neighboring_overlap": [
+          0.9999997179686395,
+          0.9999997180112434
+        ],
+        "gap": 0.02941897301195548,
+        "raw_velocity_columns": [
+          [
+            0.07449118390553872,
+            -0.08386965966075817
+          ],
+          [
+            -0.08399734124785771,
+            -0.07448357066658141
+          ]
+        ]
+      }
+    ]
+  },
+  "quadratic_check": {
+    "fixed": "J^0",
+    "H": [
+      [
+        181.728,
+        0.512
+      ],
+      [
+        0.512,
+        45.048
+      ]
+    ],
+    "finite_difference_H": [
+      [
+        181.72799996799918,
+        0.5119999807826995
+      ],
+      [
+        0.5119999807826995,
+        45.04799998035954
+      ]
+    ],
+    "relative_error": 2.4756208109999743e-10
+  }
+}

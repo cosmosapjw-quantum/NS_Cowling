@@ -1,0 +1,38 @@
+{
+  "literature": [
+    {
+      "provider": "Exa",
+      "url": "https://bluescarni.github.io/heyoka.py/notebooks/oppenheimer_volkoff.html",
+      "scope": "secondary log-enthalpy formulation in x=r^2,y=m/r; no new theorem"
+    },
+    {
+      "provider": "SciSpace",
+      "url": "https://scispace.com/papers/general-relativistic-surface-degrees-of-freedom-in-perturbed-hzif5xpa4b?utm_source=chatgpt&utm_medium=tool",
+      "scope": "Pereira and Lugones discovery/abstract, no new full-text validation"
+    },
+    {
+      "provider": "Parallel",
+      "url": "https://iopscience.iop.org/article/10.3847/1538-4357/aabfbf/pdf",
+      "search_id": "search_b64dbd8a25b11d7f70ea3ae0698fee90",
+      "scope": "slow-transition and rapid-transition contextual excerpt; existing G09 reference lock retained"
+    }
+  ],
+  "wolfram": {
+    "result": [
+      11.41177345531937,
+      2.842170943040401e-14,
+      1.2452801285305832e-15
+    ],
+    "calculation": "sqrt(x), 2^-45, 2^-45/(2 sqrt(x))"
+  },
+  "legacy": {
+    "strict_migration": "FAILED",
+    "source": "artifacts/production/N13/acceptance_matrix.json",
+    "sha256": "6d24fb51f0beb187147fc01b0387752ea850ac6c695acbe410335919956897b7"
+  },
+  "probe_native": {
+    "sha256": "27fb9e19600455d41038b5e0bb90733dce825e5c8aeb44b528b67999150b3024",
+    "command": "gfortran -O2 -Wall -Wextra -Werror -fPIC -shared -J SCRATCH/probe -o SCRATCH/probe/libbg.so fortran_modes/src/gr_background_contract.f90 fortran_modes/src/gr_tov_surface.f90"
+  },
+  "review": "native_subagent NOT_RUN; same-context scoped audit only"
+}

@@ -1,0 +1,357 @@
+{
+  "schema": "ns_cowling.full_gr.conventions.v1",
+  "canonical": {
+    "signature": "-+++",
+    "time_phase": "exp(-i omega t)",
+    "azimuth_sign": 1,
+    "frequency_unit": "rad/s",
+    "frame": "inertial",
+    "rotation_rad_s": 0.0,
+    "harmonic_normalization": "orthonormal_condon_shortley",
+    "density_kind": "total_energy_density",
+    "gauge": "regge_wheeler",
+    "time_normalization": "infinity_normalized"
+  },
+  "canonical_sha256": "f975afcc5f25a2805765c6ac10057277d0276e4caad6c32e2a25c5e13ce6164f",
+  "constants": {
+    "identity": "N01 SI2019_CODATA2022_IAU2015_v1",
+    "c_m_s": "299792458",
+    "G_m3_kg_s2": "6.67430e-11",
+    "GM_sun_m3_s2": "1.3271244e20",
+    "MeV_fm3_to_J_m3": "1.602176634e32"
+  },
+  "accepted_enums": {
+    "Signature": [
+      "-+++",
+      "+---"
+    ],
+    "TimePhase": [
+      "exp(-i omega t)",
+      "exp(+i omega t)"
+    ],
+    "FrequencyUnit": [
+      "rad/s",
+      "Hz",
+      "omega_over_c_m^-1",
+      "omega_over_c_km^-1"
+    ],
+    "Frame": [
+      "inertial",
+      "uniform_corotating"
+    ],
+    "HarmonicNormalization": [
+      "orthonormal_condon_shortley",
+      "orthonormal_no_cs_phase"
+    ],
+    "DensityKind": [
+      "total_energy_density",
+      "mass_equivalent_density",
+      "rest_mass_density",
+      "baryon_number_density"
+    ],
+    "Gauge": [
+      "regge_wheeler",
+      "hilbert",
+      "radial_areal",
+      "dipole_com",
+      "stationary_angular_momentum",
+      "gauge_invariant",
+      "unspecified"
+    ],
+    "TimeNormalization": [
+      "infinity_normalized",
+      "finite_cutoff_schwarzschild_time"
+    ],
+    "Execution": [
+      "COMPUTED",
+      "UNRESOLVED",
+      "NOT_RUN"
+    ],
+    "RateEvidence": [
+      "EXACT",
+      "ESTIMATED",
+      "UNKNOWN",
+      "NOT_RUN"
+    ],
+    "Geometry": [
+      "spherical",
+      "slow_uniform_rotation",
+      "rapid_uniform_rotation"
+    ],
+    "Parity": [
+      "polar",
+      "axial",
+      "coupled"
+    ],
+    "Sector": [
+      "radial_l0",
+      "dipole_polar_l1",
+      "dipole_axial_l1",
+      "polar_l_ge_2",
+      "axial_l_ge_2",
+      "slow_rotation_m_coupled",
+      "rapid_rotation_m_coupled"
+    ]
+  },
+  "unit_groups": {
+    "length": [
+      "m",
+      "km"
+    ],
+    "time": [
+      "s",
+      "ms",
+      "geom_m",
+      "geom_km"
+    ],
+    "gravitational_mass": [
+      "kg",
+      "M_sun_nominal",
+      "geom_m",
+      "geom_km"
+    ],
+    "energy_density": [
+      "J/m^3",
+      "Pa",
+      "MeV/fm^3",
+      "geom_m^-2",
+      "geom_km^-2"
+    ],
+    "pressure": [
+      "Pa",
+      "MeV/fm^3",
+      "geom_m^-2",
+      "geom_km^-2"
+    ],
+    "mass_equivalent_density": [
+      "kg/m^3",
+      "g/cm^3",
+      "geom_m^-2",
+      "geom_km^-2"
+    ],
+    "rest_mass_density": [
+      "kg/m^3",
+      "g/cm^3",
+      "geom_m^-2",
+      "geom_km^-2"
+    ],
+    "baryon_number_density": [
+      "m^-3",
+      "fm^-3"
+    ],
+    "frequency": [
+      "rad/s",
+      "Hz",
+      "omega_over_c_m^-1",
+      "omega_over_c_km^-1"
+    ],
+    "dimensionless": [
+      "1"
+    ]
+  },
+  "binary64_domain": "finite normal components or explicit zero; reject overflow, subnormal, nonzero underflow; no numerical stellar accuracy implied",
+  "frame_arithmetic": "exact rational combination of binary64 coefficients for unequal frame shifts; rounding/input-unit constants still have uncertainty; no physical neutral claim from a frame cancellation",
+  "phase_conversion": {
+    "complex_field": "omega_Iframe=-s_t*omega_src + s_phi*m_src*Omega_src; m_I=s_phi*m_src; omega_dst=-s_t_dst*(omega_Iframe-m_I*Omega_dst)",
+    "real_field_conjugate": "omega_Iframe -> -conj(omega_Iframe), m_I -> -m_I, coefficient -> (-1)^m_I*conj(coefficient) in CS basis",
+    "normalization": "unit CS or explicit unit (-1)^m times CS; real-linear coefficient only; source tensor factors, coordinate maps, gauge/density/signature/time normalization not implicit"
+  },
+  "rate_contract": {
+    "exact": "value + u=0 + reason; caller evidence; exact Im=0 gives neutral rate, not a proof of a physical zero mode",
+    "estimated": "positive u; abs(Im)>5*u required for resolved rate",
+    "unknown": "null uncertainty + reason; do not substitute zero",
+    "not_run": "null values/uncertainty; not a physical result",
+    "range": "unrepresentable times null with RANGE_UNRESOLVED",
+    "time_status": [
+      "RESOLVED",
+      "NOT_RESOLVED",
+      "NOT_APPLICABLE",
+      "RANGE_UNRESOLVED"
+    ],
+    "resolved_times": [
+      "amplitude_damping_time_s",
+      "energy_damping_time_s",
+      "amplitude_growth_time_s",
+      "energy_growth_time_s"
+    ]
+  },
+  "equation_routes": [
+    {
+      "sector": "radial_l0",
+      "owner": "G05",
+      "operator_implemented": false
+    },
+    {
+      "sector": "dipole_polar_l1",
+      "owner": "G06",
+      "operator_implemented": false
+    },
+    {
+      "sector": "dipole_axial_l1",
+      "owner": "G06",
+      "operator_implemented": false
+    },
+    {
+      "sector": "polar_l_ge_2",
+      "owner": "G07",
+      "operator_implemented": false
+    },
+    {
+      "sector": "axial_l_ge_2",
+      "owner": "G08",
+      "operator_implemented": false
+    },
+    {
+      "sector": "slow_rotation_m_coupled",
+      "owner": "G21",
+      "operator_implemented": false
+    },
+    {
+      "sector": "rapid_rotation_m_coupled",
+      "owner": "G23",
+      "operator_implemented": false
+    }
+  ],
+  "routing_scope": "perfect/stratified-fluid equation families only; ell0 polar, ell1 separate, ell>=2 polar/axial, rotating fixed m coupled; later operator nodes own physical validity",
+  "wire": {
+    "schema": "ns_cowling.full_gr.conventions.v1",
+    "convention_fingerprint": "SHA256 of canonical JSON version+fields",
+    "omega_fields": [
+      "real",
+      "imag"
+    ],
+    "nullable": true,
+    "no_nonfinite": true,
+    "duplicate_keys_rejected": true,
+    "derived_observables": "signed frequency and pattern, rate_status, distinct growth/damping times; exact recomputation on read; finite-cutoff source retains null observables with reason"
+  },
+  "formula_ledger": [
+    {
+      "physical": "metric_signature",
+      "formula": "(-,+,+,+)",
+      "code": "Signature.MINUS_PLUS",
+      "unit": "1",
+      "scope": "all; no automatic signature conversion"
+    },
+    {
+      "physical": "phase",
+      "formula": "exp(-i omega t+i m phi)",
+      "code": "TimePhase.MINUS_I; azimuth_sign=1",
+      "unit": "1",
+      "scope": "signed complex coefficient"
+    },
+    {
+      "physical": "time",
+      "formula": "infinity_normalized coordinate time",
+      "code": "TimeNormalization.INFINITY",
+      "unit": "s",
+      "scope": "no finite-cutoff to vacuum redshift conversion"
+    },
+    {
+      "physical": "frequency",
+      "formula": "omega=omega_R+i omega_I",
+      "code": "ModePhase.omega_real,omega_imag",
+      "unit": "rad/s",
+      "scope": "each component nullable; signed"
+    },
+    {
+      "physical": "f",
+      "formula": "omega_R/(2 pi)",
+      "code": "observables.frequency_hz",
+      "unit": "Hz",
+      "scope": "inertial, signed"
+    },
+    {
+      "physical": "pattern",
+      "formula": "omega_R/(2 pi m)",
+      "code": "observables.pattern_frequency_hz",
+      "unit": "Hz",
+      "scope": "m != 0; null otherwise"
+    },
+    {
+      "physical": "uniform_rotation",
+      "formula": "sigma=omega-m Omega",
+      "code": "ConventionSpec.frame,rotation_rad_s",
+      "unit": "rad/s",
+      "scope": "coordinate rotation, not proper time"
+    },
+    {
+      "physical": "mass_scale",
+      "formula": "eta=GM omega/c^3",
+      "code": "to_dimensionless_omega",
+      "unit": "1",
+      "scope": "positive gravitational mass"
+    },
+    {
+      "physical": "geometric_mass",
+      "formula": "GM/c^2",
+      "code": "convert gravitational_mass",
+      "unit": "geom_m or geom_km",
+      "scope": "nominal solar GM"
+    },
+    {
+      "physical": "geometric_pressure_energy",
+      "formula": "G P/c^4 or G epsilon/c^4",
+      "code": "convert pressure or energy_density",
+      "unit": "geom_m^-2 or geom_km^-2",
+      "scope": "same dimension, distinct referent"
+    },
+    {
+      "physical": "mass_equivalent",
+      "formula": "rho_E=epsilon/c^2",
+      "code": "energy_density_to_mass_equivalent",
+      "unit": "kg/m^3",
+      "scope": "not rest-mass density"
+    },
+    {
+      "physical": "rest_mass",
+      "formula": "rho_0",
+      "code": "DensityKind.REST_MASS",
+      "unit": "kg/m^3",
+      "scope": "EOS relation required"
+    },
+    {
+      "physical": "baryon_number",
+      "formula": "n",
+      "code": "DensityKind.BARYON",
+      "unit": "m^-3 or fm^-3",
+      "scope": "not mass density"
+    },
+    {
+      "physical": "amplitude_time",
+      "formula": "1/abs(omega_I)",
+      "code": "observables.amplitude_time_s",
+      "unit": "s",
+      "scope": "rate resolved; damping or growth status"
+    },
+    {
+      "physical": "energy_time",
+      "formula": "1/(2 abs(omega_I))",
+      "code": "observables.energy_time_s",
+      "unit": "s",
+      "scope": "quadratic envelope, not generic canonical energy"
+    },
+    {
+      "physical": "outgoing",
+      "formula": "exp(+i omega r*/c)",
+      "code": "wave_log_derivatives",
+      "unit": "1",
+      "scope": "asymptotic inertial wave; scalar flux sign only"
+    },
+    {
+      "physical": "harmonics",
+      "formula": "unit CS Y_lm; D_A Y; STF Hessian",
+      "code": "harmonic_norms",
+      "unit": "1",
+      "scope": "tracefree vanishes l<2; no metric operator"
+    },
+    {
+      "physical": "gauge",
+      "formula": "delta Q -> delta Q-L_zeta Q0; xi -> xi+zeta",
+      "code": "Gauge; no implicit gauge map",
+      "unit": "depends on Q",
+      "scope": "Delta Q invariant; residual and boundary restrictions later"
+    }
+  ],
+  "scope": "G01 arithmetic, basis and routing contracts; no stellar eigenproblem, gauge solver, generic source component conversion or installed distribution"
+}

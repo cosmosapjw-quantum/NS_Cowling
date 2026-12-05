@@ -1,0 +1,14 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_invalid_smooth_grid_near_boundary ____________________
+
+    def test_invalid_smooth_grid_near_boundary():
+        eos=ConstantEnergy()
+        x=tov.solve_background_native(eos,eos.hc,surface_h=1e-4,source_backend="python_reference",native_samples=1025)
+>       with pytest.raises(ValueError):x.coefficients_on_s(np.nextafter(x.s[-1],np.inf))
+E       Failed: DID NOT RAISE ValueError
+
+python_frontend/tests/production/test_tov_contract.py:302: Failed
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_tov_contract.py::test_invalid_smooth_grid_near_boundary
+1 failed, 16 deselected in 0.57s

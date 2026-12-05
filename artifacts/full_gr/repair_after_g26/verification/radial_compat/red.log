@@ -1,0 +1,45 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_nearly_stationary_surface_phase_stays_inside_star ____________
+
+    def test_nearly_stationary_surface_phase_stays_inside_star():
+        eos = KRPolytrope(100., 1.)
+        star = solve_background(eos, central_h=eos.central_h_from_density(3.))
+        problem = RadialProblem(star, "equilibrated")
+        # Opposite signed phase mismatches bracket the stable fundamental.
+>       assert problem.phase(.15) == pytest.approx(-.0043864635, abs=2e-8)
+
+python_frontend/tests/full_gr/test_radial_initial_step.py:13:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+python_frontend/compose_modes/radial.py:206: in phase
+    return integrate(hi,inner)-integrate(hs,outer)
+python_frontend/compose_modes/radial.py:202: in integrate
+    sol=solve_ivp(rhs,(a,hm),[z],rtol=rtol,atol=rtol*.01,method="DOP853",
+/usr/lib/python3/dist-packages/scipy/integrate/_ivp/ivp.py:568: in solve_ivp
+    solver = method(fun, t0, y0, tf, vectorized=vectorized, **options)
+/usr/lib/python3/dist-packages/scipy/integrate/_ivp/rk.py:503: in __init__
+    super().__init__(fun, t0, y0, t_bound, max_step, rtol, atol,
+/usr/lib/python3/dist-packages/scipy/integrate/_ivp/rk.py:96: in __init__
+    self.h_abs = select_initial_step(
+/usr/lib/python3/dist-packages/scipy/integrate/_ivp/common.py:113: in select_initial_step
+    f1 = fun(t0 + h0 * direction, y1)
+/usr/lib/python3/dist-packages/scipy/integrate/_ivp/base.py:154: in fun
+    return self.fun_single(t, y)
+/usr/lib/python3/dist-packages/scipy/integrate/_ivp/base.py:23: in fun_wrapped
+    return np.asarray(fun(t, y), dtype=dtype)
+python_frontend/compose_modes/radial.py:196: in rhs
+    q=b.state_at_enthalpy(float(h));p,Q,W=self.coeff(q)
+python_frontend/compose_modes/background.py:321: in state_at_enthalpy
+    h=num(h,"h");need(self.surface_h<=h<=self.central_h,"outside integrated background")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ok = False, msg = 'outside integrated background', code = 'INVALID_INPUT'
+
+    def need(ok,msg,code="INVALID_INPUT"):
+>       if not ok:raise BackgroundError(code,msg)
+E       compose_modes.background.BackgroundError: INVALID_INPUT: outside integrated background
+
+python_frontend/compose_modes/background.py:28: BackgroundError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_radial_initial_step.py::test_nearly_stationary_surface_phase_stays_inside_star
+1 failed in 0.30s

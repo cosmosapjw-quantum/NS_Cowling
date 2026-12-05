@@ -1,0 +1,16 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_extra_nested_manifest_is_not_ignored ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-cosmosapjw/pytest-797/test_extra_nested_manifest_is_0')
+
+    def test_extra_nested_manifest_is_not_ignored(tmp_path):
+        m.write(tmp_path/"payload_manifest.json",dict(schema="ns_cowling.full_gr.G19.payload.v1",files={}))
+        p=tmp_path/"sub";p.mkdir();(p/"payload_manifest.json").write_text("unexpected")
+>       with pytest.raises(m.ReleaseError):m.check_packet(tmp_path)
+E       Failed: DID NOT RAISE ReleaseError
+
+python_frontend/tests/full_gr/test_g19_acceptance.py:37: Failed
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_g19_acceptance.py::test_extra_nested_manifest_is_not_ignored
+1 failed, 4 deselected in 0.06s

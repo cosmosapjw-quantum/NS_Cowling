@@ -1,0 +1,264 @@
+{
+  "schema": "ns_cowling.full_gr.partial_node_repair.v1",
+  "base_commit": "5ef55ddc70fb42489438b147d862267b077d5a5a",
+  "base_tree": "bc6a768d15ba16776153f08cab14a18a3610294e",
+  "scope": [
+    "G19",
+    "G21",
+    "G22",
+    "G25"
+  ],
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "historical_node_receipts": {
+    "G19": "56cb720f6d48c355911900cf91b85caa8161f28eb0d04def420e7543e80c42f3",
+    "G21": "2a4f0be609a79ec81f16ffcf0c43fefddc849a3e58a43cee94f4928a74bf3ef0",
+    "G22": "28a0bba66e33c8b04ae734b1157b7131a27ea5e99531c6aff6182343fa8966df",
+    "G25": "d90327938449f4699cebaeed247c4c1388936650d0f3e50e3cce165393661154"
+  },
+  "changes": {
+    "python_frontend/compose_modes/background.py": {
+      "old_sha256": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075",
+      "new_sha256": "91333f7097c4c06bfc238e81fa53445eb0288e97b6d052eea6a1f519155d4703"
+    },
+    "python_frontend/compose_modes/radial_hp.py": {
+      "old_sha256": null,
+      "new_sha256": "390bcf8262c62b35ef22807f52ffb12533ab19527d6d1dc3481c5709af9924f4"
+    },
+    "python_frontend/compose_modes/elastic_polar.py": {
+      "old_sha256": null,
+      "new_sha256": "1751524f2b84212fc9434d126061929a9daaf5d0d55882cf01c4547d01aeca5a"
+    },
+    "python_frontend/tests/full_gr/test_blocker_repairs.py": {
+      "old_sha256": null,
+      "new_sha256": "18e1ca10ffdc585ccafe5cf1486392fa1094050d87c12e1a955d17b10546cbbb"
+    },
+    "scripts/validate_full_gr_epoch.py": {
+      "old_sha256": "824149d86bb997a2aaef3e6b23d1ebf944e2e7592ffd42f96d6084c33763ec78",
+      "new_sha256": "b63737a336fd7d02466306a055783b403f76a49925a59ea8ef0471237f7bb47c"
+    },
+    "specs/full_gr/dag_status.json": {
+      "old_sha256": "7dba1667917742f7390eff71d029cb0a27fb10b065f68fa1469661e966ebf450",
+      "new_sha256": "61e7d7e497f6fb7f1e46474c57a74c171a8b2d5bb748437126ee4866facf07c0"
+    },
+    "docs/full_gr/partial_node_repair_20261202.md": {
+      "old_sha256": null,
+      "new_sha256": "9f06e7c66232eaf4e2a792c273698c90b5bf984218c13b6f8c91ade318080d91"
+    }
+  },
+  "acceptance": [
+    {
+      "id": "AC-G19-01",
+      "criterion": "구대칭 mandatory capability 행렬의 각 claim이 실제 operator·BC·독립 benchmark·오차예산·installed 결과에 연결되고 missing/failed evidence가 있으면 해당 claim을 지원으로 발표하지 않는다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G19-02",
+      "criterion": "새로 추출한 candidate에서 radial·polar·axial·저주파/고차·interface 중 릴리스 mandatory 대표와 오류/미해결 사례를 재현하며 설치·재개·결과 해석 문서가 실행 결과와 일치한다.",
+      "status": "PARTIAL_SCOPED"
+    },
+    {
+      "id": "AC-G19-03",
+      "criterion": "legacy Cowling v1 결과와 새 GR 결과를 별도 물리 모델로 표시하고 기존 strict migration 실패·source 제한·public redistribution 상태를 보존한다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G19-04",
+      "criterion": "지원 범위·정확도·미해결 문제·유한 영역 count 의미를 명시한 release manifest와 complete evidence를 보존하고 source/build artifact identity를 검증한 뒤 작업 임시 파일을 정리한다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G21-01",
+      "criterion": "Newtonian weak-field r-mode branch가 ω_co=−2mΩ/[l(l+1)]의 채택 컨벤션으로 수렴하고 m/Ω sign 변환이 일관된다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G21-02",
+      "criterion": "동일 barotropic reference 모델에서 GR hybrid eigenfunctions와 frequency를 Lockitch et al.의 지정 표/모델과 비교하며 pure-axial ansatz로 강제하지 않는다.",
+      "status": "PARTIAL_SCOPED"
+    },
+    {
+      "id": "AC-G21-03",
+      "criterion": "l truncation 및 Ω-order 증가에 대한 변화가 오차예산 이내이고, lowest-order singular operator의 격자의존 roots를 resolved discrete mode로 승인하지 않는다.",
+      "status": "PARTIAL_SCOPED"
+    },
+    {
+      "id": "AC-G21-04",
+      "criterion": "CFS 후보의 inertial/corotating pattern speed, canonical-energy/flux sign 및 Imω를 구분 저장하며, 순성장률을 보고할 경우 독립 energy-flux 또는 outgoing 계산과 합의한다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G22-01",
+      "criterion": "Ω→0에서 동일 EOS/central state의 TOV M,R,metric을 회수하고 작은 Ω에서 G20의 M/J/Q와 truncation 불확도 내 합의한다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G22-02",
+      "criterion": "균일 회전 reference sequence의 M,J,equatorial/polar radii를 독립 RNS/LORENE 또는 동등한 equilibrium 결과와 비교한다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G22-03",
+      "criterion": "grid refinement에서 Einstein/virial residual과 surface shape가 수렴하고, mass-shedding 접근시 남는 오차를 명시한다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G22-04",
+      "criterion": "선택한 differential j-law 입력을 지원할 때 rotation-law 및 integrability residual을 검사하며, 임의 Ω(r,θ) 배열을 자동 평형으로 승인하지 않는다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G25-01",
+      "criterion": "μ→0에서 matched fluid/fullGR operator와 spectrum을 회수하고 임의의 ghost traction constraints가 남지 않는다.",
+      "status": "PARTIAL_SCOPED"
+    },
+    {
+      "id": "AC-G25-02",
+      "criterion": "isotropic local medium에서 c_T²=μc²/(ε+p)의 shear-wave limit과 traction-free thin-shell torsional limit을 확인한다.",
+      "status": "PASS_SCOPED"
+    },
+    {
+      "id": "AC-G25-03",
+      "criterion": "Samuelsson–Andersson의 정확히 복원한 background/material model에서 Table 4 real t-mode frequencies와 Table 2/3 w-mode subset을 비교한다.",
+      "status": "PARTIAL_SCOPED"
+    },
+    {
+      "id": "AC-G25-04",
+      "criterion": "crust-core/surface traction jump와 slip 조건이 만족되고 Imω가 수치 바닥 아래면 DAMPING_UNRESOLVED 또는 불확도에 근거한 bound를 반환한다.",
+      "status": "PASS_SCOPED"
+    }
+  ],
+  "acceptance_counts": {
+    "PASS_SCOPED": 91,
+    "PARTIAL_SCOPED": 5,
+    "NOT_RUN": 32
+  },
+  "promotions": [
+    "AC-G22-01",
+    "AC-G22-02"
+  ],
+  "repaired_subproblems": {
+    "G19": [
+      "CSS endpoint red-green native/Python",
+      "radial n8 P2 accuracy target",
+      "offline wheel install, 4 tests"
+    ],
+    "G21": [
+      "exact local source PDF anchor verification",
+      "dominant U2 figure comparison",
+      "branch search narrower, secondary target remains missed"
+    ],
+    "G22": [
+      "20 independent LORENE runs",
+      "finite small-spin coefficient/remainder agreement"
+    ],
+    "G25": [
+      "A2(a) approximate root with two exterior methods",
+      "local polar block and two exterior BVPs",
+      "four finite-mu local candidates and total traction check"
+    ]
+  },
+  "unresolved": {
+    "G19": "historical admission withheld claims remain; no complete public adapter/envelope",
+    "G21": "secondary reference mismatch, all-component profile, O3, nonbarotropic regularization, radiative spectrum",
+    "G25": "exact DH inputs, full zero-shear spectral and damping envelopes, family identity, global count",
+    "release": "NOT_CERTIFIED"
+  },
+  "test_counts": {
+    "regression_passed": 438,
+    "installed_focused_passed": 4
+  },
+  "independent_subagent": "NOT_RUN_UNAVAILABLE",
+  "next_node": "G26",
+  "preserved_outputs": {
+    "artifacts/full_gr/repair_20261202/css_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/css_green.log": "713cb745db13ebdb750562e8ee8425b1a4f6a828300a8863d3e4b604a9a1ff73",
+    "artifacts/full_gr/repair_20261202/css_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/repair_20261202/css_red.log": "6b2c043d86bd809b7d96b3c6817fac3393ca9066c32178d660e953c5a15434ea",
+    "artifacts/full_gr/repair_20261202/final_focused.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/final_focused.log": "16a1e7fd4d6835c2d69825b400f264e4e3f782e3368a260701edff04030ddc06",
+    "artifacts/full_gr/repair_20261202/g19_backup_verify.log": "01ab57b4728c19a29353cef7f477772325170101779759a3e600d85d3138ba7d",
+    "artifacts/full_gr/repair_20261202/g19_radial.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g19_radial.json": "a78d865451153749b2e1cff2f2c002e6736689eb5de6d11ff91918259260c5c9",
+    "artifacts/full_gr/repair_20261202/g19_radial.log": "5844869f49e2b812d3e596eaf163b8a601540ba35659c601fe2decc1f9b7af62",
+    "artifacts/full_gr/repair_20261202/g19_radial.py": "3a413dc2308cbb1dbe408e52848344dd521b906c1501fcdc4f74809cfdb4fc6d",
+    "artifacts/full_gr/repair_20261202/g21_anchor_check.log": "d0c518becd7d1c46ce92834c03df313e0814739192df355605a78014473347cf",
+    "artifacts/full_gr/repair_20261202/g21_cutoff.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g21_cutoff.log": "7b97ee5f3c86ca1f0979dafc95e5d7d2d4af53199148ac93a173f3a6831a338f",
+    "artifacts/full_gr/repair_20261202/g21_cutoff_probe.json": "129a4b2a677f97e96068e20267f21178fefff496e4bbb88833a9303e0b9b6618",
+    "artifacts/full_gr/repair_20261202/g21_cutoff_probe.py": "795277140c7083a6417eb616f0be7dc9c074be65485dd5e13585541b32defdd6",
+    "artifacts/full_gr/repair_20261202/g21_profile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g21_profile.log": "a7284182b1e2f590cc5f3db4a38206c4ba7dafa660ad63cd0f077a3598f0165a",
+    "artifacts/full_gr/repair_20261202/g21_profile_probe.json": "30559bea225259e84b2640d534a8890de9cddff4d9f4c76ed02d41ce94be1d4f",
+    "artifacts/full_gr/repair_20261202/g21_profile_probe.py": "4b8ec98782f4c16405837343675a3cc261f9e2443eaeadb7968625c39a63d28c",
+    "artifacts/full_gr/repair_20261202/g21_source.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g21_source.log": "6f878d0a62dfb43725709dd86a566ee3d6c6869b73043a080263e4999612d5b3",
+    "artifacts/full_gr/repair_20261202/g22_assess.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g22_assess.json": "35bafac8ea6bb8a6addbe3983e71f01ebedae698edb40779828b348108518afa",
+    "artifacts/full_gr/repair_20261202/g22_assess.log": "238cb0c663393250656a59733f661ef8cbdd218663bf49307ae675668e056ff7",
+    "artifacts/full_gr/repair_20261202/g22_assess.py": "65b58467f8d5589546e3f5b205e5266e1589b7bfce7c35020af593e4957f80d3",
+    "artifacts/full_gr/repair_20261202/g22_truncation.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g22_truncation.json": "6258dff12e15f63410b2d62a69e61554fad95377d4e938956608e34001d9b3f6",
+    "artifacts/full_gr/repair_20261202/g22_truncation.log": "6258dff12e15f63410b2d62a69e61554fad95377d4e938956608e34001d9b3f6",
+    "artifacts/full_gr/repair_20261202/g22_truncation.py": "f4e0c4d5cd8180a9ca6400e6022ca5122abaa3cb235a113ea20f0c0aba8f8af5",
+    "artifacts/full_gr/repair_20261202/g25_a2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g25_a2.log": "0ea7baba2515563e84fcfeb0ff1bfc776810ca2aa498cd71038cc96816c9460e",
+    "artifacts/full_gr/repair_20261202/g25_a2_probe.json": "a35772c2423a03132a302a615a5f9336b255165ebe5b5f1f72f1397295708f44",
+    "artifacts/full_gr/repair_20261202/g25_a2_probe.py": "09d9d16bc1734565df7f71cfd94417e51dca6c087ad0adb194e745567bd8d4f7",
+    "artifacts/full_gr/repair_20261202/g25_polar_continuation.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g25_polar_continuation.json": "6e71417cc971b3ef9186f912b7f215e36c357ab42f32b821e883d41a628b25a8",
+    "artifacts/full_gr/repair_20261202/g25_polar_continuation.log": "46b4ea90badab3851f806228ee289d4ccac4b560b6be9e8687521bfbade2eb06",
+    "artifacts/full_gr/repair_20261202/g25_polar_continuation.py": "c50886c17c9b44910095d3897950c3ba4d50175a897d9e654ed8b05500ec9864",
+    "artifacts/full_gr/repair_20261202/g25_polar_limit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g25_polar_limit.json": "dc62537799f49bed7afb77abc475ba0a859fc3cc6df07fb7f058ddb6befbdc17",
+    "artifacts/full_gr/repair_20261202/g25_polar_limit.log": "741b92239885e61845ebbfe31369bec735e54037e05d98dd9f9b6c74b4e7d76a",
+    "artifacts/full_gr/repair_20261202/g25_polar_limit.py": "e5d2d5e63165f442b8e3a9902458b2981901ab3f4c2b915b5f484ae3ff061e78",
+    "artifacts/full_gr/repair_20261202/g25_polar_shell.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/g25_polar_shell.json": "2cca928f7e6b0013bc39da19ca2d98810107ae9997104caf9bffcf75b7181cf9",
+    "artifacts/full_gr/repair_20261202/g25_polar_shell.log": "0104e14ef14ff609e92ca85fe05894df56f7449d32ac821b6cd86043150ec317",
+    "artifacts/full_gr/repair_20261202/g25_polar_shell.py": "7a4690b8ee6dc5786d369c310acce897d5b087210d066cabfc88ffc6f7c017dd",
+    "artifacts/full_gr/repair_20261202/local_source_identity.sha256": "28b29a2b27873580d25fa60f6617b93c60c9351b221d1cc3b5f3b756b635ba4d",
+    "artifacts/full_gr/repair_20261202/lorene_build.log": "f22c36110f22063b3e9c38cf06d481b9789da541b51a5c0555d809fb50e1ee41",
+    "artifacts/full_gr/repair_20261202/lorene_dependencies.log": "29c6c6ccb6ba3f8db48f5f6bf6da4e0cc80e7c711ddcd8bdca91d470c82519c0",
+    "artifacts/full_gr/repair_20261202/lorene_download.log": "352e2c491b58d29443cf955d8214481ca3cc78c2a14a3422037d4175de9cbcb5",
+    "artifacts/full_gr/repair_20261202/lorene_far.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/lorene_far.log": "43092bad74cf08e0514462af6bedadbe5bac7287564e131f97476986105f77fb",
+    "artifacts/full_gr/repair_20261202/lorene_far_build.log": "f3893034f59673e6d2be304f4089849b66fa6aca3f3e91bd28a74ecf03279dcd",
+    "artifacts/full_gr/repair_20261202/lorene_far_results.json": "ebf22e70eb2b5b2bf1536d4cd637268e91d492b810976ca20a3d484eddd9172b",
+    "artifacts/full_gr/repair_20261202/lorene_observer_build.log": "f25ad2ec65cd630f619d361fec339faa532d54aaec98f6d49532d8b8cd558ee2",
+    "artifacts/full_gr/repair_20261202/lorene_packages.sha256": "adf24c72f4a737181e542b91c0a061c7ed9d0477d634ce2cdb8f48c3ee2eaa5a",
+    "artifacts/full_gr/repair_20261202/lorene_results.json": "aaa77ab7edbe8ec893bc9bc7da4f3ad8e3640c2be8a6a3f44edebbf4cad8b112",
+    "artifacts/full_gr/repair_20261202/lorene_run.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/lorene_run.log": "408b31668f107d43ba5f0e50f972e62a379dc9db6f025678b075006f7d946d2c",
+    "artifacts/full_gr/repair_20261202/native_reuse.sha256": "73c1325f45b7a411e9807fa6ac8d94263dce2cd7e2deb9dd3eaf3cb8d8627a21",
+    "artifacts/full_gr/repair_20261202/regression.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/regression.log": "1590694f11344f685d670b8fa419334153604e5e3ce6a1b754d8305df115be54",
+    "artifacts/full_gr/repair_20261202/run_lorene.py": "4721ff539834c550a39a123fa7e38115e4bf91dc65b1aa657af492a01f0f53f6",
+    "artifacts/full_gr/repair_20261202/run_lorene_far.py": "ab130fe4e2be7f0d6ba39ceaaff33d20510a1ac08840922e1d2ecfd6a0403aba",
+    "artifacts/full_gr/repair_20261202/test_env.sh": "9a90ddd799519e216b91a94ad904cddeacee7dbfb0a54b2cb0af7cf1a5ba1e4e",
+    "artifacts/full_gr/repair_20261202/validation_summary.json": "39b06f5daf17644c879b378ab426c660fe141973b50246eb8b7d1e32bc74343c",
+    "artifacts/full_gr/repair_20261202/validator.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/validator.log": "39b06f5daf17644c879b378ab426c660fe141973b50246eb8b7d1e32bc74343c",
+    "artifacts/full_gr/repair_20261202/wheel.sha256": "101e846d28adc1a5a061a5e7193c4f2cde25a86bcc07d977cc253628f5ee5696",
+    "artifacts/full_gr/repair_20261202/wheel_build.log": "c1894e3585606f677d11c8ea4513c7b7096a1e186ee4b29a7acddd7e775739a2",
+    "artifacts/full_gr/repair_20261202/wheel_import.log": "8bc627052286a261119d4fb533d733634b50e3d9dbdd00882ffb2025d8a96772",
+    "artifacts/full_gr/repair_20261202/wheel_install.log": "bc314ff29a11faf8bd28dde8d7c55010723a7d3d09c04ad7f28f3828033d6010",
+    "artifacts/full_gr/repair_20261202/wheel_test.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/repair_20261202/wheel_test.log": "43a36e062be95387a02fc672c2fac66982bc81772d78a1ef5851f7874b809966",
+    "python_frontend/compose_modes/background.py": "91333f7097c4c06bfc238e81fa53445eb0288e97b6d052eea6a1f519155d4703",
+    "python_frontend/compose_modes/radial_hp.py": "390bcf8262c62b35ef22807f52ffb12533ab19527d6d1dc3481c5709af9924f4",
+    "python_frontend/compose_modes/elastic_polar.py": "1751524f2b84212fc9434d126061929a9daaf5d0d55882cf01c4547d01aeca5a",
+    "python_frontend/tests/full_gr/test_blocker_repairs.py": "18e1ca10ffdc585ccafe5cf1486392fa1094050d87c12e1a955d17b10546cbbb",
+    "scripts/validate_full_gr_epoch.py": "b63737a336fd7d02466306a055783b403f76a49925a59ea8ef0471237f7bb47c",
+    "specs/full_gr/dag_status.json": "61e7d7e497f6fb7f1e46474c57a74c171a8b2d5bb748437126ee4866facf07c0",
+    "docs/full_gr/partial_node_repair_20261202.md": "9f06e7c66232eaf4e2a792c273698c90b5bf984218c13b6f8c91ade318080d91"
+  }
+}

@@ -1,0 +1,1070 @@
+{
+  "schema": "ns_cowling.full_gr.node_execution.v1",
+  "epoch": "full-gr-general-modes-v1-20261201",
+  "node_id": "G17",
+  "source_commit": "5f308166634ffcd41c549ae1f11116ca6e825d28",
+  "source_tree": "b59570112cf72dea69c697b4aed3e27750dfffa9",
+  "state": "PASS_SCOPED",
+  "scope": "General versioned scoped public API, real local native analytic-star calculations, installed distribution and case-level restart. Continuum inversion, unsupported matter/rotation and global spectrum/accuracy not certified.",
+  "input_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e",
+    "artifacts/full_gr/G16_node_record.json": "187ae4309165e34d47390528ef91e924bbae0bd366f44ae93efcf7c85d988765",
+    "artifacts/full_gr/G16/finite_audit.json": "a5cc76e8b0aa2d575271c2eaa2aa3d5ed3151e92e9406c036ed16b515e7d4da5",
+    "artifacts/full_gr/G13/finite_audit.json": "676b924b8d53f267daa034d0bbb753bca6d0667318fa2ba828b8394a3bd0abe8",
+    "artifacts/full_gr/G11/finite_audit.json": "d52c7ae48717b93caab7086e8992e5ec29ff3e8468c1d2cb28b35dca78d76dbf",
+    "requirements/production-reference.lock": "641835406f516c6b2dab806fcc63aa98504c1d52e772594d0959bc0cf2e98333",
+    "python_frontend/compose_cowling/run_contract.py": "51f0ce23098d9b0a6f06a40354f15af1c1e93f4bb2243dc2d1b8860f1517ef4b",
+    "python_frontend/compose_cowling/_run_worker.py": "f9b89074cebb897f03d0f164b5e3ef3ee1d3b9b363e01a3a615ba8e921484e15",
+    "python_frontend/compose_eos/production_contract.py": "050b3002f9f212995be775cb92bf146a01c8da674bc0396273885820181c5b1e"
+  },
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "predecessor_modified_input_hashes": {
+    "scripts/validate_full_gr_epoch.py": "2ab1fa1144ee8cf2016573e7847629b851ca56f6aca3a2e8e20fc4ceab9e0b50",
+    "specs/full_gr/dag_status.json": "4ab0648aed7d665c6d6c77d4d57925a028abde89e22b4020e4eb4feaf246acf9"
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "instruction": "사용자 요청을 주어진 모델에서의 spectrum solve, forced response, branch tracking 세 연산으로 나누고 각 연산의 성공 의미를 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Separate spectrum/forced response/profile assignment, explicit scoped dispatch.",
+      "artifact": "theory/fullgr/public_contract.md"
+    },
+    {
+      "stage": "R2",
+      "instruction": "기존 production_contract, run_contract receipt/reuse, worker의 f/p1 제한과 G11/G13의 복소근·identity 결과를 읽어 보존할 계약과 새 필드를 구분한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Read frozen legacy public contracts and G11/G13 evidence; no change to legacy source.",
+      "artifact": "theory/fullgr/public_contract.md"
+    },
+    {
+      "stage": "R3",
+      "instruction": "배경 모델·operator·BC·주파수 sheet·root와 label의 동치 관계를 정의하며 eigenfunction phase/gauge 차이를 byte mismatch와 혼동하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Distinguish physical, numerical, root and family identities; phase not byte identity.",
+      "artifact": "theory/fullgr/public_contract.md"
+    },
+    {
+      "stage": "R4",
+      "instruction": "고정 mode-name map, generic modes[]+alias, opaque solver dump를 비교하고 generic record와 명시적 compatibility alias를 선택한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "General modes array, explicit units, no silent alias or fallback.",
+      "artifact": "theory/fullgr/public_contract.md"
+    },
+    {
+      "stage": "R5",
+      "instruction": "exp(−iωt)에서 f=Reω/2π, amplitude rate=−Imω, damped τ=1/(−Imω)의 사상을 유도하고 unstable/neutral/uncertain 결과의 표현을 정의한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Signed radial omega2, exp(-i omega t), amplitude/energy times, Wolfram algebra and tests.",
+      "artifact": "theory/fullgr/public_contract.md"
+    },
+    {
+      "stage": "R6",
+      "instruction": "m/−m, harmonic phase, units, real/complex conjugation, near-zero damping, degenerate subspace가 serialization·cache identity에 주는 영향을 확인한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "m degeneracy and conjugation, profile phase, nullable multiplicity.",
+      "artifact": "theory/fullgr/public_contract.md"
+    },
+    {
+      "stage": "R7",
+      "instruction": "임의 pole list·빈 count-matched domain·continuum·unstable root의 작은 완전 예제를 직렬화/복원하여 의미 손실이 없는지 검산한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual radial/QNM/count/response and nine-record roundtrip fixture.",
+      "artifact": "theory/fullgr/public_contract.md"
+    },
+    {
+      "stage": "R8",
+      "instruction": "실행 완료, root 발견, label 식별, 오차목표 통과, 영역 count 합의를 독립 상태로 채택하고 aggregate status는 사용자가 요청한 claim만 결합한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Separate execution, root, family, accuracy and counts; no G16 accuracy inheritance.",
+      "artifact": "theory/fullgr/public_contract.md"
+    },
+    {
+      "stage": "R9",
+      "instruction": "request/result JSON schema와 semantic validator의 책임을 나누고 이론상 admissible하지만 미구현인 조합은 UNSUPPORTED_MODEL로 전달한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Structural schema and stricter semantic validation, unsupported scope typed.",
+      "artifact": "theory/fullgr/public_contract.md"
+    },
+    {
+      "stage": "R10",
+      "instruction": "공개 API 예제·결과 해석·reproduction 계약과 dependency identity를 기록하여 G18/G19가 실제 설치본으로 실행하도록 한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Document actual local installed source/build and restart receipts.",
+      "artifact": "theory/fullgr/public_contract.md"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "instruction": "기존 compose-cowling v1 accepted/unresolved/error 예제와 재개 규칙을 기준으로 고정하고 새 CLI 이름·schema version을 명시한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Freeze old legacy source; new compose-modes CLI and full-GR v1 schemas.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    },
+    {
+      "stage": "C2",
+      "instruction": "run_contract의 source receipt·atomic commit marker·process worker를 공통 infrastructure로 추출할 영향 범위를 정하고 기존 수치 경로는 보존한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Reuse exact existing atomic I/O primitives, isolated process, no old runtime edit.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    },
+    {
+      "stage": "C3",
+      "instruction": "complex numbers는 real/imag/unit 객체로 저장하고 modes/regions/continua를 별도 collection으로 유지하며 strict finite numeric validation을 적용한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Finite wire quantities and separate typed collections; null preserves uncertainty.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    },
+    {
+      "stage": "C4",
+      "instruction": "입력 크기·case 수·contour budget·process workers를 명시적으로 제한하고 restart granularity를 background/operator/domain/case 단위 dependency로 설계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Bounded 12-case campaign, per-case dependency keys; whole affected case recomputation, no persistent dense-background cache.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    },
+    {
+      "stage": "C5",
+      "instruction": "완결된 run/resume/inspect API와 CLI를 작성하고 unsupported coupling·missing compiler·incomplete region의 typed error를 구현한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Run/resume/inspect, native build, actual physics dispatch, explicit failures.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    },
+    {
+      "stage": "C6",
+      "instruction": "JSON round-trip, unknown field/version, duplicate IDs, interrupted marker, changed source/BC/closure/domain/precision, failed worker, mixed-case 상태를 집중 테스트한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual tests: duplicate/version/nonfinite, corruption/marker, source/domain/sheet/closure/BC/precision/kernel profile, compiler/timeout.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    },
+    {
+      "stage": "C7",
+      "instruction": "API/CLI가 같은 실제 kernel·convention·BC를 호출하는지 mode/operator receipt로 확인하고 silent Cowling fallback을 탐지한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Installed native radial exact API/CLI parity, actual polar/axial and forced response; no Cowling fallback.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    },
+    {
+      "stage": "C8",
+      "instruction": "clean wheel/sdist 설치 후 immutable source/data closure와 재개 비용·cache hit를 측정하고 parser benchmark를 과학 solver 속도로 보고하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Fresh local venv via sdist to wheel, hash-locked dependencies, source closure and zero solver work on resume.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    },
+    {
+      "stage": "C9",
+      "instruction": "공개 계약을 한 차례 검토하여 positive-only legacy restriction 잔재와 τ 부호·uncertainty 손실을 고치고 영향받은 테스트만 반복한다.",
+      "status": "PARTIAL_INDEPENDENT_REVIEW_NOT_RUN",
+      "scope": "Same-context review fixed uncounted rank-one G13 samples; independent reviewer not available.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    },
+    {
+      "stage": "C10",
+      "instruction": "설치·실행·재개 예제, 검증 로그, 실제 source/binary hashes, exit semantics를 인계하고 저작권/배포 상태를 runtime 성공과 별도로 기록한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Preserve campaign, previous failures, installation and regression evidence; local package backup; license blocker unchanged.",
+      "artifact": "artifacts/full_gr/G17/campaign_result.json"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-G17-01",
+      "criterion": "기존 compose-cowling v1의 의미를 보존하면서 새 API가 임의 길이의 modes[]와 복소ω, explicit sector/ell/m, 독립 root·identity·accuracy 상태를 round-trip한다.",
+      "status": "PASS_SCOPED",
+      "scope": "Actual complex modes and signed radial cases, nine-mode roundtrip with null and arbitrary array; existing v1 unchanged.",
+      "evidence": "artifacts/full_gr/G17/campaign_result.json",
+      "sha256": "f2e0c7c27e29bcb58d2383ad64b237e531ebb48532bf7bbf261fd0be1882a41f"
+    },
+    {
+      "id": "AC-G17-02",
+      "criterion": "지정 영역에 근이 없다는 검증, 탐색 미완료, 물리 입력 거부, 환경 실패, unresolved label, 연속스펙트럼 결과가 구별되어 출력되고 어느 경우도 null을 0Hz로 바꾸지 않는다.",
+      "status": "PASS_SCOPED",
+      "scope": "Count-matched empty vs incomplete, unsupported, rejected input, worker failure, unresolved labels, zero and branch-cut not-evaluated records.",
+      "evidence": "artifacts/full_gr/G17/campaign_result.json",
+      "sha256": "f2e0c7c27e29bcb58d2383ad64b237e531ebb48532bf7bbf261fd0be1882a41f"
+    },
+    {
+      "id": "AC-G17-03",
+      "criterion": "동일 입력은 검증된 완료 결과를 재사용하고 EOS/closure/BC/complex-domain/sheet/precision/kernel 변경과 interrupted commit은 영향을 받는 계산을 재수행하며 과거 attempt를 보존한다.",
+      "status": "PASS_SCOPED",
+      "scope": "Verified completed result reuse and affected-case reruns for changed inputs, source bytes, compiler profile, broken marker and corrupted result; failure attempt history preserved.",
+      "evidence": "artifacts/full_gr/G17/campaign_result.json",
+      "sha256": "f2e0c7c27e29bcb58d2383ad64b237e531ebb48532bf7bbf261fd0be1882a41f"
+    },
+    {
+      "id": "AC-G17-04",
+      "criterion": "실제 clean install에서 API와 CLI의 동일 사례 결과·provenance가 일치하고 source/build/data closure, 명시적 backend, finite error/status 처리, process isolation이 검증된다.",
+      "status": "PASS_SCOPED",
+      "scope": "Final sdist-built wheel installed outside checkout; 124 source/schema hashes, actual same native API/CLI result; missing compiler and process timeout typed. Scoped Linux local profile only.",
+      "evidence": "artifacts/full_gr/G17/campaign_result.json",
+      "sha256": "f2e0c7c27e29bcb58d2383ad64b237e531ebb48532bf7bbf261fd0be1882a41f"
+    }
+  ],
+  "commands": [
+    {
+      "command": "red",
+      "exit_code": 2,
+      "log": "artifacts/full_gr/G17/red.log",
+      "sha256": "69d7e86cb447e7079a5d153e0969a1607f19d241c55e9796f322cb89578731a7"
+    },
+    {
+      "command": "green",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G17/green.log",
+      "sha256": "b1b71f754b5df16da9dacd727d80b8aef00ca43f62f17c599c06d65e697af750"
+    },
+    {
+      "command": "focused",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G17/focused.log",
+      "sha256": "cca6900aea32d138b7e6fae0946ee36ac05e0792309839ad7910df573508b5cd"
+    },
+    {
+      "command": "response_red",
+      "exit_code": 1,
+      "log": "artifacts/full_gr/G17/response_red.log",
+      "sha256": "e0d5a850d354dcab65831e9ca79aa522dea4e49e3c320f5176214f11ea665fed"
+    },
+    {
+      "command": "response_green",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G17/response_green.log",
+      "sha256": "212018acbbabc88dae63e48d6a64e349a6cb27f3b20e725dd0a326165bd30b55"
+    },
+    {
+      "command": "track_red",
+      "exit_code": 1,
+      "log": "artifacts/full_gr/G17/track_red.log",
+      "sha256": "3c1d829905375698c726bf19c7fcd607d648c2390f9dd9372efa53a404bb27d6"
+    },
+    {
+      "command": "track_green",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G17/track_green.log",
+      "sha256": "3aeede3d4284b573d2521427d779b310ea01813d3fa03e80c4f57b8c16ca5292"
+    },
+    {
+      "command": "campaign",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G17/campaign.log",
+      "sha256": "8056574af4af470a42eef9c06097bb6eb3d1c97040787cc3bfb2d6a6a763c993"
+    },
+    {
+      "command": "before_track_regression",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G17/before_track_regression.log",
+      "sha256": "7676de4b0ed5a7c643c6263b49bda0f9397abca7cb3d7d6e731fb15469ddef4b"
+    },
+    {
+      "command": "regression",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G17/regression.log",
+      "sha256": "c48a04753d3497d0e38b75816bd88821d4ea94c5f7aa5291cf21601d481f3538"
+    },
+    {
+      "command": "validator",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G17/validator.log",
+      "sha256": "fcb84de93cc7ba3d597053302396772c74b3b1061b9aae95470b3fc37cc7ff9e"
+    }
+  ],
+  "failures": [
+    "Initial missing module red is not behavioral red.",
+    "Worker environment drift fixed; initial response NumPy scalar rejected, behavioral red/green fixed.",
+    "Initial empty alternate count hit resource ceiling; rebalanced case budgets without relaxing target.",
+    "Actual G13 unknown algebraic multiplicity rejected by initial contract; corrected and final campaign/installation repeated.",
+    "Wolfram context timeout, direct symbolic evaluator returned algebraic checks. No fresh native reviewer; no new literature claim.",
+    "No persistent cross-case background cache; unsupported models, continuum inversion, full accuracy and release remain unverified."
+  ],
+  "validation_summary": {
+    "counts": {
+      "executed": 12,
+      "reused": 0,
+      "status": {
+        "COMPLETED": 9,
+        "UNSUPPORTED_MODEL": 1,
+        "REJECTED_INPUT": 1,
+        "WORKER_FAILED": 1
+      },
+      "reported_operator_evaluations": 179218,
+      "unknown_evaluation_cases": 1
+    },
+    "source_sha256": "499bebb57e7ed6b1d0bb84eabe4df7afac4eb58cb32046649dfda352510e8eb5",
+    "source_files": 124,
+    "installed_binary_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+    "installed_resume": {
+      "executed": 0,
+      "reused": 1,
+      "status": {
+        "COMPLETED": 1
+      },
+      "reported_operator_evaluations": 0,
+      "unknown_evaluation_cases": 0
+    },
+    "final_regression": 335,
+    "prior_regression": 356,
+    "actual_branch_assignments": 3,
+    "actual_modes": {
+      "radial_stable": [
+        {
+          "mode_id": "radial-0",
+          "sector": "radial",
+          "ell": 0,
+          "m": 0,
+          "omega": {
+            "real": 13429.117397624033,
+            "imag": 0.0,
+            "unit": "rad/s"
+          },
+          "root_status": "SIGNED_RADIAL_ROOT_VALIDATED",
+          "identity_status": "IDENTIFIED_SCOPED",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "ABSENT_BY_MODEL",
+          "imag_error_rad_s": 0.0,
+          "multiplicity": 1,
+          "family": "radial",
+          "overtone": 0,
+          "signed_omega2": {
+            "real": 180341194.0791685,
+            "imag": null,
+            "unit": "rad2/s2"
+          },
+          "evidence": {
+            "omega2": 180341194.0791685,
+            "node_count": 0,
+            "stability": "STABLE",
+            "frequency_khz": 2.1373104151932347,
+            "growth_rate": null,
+            "omega2_uncertainty": 1144.5306573189416,
+            "residuals": {
+              "lambda_dimensionless": 0.15756781430531272,
+              "matrix_lambda": 0.15756783595860002,
+              "matrix_relative_residual": 6.2908246634777e-12,
+              "matrix_nodes": 0,
+              "phase_mismatch": 3.8630143528450844e-10,
+              "bracket_lambda": [
+                0.14956783595860002,
+                0.16556783595860003
+              ],
+              "empirical_lambda_error": 1e-06,
+              "mesh": 128,
+              "rtol": 2e-08,
+              "center_fraction": 0.001,
+              "surface_fraction": 1e-05,
+              "root_tol": 1e-08,
+              "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384"
+            },
+            "background_identity": "b87645d943f96267cf5010406560713651bb2205b16f9f02d7137632c127b5a4",
+            "closure": "equilibrated"
+          },
+          "observables": {
+            "frequency_hz": 2137.310415193235,
+            "amplitude_rate_per_s": -0.0,
+            "amplitude_time_s": null,
+            "energy_time_s": null,
+            "damping_time_s": null,
+            "growth_time_s": null
+          }
+        }
+      ],
+      "radial_unstable": [
+        {
+          "mode_id": "radial-0",
+          "sector": "radial",
+          "ell": 0,
+          "m": 0,
+          "omega": {
+            "real": 0.0,
+            "imag": 1680.6113244033393,
+            "unit": "rad/s"
+          },
+          "root_status": "SIGNED_RADIAL_ROOT_VALIDATED",
+          "identity_status": "IDENTIFIED_SCOPED",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "GROWTH_RESOLVED_EMPIRICAL",
+          "imag_error_rad_s": 0.47329915983868887,
+          "multiplicity": 1,
+          "family": "radial",
+          "overtone": 0,
+          "signed_omega2": {
+            "real": -2824454.423712746,
+            "imag": null,
+            "unit": "rad2/s2"
+          },
+          "evidence": {
+            "omega2": -2824454.423712746,
+            "node_count": 0,
+            "stability": "UNSTABLE",
+            "frequency_khz": null,
+            "growth_rate": 1680.6113244033393,
+            "omega2_uncertainty": 1590.639843615659,
+            "residuals": {
+              "lambda_dimensionless": -0.0017756718688075371,
+              "matrix_lambda": -0.0017756177036415347,
+              "matrix_relative_residual": 5.8085682073721e-10,
+              "matrix_nodes": 0,
+              "phase_mismatch": 4.183855484285459e-10,
+              "bracket_lambda": [
+                -0.009775617703641534,
+                0.006224382296358465
+              ],
+              "empirical_lambda_error": 1e-06,
+              "mesh": 128,
+              "rtol": 2e-08,
+              "center_fraction": 0.001,
+              "surface_fraction": 1e-05,
+              "root_tol": 1e-08,
+              "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384"
+            },
+            "background_identity": "28bade847d60b8332473dd837e19b6eb81031f7ffe68315ae9db2aff63bc25af",
+            "closure": "equilibrated"
+          },
+          "observables": {
+            "frequency_hz": 0.0,
+            "amplitude_rate_per_s": -1680.6113244033393,
+            "amplitude_time_s": 0.0005950215766605203,
+            "energy_time_s": 0.00029751078833026014,
+            "damping_time_s": null,
+            "growth_time_s": 0.0005950215766605203
+          }
+        }
+      ],
+      "radial_neutral": [
+        {
+          "mode_id": "radial-0",
+          "sector": "radial",
+          "ell": 0,
+          "m": 0,
+          "omega": {
+            "real": null,
+            "imag": null,
+            "unit": "rad/s"
+          },
+          "root_status": "NEUTRAL_UNRESOLVED",
+          "identity_status": "IDENTIFIED_SCOPED",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "NEUTRAL_UNRESOLVED",
+          "imag_error_rad_s": null,
+          "multiplicity": 1,
+          "family": "radial",
+          "overtone": 0,
+          "signed_omega2": {
+            "real": 1.2069556954201968,
+            "imag": null,
+            "unit": "rad2/s2"
+          },
+          "evidence": {
+            "omega2": 1.2069556954201968,
+            "node_count": 0,
+            "stability": "NEUTRAL_UNRESOLVED",
+            "frequency_khz": null,
+            "growth_rate": null,
+            "omega2_uncertainty": 1585.0137581200272,
+            "residuals": {
+              "lambda_dimensionless": 7.614796333703486e-10,
+              "matrix_lambda": 5.428326077259012e-08,
+              "matrix_relative_residual": 1.998151959086886e-05,
+              "matrix_nodes": 0,
+              "phase_mismatch": 4.169482537008662e-10,
+              "bracket_lambda": [
+                -0.007999945716739228,
+                0.008000054283260772
+              ],
+              "empirical_lambda_error": 1e-06,
+              "mesh": 128,
+              "rtol": 2e-08,
+              "center_fraction": 0.001,
+              "surface_fraction": 1e-05,
+              "root_tol": 1e-08,
+              "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384"
+            },
+            "background_identity": "db694d707a1783e4cbe17f07f0273cce5e79f25068ca91e1514451f19f0e9ad5",
+            "closure": "equilibrated"
+          },
+          "observables": {
+            "frequency_hz": null,
+            "amplitude_rate_per_s": null,
+            "amplitude_time_s": null,
+            "energy_time_s": null,
+            "damping_time_s": null,
+            "growth_time_s": null
+          }
+        }
+      ],
+      "axial_pole": [
+        {
+          "mode_id": "root-0",
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "omega": {
+            "real": 65981.9553402427,
+            "imag": -33859.56712216315,
+            "unit": "rad/s"
+          },
+          "root_status": "COUNT_MATCHED_NUMERICALLY",
+          "identity_status": "AMBIGUOUS_IDENTITY",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "DAMPING_UNRESOLVED",
+          "imag_error_rad_s": null,
+          "multiplicity": 1,
+          "family": null,
+          "overtone": null,
+          "signed_omega2": null,
+          "evidence": {
+            "z": {
+              "real": 0.4115693162885251,
+              "imag": -0.2112025752864397,
+              "unit": "1"
+            },
+            "multiplicity": 1,
+            "multiplicity_scope": "tile_total_numerical",
+            "residual": 6.368848025552742e-11,
+            "validation": {
+              "accepted": true,
+              "primary": {
+                "svd_relative": 1.0367219861820753e-13,
+                "matching_relative": 9.965420685055846e-14,
+                "outgoing_mismatch": 2.0701971979650919e-13,
+                "interior_master": [
+                  {
+                    "real": 0.32532506914067233,
+                    "imag": 0.6925963872941043,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.36289810609534645,
+                    "imag": 1.3544123745306536,
+                    "unit": "1"
+                  }
+                ],
+                "exterior_master": [
+                  {
+                    "real": 0.166574258276573,
+                    "imag": 0.5556639420408005,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.42339624001907333,
+                    "imag": 0.9750356822011284,
+                    "unit": "1"
+                  }
+                ],
+                "singular_values": [
+                  1.4142135623730956,
+                  1.466146293269064e-13
+                ],
+                "amplitudes": [
+                  {
+                    "real": -0.4426638978174299,
+                    "imag": 0.0,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.5775407023043523,
+                    "imag": 0.08603446334339847,
+                    "unit": "1"
+                  }
+                ]
+              },
+              "alternate": {
+                "svd_relative": 2.60513067718922e-12,
+                "matching_relative": 2.5085021746008354e-12,
+                "outgoing_mismatch": 5.21054835347164e-12,
+                "interior_master": [
+                  {
+                    "real": 0.32532506914067233,
+                    "imag": 0.6925963872941043,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.36289810609534645,
+                    "imag": 1.3544123745306536,
+                    "unit": "1"
+                  }
+                ],
+                "exterior_master": [
+                  {
+                    "real": 0.16657425827344724,
+                    "imag": 0.5556639420414141,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.4233962400121368,
+                    "imag": 0.9750356822047693,
+                    "unit": "1"
+                  }
+                ],
+                "singular_values": [
+                  1.4142135623730951,
+                  3.684211135435201e-12
+                ],
+                "amplitudes": [
+                  {
+                    "real": 0.44266389781742976,
+                    "imag": -0.0,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.577540702304561,
+                    "imag": -0.08603446334082665,
+                    "unit": "1"
+                  }
+                ]
+              },
+              "alternate_controls": {
+                "theta": 1.5,
+                "endpoint": 55.0,
+                "order": 14,
+                "rtol": 2e-08,
+                "center": 0.0015,
+                "surface": 0.0001,
+                "match": 0.45,
+                "step": 0.05,
+                "mesh": 24,
+                "method": "complex_contour",
+                "collocation_points": 64,
+                "collocation_scale": 4.323419135738669,
+                "normalization": "raw fixed center/surface frames and phase-stripped Jost pair",
+                "sheet": "retarded_right_upper_ray",
+                "known_determinant_poles": [],
+                "background_identity": "73075f9742f9c8e367215941009d273fe591a00785bce83148d5686ac9e06587",
+                "exterior_identity": "b47827f3a3c14de55b922abca22d8da9d354ce37b20a2541c0046c69fbecf8b9",
+                "interior_identity": "fe503d7d79035eb84d47945ed1be6fdf71f796fd9caa350f43f23454b78a6943",
+                "matching_native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+                "basis_change": [
+                  [
+                    {
+                      "real": 1.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    },
+                    {
+                      "real": 0.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    }
+                  ],
+                  [
+                    {
+                      "real": 0.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    },
+                    {
+                      "real": 1.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    }
+                  ]
+                ],
+                "window": {
+                  "center": {
+                    "real": 0.4115693162885251,
+                    "imag": -0.2112025752864397,
+                    "unit": "1"
+                  },
+                  "radius": 0.006,
+                  "ell": 2,
+                  "parity": "axial",
+                  "sheet": "retarded_right_upper_ray",
+                  "exclusions": [],
+                  "coordinate": "k=omega M/c"
+                },
+                "operator_budget": 5173
+              },
+              "scope": "same-frequency two outgoing paths; not independently polished root"
+            },
+            "tile": {
+              "center": {
+                "real": 0.4115693162885251,
+                "imag": -0.2112025752864397,
+                "unit": "1"
+              },
+              "radius": 0.0012000000000000001,
+              "ell": 2,
+              "parity": "axial",
+              "sheet": "retarded_right_upper_ray",
+              "exclusions": [],
+              "coordinate": "k=omega M/c"
+            }
+          },
+          "observables": {
+            "frequency_hz": 10501.354347268307,
+            "amplitude_rate_per_s": 33859.56712216315,
+            "amplitude_time_s": null,
+            "energy_time_s": null,
+            "damping_time_s": null,
+            "growth_time_s": null
+          }
+        }
+      ],
+      "polar_pole": [
+        {
+          "mode_id": "root-0",
+          "sector": "polar",
+          "ell": 2,
+          "m": -1,
+          "omega": {
+            "real": 18031.438643456873,
+            "imag": -9.231656309212957,
+            "unit": "rad/s"
+          },
+          "root_status": "COUNT_MATCHED_NUMERICALLY",
+          "identity_status": "AMBIGUOUS_IDENTITY",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "DAMPING_UNRESOLVED",
+          "imag_error_rad_s": null,
+          "multiplicity": 1,
+          "family": null,
+          "overtone": null,
+          "signed_omega2": null,
+          "evidence": {
+            "z": {
+              "real": 0.11247297592073358,
+              "imag": -5.758341740254723e-05,
+              "unit": "1"
+            },
+            "multiplicity": 1,
+            "multiplicity_scope": "tile_total_numerical",
+            "residual": 1.1342584193886603e-10,
+            "validation": {
+              "accepted": true,
+              "primary": {
+                "svd_relative": 3.219805653885225e-13,
+                "matching_relative": 1.0224521340528732e-13,
+                "outgoing_mismatch": 6.550074155626639e-14,
+                "interior_master": [
+                  {
+                    "real": 0.02503251245216148,
+                    "imag": 8.861911429581732e-06,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.032461699566923886,
+                    "imag": 0.00010666599431920358,
+                    "unit": "1"
+                  }
+                ],
+                "exterior_master": [
+                  {
+                    "real": -10.061880354567633,
+                    "imag": 2.874195655662214,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 13.034476976304274,
+                    "imag": -3.774692888076778,
+                    "unit": "1"
+                  }
+                ],
+                "singular_values": [
+                  1.9054002084250472,
+                  0.9880340855255537,
+                  0.52416351389648,
+                  0.3442256560356383,
+                  6.135018364001054e-13
+                ],
+                "amplitudes": [
+                  {
+                    "real": -0.13840970809269362,
+                    "imag": 0.0,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.13729299311958543,
+                    "imag": -0.000166043216530771,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.04629277100319423,
+                    "imag": -0.00018805401244703518,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.03915738131864804,
+                    "imag": -0.00013202029915332283,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.31964943038658883,
+                    "imag": -0.0004151049023411825,
+                    "unit": "1"
+                  }
+                ]
+              },
+              "alternate": {
+                "svd_relative": 1.683084541266943e-13,
+                "matching_relative": 5.3445641582007134e-14,
+                "outgoing_mismatch": 3.4163900458948977e-14,
+                "interior_master": [
+                  {
+                    "real": 0.025032512452129653,
+                    "imag": 8.861911411088068e-06,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.03246169956716913,
+                    "imag": 0.00010666599460730516,
+                    "unit": "1"
+                  }
+                ],
+                "exterior_master": [
+                  {
+                    "real": -10.061880354277582,
+                    "imag": 2.8741956557839963,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 13.034476976012856,
+                    "imag": -3.774692888373284,
+                    "unit": "1"
+                  }
+                ],
+                "singular_values": [
+                  1.9054002084273391,
+                  0.9880340855258876,
+                  0.5241635138879686,
+                  0.34422565603495137,
+                  3.2069496357308656e-13
+                ],
+                "amplitudes": [
+                  {
+                    "real": -0.13840970809240605,
+                    "imag": 0.0,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.13729299311923102,
+                    "imag": -0.00016604321646931494,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.04629277100363111,
+                    "imag": -0.0001880540129382272,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.03915738131831173,
+                    "imag": -0.00013202029938851328,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.31964943038730825,
+                    "imag": -0.00041510490361559393,
+                    "unit": "1"
+                  }
+                ]
+              },
+              "alternate_controls": {
+                "theta": 1.5,
+                "endpoint": 219.23215813328255,
+                "order": 14,
+                "rtol": 2e-08,
+                "center": 0.0015,
+                "surface": 0.0001,
+                "match": 0.45,
+                "step": 0.05,
+                "mesh": 24,
+                "method": "complex_contour",
+                "collocation_points": 64,
+                "collocation_scale": 17.78204694513083,
+                "normalization": "raw fixed center/surface frames and phase-stripped Jost pair",
+                "sheet": "retarded_right_upper_ray",
+                "known_determinant_poles": [],
+                "background_identity": "91ddcba6d13167332ac42088ae7315cfbfaaa53504b16ac2964bed263c8062a0",
+                "exterior_identity": "d2728ab835ad19eafd7093c33b313e29e04d46f64461271d0b113a4ca05b36d7",
+                "interior_identity": "4e093ebaf1376a9e50e973c64b17ed5362b61fd562477b39cb1cd00242d5c8fd",
+                "matching_native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+                "basis_change": [
+                  [
+                    {
+                      "real": 1.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    },
+                    {
+                      "real": 0.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    }
+                  ],
+                  [
+                    {
+                      "real": 0.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    },
+                    {
+                      "real": 1.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    }
+                  ]
+                ],
+                "window": {
+                  "center": {
+                    "real": 0.11247297592073358,
+                    "imag": -5.758341740254723e-05,
+                    "unit": "1"
+                  },
+                  "radius": 0.003,
+                  "ell": 2,
+                  "parity": "polar",
+                  "sheet": "retarded_right_upper_ray",
+                  "exclusions": [],
+                  "coordinate": "k=omega M/c"
+                },
+                "operator_budget": 3545
+              },
+              "scope": "same-frequency two outgoing paths; not independently polished root"
+            },
+            "tile": {
+              "center": {
+                "real": 0.11247297592073358,
+                "imag": -5.758341740254723e-05,
+                "unit": "1"
+              },
+              "radius": 0.0006000000000000001,
+              "ell": 2,
+              "parity": "polar",
+              "sheet": "retarded_right_upper_ray",
+              "exclusions": [],
+              "coordinate": "k=omega M/c"
+            }
+          },
+          "observables": {
+            "frequency_hz": 2869.792591164381,
+            "amplitude_rate_per_s": 9.231656309212957,
+            "amplitude_time_s": null,
+            "energy_time_s": null,
+            "damping_time_s": null,
+            "growth_time_s": null
+          }
+        }
+      ]
+    },
+    "reference_scope": "native point kernels + Python orchestration; no integrated accuracy inheritance"
+  },
+  "next": "G18",
+  "release": "NOT_CERTIFIED",
+  "usage": {
+    "profile": "S",
+    "operator_budget": 200000,
+    "reported_evaluations": 179218,
+    "unknown_evaluation_cases": 1,
+    "cases": 12,
+    "worker_limit_gib": 2,
+    "workers": 1,
+    "campaign_resources": "44.38 38.38 1.56 102340 0",
+    "regression_resources": "50.38 39.83 3.43 124332 0",
+    "scope": "final scientific campaign only; retries/install/regression separate"
+  },
+  "preserved_outputs": {
+    "pyproject.toml": "8be23dc1b9d8ca316edc3d010cf5bd763783aa70e988de178d662dcf5ac49958",
+    "python_frontend/compose_modes/__init__.py": "9a09c9d9ccf54e3b7326e23e6b1780f934f20b924e886b9edcf0919422f4d173",
+    "python_frontend/compose_modes/contracts.py": "beb44122197233a791582e343f8e34ace003e9a71d3bd2fb53cbcd23bbd3084c",
+    "python_frontend/compose_modes/provenance.py": "ac5e0a45b341d1a88d0b2fce4cf290805f4981870a2ff32f1c80afdb5c2a990e",
+    "python_frontend/compose_modes/api.py": "7307fe1cfd1a798b1349b5e75836058ab95fa0536ed5d1782880ec91b8f930e4",
+    "python_frontend/compose_modes/_worker.py": "a66c0cc3711c696cce9658d82dbc11e71e02c4bce5ed936fcd927321f0d6e95d",
+    "python_frontend/compose_modes/run.py": "1f8845510de9b72bf20aefce8b0f8255edd2433d431f6b97a4f6bf0477c40401",
+    "python_frontend/compose_modes/cli.py": "c26215ed39cea8c022321c8bd756ebd757466c47bd4396a8436b9a2b5d3a1351",
+    "python_frontend/tests/full_gr/test_public_contract.py": "ad0871479a915e71c2e09439bfaeae556ffe3d458d879136061dc1ca2b762974",
+    "schemas/full_gr_request.v1.schema.json": "05804a7e0cfa370227f55b503044457237d58cb509867083d4b9ff58098d571a",
+    "schemas/full_gr_result.v1.schema.json": "9ef1ab01b238f415ed5e6c1764d53a661a3d24036ad3bedaa4c1f4556f9cfad4",
+    "examples/full_gr/mixed_request.json": "f0944db932ed00ed4556a3b89ec65d1dfaa8c80d866cf384d399e2e78dcd9d6e",
+    "examples/full_gr/radial_request.json": "f7399c60b18e21c7f87772a2e888f0e8498305479354344c5ff2fc1f9b9c7259",
+    "theory/fullgr/public_contract.md": "61495745a54c9f9330060592e4c8042a26b79eac9a3aa5004981028a35c2b490",
+    "scripts/validate_full_gr_epoch.py": "02a83fcdeae90469efc6ae635bf03263acfeceef64b049312cfcd0015e956c71",
+    "specs/full_gr/dag_status.json": "0d6341cf57eba3a51b57615a32751abfefd44e3ba39fa3ec5ea6a3da279008c5",
+    "artifacts/full_gr/G17/actual_g13_branch.json": "1d4dcf6ae84238d9aee47b1f6d73fadfbee5762a2814f43af38ab8b5776d27be",
+    "artifacts/full_gr/G17/attempt1_distribution_sha256.txt": "833071572d97368d29a5902d7c03c2c2acced762867b03a2d6c0ca943b304cca",
+    "artifacts/full_gr/G17/attempt1_install_wheel.log": "85cdff3afc792077d27d366e4654406c81457c1a9f44d9bada0d907aeeb29bae",
+    "artifacts/full_gr/G17/attempt1_sdist_build.log": "8c9231ff12e424451444e70e4ee226e32b8417f60c94537cd6342b24bdc0961e",
+    "artifacts/full_gr/G17/attempt1_wheel_build.log": "aa22588eb2d3f3897f40f9ec5f9c67b2fdb6734c54314e890710d9d82f9ffc54",
+    "artifacts/full_gr/G17/before_track_campaign.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/before_track_campaign.log": "28813a5d4c90b508ed3f96144fc2f49ef592f8ab55f83190ddffc24ee0949372",
+    "artifacts/full_gr/G17/before_track_campaign.resources": "c0c7f8bd38a93ed1080775ea5a3bb2c36d20e9d13a20ed299d8b5d4a5f707b93",
+    "artifacts/full_gr/G17/before_track_campaign_result.json": "5cce52bd506066485d3ab573568d738696b77af325873c2245c8f39ee578c850",
+    "artifacts/full_gr/G17/before_track_checkout_source.json": "4ccb0295d45e0b25988a8f54a035220515e3c4f4318ea4aa936a5b66e66152a2",
+    "artifacts/full_gr/G17/before_track_distribution_sha256.txt": "4dfac0705b65c1db810f2138cf228b305e9467bb521747dc5cb3150e215518cd",
+    "artifacts/full_gr/G17/before_track_install_wheel.log": "ee25d262be163db9e7b2f8895c00ac49c7de1b1b78a9bad541322fad2caf05d5",
+    "artifacts/full_gr/G17/before_track_installed_api_result.json": "68c498d88b601b5247b90fa60e9e69fe33d2304d7d6e07de2a0edfbb435c8031",
+    "artifacts/full_gr/G17/before_track_installed_cli_result.json": "e772080bfbabd38ef2fcb6285c1af5d96b2f2f9678d40dfdb83f96397d61f286",
+    "artifacts/full_gr/G17/before_track_installed_inspect.json": "dc64768c3c88fcb397df7e94b5bdcd5bd48be3879b8691fef6335468f869674c",
+    "artifacts/full_gr/G17/before_track_installed_invalidation.json": "d157e5253dd43549ea3bb6bd7b3ac3d1892e336c255f7c7adc789bc6113f21f4",
+    "artifacts/full_gr/G17/before_track_installed_resume.json": "dc64768c3c88fcb397df7e94b5bdcd5bd48be3879b8691fef6335468f869674c",
+    "artifacts/full_gr/G17/before_track_installed_source.json": "4ccb0295d45e0b25988a8f54a035220515e3c4f4318ea4aa936a5b66e66152a2",
+    "artifacts/full_gr/G17/before_track_regression.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/before_track_regression.log": "7676de4b0ed5a7c643c6263b49bda0f9397abca7cb3d7d6e731fb15469ddef4b",
+    "artifacts/full_gr/G17/before_track_regression.resources": "cfbe6bc7f149aa265b620071ff3e00511d43ec6f945ff9d4f7f3ebdabf56ba88",
+    "artifacts/full_gr/G17/before_track_sdist_build.log": "2fa10c57a1945048d013a9e486f56aa076f841d93f622d94cd1e8061411fb453",
+    "artifacts/full_gr/G17/before_track_wheel_build.log": "66262a8c74bfa77396918a309f538c62c80a28d4dc01609cb56e0d66c5a03827",
+    "artifacts/full_gr/G17/campaign.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/campaign.log": "8056574af4af470a42eef9c06097bb6eb3d1c97040787cc3bfb2d6a6a763c993",
+    "artifacts/full_gr/G17/campaign.resources": "1d5da98620b5ed85503ab1dd0e54451119fb06de32b5aa032ee36c746610ad8f",
+    "artifacts/full_gr/G17/campaign_attempt1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/campaign_attempt1.json": "933ac982c954dcf3080093c934207a1405b38a1f32165f8aa44644c0b2784d20",
+    "artifacts/full_gr/G17/campaign_attempt1.log": "58937cb98b36c3b316363c5d2b58c338dec792cbd1bf55c283d83d14dba1ff32",
+    "artifacts/full_gr/G17/campaign_attempt1.resources": "abf0de0cc93d46538a2d39e9df86421fb8997afcbf08abbce63bca1f8ece3cdc",
+    "artifacts/full_gr/G17/campaign_result.json": "f2e0c7c27e29bcb58d2383ad64b237e531ebb48532bf7bbf261fd0be1882a41f",
+    "artifacts/full_gr/G17/checkout_source.json": "0f3faf1c3c0cfd29bb88df4fc7676126f225fa0093bd6a89db5a85b6eb2410ce",
+    "artifacts/full_gr/G17/create_campaign.py": "0be058c6182e4965b9cdd4a2c9c866bfefbe1c81f54a31700f62579c2f5bcc08",
+    "artifacts/full_gr/G17/distribution_sha256.txt": "1d02d23ec01bb70c6d97ff78a9f26817e4096aa25524bd8243f341f5732d53ea",
+    "artifacts/full_gr/G17/first_worker_drift.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G17/first_worker_drift.log": "5bbf18bfdcd866f21a9304b0aa0846e8f014e3e1c59b78d412c1929653ad9cbb",
+    "artifacts/full_gr/G17/first_worker_drift.stderr": "358ec64436d3d51547f6869202a7df60dfff67cdab02d47337f5a67fedc268c3",
+    "artifacts/full_gr/G17/focused.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/focused.log": "cca6900aea32d138b7e6fae0946ee36ac05e0792309839ad7910df573508b5cd",
+    "artifacts/full_gr/G17/green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/green.log": "b1b71f754b5df16da9dacd727d80b8aef00ca43f62f17c599c06d65e697af750",
+    "artifacts/full_gr/G17/install_dependencies.log": "5b09faa687f72bfcb5205c76ab1c622ddd70fa01743f77d21315c60981d8db9a",
+    "artifacts/full_gr/G17/install_verified.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/install_wheel.log": "f7e359a6c50d875ce80c5dd6aa69e452148e8ce67e55dd05caa0e9cc92ff563a",
+    "artifacts/full_gr/G17/installed_api_result.json": "5ca244d452fb4574be7df94901e77bf73b2ca881f18ed5d453cbac5868e9fcf3",
+    "artifacts/full_gr/G17/installed_cli.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G17/installed_cli_result.json": "6558343c6ec2ae20a74cb4bd87d2e4beeda3cd56f46cdc0775074ce60b2b4ea6",
+    "artifacts/full_gr/G17/installed_inspect.json": "e890d06813586500d2abbe15fda741adc1c67d9d0531253cf1d1f9f581db0ff7",
+    "artifacts/full_gr/G17/installed_inspect.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G17/installed_invalidation.json": "20050723589194771849064cd64c6d4440c6581e90e9b8bee9e4a6950ae4c259",
+    "artifacts/full_gr/G17/installed_resume.json": "e890d06813586500d2abbe15fda741adc1c67d9d0531253cf1d1f9f581db0ff7",
+    "artifacts/full_gr/G17/installed_resume.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G17/installed_source.json": "0f3faf1c3c0cfd29bb88df4fc7676126f225fa0093bd6a89db5a85b6eb2410ce",
+    "artifacts/full_gr/G17/pip_check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "artifacts/full_gr/G17/preflight_memory.txt": "1c60592b18be7cc42676ab622cc55737f153fb375cc8ef43ee75e596d4353c1b",
+    "artifacts/full_gr/G17/red.exit": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "artifacts/full_gr/G17/red.log": "69d7e86cb447e7079a5d153e0969a1607f19d241c55e9796f322cb89578731a7",
+    "artifacts/full_gr/G17/regression.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/regression.log": "c48a04753d3497d0e38b75816bd88821d4ea94c5f7aa5291cf21601d481f3538",
+    "artifacts/full_gr/G17/regression.resources": "2f961e711990ed0c2a1c00f2e44475e8b6c112197e4d41c17aca31b3f286f281",
+    "artifacts/full_gr/G17/response_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/response_green.log": "212018acbbabc88dae63e48d6a64e349a6cb27f3b20e725dd0a326165bd30b55",
+    "artifacts/full_gr/G17/response_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G17/response_red.log": "e0d5a850d354dcab65831e9ca79aa522dea4e49e3c320f5176214f11ea665fed",
+    "artifacts/full_gr/G17/sdist_build.log": "2fa10c57a1945048d013a9e486f56aa076f841d93f622d94cd1e8061411fb453",
+    "artifacts/full_gr/G17/track_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/track_green.log": "3aeede3d4284b573d2521427d779b310ea01813d3fa03e80c4f57b8c16ca5292",
+    "artifacts/full_gr/G17/track_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G17/track_red.log": "3c1d829905375698c726bf19c7fcd607d648c2390f9dd9372efa53a404bb27d6",
+    "artifacts/full_gr/G17/validation_summary.json": "fcb84de93cc7ba3d597053302396772c74b3b1061b9aae95470b3fc37cc7ff9e",
+    "artifacts/full_gr/G17/validator.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G17/validator.log": "fcb84de93cc7ba3d597053302396772c74b3b1061b9aae95470b3fc37cc7ff9e",
+    "artifacts/full_gr/G17/wheel_build.log": "e619e6ee7474a6a9cac059539ff685d497debaa6860764df100ebc74476dc542"
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "schema": "ns_cowling.full_gr.node_execution.v1",
+  "epoch": "full-gr-general-modes-v1-20261201",
+  "node_id": "G20",
+  "source_commit": "83a41445b85213b67b4ab59263f21fa2d956ce91",
+  "source_tree": "b9f9b84097f429948a31fcc356c3f460b592b5b6",
+  "state": "PASS_SCOPED",
+  "scope": "Uniform Hartle O2 smooth zero-density-surface fixed-central-density KR n1 background; actual frame dragging and even structure, finite Einstein residual and Newtonian limit; no finite-C 2D certification, rotating interface, installed dispatch or coupled spectrum.",
+  "input_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e",
+    "artifacts/full_gr/G19_node_record.json": "56cb720f6d48c355911900cf91b85caa8161f28eb0d04def420e7543e80c42f3",
+    "artifacts/full_gr/G19/release_manifest.json": "967366128af376fe7cf683ae84248ce62cee8b002a457ecf4d1abca548831a5d",
+    "artifacts/full_gr/G03_node_record.json": "e98ad8d59beb57fdf4244af8717d0a879f070ca57c002169e8c6ce6cd86b40de",
+    "artifacts/full_gr/G04_node_record.json": "5f60d42bea2b6a5a29850c9c473fea2631c99571aad984dc9923b75e04fae3f2",
+    "python_frontend/compose_modes/background.py": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075",
+    "python_frontend/compose_modes/radial.py": "dbc2b9c96af3042ba6a6c2900f745f303585b5b74032cae777508ab780e6b429",
+    "python_frontend/compose_modes/operators.py": "4a7f7a72fb071a68881c440301e56fabde67d3092fd0d38b8b18572c02bf5688"
+  },
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "predecessor_modified_input_hashes": {
+    "scripts/validate_full_gr_epoch.py": "c63a41807519ba71095c812df2ca37ae6164cbf9c7a5867b483bacee3087f8e1",
+    "specs/full_gr/dag_status.json": "c03c821923423852363d3ba2fafadde7faf34e28de964d9201c6de4865c1b689"
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "instruction": "exp(i m φ−iωt), Ω의 좌표시간 의미, metric ν/λ 정의를 고정하고 uniform rotation의 O(Ω²)까지가 이번 배경 계약임을 선언한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Fix asymptotic coordinate Omega, signature, Hartle exponent map, uniform O2 scope.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    },
+    {
+      "stage": "R2",
+      "instruction": "Hartle 원전의 정적 metric exponent와 G03 컨벤션 대응표를 작성하고 frame-dragging 및 second-order surface-displacement 식을 식별한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Read Hartle 1967 primary equations and rendered pages; Hartle-Thorne 1968 text and corrected Q; Reina surface restriction; no byte-locked PDF claim.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    },
+    {
+      "stage": "R3",
+      "instruction": "barotrope, stationary axisymmetry, small Ω와 중심밀도 고정/바리온수 고정 sequence 차이를 명시하여 M 보정의 의미를 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Fixed-central-density smooth barotrope; fixed-baryon and jumps explicitly rejected.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    },
+    {
+      "stage": "R4",
+      "instruction": "Hartle 좌표 배경과 2D equilibrium adapter를 비교하고, 이 노드에서는 perturbative 배경을 선택하되 2D 결과를 G22 검증자로 둔다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Hartle perturbative equilibrium chosen; future G22 KEH distinct EOS/sequence, no comparison claim yet.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    },
+    {
+      "stage": "R5",
+      "instruction": "j=exp(−ν−λ), bar_omega=Ω−omega_fd에 대해 d[r⁴j bar_omega′]/dr+4r³j′bar_omega=0을 컨벤션에 맞게 유도하고 second-order l=0,2 소스를 도출한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Translate tphi, l0 tt/rr and l2 angular/rtheta/rr reduced equations and Euler integral; derive center coefficients directly, verify via independent tensor residual.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    },
+    {
+      "stage": "R6",
+      "instruction": "진공해 omega_fd=2GJ/(c²r³), 중심 bar_omega′(0)=0 및 I=J/Ω의 차원을 직접 확인한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Surface shooting and vacuum analytic J plus independent integral; unit map and weak-field coefficients.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    },
+    {
+      "stage": "R7",
+      "instruction": "같은 TOV 별에서 Ω,Ω/2,Ω/4를 써 구조변형과 잔여 Einstein 방정식의 spin-order scaling을 계산하도록 fixture를 설계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Three spin values and sign-reversed evaluations; independent full unexpanded tensor residual parity and two derivative steps.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    },
+    {
+      "stage": "R8",
+      "instruction": "수치 잔차가 작아도 truncation-order 오차가 크면 사용 불가로 판정하고, 중심밀도/바리온수 sequence 혼동을 입력 오류로 분류한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Separate numerical radial/TOV refinement, finite Einstein residual and heuristic truncation indicator; reject beyond .04 eta, not universal accuracy.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    },
+    {
+      "stage": "R9",
+      "instruction": "배경 출력에 expansion_order, coordinate_gauge, sequence_constraint, surface_displacement, estimated_rotation_error를 필수로 넣는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Typed SlowRotationBackground and order/sequence/gauge/surface and separate error ledger; explicit numerical derivative.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    },
+    {
+      "stage": "R10",
+      "instruction": "G21에 사용할 frame-dragging profile과 G22 비교용 M/J/Q/radius 정의를 고정된 source/derivation identity로 인계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Emit exact coefficient/source/tov/profile identity and G21/G22 handoff; preserve G19 partial.",
+      "artifact": "docs/full_gr/theory/slow_rotation_background.md"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "instruction": "G03 TOV fixture와 metric/time normalization 증거를 읽고 Ω=0의 expected payload를 reference로 보존한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Read fixed G03/G04 records, original background state and exact G19 runtime file hashes.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    },
+    {
+      "stage": "C2",
+      "instruction": "배경 evaluator와 surface representation의 소비자를 찾아 1D TOV 타입의 필드를 임의 덮어쓰지 않는 SlowRotationBackground 타입을 설계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "New separate module; no edit of existing TOV or installed G19 runtime.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    },
+    {
+      "stage": "C3",
+      "instruction": "regular series initialization, first-order shooting 및 second-order source integration을 사용하고 surface-displacement gauge를 명시적으로 처리한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Regular center series, normalized shooting, homogeneous/particular second-order solution, stable vacuum Q series and surface matching.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    },
+    {
+      "stage": "C4",
+      "instruction": "작은 spin 3개, radial refinement 3개 및 1개 independent reference로 고정한 실행행렬과 중단예산을 기록한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Fixed matrix with three spins/refinements, independent Newtonian coefficient oracle, two tensor spacings; actual 20 cases and 35605 counted.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    },
+    {
+      "stage": "C5",
+      "instruction": "frame-dragging BVP, second-order corrections, M/J/Q 추출과 물질 표면 좌표변환을 구현한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Python and checked Fortran point equations, actual M/J/Q/displacement, metric/matter evaluator, native separate explicit ABI.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    },
+    {
+      "stage": "C6",
+      "instruction": "Ω sign reversal, Ω=0, invalid expansion_order, 불완전 표면 데이터 및 unit mismatch를 검사한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "6 focused tests, actual order-ledger behavior red/green, signed parity/zero, invalid sequence/order/units/high spin and finite-density rejection.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    },
+    {
+      "stage": "C7",
+      "instruction": "진공 J 읽기와 내부 I 적분을 비교하고 weak-field inertia 및 선행 TOV 결과를 회수한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual integral/exterior inertia and weak Newtonian n1 coefficients converge; same TOV exact zero.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    },
+    {
+      "stage": "C8",
+      "instruction": "격자/ODE 오차와 Ω truncation 오차를 각각 바꾸어 측정하고 단일 tolerance 숫자로 합쳐 숨기지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Three radial and separate TOV refinements; actual next-order residual scaling; truncation indicator not guaranteed nonlinear error.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    },
+    {
+      "stage": "C9",
+      "instruction": "사용된 배경 차수와 G21이 요청하는 coupling 차수가 일치하는지 한 번 독립 검토한다.",
+      "status": "PARTIAL_INDEPENDENT_REVIEW_NOT_RUN",
+      "scope": "Same-context scope check of order ledger and downstream assumptions; fresh-context independent reviewer unavailable.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    },
+    {
+      "stage": "C10",
+      "instruction": "fixture·계산명령·소스 SHA·회전 적용구간을 저장하고 G21/G22가 재사용할 immutable background identity를 발행한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Persist matrix, raw results and initial run, native hashes, G21/G22 handoff; verified commit/backup and cleanup.",
+      "artifact": "artifacts/full_gr/G20/finite_audit.json"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-G20-01",
+      "criterion": "Ω=0에서 G03 TOV metric/matter를 input precision과 solver tolerance 내 재현하고, J가 Ω에 홀수·구조변형이 Ω에 짝수임을 확인한다.",
+      "status": "PASS_SCOPED",
+      "scope": "Exact zero-spin recovery at seven sampled radii; actual +/- spin parity, no silent TOV mutation.",
+      "evidence": "artifacts/full_gr/G20/finite_audit.json",
+      "sha256": "6b1d463c4b33b00316a5cbc3b20039ebf2d1bca263a7390f1c0f7fc2b3e23bf4"
+    },
+    {
+      "id": "AC-G20-02",
+      "criterion": "중심 regularity와 표면에서 bar_omega 및 도함수의 matching을 만족하며 외부 frame dragging 2GJ/(c²r³)로 읽은 J가 내부 적분 결과와 일치한다.",
+      "status": "PASS_SCOPED",
+      "scope": "Regular center w'=0, surface normalized matching, independent inertia quadrature agrees with exterior J, Python/Fortran parity.",
+      "evidence": "artifacts/full_gr/G20/finite_audit.json",
+      "sha256": "6b1d463c4b33b00316a5cbc3b20039ebf2d1bca263a7390f1c0f7fc2b3e23bf4"
+    },
+    {
+      "id": "AC-G20-03",
+      "criterion": "동일 central density의 적어도 세 작은 spin 값에서 O(Ω), O(Ω²) 잔차가 채택한 다음 차수와 일관되며, 배경 근사오차를 수치오차와 분리한다.",
+      "status": "PASS_SCOPED",
+      "scope": "Measured full nonlinear residual odd orders 2.9866–3.0130 and even 3.9961–4.0122 across fixed points; separate radial/TOV refinement and FD floor; no nonlinear 2D error certificate.",
+      "evidence": "artifacts/full_gr/G20/finite_audit.json",
+      "sha256": "6b1d463c4b33b00316a5cbc3b20039ebf2d1bca263a7390f1c0f7fc2b3e23bf4"
+    },
+    {
+      "id": "AC-G20-04",
+      "criterion": "M,J,Q,polar/equatorial radius의 문헌 또는 독립 회전평형 비교 fixture를 고정하고, 예산 밖 spin 요청은 명시적 APPROXIMATION_OUT_OF_RANGE로 반환한다.",
+      "status": "PASS_SCOPED",
+      "scope": "Independent analytic Newtonian n1 rotating Poisson/Euler fixture checks I,J,M,Q,radii at three weak compactness; explicit approximate spin screen and high-spin rejection; finite-C 2D verification deferred.",
+      "evidence": "artifacts/full_gr/G20/finite_audit.json",
+      "sha256": "6b1d463c4b33b00316a5cbc3b20039ebf2d1bca263a7390f1c0f7fc2b3e23bf4"
+    }
+  ],
+  "commands": [
+    {
+      "command": "red",
+      "exit_code": 2,
+      "log": "artifacts/full_gr/G20/red.log",
+      "sha256": "5ed0615cbf43b22e15ae82ce1d768c9316a9a4fe81aba7450d89b863f4c662a2"
+    },
+    {
+      "command": "build",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G20/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "green",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G20/green.log",
+      "sha256": "a040e19bb29542ee594a84f25f5d3481197aa83a1beebae31768eab37e3de90b"
+    },
+    {
+      "command": "order_red",
+      "exit_code": 1,
+      "log": "artifacts/full_gr/G20/order_red.log",
+      "sha256": "dbcf58d02607c6659ee54b53e54b699dafd3f09cf461a6ddfed5d7fe99eac2ae"
+    },
+    {
+      "command": "order_green",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G20/order_green.log",
+      "sha256": "e99d49252890e3a5c41d0e86a2028e1be031efa92ed72517d1ab1bc345413511"
+    },
+    {
+      "command": "before_order_fix_audit",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G20/before_order_fix_audit.log",
+      "sha256": "2709b5616abe04f9b381e4ab5cbbc61df48d7308f377ad5adc880762edb836ca"
+    },
+    {
+      "command": "audit",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G20/audit.log",
+      "sha256": "857d8b245f36efa1446c1810469b3794706ec001cbebe07ec667c58679748784"
+    },
+    {
+      "command": "regression",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G20/regression.log",
+      "sha256": "aaa7b28f143c4bb57bd6424a4a3fb7052b9df85b4c5582193c16435844d5cb06"
+    },
+    {
+      "command": "validator",
+      "exit_code": 0,
+      "log": "artifacts/full_gr/G20/validator.log",
+      "sha256": "89592cc0ee9a9cf8410f5207f6d05a51e62174d20d2c5ad611c714b625400f35"
+    }
+  ],
+  "failures": [
+    "Initial missing module red, not behavioral.",
+    "Actual order-1 ledger failure corrected and rerun; huge-spin overflow guard added.",
+    "Initial finite campaign predates order correction; raw report retained.",
+    "Finite-density/jump and fixed baryon sequence unsupported; no interface correction silently omitted.",
+    "Truncation indicators are engineering estimates only, not full finite-C 2D equilibrium errors.",
+    "No independent reviewer; native_subagent NOT_RUN. Public API and G19 distribution unmodified, no G21/G22 execution."
+  ],
+  "validation_summary": {
+    "checks": {
+      "AC-G20-01": true,
+      "AC-G20-02": true,
+      "AC-G20-03": true,
+      "AC-G20-04": true
+    },
+    "regression_passed": 415,
+    "focused_passed": 6,
+    "usage": {
+      "cases": 20,
+      "counts": {
+        "tov": 10660,
+        "rotation": 23314,
+        "tensor_metric_points": 1050,
+        "point_parity": 12,
+        "profile_points": 520,
+        "additional_evaluations": 49
+      },
+      "total_counted": 35605,
+      "seconds": 4.8320780920330435,
+      "scope": "TOV RHS and rotation RHS/quadrature, sampled metric/profile/point checks; not every internal scalar arithmetic operation"
+    },
+    "background_handoff_sha256": "24fce013b46795d5a0ecf67c4d13745e1e661bac0b0aa09db8718f41c4ebd1b2",
+    "native_sha256": "f3a5569ebc021ea0316988de5e40e8e54d40435405f90d6d97bbd1887cc29138",
+    "tov_id": "216575cd1bf124320e06374911a8f5ec1bbb2f2009e2284f38397af23d5cb0d5",
+    "coefficient_identity": "3e69ff80a7e1eb7249fb248185a9d6e4035ab79a815dc63f1f0b75df41af4f8b",
+    "refinement": {
+      "relative_to_fine": [
+        {
+          "I_over_MR2": 1.5930590180346371e-12,
+          "dM_over_M_per_eta": 1.1485257189747244e-12,
+          "Q_coefficient": 2.1105339698124226e-12,
+          "xi0_over_R_per_eta": 7.682743330406083e-14,
+          "xi2_over_R_per_eta": 1.27675647831893e-13
+        },
+        {
+          "I_over_MR2": 5.329070518200751e-15,
+          "dM_over_M_per_eta": 2.842170943040401e-14,
+          "Q_coefficient": 7.66053886991358e-15,
+          "xi0_over_R_per_eta": 9.281464485866309e-14,
+          "xi2_over_R_per_eta": 8.881784197001252e-16
+        }
+      ],
+      "scope": "finite center cut, maximum step and tolerance refinement; not spin truncation"
+    },
+    "background_refinement": {
+      "I_over_MR2": 4.440892098500626e-16,
+      "dM_over_M_per_eta": 5.551115123125783e-16,
+      "Q_coefficient": 1.7763568394002505e-15,
+      "xi0_over_R_per_eta": 1.1102230246251565e-16,
+      "xi2_over_R_per_eta": 2.220446049250313e-16
+    },
+    "weak_final": {
+      "I_over_MR2": 0.0003516555335871807,
+      "dM_over_M_per_eta": 0.0006885606681079626,
+      "Q_coefficient": 0.00099857939588599,
+      "xi0_over_R_per_eta": 0.0007362438466920196,
+      "xi2_over_R_per_eta": 0.00044539439116308976,
+      "Rpolar_over_R_correction_per_eta": 0.0002514947541436552,
+      "Req_over_R_correction_per_eta": 0.0005746608158424538
+    },
+    "order_results": [
+      {
+        "x": 0.45,
+        "orders": {
+          "odd_norm": [
+            3.001464605585761,
+            3.0003786921585744
+          ],
+          "even_norm": [
+            4.012240444936307,
+            4.003246309785869
+          ]
+        }
+      },
+      {
+        "x": 0.72,
+        "orders": {
+          "odd_norm": [
+            3.013048539921614,
+            3.003225682656523
+          ],
+          "even_norm": [
+            4.010875187401605,
+            4.002956162751728
+          ]
+        }
+      },
+      {
+        "x": 1.5,
+        "orders": {
+          "odd_norm": [
+            2.986596251067858,
+            2.996659443727156
+          ],
+          "even_norm": [
+            3.9986272582162967,
+            3.996078298632336
+          ]
+        }
+      }
+    ],
+    "raw_evidence_files": 20
+  },
+  "next": "G21",
+  "release": "NOT_CERTIFIED",
+  "usage": {
+    "profile": "S",
+    "final": {
+      "cases": 20,
+      "counts": {
+        "tov": 10660,
+        "rotation": 23314,
+        "tensor_metric_points": 1050,
+        "point_parity": 12,
+        "profile_points": 520,
+        "additional_evaluations": 49
+      },
+      "total_counted": 35605,
+      "seconds": 4.8320780920330435,
+      "scope": "TOV RHS and rotation RHS/quadrature, sampled metric/profile/point checks; not every internal scalar arithmetic operation"
+    },
+    "initial_reported": {
+      "cases": 18,
+      "counts": {
+        "tov": 6203,
+        "rotation": 19598,
+        "tensor_metric_points": 1050,
+        "point_parity": 12
+      },
+      "total_counted": 26863,
+      "seconds": 4.29178403399419
+    },
+    "workers": 1,
+    "worker_limit_gib": 2,
+    "campaign_resources": "5.29 5.22 0.06 89892 0",
+    "regression_resources": "49.10 44.41 2.63 142736 0",
+    "scope": "actual bounded final campaign; initial narrower count and regressions separately retained"
+  },
+  "preserved_outputs": {
+    "python_frontend/compose_modes/slow_rotation.py": "3c9c43fa9530b2fe563dee4046d340ee7f55693e2fb5cdb42577722996914aed",
+    "fortran_modes/src/background/slow_rotation.f90": "68f86b9149f9ab00ed956f28013581745921ffc23752b3ad59eb0d0d70b7ad7a",
+    "python_frontend/tests/full_gr/test_slow_rotation_background.py": "5f070f00b4db192415e9f8a396430619be39711e6252ee3b4fd2c46979baf7cd",
+    "docs/full_gr/theory/slow_rotation_background.md": "2dcc5308e539ac22b18a9c116c6b69b2ce094cd128164693e5c27068ff57830e",
+    "specs/full_gr/slow_rotation_matrix.json": "a700260fc8716e65d1d42e890c3178686941cf8a1f5e093b678a817ba49af491",
+    "scripts/validate_full_gr_epoch.py": "428269d85791e2b29306caee0c457cfe5b6ba029a8d189bb8f0f14586afa7e5b",
+    "specs/full_gr/dag_status.json": "047f59113ee49c38a3c89c8ea6ee7aaf2d20ce80612c4d5b794169c0f4f159dc",
+    "artifacts/full_gr/G20/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G20/audit.log": "857d8b245f36efa1446c1810469b3794706ec001cbebe07ec667c58679748784",
+    "artifacts/full_gr/G20/audit.resources": "3d08f81abc903d3f4294a02263d6c585d09caa9ee34808d988707651d13dc00d",
+    "artifacts/full_gr/G20/background_handoff.json": "24fce013b46795d5a0ecf67c4d13745e1e661bac0b0aa09db8718f41c4ebd1b2",
+    "artifacts/full_gr/G20/before_order_fix_audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G20/before_order_fix_audit.json": "32c0b5e4195dd6521fcdf7cbe493c9eefb7e356f74eb37611485714b32853cea",
+    "artifacts/full_gr/G20/before_order_fix_audit.log": "2709b5616abe04f9b381e4ab5cbbc61df48d7308f377ad5adc880762edb836ca",
+    "artifacts/full_gr/G20/before_order_fix_audit.resources": "c84571df3ae04e8556b10f0f066e4da63950393fbd6a185f05a528733d353fea",
+    "artifacts/full_gr/G20/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G20/build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G20/finite_audit.json": "6b1d463c4b33b00316a5cbc3b20039ebf2d1bca263a7390f1c0f7fc2b3e23bf4",
+    "artifacts/full_gr/G20/finite_audit.py": "dc80cacf840899b0fec76add2634935c7c5a28332741cf8a7fc7ec3699c06cfe",
+    "artifacts/full_gr/G20/green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G20/green.log": "a040e19bb29542ee594a84f25f5d3481197aa83a1beebae31768eab37e3de90b",
+    "artifacts/full_gr/G20/matrix.sha256": "8080b5d1e57371b5bd33a8b1e31d94cc527be087d0672dd5dd45077c36f2ae75",
+    "artifacts/full_gr/G20/native_reuse_verify.log": "dea8ab8d916b57d9382748e85a0f65329255ee797d5146b58a5578a9fb62c117",
+    "artifacts/full_gr/G20/order_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G20/order_green.log": "e99d49252890e3a5c41d0e86a2028e1be031efa92ed72517d1ab1bc345413511",
+    "artifacts/full_gr/G20/order_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G20/order_red.log": "dbcf58d02607c6659ee54b53e54b699dafd3f09cf461a6ddfed5d7fe99eac2ae",
+    "artifacts/full_gr/G20/preflight_memory.txt": "a8ac693434ab04c4583943759fc14c35dba890acc8ac4b5b703dd51be45a6bb0",
+    "artifacts/full_gr/G20/raw_evidence_index.json": "6feebed6ef8ea37249fd5e2c913ee3551218b4d099919cad2558dd6542f750c0",
+    "artifacts/full_gr/G20/red.exit": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "artifacts/full_gr/G20/red.log": "5ed0615cbf43b22e15ae82ce1d768c9316a9a4fe81aba7450d89b863f4c662a2",
+    "artifacts/full_gr/G20/regression.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G20/regression.log": "aaa7b28f143c4bb57bd6424a4a3fb7052b9df85b4c5582193c16435844d5cb06",
+    "artifacts/full_gr/G20/regression.resources": "6e28438b4a52db6882e7e447d3e2de9e321b078aaeb584e4502f13ebe370568b",
+    "artifacts/full_gr/G20/source_receipt.json": "da867620e9adf710ea656cf7439e4d8144994d81f2191a5500472aaf91a95fb9",
+    "artifacts/full_gr/G20/validation_summary.json": "89592cc0ee9a9cf8410f5207f6d05a51e62174d20d2c5ad611c714b625400f35",
+    "artifacts/full_gr/G20/validator.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G20/validator.log": "89592cc0ee9a9cf8410f5207f6d05a51e62174d20d2c5ad611c714b625400f35"
+  }
+}

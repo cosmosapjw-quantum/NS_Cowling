@@ -1,0 +1,730 @@
+{
+  "schema": "ns_cowling.node_record.v1",
+  "epoch": "ns-cowling-production-v1-20261130",
+  "node_id": "N11",
+  "source_commit": "f2e2baafdc280b97d8c8cf57b3baacc1905d0ad6",
+  "source_tree": "77bfc3b8213ecf76ca5ebfdf6bc29ba8825512ff",
+  "execution_commit": "2aa410a3f3b2f31651f6fd7610b11af593cbbc12",
+  "execution_tree": "f779e374eeb4363a19e7638b3b191b42dd940217",
+  "code_sha256": "236440a937956ac9be16071f5c8c07eec99137b64e85fb1f64f72115b994dfcb",
+  "input_hashes": {
+    "specs/production/dag_lock.json": "c1e4d82e987661057c08dfec597a47f3a2fbb63d71fc91700be6e3405c388e53",
+    "specs/production/source_baseline_lock.json": "0aa7bb02df8cd4cf8e445de77f31f6970530e194fd6b39f5ed374cb984ecda62",
+    "specs/production/benchmark_matrix.json": "e61c2232824e5fa68d0a58d11dba67d52ac31e383ef6908bc2c251223262b971",
+    "docs/production/NS_Cowling_Production_Plan_20261130.md": "e113262474579c1700bcb5307561c69dbf1111b8fe95b710403cef19d345d312",
+    "data/eos_missing_data_recalc_20261119/artifacts/EOS_ALL_REQUESTED_SOURCE_LOCKED_NESTED_20261119.zip": "299de43bb4f0a87ebfc4f1139ab3c8b51c344937ec3637cdff644e9ca8ab2c04",
+    "artifacts/production/source_manifest.json": "72ae7ee41bfbf468ac21f03c151fa705845540925b44a3a319b8bb94602158ba",
+    "artifacts/production/baseline_inventory.json": "32f21bf75e670178bd411b32cb170f70e08bf7970494b2f76b1de1fd06027f3a",
+    "artifacts/production/N09_node_record.json": "83b3642a6b1f99235b00402e63d08b79a4cc2b06e94e91800148bd2bf65d8a9b",
+    "artifacts/production/N08/anchor/M2.json": "c2554d0e4e126453bbc3beffd4428765d3a610f0e9bd34f0116dfa9ac05f5b0b",
+    "artifacts/production/N08/anchor/M3.json": "a2c0c40faa2daa65378a00764cdc23d6187799788515135a3be14b753c52aa82",
+    "artifacts/production/N08/anchor/M2_all_scan_points.json.gz": "884a521dbcd0fe941be16aac05f3f9e6a039d5753dbc27e38000ae42afd7c23a",
+    "artifacts/production/N08/anchor/M3_all_scan_points.json.gz": "01d373dbaa7a8199a26af0616199dd021b43b34355a3c9eca700f79d104e378c",
+    "artifacts/production/N09/accuracy_matrix.json": "148a20a17aef3af62cb5a365cacb90952f6676053958713356f482555e096f14",
+    "fortran_eos/vendor/odepack/vode.f": "76b3858bb1e32f416a29363dcf56e0889ac25aceb5911289f3f25fe275634e95",
+    "fortran_eos/vendor/slsqp/PROVENANCE.json": "0e606dcf4c29fe04f2249e837d52ebdac6b35fa0e59bc9a6e4d113e981f8561e",
+    "scripts/bench_c20_native_tov_pchip.sh": "d19857ef730787459b04176ac245b519dfa619091daf273cf58a43ef4b2cb4a3",
+    "scripts/bench_c17_extended_parallel.sh": "e29c80530e86eb7cb9669a7afe9c0f7cfa1eda3aa80c13db2c4f950e959cfa65",
+    "oscillation_source/tools/atomic_io.py": "8512790e8f140d31ab800b4861570652439f107cf4868d3e94920cf91e656d60",
+    "docs/COWLING_C20_NATIVE_TOV_PCHIP_20261123.md": "8dca4a5e40aebb50885d5472c29e4968ffd79a9f84ce136210e0a292d36557d6",
+    "artifacts/production/N10_node_record.json": "21c6a03e2e8b2e6bda931de033cbc91d758ddc0cc7bc2bd6cff7a1bea233d106",
+    "artifacts/production/N10/build_manifest.json": "538bc4296875c7684695582b003d94b605a226416bf1604b35dc20a48ffa0a9a",
+    "artifacts/production/N07/mode_identity.json": "2ecd51185f202f5c2d37a78ded7b6ae129cb09fee8572ee3bb15248f6dba2b3d",
+    "artifacts/production/N07/profiles.json.gz": "fbb0f439c4b77781605f1d7952ddd603908d2e64d5e65829cb75dc0a85c12b63",
+    "data/stellar_consumers_20261117/cowling/EXACT_NATIVE_CUTOFF.json": "ae708fb2342d236c64c039b24ac0948586fb287fff578623542e06331c06e5a2",
+    "artifacts/production/N08/independent_results.json": "be384fe4ef90a7a4a916a21e0c86f53245a3d5f21882e0efc76d51f4b8eae491",
+    "artifacts/production/eos_source_conformance.json": "7ea3e2fbbde7441412384093d1d65477c0463476ea9ecd18125375a682f825b9",
+    "validation/reference/analytic_fixtures.json": "90de3421acf2dfd0b9fbff12e0410e454d27106ecd9d0886219532ef6e7ac774",
+    "specs/production/request_contract.json": "4bef7f8fa2f3f6a4e3e73ef3ac048d9d9a25ffe3f69c4a5f30e2c805a0419132",
+    "specs/production/result_contract.json": "7c6161ca9753fcd9d89211af12a15dbf775cfc87be86e0567ded3e4ed29796bd"
+  },
+  "predecessor_modified_input_hashes": {},
+  "state": "PASS_SCOPED",
+  "build": {
+    "profile": {
+      "python": "3.12.3",
+      "numpy": "2.4.2",
+      "scipy": "1.17.0",
+      "compiler": "GNU Fortran 13.3.0",
+      "scope": "Linux x86_64, actual O2 wheel/sdist and checked O0 shared-library smoke only"
+    },
+    "scope": "actual N11 checkout and isolated wheel executions",
+    "native_binaries": [
+      {
+        "path": "/home/cosmosapjw/ns_cowling_wt/production_n11_20261130/artifacts/production/N11/scratch/cache/cowling/725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc/libcowling.so",
+        "sha256": "34190028ac2119b7f7b37aa3e6808a674123e79d94f02b3ad7cfbaffe2b389cc",
+        "key": "725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc",
+        "manifest_sha256": "8e4819ea672aa52ec3baab41c9483845f81075de7285d022ab197a3bab179b78",
+        "manifest_evidence": "/home/cosmosapjw/ns_cowling_wt/production_n11_20261130/artifacts/production/N11/scratch/final_pytest/test_actual_source_rejection0/run/cases/B09/g000001/build_manifest.json"
+      },
+      {
+        "path": "/home/cosmosapjw/ns_cowling_wt/n11-install.YTdSuRFd/cache/cowling/725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc/libcowling.so",
+        "sha256": "b4c83b31ae800a7a205c2f2707fde4976c6824810a12c6c4001efc350994286a",
+        "key": "725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc",
+        "manifest_sha256": "52c00887abe5519b65ee2045a2b7ac007980a67d7106376e83a2cf2eee12ccfa",
+        "manifest_evidence": "/home/cosmosapjw/ns_cowling_wt/n11-install.YTdSuRFd/run/cases/smooth_canonical/g000001/build_manifest.json"
+      },
+      {
+        "path": "/home/cosmosapjw/ns_cowling_wt/production_n11_20261130/artifacts/production/N11/scratch/cache/cowling/e7800d9f456469d136334bdbb66b061fafcccd87d21ebef1bf4389c698187a6c/libcowling.so",
+        "sha256": "b09be3ce569b1a6d55c9528711616d92f1e08e71a0c904108a5c37d77e190486",
+        "key": "e7800d9f456469d136334bdbb66b061fafcccd87d21ebef1bf4389c698187a6c",
+        "manifest_sha256": "f03826498de6139789befdbc4568b73a80a4f40917f6d4db5ec23101f1b68aba",
+        "manifest_evidence": "/home/cosmosapjw/ns_cowling_wt/production_n11_20261130/artifacts/production/N11/scratch/final_pytest/test_actual_resume_lifecycle0/run/cases/smooth_canonical/g000007/build_manifest.json"
+      }
+    ],
+    "distributions": {
+      "compose-cowling-pipeline-2.0.0.tar.gz": {
+        "sha256": "238629470426f29b802a27b02deee944e5a30fa130530e0be3413b7b983616ac",
+        "bytes": 723798
+      },
+      "compose_cowling_pipeline-2.0.0-py3-none-any.whl": {
+        "sha256": "593809eb60875399fe9da1531fd68ccb0f4f64f986f73b91aa1d4ae8d829f4e5",
+        "bytes": 844819
+      }
+    }
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "R2",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "R3",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "R4",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "R5",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "R6",
+      "status": "COMPLETED_SERIAL_FALLBACK",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "same-context review; native independent dispatch NOT_RUN"
+    },
+    {
+      "stage": "R7",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "R8",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "R9",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "R10",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "C2",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "C3",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "C4",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "C5",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "C6",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "C7",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "C8",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    },
+    {
+      "stage": "C9",
+      "status": "COMPLETED_SERIAL_FALLBACK",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "same-context review; native independent dispatch NOT_RUN"
+    },
+    {
+      "stage": "C10",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "evidence_kind": "actual implementation, execution and evidence"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-N11-01",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/production/N11/end_to_end_results.json",
+      "sha256": "9c03e65b1d3f6539559a95c6c489e3d2b0b1c337806af5e28610036e2593f2d8",
+      "scope": "Actual Python/CLI and installed wheel exact physics for smooth, M2 rapid and M3 slow; legacy dispatch unchanged, help and synthetic verify-existing metadata fixture only."
+    },
+    {
+      "id": "AC-N11-02",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/production/N11/end_to_end_results.json",
+      "sha256": "9c03e65b1d3f6539559a95c6c489e3d2b0b1c337806af5e28610036e2593f2d8",
+      "scope": "Versioned schema, strict JSON and N01 semantic status/units/uncertainty validation; malformed requests rejected, local root error only."
+    },
+    {
+      "id": "AC-N11-03",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/production/N11/end_to_end_results.json",
+      "sha256": "9c03e65b1d3f6539559a95c6c489e3d2b0b1c337806af5e28610036e2593f2d8",
+      "scope": "Actual exit 0/2/3/4, mixed batch retains accepted cases and unresolved B13 p1; no-root, invalid source, missing compiler, no numerical fallback."
+    },
+    {
+      "id": "AC-N11-04",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/production/N11/end_to_end_results.json",
+      "sha256": "9c03e65b1d3f6539559a95c6c489e3d2b0b1c337806af5e28610036e2593f2d8",
+      "scope": "Actual marker/hash readback and eight-generation restart matrix, including five stale/interrupted changes; unchanged control preserved; installed resume zero execution."
+    }
+  ],
+  "commands": [
+    {
+      "command": "Focused missing-API test, expected failure",
+      "exit_code": 1,
+      "artifact": "artifacts/production/N11/red.log",
+      "sha256": "e0a85edec8a167c739c291dd75b7e5d779a51a1ce7222d453db2c286148d5fe0",
+      "note": "Focused missing-API test, expected failure"
+    },
+    {
+      "command": "Focused implemented API test",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/green.log",
+      "sha256": "1ab9905d8b0f34f6d791ff7da4efa2de0f7f3e282a078758cc0496cc0230c0f0",
+      "note": "Focused implemented API test"
+    },
+    {
+      "command": "Mixed request, expected partial science exit 4",
+      "exit_code": 4,
+      "artifact": "artifacts/production/N11/initial.log",
+      "sha256": "880edc142d90dd7dd4f1c132d4c095fdfaade480e9d2db2c724016b51150e894",
+      "note": "Mixed request, expected partial science exit 4"
+    },
+    {
+      "command": "23 new tests, pre-final implementation",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/conformance.log",
+      "sha256": "3b420797e77e1b87dd12f302babb58baa0b123cfcb8219d10452cba2cf7795c7",
+      "note": "23 new tests, pre-final implementation"
+    },
+    {
+      "command": "Original seed projection verification",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/authority.log",
+      "sha256": "f86633bbdee136a55979bf0bb3c38355bfa87e41c041642a5805817eaa9ba37c",
+      "note": "Original seed projection verification"
+    },
+    {
+      "command": "Actual wheel build",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/wheel_build.log",
+      "sha256": "0c91bc5a58454342a12c6a8504125410665e9870efcd1faeb875f7dfe80c5339",
+      "note": "Actual wheel build"
+    },
+    {
+      "command": "Actual sdist build",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/sdist_build.log",
+      "sha256": "2fe1ed06f5a57ba92f3e8c4aa47b2f4cc2d8a62bb38aa34d433b6325f2c01fa4",
+      "note": "Actual sdist build"
+    },
+    {
+      "command": "Fresh installed wheel run and resume; N10 pinned wheelhouse",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/install.log",
+      "sha256": "6042c24f373a2824b32370f68cef3d87d758f69c935651158b220570baf99a6e",
+      "note": "Fresh installed wheel run and resume; N10 pinned wheelhouse"
+    },
+    {
+      "command": "Installed console-script actual run",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/installed_run.log",
+      "sha256": "5f0868f3f55a812c572cd4b60281675e04cba5cd6f0e1b57ff6f1b402dfed8b6",
+      "note": "Installed console-script actual run"
+    },
+    {
+      "command": "Installed console-script resume",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/installed_resume.log",
+      "sha256": "f53802f9c6af6ed42eb9902201c1c279a35472c813db26e14fbd1dcb2b8eb377",
+      "note": "Installed console-script resume"
+    },
+    {
+      "command": "python3 -m pytest -q -rs -s --basetemp=artifacts/production/N11/scratch/final_pytest python_frontend/tests/production/test_public_solver_contract.py python_frontend/tests/production/test_run_provenance_restart.py python_frontend/tests/production/test_install_artifact_closure.py python_frontend/tests/production/test_native_build_identity.py python_frontend/tests/production/test_native_concurrency.py python_frontend/tests/production/test_error_budget.py python_frontend/tests/production/test_independent_reference.py python_frontend/tests/production/test_mode_identity.py python_frontend/tests/production/test_root_conditioning.py python_frontend/tests/production/test_maxwell_interface_contract.py python_frontend/tests/test_cowling_maxwell_native_20261119.py python_frontend/tests/production/test_cowling_operator_contract.py python_frontend/tests/production/test_tov_contract.py python_frontend/tests/test_c20_native_tov_pchip.py python_frontend/tests/test_fortran_pchip_geometry_c13_20261121.py python_frontend/tests/test_c15_tov_source_convergence.py python_frontend/tests/test_c17_extended_branch.py python_frontend/tests/test_c17_original_science.py python_frontend/tests/test_c16_source_mode_continuation.py python_frontend/tests/test_cowling_c14_native_error_budget.py python_frontend/tests/test_stellar_sharp.py python_frontend/tests/test_cowling_mode_continuation_20261119.py python_frontend/tests/test_native_cowling_tov_20261119.py python_frontend/tests/test_fortran_source_exact_cs2_20261120.py python_frontend/tests/production/test_units_and_contract.py python_frontend/tests/production/test_native_source_state.py",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/final.log",
+      "sha256": "5eee76e6bda09f401470d3751241ca976e581b0a5d70bb3563ecc4ab63832645",
+      "note": "Integrated regression on exact implementation commit"
+    },
+    {
+      "command": "Readback all actual evidence, compare physical results, archive",
+      "exit_code": 0,
+      "artifact": "artifacts/production/N11/finalize.log",
+      "sha256": "54c4ca3eab42895149c2119a214137e3cebb6e7d24708828e74c33ec7522aaf0",
+      "note": "Readback all actual evidence, compare physical results, archive"
+    }
+  ],
+  "failures": [
+    {
+      "kind": "expected_red",
+      "artifact": "artifacts/production/N11/red.log",
+      "exit_code": 1
+    },
+    {
+      "kind": "expected_partial_science",
+      "artifact": "artifacts/production/N11/initial.log",
+      "exit_code": 4
+    },
+    {
+      "kind": "negative_runtime_controls",
+      "artifact": "artifacts/production/N11/end_to_end_results.json",
+      "classification": "request/environment/scientific failures preserved"
+    },
+    {
+      "kind": "Wolfram context timeout",
+      "classification": "tool failure; no CAS result claimed"
+    },
+    {
+      "kind": "native subagent unavailable",
+      "classification": "serial fallback"
+    }
+  ],
+  "validation_summary": {
+    "tests_passed": 351,
+    "new_tests": 23,
+    "warnings": 4,
+    "scope": [
+      "Known identified seeds only; unknown modes unresolved",
+      "JSON schemas available in checkout; runtime semantic validator installed",
+      "Legacy verify-existing metadata fixture only; historical 234-row release layout absent",
+      "N11 installed wheel smoke; sdist closure tested, not separately installed in N11",
+      "Installed source receipt is byte-matched, not a signed Git attestation"
+    ],
+    "run_directories": 23,
+    "published_markers": {
+      "published_marker": 22,
+      "no_marker_diagnostic": 4,
+      "intentionally_withheld_marker": 1,
+      "intentionally_missing_result": 1
+    },
+    "local_complete_archive": {
+      "filename": "N11_complete_run_evidence.tar.gz",
+      "sha256": "75268fac4193ac6fc0d895d8c2370055e6ee7f390d041857f282aa057a1d524f",
+      "bytes": 43697739,
+      "files": 519
+    }
+  },
+  "preserved_outputs": [
+    {
+      "path": "artifacts/production/N11/authority.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/authority.log",
+      "sha256": "f86633bbdee136a55979bf0bb3c38355bfa87e41c041642a5805817eaa9ba37c"
+    },
+    {
+      "path": "artifacts/production/N11/authority_receipt.json",
+      "sha256": "d4e4a349c2a44ccc959092057cadf8dce2e75b17aed6e2d54f3c552bb2b05093"
+    },
+    {
+      "path": "artifacts/production/N11/conformance.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/conformance.log",
+      "sha256": "3b420797e77e1b87dd12f302babb58baa0b123cfcb8219d10452cba2cf7795c7"
+    },
+    {
+      "path": "artifacts/production/N11/conformance.time",
+      "sha256": "2354ca03debfdd81dce02ccda61a425d52e6a52446b562071e7ae37afe53d588"
+    },
+    {
+      "path": "artifacts/production/N11/end_to_end_results.json",
+      "sha256": "9c03e65b1d3f6539559a95c6c489e3d2b0b1c337806af5e28610036e2593f2d8"
+    },
+    {
+      "path": "artifacts/production/N11/final.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/final.log",
+      "sha256": "5eee76e6bda09f401470d3751241ca976e581b0a5d70bb3563ecc4ab63832645"
+    },
+    {
+      "path": "artifacts/production/N11/final.time",
+      "sha256": "c8d65fb5ad484dbfa9c0fea651dfe187d093cb195d93077e4a1119db09a0d029"
+    },
+    {
+      "path": "artifacts/production/N11/finalize.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/finalize.log",
+      "sha256": "54c4ca3eab42895149c2119a214137e3cebb6e7d24708828e74c33ec7522aaf0"
+    },
+    {
+      "path": "artifacts/production/N11/finalize_evidence.py",
+      "sha256": "213238d3be2bf439cafd8707b7883899c2ffb30e208051b2ba2f09ad6484f8cb"
+    },
+    {
+      "path": "artifacts/production/N11/generate_schemas.py",
+      "sha256": "ca1cf5f1c0f99271f5de4a6d74530ce38e1e41f315f5f065e39b3627906baca4"
+    },
+    {
+      "path": "artifacts/production/N11/green.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/green.log",
+      "sha256": "1ab9905d8b0f34f6d791ff7da4efa2de0f7f3e282a078758cc0496cc0230c0f0"
+    },
+    {
+      "path": "artifacts/production/N11/initial.exit",
+      "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+    },
+    {
+      "path": "artifacts/production/N11/initial.log",
+      "sha256": "880edc142d90dd7dd4f1c132d4c095fdfaade480e9d2db2c724016b51150e894"
+    },
+    {
+      "path": "artifacts/production/N11/initial.time",
+      "sha256": "b2648157be6a181b44aaa71686fd2fe02870aa210fa25739cc1f326ed9bf334c"
+    },
+    {
+      "path": "artifacts/production/N11/install.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/install.log",
+      "sha256": "6042c24f373a2824b32370f68cef3d87d758f69c935651158b220570baf99a6e"
+    },
+    {
+      "path": "artifacts/production/N11/install.time",
+      "sha256": "0cf8e6345e4a2519b24869a7b393e3b91a1a813939501ff6a4c4353954044191"
+    },
+    {
+      "path": "artifacts/production/N11/install_scratch_path.txt",
+      "sha256": "08fb4b5236201a2709c3f267315341dbd70ee2f8fd96720e5fec9a919ca29272"
+    },
+    {
+      "path": "artifacts/production/N11/installed_deps.log",
+      "sha256": "38d2ff931dd291e589a149565790a18bb2d9bd060a0a76c2be7bbbf30afdb392"
+    },
+    {
+      "path": "artifacts/production/N11/installed_import.json",
+      "sha256": "fcb93d1e09b83eceff4f36abfdf9cf65563199bc2db913a37871b7f78966f153"
+    },
+    {
+      "path": "artifacts/production/N11/installed_pip_check.log",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "artifacts/production/N11/installed_results.json",
+      "sha256": "5e9a41e12a18a2d155db96cae798c6a2bccadfd08a3cebb791cc3241963493e9"
+    },
+    {
+      "path": "artifacts/production/N11/installed_resume.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/installed_resume.log",
+      "sha256": "f53802f9c6af6ed42eb9902201c1c279a35472c813db26e14fbd1dcb2b8eb377"
+    },
+    {
+      "path": "artifacts/production/N11/installed_resume.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/production/N11/installed_run.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/installed_run.log",
+      "sha256": "5f0868f3f55a812c572cd4b60281675e04cba5cd6f0e1b57ff6f1b402dfed8b6"
+    },
+    {
+      "path": "artifacts/production/N11/installed_run.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/production/N11/installed_wheel.log",
+      "sha256": "0223b0a26bf55eb5255ca4ae19fd9beb5a3271c0796a79b76f2e2cb855ce884f"
+    },
+    {
+      "path": "artifacts/production/N11/red.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "artifacts/production/N11/red.log",
+      "sha256": "e0a85edec8a167c739c291dd75b7e5d779a51a1ce7222d453db2c286148d5fe0"
+    },
+    {
+      "path": "artifacts/production/N11/regression_command.txt",
+      "sha256": "dab3309892f4f8ba9932a3f5d8ad1798399b3053efddd64fdb31703a2087619d"
+    },
+    {
+      "path": "artifacts/production/N11/run_evidence.tar.gz",
+      "sha256": "cf07744fff0a56cdba95eb0674a65e1330a4520478dc255a7c73d9b7eb954d97"
+    },
+    {
+      "path": "artifacts/production/N11/run_installed.sh",
+      "sha256": "901a0128f1690b05c5e153ccceabc9b5e3ae9195a0c65fc9197cdc6860ec0605"
+    },
+    {
+      "path": "artifacts/production/N11/sdist_build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/sdist_build.log",
+      "sha256": "2fe1ed06f5a57ba92f3e8c4aa47b2f4cc2d8a62bb38aa34d433b6325f2c01fa4"
+    },
+    {
+      "path": "artifacts/production/N11/source_identity.json",
+      "sha256": "6bf1decde7d6b651fbf117d52606dea9417439cf4205c0df8a6e60cd133a8c89"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/analytic.json",
+      "sha256": "848b00d0cfba0cc36d4116f7594f1c1c50d007cac32645bb2ce333dd01442634"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/environment_failure.json",
+      "sha256": "ae47119eb8f77c9ca82f52fd8e2e8c2631c8ed54d922a56b1f665890a462f50b"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_batch_version.json",
+      "sha256": "53fd06724611005e76ac4e2c6eba047958406297dd453f7574c31f8d98a38ab4"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_closure.json",
+      "sha256": "d4ad7c4f8b9cda3438cc5f0e2a1406404debb2184935cbdded6b497ff5ce3613"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_duplicate_case.json",
+      "sha256": "bdb4b6b6c0b346ce559477e06cf70592d95ba7b3cd53b6dcac59014ae5eb16be"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_duplicate_key.json",
+      "sha256": "3e3d191f13b37e48d8e392797278cd368515da4cdc73683d789013425af8ae49"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_exponent.json",
+      "sha256": "c18ca84af92b87cc9c650dbe496f52d6f3fb124bc006ac4457e9ce3039620665"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_inf.json",
+      "sha256": "b4735fa0de557d7ce76532c105b62c49ca70a79a97f06dc32f97a5af78d93bbc"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_nan.json",
+      "sha256": "fbb52b128832e04df6d5d1c85f898a2eac701f5b3142fcae54b97a17fb6a7490"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_request_version.json",
+      "sha256": "f073551916fc4e0121174ca8e670283c144c00837224fce19bafee16a12140f8"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_source_digest.json",
+      "sha256": "c76897f652c52a9b2c7042978d6ef7fdfa19d9e365cb991b463534f5e08d6c8b"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/invalid_unit.json",
+      "sha256": "aa5bd2ea2a17284b7916d2f5dfa0065465c75308baa23a4745a14f2a07bd75a8"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/mixed.json",
+      "sha256": "276861e65426574cfd1b702fd749298b0cb6d9370a2ffd63975c8ee0beffa829"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/no_root.json",
+      "sha256": "d83efc14d9c0d4aae080a8dcc66fabfa00e63afef8773cb5bf7c00be12b4723e"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/parity_sharp.json",
+      "sha256": "bf827a692c7ab3cb2212c98818b136803e1cda15fcf75984ab3f0c2157cdd811"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/parity_slow.json",
+      "sha256": "335aaf8d7c04a0a8973079ac425ed7aff96ef68f6ab92ef0a43cdae88b5a03fa"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/parity_smooth.json",
+      "sha256": "013e2bbe285df3b84123ac050815677295a4ff835ca6992734a8f56d6b4129a6"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/restart.json",
+      "sha256": "bbb867f8049586ef6328594e00f41e3d4911c09c4bb3f01f858faab8a6295d1e"
+    },
+    {
+      "path": "artifacts/production/N11/test_summaries/source_rejection.json",
+      "sha256": "a1de57267d8b4249d3601ebe73ad788d142571c202de3f6ba9b7e46bba87cc0c"
+    },
+    {
+      "path": "artifacts/production/N11/verify_authority.py",
+      "sha256": "3600233edf27b2816450f321e76d4bdcfc783711ef9b804805b0ac4c8594401a"
+    },
+    {
+      "path": "artifacts/production/N11/wheel_build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/production/N11/wheel_build.log",
+      "sha256": "0c91bc5a58454342a12c6a8504125410665e9870efcd1faeb875f7dfe80c5339"
+    },
+    {
+      "path": "docs/production/N11_API_CLI_AND_RESTART.md",
+      "sha256": "4caaa7f23d2e9218815e4363e833d62802e8ff05e09f2a7889effbbcb9355967"
+    },
+    {
+      "path": "examples/production/analytic_request.json",
+      "sha256": "229b6beaca3b5427e3a39ef4458c75918b62ccf9079f4d9f3ac1c461f3c6aa12"
+    },
+    {
+      "path": "examples/production/mixed_request.json",
+      "sha256": "3b5f15505200b17d6ac876d7a59cb9d9472b74aeca432d167665b04c393eee3c"
+    },
+    {
+      "path": "examples/production/sharp_request.json",
+      "sha256": "2b7558653e58aea13f3802aa6a54ea77f707d5fa0510e963e73f3fbfa5eb92be"
+    },
+    {
+      "path": "examples/production/slow_request.json",
+      "sha256": "00c6149ff3913fe0c92e9a0e1620ef92a2d34a3cb294c5d3089dd05ee9f63984"
+    },
+    {
+      "path": "examples/production/smooth_request.json",
+      "sha256": "dd440e89d2984d93bf9a8d64752d2a63602609e6ea7bd6b3300fa9636ea9ac0c"
+    },
+    {
+      "path": "python_frontend/compose_cowling/__init__.py",
+      "sha256": "a3f0fd214ae2bbcd6f44cebd3db9491552423f452cddad695d37cefaf81258b5"
+    },
+    {
+      "path": "python_frontend/compose_cowling/_run_authority.py",
+      "sha256": "be3c5b2f8e455059dc1e499c44e1a9e51f0c07810b8c96b4e0657d7e1338a028"
+    },
+    {
+      "path": "python_frontend/compose_cowling/_run_io.py",
+      "sha256": "644cc0e09fdab736acb01a45591fb336565054d2dadb8d334eaed9016ae3d969"
+    },
+    {
+      "path": "python_frontend/compose_cowling/_run_worker.py",
+      "sha256": "f9b89074cebb897f03d0f164b5e3ef3ee1d3b9b363e01a3a615ba8e921484e15"
+    },
+    {
+      "path": "python_frontend/compose_cowling/cli.py",
+      "sha256": "a6291ef1c8bc098328bede72ab199ac2fe440a67ef1ef4e31a4294fafc4b42b7"
+    },
+    {
+      "path": "python_frontend/compose_cowling/run_contract.py",
+      "sha256": "51f0ce23098d9b0a6f06a40354f15af1c1e93f4bb2243dc2d1b8860f1517ef4b"
+    },
+    {
+      "path": "python_frontend/tests/production/test_public_solver_contract.py",
+      "sha256": "9249ee7d4d65c45ee3fd0754507c2d6eecad380a3835d2701a56cd4549de57d0"
+    },
+    {
+      "path": "python_frontend/tests/production/test_run_provenance_restart.py",
+      "sha256": "56d4c68ab4d3069c094fdaf3b390b31b0b351118827a1e221fd51e2856efb850"
+    },
+    {
+      "path": "schemas/cowling_request.v1.schema.json",
+      "sha256": "e6e5c127af49696afd2adec0941c7bf565dccfd6ece8cf2e35749c39d361e533"
+    },
+    {
+      "path": "schemas/cowling_result.v1.schema.json",
+      "sha256": "6575b004b03c0e8c6e5dfc200ff4b0960211f518ef473bd26d39efab810b13ab"
+    }
+  ],
+  "usage": {
+    "measured_cpu_seconds": 599.61,
+    "measured_wall_seconds": 607.6899999999999,
+    "cpu_budget_seconds": 3600,
+    "wall_budget_seconds": 7200,
+    "worker_limit": 2,
+    "scope": "timed outer commands; summed wall not elapsed; excludes untimed inspection/build/archival",
+    "timed_runs": {
+      "install.time": {
+        "real": 40.29,
+        "user": 35.28,
+        "sys": 4.0
+      },
+      "conformance.time": {
+        "real": 132.35,
+        "user": 106.23,
+        "sys": 21.22
+      },
+      "initial.time": {
+        "real": 26.52,
+        "user": 23.08,
+        "sys": 2.73
+      },
+      "final.time": {
+        "real": 408.53,
+        "user": 373.44,
+        "sys": 33.63
+      }
+    }
+  },
+  "next": "N12",
+  "release": "NOT_CERTIFIED"
+}

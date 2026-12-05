@@ -1,0 +1,229 @@
+{
+  "schema": "ns_cowling.full_gr.linearized.v1",
+  "canonical_convention": {
+    "signature": "-+++",
+    "time_phase": "exp(-i omega t)",
+    "azimuth_sign": 1,
+    "frequency_unit": "rad/s",
+    "frame": "inertial",
+    "rotation_rad_s": 0.0,
+    "harmonic_normalization": "orthonormal_condon_shortley",
+    "density_kind": "total_energy_density",
+    "gauge": "regge_wheeler",
+    "time_normalization": "infinity_normalized"
+  },
+  "canonical_fingerprint": "f975afcc5f25a2805765c6ac10057277d0276e4caad6c32e2a25c5e13ce6164f",
+  "upstream": {
+    "conventions": "cc9724404b9fa92fa3c800493b4f5a0d2ceb8d3c47211f4b489f35777e6efdbf",
+    "material": "a9287da9adc60a52396cfed59bd0f2f86c13f733b60bfaefb7177b789440277e",
+    "background": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075"
+  },
+  "implementation": {
+    "python": "4a7f7a72fb071a68881c440301e56fabde67d3092fd0d38b8b18572c02bf5688",
+    "fortran": "51d5e637e49fcbfb95b03f55d764b4c000627dc6e09e5acefe0e5a3f21b95abd"
+  },
+  "coordinates": [
+    "ct_km",
+    "r_km",
+    "theta",
+    "phi"
+  ],
+  "harmonic_time": "exp(-i omega_rad_s t_s)",
+  "curvature_convention": "R^a_bcd=partial_c Gamma^a_db-partial_d Gamma^a_cb+Gamma^a_ce Gamma^e_db-Gamma^a_de Gamma^e_cb",
+  "signature": "-+++",
+  "coordinate_tensor_units": "coordinate factors explicit; orthonormal G/T km^-2",
+  "fields": [
+    {
+      "name": "m",
+      "unit": "km",
+      "role": "GM/c^2"
+    },
+    {
+      "name": "epsilon",
+      "unit": "km^-2",
+      "role": "G epsilon_SI/c^4"
+    },
+    {
+      "name": "P",
+      "unit": "km^-2",
+      "role": "G P_SI/c^4"
+    },
+    {
+      "name": "n",
+      "unit": "fm^-3",
+      "role": "baryon number density"
+    },
+    {
+      "name": "omega",
+      "unit": "rad/s",
+      "role": "canonical signed complex"
+    },
+    {
+      "name": "w",
+      "unit": "km^-1",
+      "role": "omega/c_km"
+    },
+    {
+      "name": "g_ab,h_ab",
+      "unit": "coordinate",
+      "role": "lower-index background and Eulerian variation"
+    },
+    {
+      "name": "dg,ddg,dh,ddh",
+      "unit": "coordinate",
+      "role": "ordinary partials, derivative index first; commute"
+    },
+    {
+      "name": "xi",
+      "unit": "coordinate; radial km",
+      "role": "Lagrangian displacement"
+    },
+    {
+      "name": "a,b",
+      "unit": "1",
+      "role": "delta Phi,delta Lambda"
+    },
+    {
+      "name": "D",
+      "unit": "km^-2",
+      "role": "Delta pressure"
+    },
+    {
+      "name": "B",
+      "unit": "km^-2",
+      "role": "(epsilon+P)*chi1"
+    },
+    {
+      "name": "delta_E_orthonormal",
+      "unit": "km^-2",
+      "role": "Einstein-matter residual"
+    },
+    {
+      "name": "Euler",
+      "unit": "km^-3",
+      "role": "radial lower-index conservation"
+    },
+    {
+      "name": "baryon",
+      "unit": "fm^-3/km",
+      "role": "variation of baryon divergence"
+    }
+  ],
+  "equation_ledger": [
+    {
+      "id": "G04-GEO-01",
+      "formula": "delta inv=-inv h inv; C=delta Gamma; delta Ric=nabla C-nabla trace(C); delta G=delta Ric-h R/2-g delta R/2",
+      "implementation": "linearize; NativeOperator.evaluate",
+      "required": "symmetric metric and perturbation jets, invertible Lorentz signature",
+      "domain": "smooth chart, no center/pole/distribution",
+      "jacobian": "linear in h,dh,ddh at fixed background"
+    },
+    {
+      "id": "G04-BI-01",
+      "formula": "delta div S = div delta S + C^a_ac S^c_b-C^c_ab S^a_c",
+      "implementation": "varied_divergence",
+      "required": "mixed tensor and its full mixed-index variation",
+      "domain": "smooth bulk; no on-shell assumption",
+      "jacobian": "linear in mixed delta and C"
+    },
+    {
+      "id": "G04-MAT-01",
+      "formula": "Delta n/n=-q^{ab}(h+Lie_xi g)_ab/2; Delta epsilon=H Delta n/n; Delta P=B Delta n/n",
+      "implementation": "matter_perturbation_map",
+      "required": "u,du,n,e,P,B,gradients,xi,dxi",
+      "domain": "cold conservative smooth matter, no missing derivatives",
+      "jacobian": "linear in displacement and metric perturbation at fixed B"
+    },
+    {
+      "id": "G04-RAD-01",
+      "formula": "xi'=-D/B-(2/r-g)xi; D'=-(Lambda'+2g)D+H(g²+4g/r-8pi P/f+w²U/f)xi",
+      "implementation": "radial_reduced; constraint_residual",
+      "required": "G03 state and chi_eq or chi_frozen; omega nonzero",
+      "domain": "strict bulk, P>0,B>0; no surface or jump; zero-frequency charge handled later",
+      "jacobian": "2x2 coefficient matrix directly from formula; G05 owns global BVP"
+    },
+    {
+      "id": "G04-RAD-02",
+      "formula": "b=-(g+Lambda')xi; a'=(2g+1/r)b+4pi r delta P/f",
+      "implementation": "radial_metric_jet",
+      "required": "reduced fields and background derivative jets",
+      "domain": "areal radial gauge, omega!=0",
+      "jacobian": "linear reconstruction; b'' cancels locally"
+    },
+    {
+      "id": "G04-COW-01",
+      "formula": "W'=(w²r² exp(Lambda-2Phi)V+gW)/chi-l(l+1) exp(Lambda)V; V'=2gV-exp(Lambda)W/r²",
+      "implementation": "cowling_rhs",
+      "required": "equilibrium barotropic G03 state",
+      "domain": "explicit frozen metric only; not full weak-field GR",
+      "jacobian": "linear W,V"
+    },
+    {
+      "id": "G04-AXV-01",
+      "formula": "V_RW=(1-2M/r)(l(l+1)/r²-6M/r³)",
+      "implementation": "vacuum_axial_potential; audit-only local metric reconstruction",
+      "required": "Schwarzschild exterior",
+      "domain": "l>=2, vacuum; no global radiation map",
+      "jacobian": "G08/G10 owner"
+    }
+  ],
+  "source_chart_counts": [
+    {
+      "sector": "radial_l0",
+      "owner": "G05",
+      "sector_BVP_implemented": false,
+      "scope": "smooth spherical adiabatic isolated model, source-chart count; sharp boundary and stationary quotient separate",
+      "status": "SOURCE_CHART_COUNT",
+      "radial_order": 2,
+      "regular_dimension": 1,
+      "independent_boundary_conditions": 1,
+      "chart": "areal radial; Delta P=0"
+    },
+    {
+      "sector": "dipole_polar_l1",
+      "owner": "G06",
+      "sector_BVP_implemented": false,
+      "scope": "smooth spherical adiabatic isolated model, source-chart count; sharp boundary and stationary quotient separate",
+      "status": "SOURCE_CHART_COUNT",
+      "radial_order": 4,
+      "regular_dimension": 2,
+      "independent_boundary_conditions": 2,
+      "chart": "CT 1970 origin-dependent chart, COM fixed by surface rows 21b/21e"
+    },
+    {
+      "sector": "dipole_axial_l1",
+      "owner": "G06",
+      "sector_BVP_implemented": false,
+      "scope": "smooth spherical adiabatic isolated model, source-chart count; sharp boundary and stationary quotient separate",
+      "status": "SOURCE_CHART_COUNT",
+      "radial_order": 0,
+      "regular_dimension": 0,
+      "independent_boundary_conditions": 0,
+      "chart": "nonzero frequency odd perfect-fluid current excluded, no radiation"
+    },
+    {
+      "sector": "polar_l_ge_2",
+      "owner": "G07",
+      "sector_BVP_implemented": false,
+      "scope": "smooth spherical adiabatic isolated model, source-chart count; sharp boundary and stationary quotient separate",
+      "status": "SOURCE_CHART_COUNT",
+      "radial_order": 4,
+      "regular_dimension": 2,
+      "independent_boundary_conditions": 2,
+      "chart": "DL85 RW chart: Delta P and outgoing gravitational subspace"
+    },
+    {
+      "sector": "axial_l_ge_2",
+      "owner": "G08",
+      "sector_BVP_implemented": false,
+      "scope": "smooth spherical adiabatic isolated model, source-chart count; sharp boundary and stationary quotient separate",
+      "status": "SOURCE_CHART_COUNT",
+      "radial_order": 2,
+      "regular_dimension": 1,
+      "independent_boundary_conditions": 1,
+      "chart": "RW wave: one regular center solution, one outgoing condition"
+    }
+  ],
+  "stationary_status": "UNRESOLVED_NULLSPACE",
+  "scope": "actual G04 tensor point and radial finite-frequency checks; no complete sector BVP; G05-G10 later implement their equations and boundary maps"
+}

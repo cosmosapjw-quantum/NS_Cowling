@@ -1,4 +1,13 @@
 from __future__ import annotations
+# Opt-in production candidate assembly; preserve the original historical
+# 234-row report builder for callers that do not pass this switch.
+import sys as _sys
+if __name__ == "__main__" and _sys.argv[1:2] == ["--production-candidate"]:
+    import runpy as _runpy
+    from pathlib import Path as _Path
+    _sys.argv.pop(1)
+    _runpy.run_path(str(_Path(__file__).resolve().parents[1] / "artifacts/production/N13/build_candidate.py"), run_name="__main__")
+    raise SystemExit(0)
 from pathlib import Path
 import json, csv, hashlib, shutil, subprocess, sys, os, zipfile, collections, platform
 import numpy as np

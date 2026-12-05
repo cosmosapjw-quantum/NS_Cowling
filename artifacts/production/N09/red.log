@@ -1,0 +1,56 @@
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+__________________________ test_budget_module_exists ___________________________
+
+    def test_budget_module_exists():
+>       assert (ROOT/"validation/reference/accuracy_budget.py").is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = (PosixPath('/home/cosmosapjw/ns_cowling_wt/production_n09_20261130') / 'validation/reference/accuracy_budget.py').is_file
+
+python_frontend/tests/production/test_error_budget.py:14: AssertionError
+___________________ test_independent_source_piece_states[M2] ___________________
+
+model = 'M2'
+
+    @pytest.mark.parametrize("model",["M2","M3"])
+    def test_independent_source_piece_states(model):
+        e=Source(model);p,d=load(model);native=NativeSourceEOS(p)
+        assert e.digest==d
+        h=.5*(e.knots[:-1]+e.knots[1:])
+        h=np.unique(np.r_[np.geomspace(3e-9,e.hs,12),h[::max(1,len(h)//120)]])
+        s,_=native.evaluate_many(h)
+        P,E,n,q=e.state(h)
+        for a,b in [(P,s[1]*MEV_FM3_TO_GEOM_KM2),(E,s[2]*MEV_FM3_TO_GEOM_KM2),(n,s[0]),(1/q,s[4])]:
+>           assert np.max(abs(a/b-1))<2e-10
+E           assert np.float64(0.043395892603119046) < 2e-10
+E            +  where np.float64(0.043395892603119046) = <function max at 0x79960c71d870>(array([6.66133815e-16, 5.55111512e-16, 3.33066907e-16, 3.33066907e-16,\n       0.00000000e+00, 4.44089210e-16, 2.220446...302e-16, 0.00000000e+00,\n       0.00000000e+00, 2.22044605e-16, 1.11022302e-16, 3.33066907e-16,\n       0.00000000e+00]))
+E            +    where <function max at 0x79960c71d870> = np.max
+E            +    and   array([6.66133815e-16, 5.55111512e-16, 3.33066907e-16, 3.33066907e-16,\n       0.00000000e+00, 4.44089210e-16, 2.220446...302e-16, 0.00000000e+00,\n       0.00000000e+00, 2.22044605e-16, 1.11022302e-16, 3.33066907e-16,\n       0.00000000e+00]) = abs(((array([2.00000000e-09, 4.85471567e-09, 1.17841321e-08, 2.86043051e-08,\n       6.94328822e-08, 1.68538439e-07, 4.091030...454e-01, 4.63212820e-01,\n       4.62049748e-01, 4.60767822e-01, 4.59382128e-01, 4.57906371e-01,\n       4.56352983e-01]) / array([2.00000000e-09, 4.85471567e-09, 1.17841321e-08, 2.86043051e-08,\n       6.94328822e-08, 1.68538439e-07, 4.091030...454e-01, 4.63212820e-01,\n       4.62049748e-01, 4.60767822e-01, 4.59382128e-01, 4.57906371e-01,\n       4.56352983e-01])) - 1))
+
+python_frontend/tests/production/test_error_budget.py:25: AssertionError
+___________________ test_independent_source_piece_states[M3] ___________________
+
+model = 'M3'
+
+    @pytest.mark.parametrize("model",["M2","M3"])
+    def test_independent_source_piece_states(model):
+        e=Source(model);p,d=load(model);native=NativeSourceEOS(p)
+        assert e.digest==d
+        h=.5*(e.knots[:-1]+e.knots[1:])
+        h=np.unique(np.r_[np.geomspace(3e-9,e.hs,12),h[::max(1,len(h)//120)]])
+        s,_=native.evaluate_many(h)
+        P,E,n,q=e.state(h)
+        for a,b in [(P,s[1]*MEV_FM3_TO_GEOM_KM2),(E,s[2]*MEV_FM3_TO_GEOM_KM2),(n,s[0]),(1/q,s[4])]:
+>           assert np.max(abs(a/b-1))<2e-10
+E           assert np.float64(0.043395892603119046) < 2e-10
+E            +  where np.float64(0.043395892603119046) = <function max at 0x79960c71d870>(array([6.66133815e-16, 5.55111512e-16, 3.33066907e-16, 3.33066907e-16,\n       0.00000000e+00, 4.44089210e-16, 2.220446...0.00000000e+00, 2.22044605e-16, 0.00000000e+00,\n       3.33066907e-16, 2.22044605e-16, 0.00000000e+00, 2.22044605e-16]))
+E            +    where <function max at 0x79960c71d870> = np.max
+E            +    and   array([6.66133815e-16, 5.55111512e-16, 3.33066907e-16, 3.33066907e-16,\n       0.00000000e+00, 4.44089210e-16, 2.220446...0.00000000e+00, 2.22044605e-16, 0.00000000e+00,\n       3.33066907e-16, 2.22044605e-16, 0.00000000e+00, 2.22044605e-16]) = abs(((array([2.00000000e-09, 4.85471567e-09, 1.17841321e-08, 2.86043051e-08,\n       6.94328822e-08, 1.68538439e-07, 4.091030...4.62743679e-01, 4.61843923e-01, 4.60878811e-01,\n       4.59854683e-01, 4.58777433e-01, 4.57652546e-01, 4.56485115e-01]) / array([2.00000000e-09, 4.85471567e-09, 1.17841321e-08, 2.86043051e-08,\n       6.94328822e-08, 1.68538439e-07, 4.091030...4.62743679e-01, 4.61843923e-01, 4.60878811e-01,\n       4.59854683e-01, 4.58777433e-01, 4.57652546e-01, 4.56485115e-01])) - 1))
+
+python_frontend/tests/production/test_error_budget.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_error_budget.py::test_budget_module_exists
+FAILED python_frontend/tests/production/test_error_budget.py::test_independent_source_piece_states[M2]
+FAILED python_frontend/tests/production/test_error_budget.py::test_independent_source_piece_states[M3]
+3 failed, 1 passed in 4.26s

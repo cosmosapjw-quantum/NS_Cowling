@@ -1,0 +1,649 @@
+{
+  "schema": "ns_cowling.full_gr.G21.branch_handoff.v1",
+  "source_commit": "bbae87b699ac533ecd33b2c985382913934c2731",
+  "source_tree": "d59259b20069f03adfbd05cabd048d6e8f0c8b6a",
+  "source_hashes": {
+    "python_frontend/compose_modes/rotating_modes.py": "b3389529e12eac1e8725a97486d978643d35404f653c5e2704aa2ecaa0abdee7",
+    "python_frontend/compose_modes/slow_rotation.py": "9caf7604b019c7beeb83fce13a526e7c502dd66e3ddac94823dcad638643da45",
+    "fortran_modes/src/perturbations/slow_rotation_blocks.f90": "198f0fc96e47e60210700bd41a0b3069e23af4755f53fb8ee62ac9739dabcf90",
+    "specs/full_gr/rotating_mode_matrix.json": "73fdb587746d3354c6003216f66b9d4e773feaa71ffe3ce35227a1725146138c"
+  },
+  "G20_transport": {
+    "previous_sha256": "3c9c43fa9530b2fe563dee4046d340ee7f55693e2fb5cdb42577722996914aed",
+    "current_sha256": "9caf7604b019c7beeb83fce13a526e7c502dd66e3ddac94823dcad638643da45",
+    "relation": "exact single allowlist addition; same equations and old EOS control flow; G20 historical identity preserved",
+    "native_sha256": "f3a5569ebc021ea0316988de5e40e8e54d40435405f90d6d97bbd1887cc29138"
+  },
+  "finite_audit": {
+    "path": "artifacts/full_gr/G21/finite_audit.json",
+    "sha256": "7b95dfd9e64e8f55755b3fb4744866a42daff6bd7c72f6f94d6af5b3270eabf5"
+  },
+  "matrix_sha256": "73fdb587746d3354c6003216f66b9d4e773feaa71ffe3ce35227a1725146138c",
+  "native_sha256": "30367fa323d2365baf191972756105378cff956fedf47dd6912ce7a2be5df10a",
+  "model_profiles": {
+    "weak": {
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "83c5c503ad8e48b71c06a1cada7feaa8ebd0320c0d5457aa2560fe2fd5c50291",
+        "model": {
+          "kind": "laf_rest_mass_polytrope",
+          "identity": "70e99ab79848c255fc9d6c4f22189863bb32b189c69916d28485d1b6c819c4bc",
+          "K": 160.7001460058232,
+          "index": 1,
+          "source": "arXiv:gr-qc/0210102v1 Eq.(5)",
+          "density": "rest_mass",
+          "mu_surface_MeV": 939.0
+        },
+        "central_h": 0.0003,
+        "surface_h": 0.0,
+        "h_start": 0.0002999999980435926,
+        "radius_km": 15.88133638570513,
+        "mass_geom_km": 0.004761105644189251,
+        "mass_msun": 0.0032243159376982157,
+        "compactness": 0.00029979250666050663,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          3.9110547165225755e-06,
+          3.912814691131811e-06,
+          -1.530782378143265e-08,
+          -1.530017560848359e-08
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-11,
+          "atol": 1e-12,
+          "max_step_h": 4.9999999999999996e-06,
+          "method": "DOP853",
+          "backend": "python_point",
+          "native_sha256": null,
+          "max_evaluations": 200000,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 1352,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 15.88133638570513,
+          "m_geom_km": 0.004761105644189251,
+          "interior": {
+            "r_km": 15.88133638570513,
+            "m_geom_km": 0.004761105644189251,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": null,
+            "Phi": -0.00029988241814907343,
+            "Lambda": 0.00029988241814907343,
+            "dPhi_dr": 1.888835790074535e-05,
+            "dLambda_dr": -1.888835790074535e-05,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -5.87689506519207e-08,
+            "dn_dr": -4.7276905080837716e-05,
+            "d2Phi_dr2": -2.3793997466300953e-06,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 15.88133638570513,
+            "m_geom_km": 0.004761105644189251,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.00029988241814907343,
+            "Lambda": 0.00029988241814907343,
+            "dPhi_dr": 1.888835790074535e-05,
+            "dLambda_dr": -1.888835790074535e-05,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -2.3793997466300953e-06,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 0.0,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "coefficient_identity": "625f121a343d13213c679dc7b3268e1a10c09281fad7224069a937bb33de32eb",
+      "r_anchor": {
+        "kappa": 0.6665546540838482,
+        "evidence": {
+          "background_id": "4775ed771df6040cb60e5dbe9689259674610e8afaeb448859a808b49e36a859",
+          "coefficient_id": "625f121a343d13213c679dc7b3268e1a10c09281fad7224069a937bb33de32eb",
+          "m": 2,
+          "lmax": 10,
+          "rotation_order": 1,
+          "degree": 15,
+          "radial_fit_points": 32,
+          "rows": 613,
+          "columns": 288,
+          "fit_calls": 30,
+          "normalization": 0.9999999999999999,
+          "rank": 143,
+          "unknowns_after_normalization": 143,
+          "constraint_fit": {
+            "metric:2": 0.033210946099983894,
+            "metric:4": 0.015392978161999799,
+            "metric:6": 0.006579767329846883,
+            "metric:8": 0.0026721479260016765,
+            "metric:10": 0.0010566709402360056,
+            "continuity:3": 1.9869741589423087,
+            "continuity:5": 0.6010572113354925,
+            "continuity:7": 0.20152173799675396,
+            "continuity:9": 0.07331331091835853
+          },
+          "max_offgrid_residual": 2.9133531411021938e-09,
+          "offgrid": {
+            "rtheta:10": 1.9861091679513872e-10,
+            "rtheta:6": 4.1375427559990474e-10,
+            "continuity:5": 1.3321228407027995e-12,
+            "continuity:3": 4.810209234374458e-12,
+            "continuity:7": 2.46789073794375e-12,
+            "vacuum:8": 3.0292258760486853e-28,
+            "metric:4": 7.615487019654181e-14,
+            "theta_phi:6": 2.805890409392388e-10,
+            "metric:2": 3.034510576843674e-13,
+            "theta_phi:10": 1.5158682601341507e-10,
+            "vacuum:6": 1.1309109937248425e-26,
+            "rtheta:8": 3.9162559964226844e-10,
+            "metric:10": 3.3269415384644752e-15,
+            "rtheta:2": 5.253259703809563e-10,
+            "theta_phi:4": 3.1509109803265424e-10,
+            "vacuum:4": 7.367077330550403e-25,
+            "metric:6": 4.036588611129038e-15,
+            "theta_phi:2": 2.9133531411021938e-09,
+            "rtheta:4": 4.403906588207519e-10,
+            "vacuum:2": 1.503483481376383e-20,
+            "theta_phi:8": 1.461263753402908e-10,
+            "metric:8": 4.0367236416894916e-15,
+            "continuity:9": 1.4002462150561182e-12,
+            "vacuum:10": 1.0097419586828951e-28
+          },
+          "omitted_angular_residual": {
+            "metric:12": 0.0,
+            "continuity:11": 0.0,
+            "theta_phi:12": 0.0,
+            "vacuum:12": 0.0,
+            "rtheta:12": 5.4242837116795145e-09
+          },
+          "surface_matching": {
+            "h_robin_2": -2.5587171270657905e-17,
+            "h_robin_4": 1.2176098616780567e-21,
+            "h_robin_6": -2.3161057151484775e-23,
+            "h_robin_8": 5.169878828456423e-25,
+            "h_robin_10": 1.550963648536927e-25,
+            "W_3": 0.0,
+            "W_5": 0.0,
+            "W_7": 0.0,
+            "W_9": 0.0
+          },
+          "native_check": {
+            "max_absolute_delta": 8.401394958615122e-16,
+            "point_calls": 315,
+            "native_sha256": "30367fa323d2365baf191972756105378cff956fedf47dd6912ce7a2be5df10a",
+            "scope": "native point residual, not separate eigenvalue solve"
+          },
+          "scan": [
+            [
+              0.65,
+              0.001503277448913398
+            ],
+            [
+              0.6525000000000001,
+              0.0013344520807706726
+            ],
+            [
+              0.655,
+              0.0011433074245150653
+            ],
+            [
+              0.6575,
+              0.0009292400454316535
+            ],
+            [
+              0.66,
+              0.000693215916876907
+            ],
+            [
+              0.6625000000000001,
+              0.0004383372723560971
+            ],
+            [
+              0.665,
+              0.00017014495544346428
+            ],
+            [
+              0.6675,
+              0.00010360583825639643
+            ],
+            [
+              0.67,
+              0.00037382218102032124
+            ],
+            [
+              0.6725000000000001,
+              0.0006314356021365363
+            ],
+            [
+              0.675,
+              0.0008688066895303463
+            ],
+            [
+              0.6775,
+              0.0010806891326331793
+            ],
+            [
+              0.68,
+              0.0012645083009989076
+            ]
+          ],
+          "local_candidates": [
+            [
+              0.6665546540838482,
+              4.127205227870937e-10
+            ]
+          ],
+          "weighting": "physical",
+          "source": "b3389529e12eac1e8725a97486d978643d35404f653c5e2704aa2ecaa0abdee7",
+          "scope": "real conservative near-zone LAF equations, no global eigenvalue count or measured Im"
+        },
+        "profile_locator": "models.weak.r_anchor.profile",
+        "character": {
+          "omega_in_rad_s": 38.98201267155979,
+          "omega_co_rad_s": -19.486094463010403,
+          "inertial_pattern_rad_s": 19.491006335779893,
+          "corotating_pattern_rad_s": -9.743047231505201,
+          "kinematic_CFS_candidate": true,
+          "canonical_energy_over_R_mean_e": -0.20557521799627895,
+          "canonical_energy_sign": "NEGATIVE",
+          "energy_scope": "LAF leading-order canonical displacement integral, arbitrary U_m(R)=1 normalization; not nonlinear energy",
+          "flux_outward": null,
+          "flux_sign": "NOT_COMPUTED",
+          "outgoing_flux_condition": "NONNEGATIVE_IF_PHYSICAL_OUTGOING_GW",
+          "Imomega_rad_s": null,
+          "amplitude_time_s": null,
+          "damping_status": "DAMPING_UNRESOLVED",
+          "radiation": "NO_OUTGOING_RATE_COMPUTATION",
+          "harmonic_weights": {
+            "A2": 0.9999999912287026,
+            "A4": 7.099774800718972e-09,
+            "A6": 3.8680432809033704e-11,
+            "A8": 1.1587191407811294e-13,
+            "A10": 2.2199203126382128e-16,
+            "P3": 1.621932932570179e-09,
+            "P5": 1.0758428216113605e-11,
+            "P7": 3.457752918797838e-14,
+            "P9": 6.803424097427371e-17
+          },
+          "ancestor_ids": [
+            "G06_stationary_axial_current_subspace",
+            "G12_barotropic_polar_zero_constraint"
+          ],
+          "ancestor_status": "DEGENERATE_SUBSPACE_ONLY_GLOBAL_KERNEL_UNRESOLVED",
+          "root_status": "LOCAL_NEAR_ZONE_CANDIDATE",
+          "canonical_integral": 0.41104682314692415,
+          "canonical_energy_status": "LEADING_ORDER_ESTIMATE"
+        }
+      },
+      "secondary": {
+        "kappa": 0.517197062548261,
+        "profile_locator": "models.weak.secondary.profile",
+        "qualification": "LOCAL_CANDIDATE_ONLY; table TARGET_MISSED"
+      }
+    },
+    "table": {
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "eb64c9efe910da68dfc4d04331e32b7c301d498aaa58350b69520a77be6e5da3",
+        "model": {
+          "kind": "laf_rest_mass_polytrope",
+          "identity": "70e99ab79848c255fc9d6c4f22189863bb32b189c69916d28485d1b6c819c4bc",
+          "K": 160.7001460058232,
+          "index": 1,
+          "source": "arXiv:gr-qc/0210102v1 Eq.(5)",
+          "density": "rest_mass",
+          "mu_surface_MeV": 939.0
+        },
+        "central_h": 0.28028507245107614,
+        "surface_h": 0.0,
+        "h_start": 0.2802850689789666,
+        "radius_km": 11.55,
+        "mass_geom_km": 1.9057500000003718,
+        "mass_msun": 1.2906120043290776,
+        "compactness": 0.16500000000003218,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          0.00489824040784282,
+          0.0069442191208137615,
+          -4.755974681260886e-05,
+          -3.765638171306187e-05
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-11,
+          "atol": 1e-12,
+          "max_step_h": 0.002,
+          "method": "DOP853",
+          "backend": "python_point",
+          "native_sha256": null,
+          "max_evaluations": 196102,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 2552,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 11.55,
+          "m_geom_km": 1.9057500000003718,
+          "interior": {
+            "r_km": 11.55,
+            "m_geom_km": 1.9057500000003718,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": null,
+            "Phi": -0.20023878329861067,
+            "Lambda": 0.20023878329861067,
+            "dPhi_dr": 0.02132196162047529,
+            "dLambda_dr": -0.02132196162047529,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -6.634082840130916e-05,
+            "dn_dr": -0.05336813083305125,
+            "d2Phi_dr2": -0.00460136666100611,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 11.55,
+            "m_geom_km": 1.9057500000003718,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.20023878329861067,
+            "Lambda": 0.20023878329861067,
+            "dPhi_dr": 0.02132196162047529,
+            "dLambda_dr": -0.02132196162047529,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -0.00460136666100611,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 0.0,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "coefficient_identity": "ae03a0fc680dfe662e0668fc7f6aac27deee1762eb20b3e34fa2e281d74c26e1",
+      "r_anchor": {
+        "kappa": 0.5791061006735233,
+        "evidence": {
+          "background_id": "5b5e5ab121d5c1f01e19f1490d90f2253ee46ebd035c911b4ee0c964ceef9e25",
+          "coefficient_id": "ae03a0fc680dfe662e0668fc7f6aac27deee1762eb20b3e34fa2e281d74c26e1",
+          "m": 2,
+          "lmax": 10,
+          "rotation_order": 1,
+          "degree": 15,
+          "radial_fit_points": 32,
+          "rows": 613,
+          "columns": 288,
+          "fit_calls": 27,
+          "normalization": 0.9999999999999999,
+          "rank": 143,
+          "unknowns_after_normalization": 143,
+          "constraint_fit": {
+            "metric:2": 1.2415127422401744,
+            "metric:4": 0.250002516940226,
+            "metric:6": 0.07987729521852044,
+            "metric:8": 0.03626935536338413,
+            "metric:10": 0.017652502021535663,
+            "continuity:3": 1.904901612847078,
+            "continuity:5": 0.5673879035276501,
+            "continuity:7": 0.19290568265453628,
+            "continuity:9": 0.07015127505708764
+          },
+          "max_offgrid_residual": 4.5130766310666395e-05,
+          "offgrid": {
+            "rtheta:10": 3.02488769686228e-05,
+            "rtheta:6": 1.5823261120595728e-05,
+            "continuity:5": 6.58477717174798e-07,
+            "continuity:3": 8.810389283322312e-07,
+            "continuity:7": 4.52294141511456e-08,
+            "vacuum:8": 0.0,
+            "metric:4": 2.298387973657945e-07,
+            "theta_phi:6": 3.5888982187205895e-05,
+            "metric:2": 7.895784071010326e-07,
+            "theta_phi:10": 3.573265255721748e-05,
+            "vacuum:6": 2.752857078576476e-20,
+            "rtheta:8": 2.8666532968959872e-05,
+            "metric:10": 1.6450823754151602e-08,
+            "rtheta:2": 6.420128656856039e-06,
+            "theta_phi:4": 4.5130766310666395e-05,
+            "vacuum:4": 5.55653613398821e-19,
+            "metric:6": 1.6740429916979274e-07,
+            "theta_phi:2": 1.992278533115982e-05,
+            "rtheta:4": 1.2598358057730116e-05,
+            "vacuum:2": 1.5395670849294163e-17,
+            "theta_phi:8": 3.8411436331963476e-05,
+            "metric:8": 4.464920644675563e-08,
+            "continuity:9": 1.5010171018739514e-07,
+            "vacuum:10": 1.0164395367051604e-20
+          },
+          "omitted_angular_residual": {
+            "metric:12": 0.0,
+            "continuity:11": 0.0,
+            "theta_phi:12": 0.0,
+            "vacuum:12": 0.0,
+            "rtheta:12": 0.0004286895837092706
+          },
+          "surface_matching": {
+            "h_robin_2": -2.6423307986078726e-14,
+            "h_robin_4": 9.575673587391975e-16,
+            "h_robin_6": 4.683753385137379e-17,
+            "h_robin_8": -8.673617379884035e-19,
+            "h_robin_10": 2.0816681711721685e-17,
+            "W_3": 0.0,
+            "W_5": 0.0,
+            "W_7": 0.0,
+            "W_9": 0.0
+          },
+          "native_check": {
+            "max_absolute_delta": 8.440947593668646e-15,
+            "point_calls": 315,
+            "native_sha256": "30367fa323d2365baf191972756105378cff956fedf47dd6912ce7a2be5df10a",
+            "scope": "native point residual, not separate eigenvalue solve"
+          },
+          "scan": [
+            [
+              0.54,
+              0.002237120201948427
+            ],
+            [
+              0.5466666666666667,
+              0.002076581057649625
+            ],
+            [
+              0.5533333333333333,
+              0.0018534281143965485
+            ],
+            [
+              0.56,
+              0.0015422376509775198
+            ],
+            [
+              0.5666666666666667,
+              0.0011142334441728032
+            ],
+            [
+              0.5733333333333334,
+              0.0005572257082591803
+            ],
+            [
+              0.5800000000000001,
+              8.913550748459613e-05
+            ],
+            [
+              0.5866666666666667,
+              0.0007201017848322647
+            ],
+            [
+              0.5933333333333334,
+              0.0012379053265648378
+            ],
+            [
+              0.6,
+              0.0016077261793889875
+            ],
+            [
+              0.6066666666666667,
+              0.0018493114609283493
+            ],
+            [
+              0.6133333333333333,
+              0.0019967293158515954
+            ],
+            [
+              0.62,
+              0.0020777356423708074
+            ]
+          ],
+          "local_candidates": [
+            [
+              0.5791061006735233,
+              1.1645265799748796e-05
+            ]
+          ],
+          "weighting": "physical",
+          "source": "b3389529e12eac1e8725a97486d978643d35404f653c5e2704aa2ecaa0abdee7",
+          "scope": "real conservative near-zone LAF equations, no global eigenvalue count or measured Im"
+        },
+        "profile_locator": "models.table.r_anchor.profile",
+        "character": {
+          "omega_in_rad_s": 1339.946115105199,
+          "omega_co_rad_s": -546.1146467016493,
+          "inertial_pattern_rad_s": 669.9730575525995,
+          "corotating_pattern_rad_s": -273.0573233508247,
+          "kinematic_CFS_candidate": true,
+          "canonical_energy_over_R_mean_e": -0.26743908183570986,
+          "canonical_energy_sign": "NEGATIVE",
+          "energy_scope": "LAF leading-order canonical displacement integral, arbitrary U_m(R)=1 normalization; not nonlinear energy",
+          "flux_outward": null,
+          "flux_sign": "NOT_COMPUTED",
+          "outgoing_flux_condition": "NONNEGATIVE_IF_PHYSICAL_OUTGOING_GW",
+          "Imomega_rad_s": null,
+          "amplitude_time_s": null,
+          "damping_status": "DAMPING_UNRESOLVED",
+          "radiation": "NO_OUTGOING_RATE_COMPUTATION",
+          "harmonic_weights": {
+            "A2": 0.992631321969975,
+            "A4": 0.0055910853911353,
+            "A6": 1.17325021302115e-06,
+            "A8": 2.1584205237572456e-07,
+            "A10": 2.039869325152602e-07,
+            "P3": 0.0017750360208410618,
+            "P5": 4.417116159460769e-07,
+            "P7": 3.857453247864739e-07,
+            "P9": 1.3608191000976005e-07
+          },
+          "ancestor_ids": [
+            "G06_stationary_axial_current_subspace",
+            "G12_barotropic_polar_zero_constraint"
+          ],
+          "ancestor_status": "DEGENERATE_SUBSPACE_ONLY_GLOBAL_KERNEL_UNRESOLVED",
+          "root_status": "LOCAL_NEAR_ZONE_CANDIDATE",
+          "canonical_integral": 0.43599484500003377,
+          "canonical_energy_status": "LEADING_ORDER_ESTIMATE"
+        }
+      },
+      "secondary": {
+        "kappa": 0.42265051808061893,
+        "profile_locator": "models.table.secondary.profile",
+        "qualification": "LOCAL_CANDIDATE_ONLY; table TARGET_MISSED"
+      }
+    }
+  },
+  "acceptance": {
+    "AC-G21-01": "PASS_SCOPED",
+    "AC-G21-02": "PARTIAL_SCOPED",
+    "AC-G21-03": "PARTIAL_SCOPED",
+    "AC-G21-04": "PASS_SCOPED"
+  },
+  "reference": {
+    "model": "LAF rest-mass n1; scale K chosen using reported R; C matched",
+    "geometry_relative": {
+      "R": 0.0,
+      "C": 1.949551631241775e-13,
+      "M": 0.00030053886206216074,
+      "Mb": 0.00019835106487020582
+    },
+    "kappa_r_reference": 0.5796,
+    "kappa_r_relative": 0.0008521382444387493,
+    "kappa_i_reference": 0.4206,
+    "kappa_i_relative": 0.004875221304372124,
+    "eigenfunction_reference": "BLOCKED_REFERENCE: Table IV frequency only; Fig3/4 profiles are at C=.15, not C=.165; PDF screenshot cache miss, no numerical same-model arrays acquired",
+    "reference_rounding_halfwidth": 5e-05,
+    "scope": "compare published values without claiming printed-digit agreement or full independent profile validation"
+  },
+  "next": "G22",
+  "unresolved": [
+    "same-model independent eigenfunction comparison",
+    "secondary Table IV target miss, cause unresolved",
+    "O(Omega^3) perturbations and finite-spin truncation accuracy",
+    "nonbarotropic singular regularization",
+    "global stationary kernel and finite-frequency ancestor continuation",
+    "outgoing metric perturbations/energy flux and Im omega",
+    "polar-led and other m sectors, gravito-inertial modes"
+  ],
+  "scope": "leading-order barotropic axial-led |m|=2 near-zone local candidates; no full rotating release",
+  "release": "NOT_CERTIFIED"
+}

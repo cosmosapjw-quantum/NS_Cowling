@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_native_complex_matrix_and_surface ____________________
+
+star = <compose_modes.background.Background object at 0x7642bb9752b0>
+
+    def test_native_complex_matrix_and_surface(star):
+        import os
+        from compose_modes.polar import PolarOperator,NativePolarKernel
+>       native=NativePolarKernel(os.environ["G07_NATIVE_KERNEL"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_polar_operator.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/polar.py:27: in __init__
+    p=Path(path).resolve();need(p.is_file(),"BLOCKED_ENV native polar library")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, msg = 'BLOCKED_ENV native polar library'
+
+    def need(ok,msg):
+>       if not ok:raise PolarError(msg)
+                  ^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.polar.PolarError: BLOCKED_ENV native polar library
+
+python_frontend/compose_modes/polar.py:22: PolarError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_polar_operator.py::test_native_complex_matrix_and_surface
+1 failed, 2 deselected in 2.53s

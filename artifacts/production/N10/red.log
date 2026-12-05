@@ -1,0 +1,27 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_declared_source_closure _________________________
+
+    def test_declared_source_closure():
+        cfg=tomllib.loads((ROOT/"pyproject.toml").read_text())
+        covered=set()
+        for dest,patterns in cfg["tool"]["setuptools"]["data-files"].items():
+            for pattern in patterns:
+                for p in ROOT.glob(pattern):
+                    if p.is_file():covered.add((p.relative_to(ROOT).as_posix(),dest+"/"+p.name))
+        expected=[]
+        for sub in ("fortran_eos/src","fortran_eos/app","fortran_eos/vendor",
+                    "oscillation_source/support/src","oscillation_source/solutions/src","oscillation_source/solutions/app"):
+            for p in (ROOT/sub).rglob("*"):
+                if p.is_file() and (p.suffix in (".f",".f90") or "LICENSE" in p.name or p.name.startswith("PROVENANCE")):
+                    r=p.relative_to(ROOT).as_posix()
+                    expected.append((r,"share/compose-eos/"+str(Path(r).parent)+"/"+p.name))
+        missing=set(expected)-covered
+>       assert not missing,sorted(missing)
+E       AssertionError: [('fortran_eos/vendor/odepack/PROVENANCE.md', 'share/compose-eos/fortran_eos/vendor/odepack/PROVENANCE.md'), ('fortran...r/odepack/dgesl.f'), ('fortran_eos/vendor/odepack/vode.f', 'share/compose-eos/fortran_eos/vendor/odepack/vode.f'), ...]
+E       assert not {('fortran_eos/vendor/odepack/PROVENANCE.md', 'share/compose-eos/fortran_eos/vendor/odepack/PROVENANCE.md'), ('fortran...r/odepack/dgesl.f'), ('fortran_eos/vendor/odepack/vode.f', 'share/compose-eos/fortran_eos/vendor/odepack/vode.f'), ...}
+
+python_frontend/tests/production/test_install_artifact_closure.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_install_artifact_closure.py::test_declared_source_closure
+1 failed in 0.08s

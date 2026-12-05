@@ -1,0 +1,43 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_track_uncounted_g13_actual_profiles ___________________
+
+    def test_track_uncounted_g13_actual_profiles():
+        from pathlib import Path
+        data=json.loads((Path(__file__).resolve().parents[3]/"artifacts/full_gr/G13/finite_audit.json").read_text())
+        rows=data["physical"]["enthalpy"]["coarse_profiles"]["rows"][:2]
+        def group(row):
+            return [dict(id=x["root_id"],omega=quantity(*x["omega"],"rad/s"),error=x["error"],
+              profile=[quantity(*v,"1") for v in x["profile"]],comparison_space=x["provenance"]["comparison_space"],
+              root_status=x["root_status"],multiplicity=x["multiplicity"],local_rank_one_indicator=x["provenance"]["local_rank_one_indicator"])
+              for x in row["roots"] if x["sector"]=="polar"]
+        c=fixture();p=dict(sector="polar",ell=2,m=-1,closure="equilibrated",boundary="retarded_outgoing")
+        s=dict(kind="branch_samples",previous=group(rows[0]),current=group(rows[1]))
+        assert all(x["multiplicity"] is None for x in s["previous"]+s["current"])
+>       r=track_branch(c["background"],p,s,c["accuracy"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_public_contract.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/api.py:193: in track_branch
+    return execute_case(dict(case_id="direct",operation="track",background=background,perturbation=perturbation,spectral_domain=samples,accuracy=accuracy),build)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_frontend/compose_modes/api.py:76: in execute_case
+    validate_case(c)
+python_frontend/compose_modes/contracts.py:115: in validate_case
+    fields(x,("id","omega","error","profile","comparison_space","root_status","multiplicity"))
+python_frontend/compose_modes/contracts.py:14: in fields
+    need(type(x) is dict and set(required)<=set(x)<=set(required)|set(optional),"unexpected or missing fields")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, msg = 'unexpected or missing fields'
+
+    def need(ok,msg):
+>       if not ok:raise ContractError(msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.contracts.ContractError: unexpected or missing fields
+
+python_frontend/compose_modes/contracts.py:12: ContractError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_public_contract.py::test_track_uncounted_g13_actual_profiles
+1 failed, 10 deselected in 1.12s

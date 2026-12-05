@@ -1,0 +1,419 @@
+{
+  "schema": "ns_cowling.full_gr.node_execution.v1",
+  "epoch": "full-gr-general-modes-v1-20261201",
+  "node_id": "G07",
+  "source_commit": "a91273634dada5e9e45000799f448f14dfb0b967",
+  "source_tree": "a33dfe8c5db38238f959729e22f11683330d7cf3",
+  "state": "PASS_SCOPED",
+  "scope": "Finite nonzero complex frequency LD85 coupled interior and vacuum master handoff on smooth n=1-like vacuum-completed backgrounds; no outgoing polar QNM spectrum, sharp-interface, or near-zero conditioning certification.",
+  "input_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e",
+    "artifacts/full_gr/G06_node_record.json": "955e5293984957ad6cc115087908a33f8d8ca35dd5169053b8f37c77253a12bd",
+    "artifacts/full_gr/G05_node_record.json": "e7a81b593fcbe74688cabb9aad3e71715cd112c8e7811832336a44d413dcaf55",
+    "artifacts/full_gr/G04_node_record.json": "5f60d42bea2b6a5a29850c9c473fea2631c99571aad984dc9923b75e04fae3f2",
+    "artifacts/full_gr/G03_node_record.json": "e98ad8d59beb57fdf4244af8717d0a879f070ca57c002169e8c6ce6cd86b40de",
+    "artifacts/full_gr/G02_completion_record.json": "1ef68074667d89e3f0fb118268a9e587494318a1b3f793821970355f463d5c77",
+    "theory/fullgr/linearized_einstein.md": "c38560dda86dd7ce03598ace41e875c8aae405b75ee65a5a16939aa200e0699f",
+    "python_frontend/compose_modes/background.py": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075",
+    "python_frontend/compose_modes/material.py": "a9287da9adc60a52396cfed59bd0f2f86c13f733b60bfaefb7177b789440277e",
+    "python_frontend/compose_modes/conventions.py": "5ff95e99ee445375bae04d4a3946a1226e3862d54f0661fb8fe8c3f6cb0a2f22",
+    "python_frontend/compose_modes/operators.py": "4a7f7a72fb071a68881c440301e56fabde67d3092fd0d38b8b18572c02bf5688",
+    "fortran_modes/src/gr_operator_contract.f90": "51d5e637e49fcbfb95b03f55d764b4c000627dc6e09e5acefe0e5a3f21b95abd"
+  },
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "predecessor_modified_input_hashes": {
+    "scripts/validate_full_gr_epoch.py": "c2a97ec96b33d619d58bb27b976ac2495b3799c482d85302ddcc8ecab25a039c",
+    "specs/full_gr/dag_status.json": "ac61fdc0888285cc6959fdcdfe7cab92969b1fa6b022c1d7ac3a249aa23cb749"
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "instruction": "ell>=2 polar, static perfect fluid, closure Γ1 및 metric time normalization을 입력으로 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Static spherical smooth perfect fluid; canonical dimensionless scaled complex frequency chart and closure.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    },
+    {
+      "stage": "R2",
+      "instruction": "DL85 Eq.(5)–(11) 및 center expansion을 원PDF로 잠그고 1983 식의 내부 특이점 교정을 기록한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "DL85 primary extracted equations and center constraints, alternate typeset source check; primary PDF screenshot/hash limitations.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    },
+    {
+      "stage": "R3",
+      "instruction": "네 독립 radial equations와 algebraic reconstruction의 유효 주파수 영역을 claim별로 적는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Four ODEs and algebraic H0,V reconstruction; finite nonzero complex omega, smooth bulk only.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    },
+    {
+      "stage": "R4",
+      "instruction": "LD85, LMI/AAKS 계열을 비교하여 생산 고주파 경로는 LD85, 독립 residual 또는 time-domain은 다른 계열로 선택한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "DL85 high-frequency regular chart, Kruger low-frequency V chart and AAKS time-domain alternatives scoped to G12/G15.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    },
+    {
+      "stage": "R5",
+      "instruction": "metric ansatz와 displacement를 Einstein–Euler에 대입하여 H1,K,W,X 식과 center series를 재유도한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Explicit metric/displacement map, source constraints and exact leading center identities; independent G04 tensor reconstruction numerically checks complete interior.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    },
+    {
+      "stage": "R6",
+      "instruction": "H0 elimination denominator와 determinant를 확인하고 independent variable change에서 같은 physical solution space를 얻는다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Positive H0 denominator and old H1 zero; exact vacuum master transformation and independent determinant check.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    },
+    {
+      "stage": "R7",
+      "instruction": "ω와 central density를 바꿔 p-mode 인공특이점과 저주파 V cancellation을 구분하는 계산을 설계한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Six actual artificial-pole fixtures at two central enthalpies; V row norm from 20 to 5000 Hz.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    },
+    {
+      "stage": "R8",
+      "instruction": "고주파 nonsingularity를 omega=0까지의 안정성으로 확대하지 않고 저주파 obligation을 G12에 명시한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "No near-zero promotion; low-frequency conditioning and mode identification left unresolved.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    },
+    {
+      "stage": "R9",
+      "instruction": "background derivative, thermodynamic closure, center basis, physical residual 및 master-function mapping interface를 확정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual G03 derivatives, separate native point ABI, center basis and surface master interface.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    },
+    {
+      "stage": "R10",
+      "instruction": "equation version, normalization, unresolved low-frequency regime를 저장하고 outgoing boundary는 G10 계약에 위임한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Explicit Cowling and Newtonian Poisson limits, scoped handoff to G08/G10/G11/G12.",
+      "artifact": "theory/fullgr/polar_ld.md"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "instruction": "기존 Cowling W,V 및 Δp convention을 읽고 GR variables와의 mapping을 작성한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Read G03/G04/G05/G06 and legacy Cowling scaling; unchanged old runtime.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    },
+    {
+      "stage": "C2",
+      "instruction": "EOS/TOV interpolation을 유지하되 perturbation matrix 및 center initializer를 새 모듈로 분리한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Separated polar.py and native LD/center files; reused actual G03 EOS/TOV.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    },
+    {
+      "stage": "C3",
+      "instruction": "complex arithmetic, scaled variables, basis propagation과 algebraic-constraint evaluation 방법을 결정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Complex dimensionless coefficients, column-normalized SVD and regular basis matching.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    },
+    {
+      "stage": "C4",
+      "instruction": "고정 ell 목록과 고/중/저 frequency fixtures를 정하고 root finder 없이 operator 검증부터 수행한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Fixed l=2,3,4 prescribed complex frequencies, both closures, high/medium/low point probes; no root finder.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    },
+    {
+      "stage": "C5",
+      "instruction": "LD85 matrix, regular basis, algebraic reconstruction과 source equation identifiers를 구현한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Actual Python/native finite-frequency implementation and master handoff.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    },
+    {
+      "stage": "C6",
+      "instruction": "derivative finite differences, wrong H0 sign, dimension mismatch, fake denominator pole를 검출하는 software tests를 실행한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Recorded absent module red and native missing-library failure, green tests, H0 sign mutation, zero rejection, pole continuity.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    },
+    {
+      "stage": "C7",
+      "instruction": "공변 Einstein residual, center regularity, vacuum matching-ready state를 독립 경로와 비교한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Independent G04 covariant tensor and matter map, Euler, pressure and vacuum wave identity.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    },
+    {
+      "stage": "C8",
+      "instruction": "center series order·r0·ODE step·precision에 따른 propagated subspace 오차를 측정한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Center/surface/step/tolerance/normalization variations, 40/80 digit fixed-matrix checks; no high-precision continuum BVP.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    },
+    {
+      "stage": "C9",
+      "instruction": "fresh review는 fluid/spacetime coupling과 source equation fidelity를 확인하며 root convergence만으로 식을 승인하지 않는다.",
+      "status": "PARTIAL_INDEPENDENT_REVIEW_NOT_RUN",
+      "scope": "Same-context review plus independent symbolic/tensor computations. Fresh native subagent NOT_RUN.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    },
+    {
+      "stage": "C10",
+      "instruction": "operator evidence를 G11 spectral engine에 인계하고 물리 mode label은 G13 전까지 provisional로 유지한다.",
+      "status": "COMPLETED_SCOPED",
+      "scope": "Persist actual results and unresolved scope; commit/push/backup and cleanup.",
+      "artifact": "artifacts/full_gr/G07/finite_audit.json"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-G07-01",
+      "criterion": "DL85 nonsingular formulation이 symbolic/source residual과 일치하고 1983 eliminated-variable denominator가 0이 되는 고주파 fixture에서도 해당 가짜 특이점이 발생하지 않는다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G07/finite_audit.json",
+      "sha256": "5b78e192880e65fd10313aa96b12a07315d6cc6b21f240ba4f1fc12252658b9c",
+      "scope": "Six actual old H1 coefficient zeros, positive D85/x, native/Python parity, continuity, independent G04 tensor probes, H0 sign mutation detected. Primary source and symbolic center/vacuum checks."
+    },
+    {
+      "id": "AC-G07-02",
+      "criterion": "center regular basis 두 개가 독립이며 radius/normalization을 바꿔도 동일 surface solution subspace를 만든다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G07/finite_audit.json",
+      "sha256": "5b78e192880e65fd10313aa96b12a07315d6cc6b21f240ba4f1fc12252658b9c",
+      "scope": "Two exact leading regular basis vectors, sampled indicial exponents, center radius/order and invertible normalization mix, same propagated center and surface line."
+    },
+    {
+      "id": "AC-G07-03",
+      "criterion": "closed interior BVP의 residual 및 algebraic constraints가 mesh/precision refinement에 따라 수렴하고 f/p/g/spacetime states에 서로 다른 chart 필요성이 기록된다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G07/finite_audit.json",
+      "sha256": "5b78e192880e65fd10313aa96b12a07315d6cc6b21f240ba4f1fc12252658b9c",
+      "scope": "Three prescribed complex-frequency matched interiors, both closures, independent tensor/Euler/pressure residuals, separate surface/step/tolerance refinements and fixed-matrix precision ladder; no QNM or g-mode classification."
+    },
+    {
+      "id": "AC-G07-04",
+      "criterion": "δg=0으로 정의한 별도 Cowling reduction과 weak-field Einstein–Poisson limit를 구분하여 각각 올바른 operator 항을 회복한다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G07/finite_audit.json",
+      "sha256": "5b78e192880e65fd10313aa96b12a07315d6cc6b21f240ba4f1fc12252658b9c",
+      "scope": "Nine fixed-metric Cowling parity checks and exact Newtonian Poisson identity; actual two weak-field backgrounds exhibit nonzero Poisson source and decreasing Poisson/Euler residual."
+    }
+  ],
+  "commands": [
+    {
+      "command": "pytest test_polar_operator.py missing module",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G07/red.log",
+      "sha256": "d642c46f88122b0ab626c7802050ff2c6d3ab50e8bae9ee594ccecf48c083e8b"
+    },
+    {
+      "command": "pytest test_polar_operator.py initial green",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G07/green.log",
+      "sha256": "2cafee716964d9ccf0fea68c4a81d88fa1ccc4879d02c8865b10e93a1d34c281"
+    },
+    {
+      "command": "pytest test_polar_operator.py -k native_complex (missing library)",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G07/native_red.log",
+      "sha256": "ffb35308199f1d6ff92fd50f069ffba0ca7a6bebdd95dd9aab0013a48487d00f"
+    },
+    {
+      "command": "gfortran -O2 -Wall -Wextra -Werror -fcheck=all -fPIC -shared gr_polar_ld.f90 gr_polar_center.f90 -o libgr_polar.so",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G07/native_build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pytest test_polar_operator.py native parity",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G07/native_green.log",
+      "sha256": "c72ff6def760245306364fbb4a092dcafb2bdd7d7f72ad477336d8391647b442"
+    },
+    {
+      "command": "python3 artifacts/full_gr/G07/symbolic_audit.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G07/symbolic_audit.log",
+      "sha256": "f8ac7414d8cc7d64beb39855939fda172b6d65751467c962bc84f943c5084199"
+    },
+    {
+      "command": "pytest test_polar_operator.py -k explicit_cowling",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G07/cowling_red.log",
+      "sha256": "68db9dd087f8a5480d9229054b39e553137faa0009535f910e4bdcceb9ca9316"
+    },
+    {
+      "command": "pytest test_polar_operator.py with native",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G07/cowling_green.log",
+      "sha256": "c70d218999806bbec04ddca3bd93ebd393d472d88ca3e9888f0bac10286592a3"
+    },
+    {
+      "command": "python3 artifacts/full_gr/G07/finite_audit.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G07/audit.log",
+      "sha256": "50be3b91defc5efd1f439e52344bcefcb3cf0b6bbe1a5b7291f5d917af53e4d6"
+    },
+    {
+      "command": "pytest test_polar_operator.py test_dipole.py test_radial.py test_equation_contract.py test_g00_acceptance.py test_conventions.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G07/final_tests.log",
+      "sha256": "784dd2f8545e4f67baf77dc535af3513476a89da3e7353b62eea74b623e9ce5d"
+    },
+    {
+      "command": "python3 scripts/validate_full_gr_epoch.py --live --output artifacts/full_gr/G07/validation_summary.json",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G07/validator.log",
+      "sha256": "6e3bc24a7500fc81dd053b88e535655c4079f24e22890d4aec51906b8adfae20"
+    }
+  ],
+  "failures": [
+    {
+      "kind": "SOURCE_ACCESS",
+      "disposition": "Primary/secondary PDF screenshot failed, Parallel primary fetch timed out. Readable extracted equations, primary ADS text, independent tensor checks used; no PDF byte identity claim."
+    },
+    {
+      "kind": "HOST_CAPABILITY",
+      "disposition": "Native fresh-context reviewer not exposed; NOT_RUN."
+    },
+    {
+      "kind": "NUMERICAL_SCOPE",
+      "disposition": "V reconstruction grows approximately w^-2; no near-zero/g-mode spectral certification. A2 numerical extrapolation, 40/80-digit fixed matrices only. No outgoing solve or QNM roots; sampled l=2,3,4, smooth analytic models only."
+    },
+    {
+      "kind": "VALIDATION_SCOPE",
+      "disposition": "G02/G03 full suites not rerun; 200 focused G00/G01/G04–G07 regression tests. SVD matching residual is algebraic; actual endpoint refinement and covariant tensor evidence separate."
+    }
+  ],
+  "validation_summary": {
+    "checks": {
+      "AC-G07-02": true,
+      "AC-G07-03": true,
+      "AC-G07-01": true,
+      "AC-G07-04": true
+    },
+    "tests_passed": 200,
+    "resource_use": {
+      "counts": {
+        "background_rhs": 2937,
+        "ld_column_evaluations": 46886,
+        "tensor_probes": 17,
+        "auxiliary_probes": 20,
+        "cases": 29
+      },
+      "total_counted": 49860,
+      "seconds": 5.72421769995708,
+      "scope": "one column per LD RHS evaluation including center/probe/matrix; background RHS and counted tensor/auxiliary probes; precision and symbolic campaigns separately logged"
+    },
+    "summary": {
+      "max_tensor": 8.501533238349225e-09,
+      "max_pressure": 1.6449307747964688e-11,
+      "max_euler": 7.869846884816919e-11,
+      "max_match": 2.256019589012397e-15,
+      "max_cowling": 6.150104222563375e-16,
+      "max_pole_residual": 6.470805101334939e-10
+    },
+    "surface_refinement_errors": [
+      5.102587635873233e-07,
+      2.409365394134002e-08
+    ],
+    "status": "PASS_G07_POLAR_OPERATOR_SCOPED"
+  },
+  "preserved_outputs": {
+    "python_frontend/compose_modes/polar.py": "8f36840ca66a7e2c7261988076ba306ec13c2edc6b7e36323a769c2f269708da",
+    "fortran_modes/src/gr_polar_ld.f90": "40a2d3017df1cc2691fafd6a7d29d30e29446975fd3367030360e4fc650d8bea",
+    "fortran_modes/src/gr_polar_center.f90": "184be1031c956728a39d6aed3d8b2d01cef3f8debe94b287ae1f47fbba04cbfd",
+    "python_frontend/tests/full_gr/test_polar_operator.py": "86187782b78f4820ad7a912f8b2e3b9b72a29d56b82adee62818d9cfe3ed524d",
+    "theory/fullgr/polar_ld.md": "7edf2e63cf9cc9892930554f081da40c786e0ed14306a2ca9327645e09e3ee6b",
+    "scripts/validate_full_gr_epoch.py": "5483c9b00dd43ddfc6f3dddea23ebbb8bb70f66b9b48bcc5ef589aaca6e879e4",
+    "specs/full_gr/dag_status.json": "930756cf5fe930ee0e342ae76cd127d678620f09c654228e36ee06484d4d7b19",
+    "artifacts/full_gr/G07/allocation.json": "507a0b1c355b3fd7ce11bd2a4923910a01fc13b048336e5b3205ee6af1e536ac",
+    "artifacts/full_gr/G07/audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G07/audit.log": "50be3b91defc5efd1f439e52344bcefcb3cf0b6bbe1a5b7291f5d917af53e4d6",
+    "artifacts/full_gr/G07/audit.resources": "c401671fdd78d460a27128d404d2213afe0031cfe7c1bb369e792e8d91f39d38",
+    "artifacts/full_gr/G07/cowling_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G07/cowling_green.log": "c70d218999806bbec04ddca3bd93ebd393d472d88ca3e9888f0bac10286592a3",
+    "artifacts/full_gr/G07/cowling_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G07/cowling_red.log": "68db9dd087f8a5480d9229054b39e553137faa0009535f910e4bdcceb9ca9316",
+    "artifacts/full_gr/G07/final_tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G07/final_tests.log": "784dd2f8545e4f67baf77dc535af3513476a89da3e7353b62eea74b623e9ce5d",
+    "artifacts/full_gr/G07/final_tests.resources": "eaef9c179853f17e8695a79b689e1e41115411ef60140c3ac50cf4a765a048ee",
+    "artifacts/full_gr/G07/finite_audit.json": "5b78e192880e65fd10313aa96b12a07315d6cc6b21f240ba4f1fc12252658b9c",
+    "artifacts/full_gr/G07/finite_audit.py": "7fb1753d7fae7f5afa01410bb3ddffd05bcbba76703e97aaefa40b5d5117a23e",
+    "artifacts/full_gr/G07/green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G07/green.log": "2cafee716964d9ccf0fea68c4a81d88fa1ccc4879d02c8865b10e93a1d34c281",
+    "artifacts/full_gr/G07/native_build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G07/native_build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/full_gr/G07/native_build_receipt.json": "1290fd4c9a4b1d27bfea3412d0a0f86420a377b6f4b00a797d46561e1f7f947a",
+    "artifacts/full_gr/G07/native_green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G07/native_green.log": "c72ff6def760245306364fbb4a092dcafb2bdd7d7f72ad477336d8391647b442",
+    "artifacts/full_gr/G07/native_red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G07/native_red.log": "ffb35308199f1d6ff92fd50f069ffba0ca7a6bebdd95dd9aab0013a48487d00f",
+    "artifacts/full_gr/G07/preflight_memory.txt": "9e64edcc4a2b9c4dbd303a32642f3cf95a84c7393c03f77f850c95d35e2e1792",
+    "artifacts/full_gr/G07/red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "artifacts/full_gr/G07/red.log": "d642c46f88122b0ab626c7802050ff2c6d3ab50e8bae9ee594ccecf48c083e8b",
+    "artifacts/full_gr/G07/source_receipt.json": "4deb6f0b646e74b473119a1ac44e2db0e00a110d274fffd8e74935f0290f213e",
+    "artifacts/full_gr/G07/symbolic_audit.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G07/symbolic_audit.log": "f8ac7414d8cc7d64beb39855939fda172b6d65751467c962bc84f943c5084199",
+    "artifacts/full_gr/G07/symbolic_audit.py": "1c02cc6b7eec90430da186324668bb8d0187811b73c2c0082921aa42ec82ea81",
+    "artifacts/full_gr/G07/tensor_probe.py": "b9b6b21f48239a5d80521d6998b11fb0d6c968f8f02668ff5f3310d4d4dfa497",
+    "artifacts/full_gr/G07/validation_summary.json": "6e3bc24a7500fc81dd053b88e535655c4079f24e22890d4aec51906b8adfae20",
+    "artifacts/full_gr/G07/validator.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/full_gr/G07/validator.log": "6e3bc24a7500fc81dd053b88e535655c4079f24e22890d4aec51906b8adfae20"
+  },
+  "next": "G08",
+  "background_execution": "EXECUTED_SCOPED",
+  "linearized_operator_execution": "EXECUTED_SCOPED",
+  "scientific_solver_execution": "EXECUTED_SCOPED",
+  "polar_outgoing_spectrum": "NOT_RUN",
+  "polar_low_frequency_conditioning": "UNRESOLVED",
+  "release": "NOT_CERTIFIED",
+  "usage": {
+    "allocation": {
+      "profile": "S",
+      "default_memory_gib": 8,
+      "default_preflight": "BLOCKED_RESOURCE",
+      "allocated_memory_gib": 2,
+      "mem_available_bytes": 12154564608,
+      "allocation_preflight": "PASS",
+      "reason": "Serial 1D integration and finite matrices; lower RLIMIT_AS retains locked scientific tolerances and final count bounds.",
+      "max_processes": 1,
+      "blas_threads": 1,
+      "final_campaign_usage": {
+        "counts": {
+          "background_rhs": 2937,
+          "ld_column_evaluations": 46886,
+          "tensor_probes": 17,
+          "auxiliary_probes": 20,
+          "cases": 29
+        },
+        "total_counted": 49860,
+        "seconds": 5.72421769995708,
+        "scope": "one column per LD RHS evaluation including center/probe/matrix; background RHS and counted tensor/auxiliary probes; precision and symbolic campaigns separately logged"
+      },
+      "scope": "Actual counted LD columns, background RHS, tensor/auxiliary probes. Exploratory and separate symbolic/regression runs excluded."
+    },
+    "audit_resources": "7.11 6.40 0.25 89388 0",
+    "tests_resources": "13.01 10.16 2.04 99000 0"
+  }
+}

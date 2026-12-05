@@ -1,0 +1,141 @@
+{
+  "checks": {
+    "fluid_chart_dimension": true,
+    "fluid_reduction_line": true,
+    "fluid_local_spectrum_overlap": true,
+    "finite_mu_w_trend": true,
+    "local_dispersion": true,
+    "thin_shell": true,
+    "rigid_zero": true,
+    "shear_scaling": true,
+    "axial_candidate_residuals": true,
+    "axial_traction": true,
+    "native_parity": true,
+    "local_normal_traction": true,
+    "t0_damping_unresolved": true,
+    "polar_cowling_acoustic": true,
+    "full_gr_polar": false,
+    "exact_DH_reference": false,
+    "A2a_w_reference": false,
+    "global_complex_count": false,
+    "resource_cap_complete": false
+  },
+  "acceptance": {
+    "AC-G25-01": "PARTIAL_SCOPED",
+    "AC-G25-02": "PASS_SCOPED",
+    "AC-G25-03": "PARTIAL_SCOPED",
+    "AC-G25-04": "PASS_SCOPED"
+  },
+  "axial_max": {
+    "offgrid": 5.7163662087234045e-05,
+    "traction": 6.520215904124398e-07,
+    "metric": 1.5339514023442518e-10,
+    "svd": 4.4408885755040663e-16,
+    "native": 4.508385044128472e-16
+  },
+  "local_candidate_count": 16,
+  "zero_shear_root_delta_k": 1.220915333347662e-10,
+  "t0_real_grid_change": 1.6153012261099775e-10,
+  "css_t0_real_grid_change": 4.775668749346096e-11,
+  "t0_damping": {
+    "value": 2.570962311083191e-10,
+    "bound": 1.2541021404901665e-07,
+    "status": "DAMPING_UNRESOLVED",
+    "time_seconds": null,
+    "sign_interval": [
+      -6.267939740139749e-07,
+      6.273081664761915e-07
+    ],
+    "time_interval": null,
+    "contributions": {
+      "radial_background_change": 4.08640103086278e-10,
+      "independent_exterior": 4.5387722626281345e-10,
+      "coarse_to_fine_Im": 1.2426860241126935e-07,
+      "binary64_empirical_floor": 2.7909430839819735e-10
+    },
+    "reason": "abs(Im omega)<=5*u; sign not promoted",
+    "scope": "empirical u=sum indicators; sign/time intervals use 5u, not rigorous bounds"
+  },
+  "w_damping": {
+    "value": -29620.399833819767,
+    "bound": 1.494863109613205e-06,
+    "status": "DAMPING_RESOLVED_EMPIRICAL",
+    "time_seconds": 3.3760516590266524e-05,
+    "sign_interval": [
+      -29620.399841294082,
+      -29620.399826345452
+    ],
+    "time_interval": [
+      3.376051658174751e-05,
+      3.376051659878554e-05
+    ],
+    "contributions": {
+      "grid_exterior_change": 1.4652432582806796e-06,
+      "binary64_empirical_floor": 2.9619851332525348e-08
+    },
+    "reason": "resolved against supplied error indicators",
+    "scope": "empirical u=sum indicators; sign/time intervals use 5u, not rigorous bounds"
+  },
+  "torsion_FE_pairs": [
+    {
+      "case": "axial_02",
+      "cowling": 44.07069212965997,
+      "full_gr": 44.419238770387,
+      "relative": 0.007908807960210318,
+      "d_shape_overlap": 0.9999999994731283
+    },
+    {
+      "case": "axial_05",
+      "cowling": 330.2636094311829,
+      "full_gr": 330.50946795399966,
+      "relative": 0.0007444311628526101,
+      "d_shape_overlap": 0.9999991318887623
+    },
+    {
+      "case": "axial_06",
+      "cowling": 88.14138425931993,
+      "full_gr": 88.83827946421891,
+      "relative": 0.007906560700801535,
+      "d_shape_overlap": 0.9999999994517043
+    },
+    {
+      "case": "axial_07",
+      "cowling": 41.553275460020956,
+      "full_gr": 41.64017218096061,
+      "relative": 0.0020912123046294973,
+      "d_shape_overlap": 0.9999999999997519
+    },
+    {
+      "case": "axial_08",
+      "cowling": 717.4278851604228,
+      "full_gr": 717.4739290242072,
+      "relative": 6.417908299471975e-05,
+      "d_shape_overlap": 0.9999999878787942
+    },
+    {
+      "case": "axial_11",
+      "cowling": 133.31880909886073,
+      "full_gr": 137.60059851650354,
+      "relative": 0.03211691918480697,
+      "d_shape_overlap": 0.9999999981564809
+    },
+    {
+      "case": "axial_12",
+      "cowling": 1083.349206725178,
+      "full_gr": 1086.5571348107478,
+      "relative": 0.002961120999263933,
+      "d_shape_overlap": 0.9999927668573128
+    }
+  ],
+  "resource": {
+    "primary_recorded_cases": 31,
+    "primary_recorded_evaluations": 151656,
+    "primary_terminal": "RESOURCE_LIMIT during A1a direct G08; exact terminal counter not persisted; cap not passed",
+    "continuation_first_attempt_recorded_evaluations": 1508,
+    "continuation_first_attempt_terminal": "matrix shape mismatch in overlap; fixed transpose",
+    "continuation_cases": 27,
+    "continuation_counter": 65001,
+    "continuation_terminal": "RESOURCE_LIMIT A2a; final rejected call included in counter, 65001 vs 65000; A2a second grid not run",
+    "aggregate": "NOT_S_CAP_PASS; pilot and regressions separate, no exact aggregate count claimed"
+  }
+}

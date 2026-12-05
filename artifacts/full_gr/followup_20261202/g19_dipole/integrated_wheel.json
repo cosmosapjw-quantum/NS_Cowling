@@ -1,0 +1,1168 @@
+{
+  "schema": "ns_cowling.full_gr.g19.dipole_followup.v1",
+  "reference": {
+    "model": "d9fb584d668c65d1faf6f6a06ecb2a54c849abf3248d1f31666a915bb1e6d30e",
+    "background": {
+      "eos_identity": "733a290334e3b17c724df0449542c308ca763d0acca09c61583596ebb8295d6b",
+      "central_h": 0.15,
+      "radius_km": 21.5373932286261,
+      "mass_geom_km": 2.373356952710285,
+      "surface_h": 0.0
+    },
+    "real": 10965.552907827581,
+    "imag": 0.0,
+    "real_target": 1.0965552907827583,
+    "imag_target": 0.0,
+    "real_ref_error": 1.503317362505894e-06,
+    "imag_ref_error": 0.0,
+    "source": {
+      "path": "artifacts/full_gr/G14/finite_audit.json",
+      "sha256": "4fdb21b29543c7498e186c4c162e220da40bbfe73a287015736fc9b358538834",
+      "locator": "dipole/reference_f_khz"
+    },
+    "kind": "independent GL6 same dipole equations"
+  },
+  "source": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "system": "Linux",
+    "machine": "x86_64",
+    "byteorder": "little",
+    "loader": {
+      "LD_LIBRARY_PATH": "/usr/lib/mesa-diverted/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu/mesa:/usr/lib/x86_64-linux-gnu/dri:/usr/lib/x86_64-linux-gnu/gallium-pipe",
+      "LD_PRELOAD": null,
+      "LIBRARY_PATH": null
+    }
+  },
+  "kernel_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+  "rows": {
+    "base": {
+      "request": {
+        "case_id": "g19_com",
+        "operation": "spectrum",
+        "background": {
+          "kind": "analytic",
+          "central_h": 0.15,
+          "quartic_mev": 0.0,
+          "susceptibility_mev": 300.0,
+          "max_step_h": 0.01
+        },
+        "perturbation": {
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "COM_fixed"
+        },
+        "spectral_domain": {
+          "kind": "dipole_bracket",
+          "lower": 1.7451,
+          "upper": 1.7454,
+          "unit": "kHz"
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 15000,
+          "frequency_budget": 24,
+          "timeout_seconds": 120,
+          "rtol": 1e-08,
+          "mesh": 24,
+          "center": 0.002,
+          "surface": 1e-05
+        }
+      },
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 8454
+      },
+      "omega": 10965.55290896997,
+      "reference_error": 1.142389010055922e-06,
+      "geom_relative": 0.0,
+      "current_model": {
+        "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+        "kind": "analytic",
+        "complete_to_vacuum": true,
+        "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+        "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+        "completion": "declared_analytic_to_zero",
+        "css_parameters": null,
+        "h_min": 0.0,
+        "h_max": 0.5197315350473791,
+        "transitions": [],
+        "source_breaks": [
+          0.04171616332224751
+        ]
+      },
+      "determinant_stencil": [
+        -2.257152510267828e-06,
+        -1.1285780029887345e-06,
+        8.882795522371752e-15,
+        1.1285815246272465e-06,
+        2.2571665463123224e-06
+      ],
+      "stencil_h_rad_s": 0.01,
+      "derivative_per_rad_s": 0.0002257159528290075,
+      "half_derivative_disagreement": 2.986469960220006e-10,
+      "correction_rad_s": 3.9353866711853406e-11,
+      "roundoff_screen_rad_s": 6.295901790321184e-11,
+      "diagnostic_rhs": 6140,
+      "diagnostic_background_rhs": 736,
+      "public_root_residual": 9.090733845636758e-15,
+      "public_frequency_evaluations": 6
+    },
+    "background": {
+      "request": {
+        "case_id": "g19_com",
+        "operation": "spectrum",
+        "background": {
+          "kind": "analytic",
+          "central_h": 0.15,
+          "quartic_mev": 0.0,
+          "susceptibility_mev": 300.0,
+          "max_step_h": 0.005,
+          "rtol": 2e-11
+        },
+        "perturbation": {
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "COM_fixed"
+        },
+        "spectral_domain": {
+          "kind": "dipole_bracket",
+          "lower": 1.7451,
+          "upper": 1.7454,
+          "unit": "kHz"
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 15000,
+          "frequency_budget": 24,
+          "timeout_seconds": 120,
+          "rtol": 1e-08,
+          "mesh": 24,
+          "center": 0.002,
+          "surface": 1e-05
+        }
+      },
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 8697
+      },
+      "omega": 10965.552908879412,
+      "reference_error": 1.0518306226003915e-06,
+      "geom_relative": 8.676392937445598e-12,
+      "current_model": {
+        "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+        "kind": "analytic",
+        "complete_to_vacuum": true,
+        "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+        "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+        "completion": "declared_analytic_to_zero",
+        "css_parameters": null,
+        "h_min": 0.0,
+        "h_max": 0.5197315350473791,
+        "transitions": [],
+        "source_breaks": [
+          0.04171616332224751
+        ]
+      },
+      "determinant_stencil": [
+        -2.25715252384692e-06,
+        -1.128578009414207e-06,
+        1.4670982822496972e-15,
+        1.128581526073252e-06,
+        2.2571665440750255e-06
+      ],
+      "stencil_h_rad_s": 0.01,
+      "derivative_per_rad_s": 0.00022571595339609726,
+      "half_derivative_disagreement": 6.762865822906861e-10,
+      "correction_rad_s": 6.499754493095853e-12,
+      "roundoff_screen_rad_s": 6.295901774503333e-11,
+      "diagnostic_rhs": 6140,
+      "diagnostic_background_rhs": 979,
+      "public_root_residual": 1.5590702738967412e-15,
+      "public_frequency_evaluations": 6
+    },
+    "center": {
+      "request": {
+        "case_id": "g19_com",
+        "operation": "spectrum",
+        "background": {
+          "kind": "analytic",
+          "central_h": 0.15,
+          "quartic_mev": 0.0,
+          "susceptibility_mev": 300.0,
+          "max_step_h": 0.01
+        },
+        "perturbation": {
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "COM_fixed"
+        },
+        "spectral_domain": {
+          "kind": "dipole_bracket",
+          "lower": 1.7451,
+          "upper": 1.7454,
+          "unit": "kHz"
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 15000,
+          "frequency_budget": 24,
+          "timeout_seconds": 120,
+          "rtol": 1e-08,
+          "mesh": 24,
+          "center": 0.001,
+          "surface": 1e-05
+        }
+      },
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 8889
+      },
+      "omega": 10965.55290896993,
+      "reference_error": 1.142348992289044e-06,
+      "geom_relative": 0.0,
+      "current_model": {
+        "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+        "kind": "analytic",
+        "complete_to_vacuum": true,
+        "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+        "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+        "completion": "declared_analytic_to_zero",
+        "css_parameters": null,
+        "h_min": 0.0,
+        "h_max": 0.5197315350473791,
+        "transitions": [],
+        "source_breaks": [
+          0.04171616332224751
+        ]
+      },
+      "determinant_stencil": [
+        -2.2571525515947274e-06,
+        -1.1285780253371052e-06,
+        1.1499594536393666e-14,
+        1.1285815521752055e-06,
+        2.257166563590156e-06
+      ],
+      "stencil_h_rad_s": 0.01,
+      "derivative_per_rad_s": 0.00022571595575924418,
+      "half_derivative_disagreement": 8.825193020811639e-09,
+      "correction_rad_s": 5.094719377596637e-11,
+      "roundoff_screen_rad_s": 6.295901708588007e-11,
+      "diagnostic_rhs": 6488,
+      "diagnostic_background_rhs": 736,
+      "public_root_residual": 1.1719738614876742e-14,
+      "public_frequency_evaluations": 6
+    },
+    "surface": {
+      "request": {
+        "case_id": "g19_com",
+        "operation": "spectrum",
+        "background": {
+          "kind": "analytic",
+          "central_h": 0.15,
+          "quartic_mev": 0.0,
+          "susceptibility_mev": 300.0,
+          "max_step_h": 0.01
+        },
+        "perturbation": {
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "COM_fixed"
+        },
+        "spectral_domain": {
+          "kind": "dipole_bracket",
+          "lower": 1.7451,
+          "upper": 1.7454,
+          "unit": "kHz"
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 15000,
+          "frequency_budget": 24,
+          "timeout_seconds": 120,
+          "rtol": 1e-08,
+          "mesh": 24,
+          "center": 0.002,
+          "surface": 5e-06
+        }
+      },
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 8529
+      },
+      "omega": 10965.5528896209,
+      "reference_error": 1.820668148866389e-05,
+      "geom_relative": 0.0,
+      "current_model": {
+        "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+        "kind": "analytic",
+        "complete_to_vacuum": true,
+        "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+        "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+        "completion": "declared_analytic_to_zero",
+        "css_parameters": null,
+        "h_min": 0.0,
+        "h_max": 0.5197315350473791,
+        "transitions": [],
+        "source_breaks": [
+          0.04171616332224751
+        ]
+      },
+      "determinant_stencil": [
+        -2.257152535060622e-06,
+        -1.1285780161967068e-06,
+        1.9559334730313562e-14,
+        1.1285815317093915e-06,
+        2.257166571487364e-06
+      ],
+      "stencil_h_rad_s": 0.01,
+      "derivative_per_rad_s": 0.0002257159553273993,
+      "half_derivative_disagreement": 2.378163665994748e-09,
+      "correction_rad_s": 8.665463946464437e-11,
+      "roundoff_screen_rad_s": 6.295901720633469e-11,
+      "diagnostic_rhs": 6200,
+      "diagnostic_background_rhs": 736,
+      "public_root_residual": 1.9887831108513305e-14,
+      "public_frequency_evaluations": 6
+    },
+    "interior": {
+      "request": {
+        "case_id": "g19_com",
+        "operation": "spectrum",
+        "background": {
+          "kind": "analytic",
+          "central_h": 0.15,
+          "quartic_mev": 0.0,
+          "susceptibility_mev": 300.0,
+          "max_step_h": 0.01
+        },
+        "perturbation": {
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "COM_fixed"
+        },
+        "spectral_domain": {
+          "kind": "dipole_bracket",
+          "lower": 1.7451,
+          "upper": 1.7454,
+          "unit": "kHz"
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 15000,
+          "frequency_budget": 24,
+          "timeout_seconds": 120,
+          "rtol": 3e-09,
+          "mesh": 24,
+          "center": 0.002,
+          "surface": 1e-05
+        }
+      },
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 9054
+      },
+      "omega": 10965.552909056822,
+      "reference_error": 1.229240297107026e-06,
+      "geom_relative": 0.0,
+      "current_model": {
+        "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+        "kind": "analytic",
+        "complete_to_vacuum": true,
+        "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+        "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+        "completion": "declared_analytic_to_zero",
+        "css_parameters": null,
+        "h_min": 0.0,
+        "h_max": 0.5197315350473791,
+        "transitions": [],
+        "source_breaks": [
+          0.04171616332224751
+        ]
+      },
+      "determinant_stencil": [
+        -2.257152518066182e-06,
+        -1.1285780100777258e-06,
+        1.1076759235682717e-14,
+        1.128581526025859e-06,
+        2.2571665339656254e-06
+      ],
+      "stencil_h_rad_s": 0.01,
+      "derivative_per_rad_s": 0.00022571595260159039,
+      "half_derivative_disagreement": 4.469192793621346e-09,
+      "correction_rad_s": 4.9073887370443085e-11,
+      "roundoff_screen_rad_s": 6.295901796664537e-11,
+      "diagnostic_rhs": 6620,
+      "diagnostic_background_rhs": 736,
+      "public_root_residual": 1.137338455430429e-14,
+      "public_frequency_evaluations": 6
+    },
+    "joint": {
+      "request": {
+        "case_id": "g19_com",
+        "operation": "spectrum",
+        "background": {
+          "kind": "analytic",
+          "central_h": 0.15,
+          "quartic_mev": 0.0,
+          "susceptibility_mev": 300.0,
+          "max_step_h": 0.005,
+          "rtol": 2e-11
+        },
+        "perturbation": {
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "COM_fixed"
+        },
+        "spectral_domain": {
+          "kind": "dipole_bracket",
+          "lower": 1.7451,
+          "upper": 1.7454,
+          "unit": "kHz"
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 15000,
+          "frequency_budget": 24,
+          "timeout_seconds": 120,
+          "rtol": 3e-09,
+          "mesh": 24,
+          "center": 0.001,
+          "surface": 5e-06
+        }
+      },
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 12480
+      },
+      "omega": 10965.552889623688,
+      "reference_error": 1.8203892977908254e-05,
+      "geom_relative": 8.676392937445598e-12,
+      "current_model": {
+        "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+        "kind": "analytic",
+        "complete_to_vacuum": true,
+        "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+        "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+        "completion": "declared_analytic_to_zero",
+        "css_parameters": null,
+        "h_min": 0.0,
+        "h_max": 0.5197315350473791,
+        "transitions": [],
+        "source_breaks": [
+          0.04171616332224751
+        ]
+      },
+      "determinant_stencil": [
+        -2.2571525501939597e-06,
+        -1.12857804102456e-06,
+        -1.47986956662819e-14,
+        1.1285815075229937e-06,
+        2.257166529180122e-06
+      ],
+      "stencil_h_rad_s": 0.01,
+      "derivative_per_rad_s": 0.0002257159539687041,
+      "half_derivative_disagreement": 3.9255145800609625e-09,
+      "correction_rad_s": 6.556335698066678e-11,
+      "roundoff_screen_rad_s": 6.295901758531594e-11,
+      "diagnostic_rhs": 9068,
+      "diagnostic_background_rhs": 979,
+      "public_root_residual": 1.5067769372903354e-14,
+      "public_frequency_evaluations": 6
+    },
+    "match": {
+      "request": {
+        "case_id": "g19_com",
+        "operation": "spectrum",
+        "background": {
+          "kind": "analytic",
+          "central_h": 0.15,
+          "quartic_mev": 0.0,
+          "susceptibility_mev": 300.0,
+          "max_step_h": 0.01
+        },
+        "perturbation": {
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "COM_fixed"
+        },
+        "spectral_domain": {
+          "kind": "dipole_bracket",
+          "lower": 1.7451,
+          "upper": 1.7454,
+          "unit": "kHz"
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 15000,
+          "frequency_budget": 24,
+          "timeout_seconds": 120,
+          "rtol": 1e-08,
+          "mesh": 24,
+          "center": 0.002,
+          "surface": 1e-05,
+          "match": 0.6
+        }
+      },
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 8448
+      },
+      "omega": 10965.55290896975,
+      "reference_error": 1.142168912338093e-06,
+      "geom_relative": 0.0,
+      "current_model": {
+        "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+        "kind": "analytic",
+        "complete_to_vacuum": true,
+        "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+        "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+        "completion": "declared_analytic_to_zero",
+        "css_parameters": null,
+        "h_min": 0.0,
+        "h_max": 0.5197315350473791,
+        "transitions": [],
+        "source_breaks": [
+          0.04171616332224751
+        ]
+      },
+      "determinant_stencil": [
+        -5.602097787640401e-06,
+        -2.801056433195654e-06,
+        9.727780626877495e-14,
+        2.8010718430998506e-06,
+        5.602158738524831e-06
+      ],
+      "stencil_h_rad_s": 0.01,
+      "derivative_per_rad_s": 0.0005602128263082615,
+      "half_derivative_disagreement": 2.3585482455956708e-09,
+      "correction_rad_s": 1.7364437531683195e-10,
+      "roundoff_screen_rad_s": 2.5366885668880364e-11,
+      "diagnostic_rhs": 6140,
+      "diagnostic_background_rhs": 736,
+      "public_root_residual": 9.770291331120974e-14,
+      "public_frequency_evaluations": 6
+    },
+    "python": {
+      "request": {
+        "case_id": "g19_com",
+        "operation": "spectrum",
+        "background": {
+          "kind": "analytic",
+          "central_h": 0.15,
+          "quartic_mev": 0.0,
+          "susceptibility_mev": 300.0,
+          "max_step_h": 0.01
+        },
+        "perturbation": {
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "COM_fixed"
+        },
+        "spectral_domain": {
+          "kind": "dipole_bracket",
+          "lower": 1.7451,
+          "upper": 1.7454,
+          "unit": "kHz"
+        },
+        "accuracy": {
+          "backend": "python_reference",
+          "precision_digits": 16,
+          "operator_budget": 15000,
+          "frequency_budget": 24,
+          "timeout_seconds": 120,
+          "rtol": 1e-08,
+          "mesh": 24,
+          "center": 0.002,
+          "surface": 1e-05
+        }
+      },
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "python_reference",
+        "evaluations": 8454
+      },
+      "omega": 10965.55290896997,
+      "reference_error": 1.142389010055922e-06,
+      "geom_relative": 0.0,
+      "current_model": {
+        "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+        "kind": "analytic",
+        "complete_to_vacuum": true,
+        "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+        "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+        "completion": "declared_analytic_to_zero",
+        "css_parameters": null,
+        "h_min": 0.0,
+        "h_max": 0.5197315350473791,
+        "transitions": [],
+        "source_breaks": [
+          0.04171616332224751
+        ]
+      },
+      "determinant_stencil": [
+        -2.257152510267828e-06,
+        -1.1285780029887345e-06,
+        8.882795522371752e-15,
+        1.1285815246272465e-06,
+        2.2571665463123224e-06
+      ],
+      "stencil_h_rad_s": 0.01,
+      "derivative_per_rad_s": 0.0002257159528290075,
+      "half_derivative_disagreement": 2.986469960220006e-10,
+      "correction_rad_s": 3.9353866711853406e-11,
+      "roundoff_screen_rad_s": 6.295901790321184e-11,
+      "diagnostic_rhs": 6140,
+      "diagnostic_background_rhs": 736,
+      "public_root_residual": 9.090733845636758e-15,
+      "public_frequency_evaluations": 6
+    }
+  },
+  "request": {
+    "case_id": "g19_com",
+    "operation": "spectrum",
+    "background": {
+      "kind": "analytic",
+      "central_h": 0.15,
+      "quartic_mev": 0.0,
+      "susceptibility_mev": 300.0,
+      "max_step_h": 0.01
+    },
+    "perturbation": {
+      "sector": "dipole",
+      "ell": 1,
+      "m": 0,
+      "closure": "equilibrated",
+      "boundary": "COM_fixed"
+    },
+    "spectral_domain": {
+      "kind": "dipole_bracket",
+      "lower": 1.7451,
+      "upper": 1.7454,
+      "unit": "kHz"
+    },
+    "accuracy": {
+      "backend": "fortran_native",
+      "precision_digits": 16,
+      "operator_budget": 15000,
+      "frequency_budget": 24,
+      "timeout_seconds": 120,
+      "rtol": 1e-08,
+      "mesh": 24,
+      "center": 0.002,
+      "surface": 1e-05
+    }
+  },
+  "components": {
+    "background": {
+      "name": "background",
+      "real": 9.055838745553046e-08,
+      "imag": 0.0,
+      "status": "MEASURED",
+      "method": "paired single control recomputation",
+      "evidence": "results.json / rows",
+      "scope": "empirical numerical difference, not a bound"
+    },
+    "center": {
+      "name": "center",
+      "real": 4.001776687800884e-11,
+      "imag": 0.0,
+      "status": "MEASURED",
+      "method": "paired single control recomputation",
+      "evidence": "results.json / rows",
+      "scope": "empirical numerical difference, not a bound"
+    },
+    "surface": {
+      "name": "surface",
+      "real": 1.934907049871981e-05,
+      "imag": 0.0,
+      "status": "MEASURED",
+      "method": "paired single control recomputation",
+      "evidence": "results.json / rows",
+      "scope": "empirical numerical difference, not a bound"
+    },
+    "interior": {
+      "name": "interior",
+      "real": 8.685128705110401e-08,
+      "imag": 0.0,
+      "status": "MEASURED",
+      "method": "paired single control recomputation",
+      "evidence": "results.json / rows",
+      "scope": "empirical numerical difference, not a bound"
+    },
+    "eos_representation": {
+      "name": "eos_representation",
+      "real": null,
+      "imag": null,
+      "status": "NOT_APPLICABLE",
+      "method": "closed analytic EOS evaluated pointwise",
+      "evidence": "fixed analytic smooth isolated COM model",
+      "scope": "empirical numerical difference, not a bound"
+    },
+    "exterior": {
+      "name": "exterior",
+      "real": null,
+      "imag": null,
+      "status": "NOT_APPLICABLE",
+      "method": "isolated COM fixes vacuum dipole to zero; no outgoing integration",
+      "evidence": "fixed analytic smooth isolated COM model",
+      "scope": "empirical numerical difference, not a bound"
+    },
+    "interface": {
+      "name": "interface",
+      "real": null,
+      "imag": null,
+      "status": "NOT_APPLICABLE",
+      "method": "no material discontinuity",
+      "evidence": "fixed analytic smooth isolated COM model",
+      "scope": "empirical numerical difference, not a bound"
+    },
+    "interaction": {
+      "name": "interaction",
+      "real": 6.535628926940262e-09,
+      "imag": 0.0,
+      "status": "MEASURED",
+      "method": "joint shift minus signed first-order effects",
+      "evidence": "results.json / rows",
+      "scope": "empirical numerical difference, not a bound"
+    },
+    "search": {
+      "name": "search",
+      "real": 2.2009771782904863e-10,
+      "imag": 0.0,
+      "status": "ESTIMATED",
+      "method": "max of match-plane displacement and residual over local slope",
+      "evidence": "results.json / rows",
+      "scope": "empirical numerical difference, not a bound"
+    },
+    "roundoff": {
+      "name": "roundoff",
+      "real": 6.295901796664537e-11,
+      "imag": 0.0,
+      "status": "ESTIMATED",
+      "method": "binary64 backend difference and 64 epsilon over normalized determinant slope heuristic",
+      "evidence": "results.json / rows",
+      "scope": "empirical numerical difference, not a bound"
+    }
+  },
+  "empirical_real_sum_rad_s": 1.953333887665606e-05,
+  "five_indicator_interval_rad_s": [
+    10965.552811303276,
+    10965.553006636665
+  ],
+  "real_decision": "RESOLVED_EMPIRICALLY",
+  "public_rate": "ABSENT_BY_MODEL",
+  "public_run": {
+    "status": "COMPLETED",
+    "reason": null,
+    "backend": "fortran_native",
+    "evaluations": 8454
+  },
+  "public_mode": {
+    "mode_id": "com-internal",
+    "sector": "dipole",
+    "ell": 1,
+    "m": 0,
+    "omega": {
+      "real": 10965.55290896997,
+      "imag": 0.0,
+      "unit": "rad/s"
+    },
+    "root_status": "LOCAL_ROOT_VALIDATED",
+    "identity_status": "IDENTIFIED_SCOPED",
+    "accuracy_status": "NUMERICALLY_UNRESOLVED",
+    "rate_status": "ABSENT_BY_MODEL",
+    "imag_error_rad_s": 0.0,
+    "multiplicity": null,
+    "family": "COM_FIXED_INTERNAL_POLAR",
+    "overtone": null,
+    "signed_omega2": null,
+    "evidence": {
+      "frequency_khz": 1.745221949198283,
+      "omega": 10965.55290896997,
+      "parity": "polar",
+      "kind": "COM_FIXED_INTERNAL_POLAR",
+      "news_flux": 0.0,
+      "gw_damping_rate": 0.0,
+      "match_residual": 9.090733845636758e-15,
+      "gauge_rank": 1,
+      "profile": [
+        {
+          "h": 0.14999902833098275,
+          "r": 0.04307478645703766,
+          "a": 0.0007075817202574485,
+          "c": -1.3256632963065244e-08,
+          "U": -0.2551481875699022,
+          "v": -0.2551500662243685,
+          "D": -1.4357834015819402e-07,
+          "gauge_quotient": [
+            0.0013084002332961876,
+            -9.613456679080559e-09
+          ]
+        },
+        {
+          "h": 0.14347739666441828,
+          "r": 3.54772075819375,
+          "a": 0.05574417054905258,
+          "c": -0.007223126388467782,
+          "U": -0.23310839181177417,
+          "v": -0.24599091521329983,
+          "D": -1.0930293509286464e-05,
+          "gauge_quotient": [
+            0.10066439698862388,
+            -0.0053695122158563344
+          ]
+        },
+        {
+          "h": 0.1369557649978538,
+          "r": 5.044519426388996,
+          "a": 0.07554958535127858,
+          "c": -0.020207219226826965,
+          "U": -0.21020055298427137,
+          "v": -0.23654184387074165,
+          "D": -1.4317422218434743e-05,
+          "gauge_quotient": [
+            0.13282679832666122,
+            -0.015423230063878779
+          ]
+        },
+        {
+          "h": 0.13043413333128934,
+          "r": 6.213479154948541,
+          "a": 0.08835519642722267,
+          "c": -0.03665993853175055,
+          "U": -0.1863393608699941,
+          "v": -0.22677612542709297,
+          "D": -1.6185967831582186e-05,
+          "gauge_quotient": [
+            0.15060824891350097,
+            -0.028779731632417795
+          ]
+        },
+        {
+          "h": 0.12391250166472488,
+          "r": 7.2175036299295625,
+          "a": 0.09703428713700606,
+          "c": -0.055635829973972734,
+          "U": -0.1614271581457391,
+          "v": -0.2166633409579735,
+          "D": -1.7185882440368816e-05,
+          "gauge_quotient": [
+            0.159449279851535,
+            -0.04501153834099513
+          ]
+        },
+        {
+          "h": 0.11739086999816041,
+          "r": 8.119790472875462,
+          "a": 0.10272692860750259,
+          "c": -0.07648588296363698,
+          "U": -0.1353515932345799,
+          "v": -0.20616871627019664,
+          "D": -1.759257732284821e-05,
+          "gauge_quotient": [
+            0.161443342611986,
+            -0.06390977604487509
+          ]
+        },
+        {
+          "h": 0.11086923833159594,
+          "r": 8.952965716958943,
+          "a": 0.10603189985152026,
+          "c": -0.09867542054631498,
+          "U": -0.10798270960787645,
+          "v": -0.1952523077054793,
+          "D": -1.756024005261475e-05,
+          "gauge_quotient": [
+            0.15759393698568935,
+            -0.08536211270939077
+          ]
+        },
+        {
+          "h": 0.10434760666503148,
+          "r": 9.73667216435392,
+          "a": 0.10731564323348897,
+          "c": -0.12171566541441389,
+          "U": -0.07916930723891094,
+          "v": -0.18386799627904998,
+          "D": -1.7188848290747043e-05,
+          "gauge_quotient": [
+            0.14839975863932203,
+            -0.10930952208945531
+          ]
+        },
+        {
+          "h": 0.09782597499846701,
+          "r": 10.484000077787671,
+          "a": 0.10682732219918759,
+          "c": -0.1451290962040696,
+          "U": -0.04873435104234036,
+          "v": -0.17196223361321175,
+          "D": -1.6549579094918157e-05,
+          "gauge_quotient": [
+            0.13406772574994993,
+            -0.135726508511543
+          ]
+        },
+        {
+          "h": 0.09130434333190254,
+          "r": 11.204362222110394,
+          "a": 0.10475139484689408,
+          "c": -0.16842773798134392,
+          "U": -0.0164691161172055,
+          "v": -0.15947246194604137,
+          "D": -1.5696578915863788e-05,
+          "gauge_quotient": [
+            0.11460298779308917,
+            -0.16461063833498968
+          ]
+        },
+        {
+          "h": 0.08478271166533807,
+          "r": 11.904964222401283,
+          "a": 0.10123534247770569,
+          "c": -0.1910967959785004,
+          "U": 0.017874358335866647,
+          "v": -0.14632510539335408,
+          "D": -1.4673198742833697e-05,
+          "gauge_quotient": [
+            0.08984694853613925,
+            -0.19597642724483627
+          ]
+        },
+        {
+          "h": 0.0782610799987736,
+          "r": 12.591637119368396,
+          "a": 0.09640616559672222,
+          "c": -0.21258011236840518,
+          "U": 0.05459311857555843,
+          "v": -0.13243298270531476,
+          "D": -1.3515651605336549e-05,
+          "gauge_quotient": [
+            0.05948809709656273,
+            -0.22985149161567284
+          ]
+        },
+        {
+          "h": 0.07173944833220913,
+          "r": 13.269351786357353,
+          "a": 0.090381447285139,
+          "c": -0.23226534579935632,
+          "U": 0.09404632474485441,
+          "v": -0.11769193488154842,
+          "D": -1.2255354490406886e-05,
+          "gauge_quotient": [
+            0.02305483366986423,
+            -0.26627394618361755
+          ]
+        },
+        {
+          "h": 0.06521781666564466,
+          "r": 13.942565311334866,
+          "a": 0.0832778371710117,
+          "c": -0.2494671909860248,
+          "U": 0.13667274828446124,
+          "v": -0.10197636345568116,
+          "D": -1.0920562849623643e-05,
+          "gauge_quotient": [
+            -0.02010718708912404,
+            -0.30529047905097373
+          ]
+        },
+        {
+          "h": 0.058696184999080206,
+          "r": 14.615477672898491,
+          "a": 0.07521860670338824,
+          "c": -0.2634068531388457,
+          "U": 0.18301466974480068,
+          "v": -0.085133233062025,
+          "D": -9.537625522014727e-06,
+          "gauge_quotient": [
+            -0.0708745470042879,
+            -0.34695472047898146
+          ]
+        },
+        {
+          "h": 0.052174553332515736,
+          "r": 15.29224466131934,
+          "a": 0.0663414726120557,
+          "c": -0.27318546255830645,
+          "U": 0.23375114519496887,
+          "v": -0.06697386117273227,
+          "D": -8.13206159285345e-06,
+          "gauge_quotient": [
+            -0.13040713587175629,
+            -0.39132556597938273
+          ]
+        },
+        {
+          "h": 0.045652921665951265,
+          "r": 15.977178701310015,
+          "a": 0.05680783809263072,
+          "c": -0.2777480538308857,
+          "U": 0.28974532451347734,
+          "v": -0.047262443660215744,
+          "D": -6.7296080544517935e-06,
+          "gauge_quotient": [
+            -0.2002398295856942,
+            -0.43846504522305446
+          ]
+        },
+        {
+          "h": 0.039131289999386795,
+          "r": 16.674964917790316,
+          "a": 0.04681488628316487,
+          "c": -0.2758328261980049,
+          "U": 0.3521134433117899,
+          "v": -0.025699632968653324,
+          "D": -5.357378770379604e-06,
+          "gauge_quotient": [
+            -0.28242046758836586,
+            -0.48843511577056076
+          ]
+        },
+        {
+          "h": 0.032609658332822325,
+          "r": 17.390923055905652,
+          "a": 0.03661266952371895,
+          "c": -0.2658969773058115,
+          "U": 0.422328340913147,
+          "v": -0.0018983787916578051,
+          "D": -4.0453057791885325e-06,
+          "gauge_quotient": [
+            -0.3797213847872913,
+            -0.5412923001475511
+          ]
+        },
+        {
+          "h": 0.02608802666625787,
+          "r": 18.131358001482806,
+          "a": 0.02652977145294945,
+          "c": -0.246004062097106,
+          "U": 0.5023800932615842,
+          "v": 0.02465278430403288,
+          "D": -2.8281167537629575e-06,
+          "gauge_quotient": [
+            -0.49597322579716596,
+            -0.5970781273185966
+          ]
+        },
+        {
+          "h": 0.0195663949996934,
+          "r": 18.90406843580753,
+          "a": 0.017013990389078075,
+          "c": -0.21364551638867607,
+          "U": 0.5950354542855186,
+          "v": 0.05464772159012781,
+          "D": -1.7482786577219362e-06,
+          "gauge_quotient": [
+            -0.636612142303459,
+            -0.6558012975078817
+          ]
+        },
+        {
+          "h": 0.013044763333128928,
+          "r": 19.719139419601902,
+          "a": 0.008700499883101807,
+          "c": -0.16544357479999477,
+          "U": 0.704277731263079,
+          "v": 0.08905868105741008,
+          "D": -8.607093572312055e-07,
+          "gauge_quotient": [
+            -0.8096208041811765,
+            -0.7174028984850676
+          ]
+        },
+        {
+          "h": 0.006523131666564458,
+          "r": 20.590267984279055,
+          "a": 0.0025334243139125304,
+          "c": -0.09662623191917724,
+          "U": 0.8360988978901038,
+          "v": 0.1293047156935804,
+          "D": -2.4088681866067546e-07,
+          "gauge_quotient": [
+            -1.0272473933682071,
+            -0.7816849024025918
+          ]
+        },
+        {
+          "h": 1.5e-06,
+          "r": 21.537164676985665,
+          "a": 1.585585598895761e-10,
+          "c": -2.6182096864891306e-05,
+          "U": 1.0,
+          "v": 0.17757013334266653,
+          "D": -4.496437511087567e-15,
+          "gauge_quotient": [
+            -1.3093467309400757,
+            -0.8481185536494882
+          ]
+        }
+      ],
+      "background_identity": "b68214bab7140cf4f17f3a4318dbb6ba8c9a5e5e4f1ba43457ce4ea3761c7b15",
+      "closure": "equilibrated",
+      "endpoint_controls": {
+        "center_fraction": 0.002,
+        "surface_fraction": 1e-05,
+        "match_fraction": 0.45,
+        "rtol": 1e-08,
+        "max_evaluations": 14264,
+        "match_h": 0.0675,
+        "center_h": 0.14999902833098275,
+        "surface_h": 1.5e-06
+      },
+      "frequency_evaluations": 6,
+      "operator_evaluations": 7718
+    },
+    "observables": {
+      "frequency_hz": 1745.221949198283,
+      "amplitude_rate_per_s": -0.0,
+      "amplitude_time_s": null,
+      "energy_time_s": null,
+      "damping_time_s": null,
+      "growth_time_s": null
+    }
+  },
+  "limitations": "same analytic model and local real bracket; binary64 heuristic; independent GL6 shares equations"
+}

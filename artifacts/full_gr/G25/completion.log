@@ -1,0 +1,78 @@
+analytic_TOV_readback 736 1 
+scalar_acoustic_64 992 2 
+polar_64_0 1248 3 
+polar_64_0.00028 1508 4 
+polar_64_0.00032 1768 5 
+polar_64_0.00036 2028 6 
+polar_64_0.0004 2288 7 
+polar_64_0.00044 2548 8 
+scalar_acoustic_128 3060 9 
+polar_128_0 3572 10 
+polar_128_0.00028 4084 11 
+polar_128_0.00032 4596 12 
+polar_128_0.00036 5108 13 
+polar_128_0.0004 5620 14 
+polar_128_0.00044 6132 15 
+scalar_acoustic_256 7156 16 
+polar_256_0 8180 17 
+polar_256_0.00028 9204 18 
+polar_256_0.00032 10228 19 
+polar_256_0.00036 11252 20 
+polar_256_0.0004 12276 21 
+polar_256_0.00044 13300 22 
+A1a_TOV 16062 23 
+A1a_RW_513 30954 24 
+A1a_RW_1025 49526 25 
+A2a_TOV 54863 26 
+A2a_RW_513 65001 27 RESOURCE_LIMIT elastic evaluations
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_completion.py", line 66, in <module>
+    y=fun(w);h=max(1e-6,abs(w)*1e-5);der=(fun(w+h)-y)/h;dx=y/der
+                                          ^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_completion.py", line 60, in fun
+    a=p.fluid_response(w*C_KM/b.radius_km);a/=np.linalg.norm(a);o=p._outer(w,1.)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/python_frontend/compose_modes/elastic.py", line 196, in fluid_response
+    return self._regular(complex(omega)*self.R/C_KM,1.)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/python_frontend/compose_modes/elastic.py", line 191, in _regular
+    z=solve_ivp(rhs,(self.x0,end),y,method="DOP853",rtol=self.rtol,atol=self.rtol*1e-3,max_step=1/self.mesh)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/ivp.py", line 657, in solve_ivp
+    message = solver.step()
+              ^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 201, in step
+    success, message = self._step_impl()
+                       ^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py", line 144, in _step_impl
+    y_new, f_new = rk_step(self.fun, t, y, self.f, h, self.A,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py", line 64, in rk_step
+    K[s] = fun(t + c * h, y + dy)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 158, in fun
+    return self.fun_single(t, y)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 24, in fun_wrapped
+    return np.asarray(fun(t, y), dtype=dtype)
+                      ^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/python_frontend/compose_modes/elastic.py", line 189, in rhs
+    self._inc("core");F,V,reg,gL=self._co(x);l=self.ell+1
+    ^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/python_frontend/compose_modes/elastic.py", line 183, in _inc
+    self.counts[k]+=n;need(self.used()<=self.budget,"RESOURCE_LIMIT elastic evaluations")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/python_frontend/compose_modes/elastic.py", line 25, in need
+    if not ok:raise ElasticError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+compose_modes.elastic.ElasticError: RESOURCE_LIMIT elastic evaluations
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_completion.py", line 75, in <module>
+    record(f"{label}_RW_{N}",None,p.used(),ex)
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G25_20261202/artifacts/full_gr/G25/run_completion.py", line 33, in record
+    if used>C["operator_cap"] or cases>C["case_cap"]:raise RuntimeError("COMPLETION_CAP")
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: COMPLETION_CAP

@@ -1,0 +1,40 @@
+{
+  "schema": "ns_cowling.full_gr.run.v1",
+  "cases": [
+    {
+      "case_id": "g19_com",
+      "operation": "spectrum",
+      "background": {
+        "kind": "analytic",
+        "central_h": 0.15,
+        "quartic_mev": 0.0,
+        "susceptibility_mev": 300.0,
+        "max_step_h": 0.01
+      },
+      "perturbation": {
+        "sector": "dipole",
+        "ell": 1,
+        "m": 0,
+        "closure": "equilibrated",
+        "boundary": "COM_fixed"
+      },
+      "spectral_domain": {
+        "kind": "dipole_bracket",
+        "lower": 1.7451,
+        "upper": 1.7454,
+        "unit": "kHz"
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 15000,
+        "frequency_budget": 24,
+        "timeout_seconds": 120,
+        "rtol": 1e-08,
+        "mesh": 24,
+        "center": 0.002,
+        "surface": 1e-05
+      }
+    }
+  ]
+}

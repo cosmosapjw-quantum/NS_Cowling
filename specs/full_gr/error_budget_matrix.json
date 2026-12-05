@@ -1,0 +1,27 @@
+{
+  "schema":"fullgr.G16.error_budget_matrix.v1",
+  "authority":"docs/full_gr/SPEC.md section 5; G16 locked node",
+  "coordinate":"omega rad/s (exp(-i omega t)); k=omega GM_phys/c^3; signed lambda=(omega R/c)^2",
+  "scope":"same continuum model across numerical controls; local candidates not new counts",
+  "accuracy":{"ordinary_f_Hz_floor":0.1,"low_g_interface_f_Hz_floor":0.001,"fluid_real_relative":0.0001,"fluid_imag_relative":0.01,"w_real_relative":0.001,"w_imag_relative":0.001,"background_M_R_relative":0.000001,"sign_factor":5},
+  "fixed_targets":{
+    "KR3_fluid_A":{"seed":[0.11247297592073358,-0.00005758341740254723],"source":"G14 spectral/fluid_A","ell":2,"closure":"equilibrated","parity":"polar","radius":0.008,"kind":"fluid"},
+    "KR3_axial_local":{"seed":[0.4115693162885251,-0.2112025752864397],"source":"G15 frequency_target_recheck","ell":2,"closure":"equilibrated","parity":"axial","radius":0.008,"kind":"w"},
+    "analytic_low_g":{"seed":[0.005060154108940821,-1.90085076516439e-15],"source":"G12 low_g/primary","ell":2,"closure":"frozen_composition","parity":"polar","radius":0.0008,"kind":"low_g"},
+    "analytic_high_p":{"seed":[0.5556924691768355,-6.6445173947434275e-15],"source":"G12 high_p/primary","ell":2,"closure":"equilibrated","parity":"polar","radius":0.006,"kind":"fluid"},
+    "analytic_high_axial":{"seed":[1.0589969799222052,-0.39643817702718936],"source":"G12 high_axial/block","ell":2,"closure":"equilibrated","parity":"axial","radius":0.008,"kind":"w"}
+  },
+  "fresh_campaign":{
+    "KR3_fluid_A":{"base":{"center":0.0015,"surface":0.0001,"rtol":2e-8,"step":0.05,"mesh":24,"collocation_points":64,"collocation_scale":5.0,"angle":1.5},"variants":["background","center","surface","interior","exterior_grid","exterior_ray","joint"],"derivative_h":1e-6},
+    "KR3_axial_local":{"base":{"center":0.0015,"surface":0.0001,"rtol":2e-8,"step":0.05,"mesh":24,"collocation_points":64,"collocation_scale":5.0,"angle":1.5},"variants":["background","center","interior","exterior_grid","exterior_ray","joint"],"derivative_h":1e-6},
+    "analytic_low_g":{"base":{"center":0.0015,"surface":0.0002,"rtol":2e-8,"step":0.05,"mesh":24,"collocation_points":64,"collocation_scale":20.0,"angle":1.5707963267948966},"variants":["surface","exterior_grid"],"derivative_h":1e-7},
+    "analytic_high_p":{"base":{"center":0.0015,"surface":0.0002,"rtol":2e-8,"step":0.05,"mesh":24,"collocation_points":64,"collocation_scale":3.599113018325893,"angle":1.5707963267948966},"variants":["surface"],"derivative_h":2e-6},
+    "variant_controls":{"center_factor":0.5,"surface_factor":0.25,"rtol":2e-10,"step":0.025,"mesh":64,"collocation_points":112,"ray_angle":1.35,"contour_endpoint_factor":1.4,"background_rtol":2e-12,"background_atol":2e-14,"background_max_step_h":0.0015},
+    "precision":{"digits":[16,40,80],"points":64,"cases":["KR3_axial_local","analytic_low_g","analytic_high_p"],"scope":"fixed-grid exterior only; real mp reconstruction and LU, base interior binary64; determinant replacement first-order, not high-precision full root"},
+    "radial":{"rho_neutral_bracket":[5.65,5.70],"density_locator":"independent KR radius-TOV and Legendre Ritz n0, degree 16, 128 Gauss nodes","density_xtol":1e-8,"fixed_density_FE_meshes":[64,128,256],"Ritz_degrees":[16,24],"Ritz_nodes":192,"overtone_meshes":[256,512],"overtone_n":8},
+    "interface":{"model":"G09 two-jump CSS, h_c=.35","laws":["slow","rapid"],"brackets":[[0.75,1.25],[0.25,0.5]],"base":{"center_fraction":0.002,"rtol":2e-8,"step":0.035},"refined":{"center_fraction":0.001,"rtol":2e-10,"step":0.0175}},
+    "caps":{"cases":64,"operator_evaluations":200000,"memory_gib":2,"wall_s":7200,"workers":1,"blas_threads":1}
+  },
+  "comparisons":"G14 source and reference identity checked; G15 only matched same model/retarded response, finite fit scatter, no statistical independence; Cowling difference model, not numerical",
+  "unknown_policy":"unknown/not applicable are null, not zero; no family or completeness promotion; no rigorous bounds"
+}

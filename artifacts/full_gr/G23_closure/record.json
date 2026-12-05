@@ -1,0 +1,89 @@
+{
+  "schema": "ns_cowling.G23.constraint_closure.v1",
+  "node": "G23",
+  "parent": "fb9445b20849adbdb349f807ba1c3a196bc821d1",
+  "parent_tree": "4118a7fcdeebf942265437b1be44bff531ec49e7",
+  "formal_status": "BLOCKED_DEPENDENCY",
+  "formal_next_node": null,
+  "blocking_predecessors": [
+    "G21"
+  ],
+  "accepted_rapid_full_gr_poles": [],
+  "native_subagent": "NOT_RUN",
+  "scope": "Finite constrained physical-residual collar and gap; analytic axial MMS, BU8 artificial-drive ablation; no AC promotion.",
+  "assertion_tested": "Six main cases, two soft/closed variants each, two low-resolution replay cases with four fixed-inner ablations, nine saved-field direct readbacks, nine analytic gauge samples.",
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "threads_per_process": 1,
+    "science_parallel_processes": 2
+  },
+  "run_status": "completed",
+  "scientific_status": "PROJECTED_CLOSURE_VERIFIED_FULL_PHYSICAL_CLOSURE_UNRESOLVED",
+  "failures": [
+    "two-thread preliminary exact predecessor JSON replay assertion failed; rerun with one thread",
+    "BU8 nonzero full gauge/flux and Euler leakage, large least-squares condition number",
+    "fixed-inner metric-drive off-grid residual worsens, so default improvement depends in part on changing artificial data",
+    "curved infinity and physical central regularity not solved"
+  ],
+  "source_packets": {
+    "id_BU0_401.json": "8de7854bb1e180747a2b027710c298342dd8e037c558e12ba429d27637ac9584",
+    "id_BU0_401.npz": "1557fa4aac5f66583b826dc5a528511d3f9d392c62ee547cf321d31f7403007e",
+    "id_BU8_401.json": "eb98e25d730233dcfc7729932215a68ef2f4026942720eb71a1c2811d1747ed5",
+    "id_BU8_401.npz": "1597890439f533825d5927821e6b0832d9d613578d01352296ff67454306f466"
+  },
+  "verification": {
+    "low_resolution_replay": "both BU8 rows exactly equal on existing scalar metrics and common target norms",
+    "direct_saved_field_readback": {
+      "cases": 9,
+      "max_scaled_difference": 5.445309250782567e-11
+    },
+    "native_regression": {
+      "passed": 406,
+      "skipped": 6,
+      "failed": 0,
+      "errors": 0,
+      "pytest_elapsed_seconds": 40.06,
+      "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "flags": [
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-fcheck=all"
+      ],
+      "shared_object_sha256": "f6aaab120da9d0cab3827cbe23d7d5621b3134385feb8fb4eba5a493e5521e62",
+      "command": "python3 -m pytest -q python_frontend/tests/full_gr --disable-warnings",
+      "scope": "unchanged production source and existing regression suite, ran concurrently before research-only ablation and readback"
+    },
+    "CAS": "Wolfram: 2 n^a Q_ab-J_b = zero in unit-normal frame"
+  },
+  "sha256": {
+    "artifacts/full_gr/G23_closure/BU0_mms_4_11.json": "045caf6a157de96488da82a4b82810964ea50c9dca17572d92a5455c360eb6e7",
+    "artifacts/full_gr/G23_closure/BU0_mms_4_7.json": "83eeb5429833709ed062dc86b4913c89514ed0a480339fabacb37aeb885b7506",
+    "artifacts/full_gr/G23_closure/BU8_ablation_4_7.json": "3e3f45b151a5364d61eae6d6962a00a55da3054c9c24561cee83bf34315db236",
+    "artifacts/full_gr/G23_closure/BU8_driven_4_7.json": "acac578e790b9b2aaf1998ffadb48ae62579a48a7f0c610614d664e73442e745",
+    "artifacts/full_gr/G23_closure/BU8_driven_6_11.json": "3127444e070576008b717575445c48b1fc995ba957259cd1165e36a6db418711",
+    "artifacts/full_gr/G23_closure/closure.py": "1918d2b427d4482296b5f962700ae378a5a58c04f7d24c3c6637a989536a8723",
+    "artifacts/full_gr/G23_closure/id_BU0_401_mms_L4_n11.npz": "9f771ad41b7b2c07cb828b05878008a311dc186f071600cef1b36d9e6b62cd38",
+    "artifacts/full_gr/G23_closure/id_BU0_401_mms_L4_n7.npz": "09aff9624ea2d74663b0d198b056016ac4a953e1b4a6488d62cab2b4ef09d128",
+    "artifacts/full_gr/G23_closure/id_BU8_401_driven_L4_n7.npz": "b38efc98aa277d06378ac4e8bdd259a6e36febba5a26d885e7a85adad471497c",
+    "artifacts/full_gr/G23_closure/id_BU8_401_driven_L4_n7_ablation.npz": "7028b18af4d193dac8207871f14b987bb214b57f493a717b0a146cfb8c3d6303",
+    "artifacts/full_gr/G23_closure/id_BU8_401_driven_L6_n11.npz": "a67c0cdd1d69c2e5b319b9ee3683a0df7b186355b72a46f2dfa4ab40e7e62dd8",
+    "artifacts/full_gr/G23_closure/readback.json": "9216c0bdd476cbde328d97cbd22a0a0d6aabc9581a4bb624e7fd8fd321ce72e3",
+    "artifacts/full_gr/G23_closure/readback.py": "61d115a47757e3c2c5c187e6882cec6a7c7495fbb626edd7587d7b0b3c215944",
+    "docs/full_gr/theory/g23_constraint_closure.md": "3d5c99255dc982d31cf8ebce59f8e0410b61203ebf3a761c9ebf6df9b997340b",
+    "artifacts/full_gr/G23_coupled_DtN/record.json": "4f8b423d965fc48191bf027f41454710843fcccda0d24cefa68fef29284570ae",
+    "artifacts/full_gr/G23_coupled_DtN/couple.py": "03735dff1753c2b90e6642f473336229dbc34e09263d65ae7952a911fbb60874",
+    "artifacts/full_gr/G23_tensor_cap/record.json": "1a8f0cb37fdf7a0a14fdc0039a601a286def60a867076f9c767184a00c084b82",
+    "artifacts/full_gr/G23_tensor_cap/shell.py": "5b9ff7a47563af1b4c891ccbf10df5c62fc186cf40030e1618a30877b2bf6075",
+    "artifacts/full_gr/G23_tensor_cap/BU0.json": "67586c6ff03ce6b4dd887c7af53514afd19cdd64263447330fa8cce20fe4adf1",
+    "artifacts/full_gr/G23_tensor_cap/BU8.json": "a2ef7991ac2b4b804a4000f13bd75442ad7a612ce984e9e7ce3d4aeabbf467ab",
+    "artifacts/full_gr/G23_transmission/patch/transmit.py": "1d88421c82e6842034cbe2b5abb5336f468943fed2042bfb5aee19694cd32e18",
+    "artifacts/full_gr/G23_global/interior_patch/patch.py": "f99dce8c8157ddf7339dba721494b0090b9c8e208ba2d7238e06c955be831c3b",
+    "artifacts/full_gr/G23_next/interior/linearized.py": "291055a69fac8393c9fa6c6cb190c383c5199d1562f10c8558b6aa6075799be6",
+    "artifacts/full_gr/G23_next/tensor/tensor_action.py": "750f5b79e509cbf4ea01f5dc4370d52b20dd4a1c593ad32c4cdf90abdf878af0",
+    "artifacts/full_gr/G22/packet_index.json": "d79e82120dc3b19a5355a067899d3c647035b01aa0e1c75f92aee29de509c56a"
+  }
+}

@@ -1,0 +1,54 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_css_subulp_terminal_step[python] _____________________
+
+backend = 'python'
+
+    @pytest.mark.parametrize("backend",["python","native"])
+    def test_css_subulp_terminal_step(backend):
+        n=NativeKernel(os.environ["G03_NATIVE_KERNEL"]) if backend=="native" else None
+>       b=solve_background(BackgroundEOS.piecewise_css(),central_h=.35,max_step_h=.01,native_kernel=n)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_blocker_repairs.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/background.py:453: in solve_background
+    need(np.all(np.diff(sol.y[0])>0),"nonmonotone radius","NUMERICAL_UNRESOLVED")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = np.False_, msg = 'nonmonotone radius', code = 'NUMERICAL_UNRESOLVED'
+
+    def need(ok,msg,code="INVALID_INPUT"):
+>       if not ok:raise BackgroundError(code,msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.background.BackgroundError: NUMERICAL_UNRESOLVED: nonmonotone radius
+
+python_frontend/compose_modes/background.py:28: BackgroundError
+____________________ test_css_subulp_terminal_step[native] _____________________
+
+backend = 'native'
+
+    @pytest.mark.parametrize("backend",["python","native"])
+    def test_css_subulp_terminal_step(backend):
+        n=NativeKernel(os.environ["G03_NATIVE_KERNEL"]) if backend=="native" else None
+>       b=solve_background(BackgroundEOS.piecewise_css(),central_h=.35,max_step_h=.01,native_kernel=n)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_blocker_repairs.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/background.py:453: in solve_background
+    need(np.all(np.diff(sol.y[0])>0),"nonmonotone radius","NUMERICAL_UNRESOLVED")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = np.False_, msg = 'nonmonotone radius', code = 'NUMERICAL_UNRESOLVED'
+
+    def need(ok,msg,code="INVALID_INPUT"):
+>       if not ok:raise BackgroundError(code,msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.background.BackgroundError: NUMERICAL_UNRESOLVED: nonmonotone radius
+
+python_frontend/compose_modes/background.py:28: BackgroundError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_blocker_repairs.py::test_css_subulp_terminal_step[python]
+FAILED python_frontend/tests/full_gr/test_blocker_repairs.py::test_css_subulp_terminal_step[native]
+2 failed in 0.93s

@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_native_and_surface_adapter ________________________
+
+    def test_native_and_surface_adapter():
+        import os
+        from compose_modes.exterior import ExteriorProblem,NativeExteriorKernel,line_distance,ExteriorError
+        from compose_modes.background import BackgroundEOS,solve_background
+        from compose_modes.polar import PolarOperator
+>       k=NativeExteriorKernel(os.environ["G10_NATIVE_KERNEL"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_outgoing.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/exterior.py:69: in __init__
+    p=Path(path).resolve();need(p.is_file(),"BLOCKED_ENV native exterior kernel")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, msg = 'BLOCKED_ENV native exterior kernel'
+
+    def need(ok,msg):
+>       if not ok:raise ExteriorError(msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.exterior.ExteriorError: BLOCKED_ENV native exterior kernel
+
+python_frontend/compose_modes/exterior.py:18: ExteriorError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_outgoing.py::test_native_and_surface_adapter
+1 failed, 2 deselected in 0.46s

@@ -1,0 +1,2486 @@
+{
+  "config": {
+    "schema": "ns_cowling.full_gr.run.v1",
+    "cases": [
+      {
+        "case_id": "radial_stable",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "radial",
+          "ell": 0,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "free_surface"
+        },
+        "spectral_domain": {
+          "kind": "radial_interval",
+          "lower": -1000000000.0,
+          "upper": 10000000000.0,
+          "unit": "rad2/s2",
+          "n_max": 0
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 6500,
+          "frequency_budget": 64,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 128
+        }
+      },
+      {
+        "case_id": "radial_unstable",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 5.7
+        },
+        "perturbation": {
+          "sector": "radial",
+          "ell": 0,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "free_surface"
+        },
+        "spectral_domain": {
+          "kind": "radial_interval",
+          "lower": -1000000000.0,
+          "upper": 10000000000.0,
+          "unit": "rad2/s2",
+          "n_max": 0
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 8500,
+          "frequency_budget": 64,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 128
+        }
+      },
+      {
+        "case_id": "radial_neutral",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 5.662802687529674
+        },
+        "perturbation": {
+          "sector": "radial",
+          "ell": 0,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "free_surface"
+        },
+        "spectral_domain": {
+          "kind": "radial_interval",
+          "lower": -1000000000.0,
+          "upper": 10000000000.0,
+          "unit": "rad2/s2",
+          "n_max": 0
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 8500,
+          "frequency_budget": 64,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 128
+        }
+      },
+      {
+        "case_id": "axial_pole",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "retarded_outgoing"
+        },
+        "spectral_domain": {
+          "kind": "complex_disk",
+          "center": {
+            "real": 0.4115693162885251,
+            "imag": -0.2112025752864397,
+            "unit": "Momega"
+          },
+          "radius": 0.006,
+          "sheet": "retarded_right_upper_ray",
+          "seeds": [
+            {
+              "real": 0.4115693162885251,
+              "imag": -0.2112025752864397,
+              "unit": "Momega"
+            }
+          ]
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 31500,
+          "frequency_budget": 64,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 24,
+          "angle": 1.5
+        }
+      },
+      {
+        "case_id": "polar_pole",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "polar",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "retarded_outgoing"
+        },
+        "spectral_domain": {
+          "kind": "complex_disk",
+          "center": {
+            "real": 0.11247297592073358,
+            "imag": -5.758341740254723e-05,
+            "unit": "Momega"
+          },
+          "radius": 0.003,
+          "sheet": "retarded_right_upper_ray",
+          "seeds": [
+            {
+              "real": 0.11247297592073358,
+              "imag": -5.758341740254723e-05,
+              "unit": "Momega"
+            }
+          ]
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 71500,
+          "frequency_budget": 64,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 24,
+          "angle": 1.5
+        }
+      },
+      {
+        "case_id": "axial_incomplete",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "retarded_outgoing"
+        },
+        "spectral_domain": {
+          "kind": "complex_disk",
+          "center": {
+            "real": 0.4115693162885251,
+            "imag": -0.2112025752864397,
+            "unit": "Momega"
+          },
+          "radius": 0.006,
+          "sheet": "retarded_right_upper_ray",
+          "seeds": []
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 6500,
+          "frequency_budget": 4,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 24,
+          "angle": 1.5
+        }
+      },
+      {
+        "case_id": "zero",
+        "operation": "spectrum",
+        "background": {
+          "kind": "kr_polytrope",
+          "K_km2": 100.0,
+          "index": 1.0,
+          "rho_c_1e15": 3.0
+        },
+        "perturbation": {
+          "sector": "polar",
+          "ell": 2,
+          "m": -1,
+          "closure": "equilibrated",
+          "boundary": "stationary_constraint"
+        },
+        "spectral_domain": {
+          "kind": "zero_sector"
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 3500,
+          "frequency_budget": 64,
+          "timeout_seconds": 120,
+          "rtol": 2e-08,
+          "mesh": 24
+        }
+      },
+      {
+        "case_id": "g19_com",
+        "operation": "spectrum",
+        "background": {
+          "kind": "analytic",
+          "central_h": 0.15,
+          "quartic_mev": 0.0,
+          "susceptibility_mev": 300.0,
+          "max_step_h": 0.01
+        },
+        "perturbation": {
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "closure": "equilibrated",
+          "boundary": "COM_fixed"
+        },
+        "spectral_domain": {
+          "kind": "dipole_bracket",
+          "lower": 1.7451,
+          "upper": 1.7454,
+          "unit": "kHz"
+        },
+        "accuracy": {
+          "backend": "fortran_native",
+          "precision_digits": 16,
+          "operator_budget": 15000,
+          "frequency_budget": 24,
+          "timeout_seconds": 120,
+          "rtol": 1e-08,
+          "mesh": 24,
+          "center": 0.002,
+          "surface": 1e-05
+        }
+      }
+    ]
+  },
+  "installed_import": "/home/cosmosapjw/ns_cowling_wt/scratch/full_gr_followup_20261202/venv/lib/python3.12/site-packages/compose_modes/__init__.py",
+  "counts": {
+    "executed": 8,
+    "reused": 0,
+    "status": {
+      "COMPLETED": 8
+    },
+    "reported_operator_evaluations": 138241,
+    "unknown_evaluation_cases": 0
+  },
+  "results": [
+    {
+      "case_id": "radial_stable",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 6204
+      },
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "dbcde3b3af040401dcdf7bd1d2b6a78a96f903fc415c9394a22cb95e0c44fca1",
+        "model": {
+          "kind": "kr_energy_polytrope",
+          "identity": "cd85811f8c58e5603fca3dd15d3479107a70d1701b95517fb8b9b8395fed1e2f",
+          "K": 100.0,
+          "index": 1.0,
+          "density": "total_energy_density/c^2",
+          "mu_surface_MeV": 939.0,
+          "source": "arXiv:gr-qc/0011093v1 Eq.1",
+          "h_max": 0.8109302162163288
+        },
+        "central_h": 0.4022617741449562,
+        "surface_h": 0.0,
+        "h_start": 0.40226176636042427,
+        "radius_km": 8.861494818033414,
+        "mass_geom_km": 1.8699866703141343,
+        "mass_msun": 1.2663923623992193,
+        "compactness": 0.2110238406401428,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          0.00933198821833744,
+          0.015569063830838526,
+          -0.00011961686114445506,
+          -9.552441518888858e-05
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.003,
+          "method": "DOP853",
+          "backend": "native_point",
+          "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+          "max_evaluations": 6500,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 2372,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 8.861494818033414,
+          "m_geom_km": 1.8699866703141343,
+          "interior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -0.0002060167487055619,
+            "dn_dr": -0.16573095428065682,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 0.0,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "kernel_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "modes": [
+        {
+          "mode_id": "radial-0",
+          "sector": "radial",
+          "ell": 0,
+          "m": 0,
+          "omega": {
+            "real": 13429.117397624033,
+            "imag": 0.0,
+            "unit": "rad/s"
+          },
+          "root_status": "SIGNED_RADIAL_ROOT_VALIDATED",
+          "identity_status": "IDENTIFIED_SCOPED",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "ABSENT_BY_MODEL",
+          "imag_error_rad_s": 0.0,
+          "multiplicity": 1,
+          "family": "radial",
+          "overtone": 0,
+          "signed_omega2": {
+            "real": 180341194.0791685,
+            "imag": null,
+            "unit": "rad2/s2"
+          },
+          "evidence": {
+            "omega2": 180341194.0791685,
+            "node_count": 0,
+            "stability": "STABLE",
+            "frequency_khz": 2.1373104151932347,
+            "growth_rate": null,
+            "omega2_uncertainty": 1144.5306573189416,
+            "residuals": {
+              "lambda_dimensionless": 0.15756781430531272,
+              "matrix_lambda": 0.15756783595860002,
+              "matrix_relative_residual": 6.2908246634777e-12,
+              "matrix_nodes": 0,
+              "phase_mismatch": 3.8630143528450844e-10,
+              "bracket_lambda": [
+                0.14956783595860002,
+                0.16556783595860003
+              ],
+              "empirical_lambda_error": 1e-06,
+              "mesh": 128,
+              "rtol": 2e-08,
+              "center_fraction": 0.001,
+              "surface_fraction": 1e-05,
+              "root_tol": 1e-08,
+              "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384"
+            },
+            "background_identity": "dbcde3b3af040401dcdf7bd1d2b6a78a96f903fc415c9394a22cb95e0c44fca1",
+            "closure": "equilibrated"
+          },
+          "observables": {
+            "frequency_hz": 2137.310415193235,
+            "amplitude_rate_per_s": -0.0,
+            "amplitude_time_s": null,
+            "energy_time_s": null,
+            "damping_time_s": null,
+            "growth_time_s": null
+          }
+        }
+      ],
+      "regions": [
+        {
+          "id": "radial",
+          "status": "ORDERED_RADIAL_SUBSET",
+          "count": null,
+          "recovered": 1,
+          "reason": "ordered n=0..n_max; not a count of every root in interval",
+          "domain": {
+            "kind": "radial_interval",
+            "lower": -1000000000.0,
+            "upper": 10000000000.0,
+            "unit": "rad2/s2",
+            "n_max": 0
+          }
+        }
+      ],
+      "zero_subspaces": []
+    },
+    {
+      "case_id": "radial_unstable",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 7734
+      },
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "e6dbbc87e9c1100094bb4676161a5a1197e63ee0561e48c23fc2503a3f63717a",
+        "model": {
+          "kind": "kr_energy_polytrope",
+          "identity": "cd85811f8c58e5603fca3dd15d3479107a70d1701b95517fb8b9b8395fed1e2f",
+          "K": 100.0,
+          "index": 1.0,
+          "density": "total_energy_density/c^2",
+          "mu_surface_MeV": 939.0,
+          "source": "arXiv:gr-qc/0011093v1 Eq.1",
+          "h_max": 0.8109302162163288
+        },
+        "central_h": 0.7059437816613198,
+        "surface_h": 0.0,
+        "h_start": 0.7059437615380096,
+        "radius_km": 7.516830798506355,
+        "mass_geom_km": 1.9951982744526153,
+        "mass_msun": 1.3511881642527637,
+        "compactness": 0.2654307816598818,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          0.017730777614841133,
+          0.040246620575970046,
+          -0.00035991755694377876,
+          -0.00045620891165541245
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.003,
+          "method": "DOP853",
+          "backend": "native_point",
+          "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+          "max_evaluations": 8500,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 3842,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 7.516830798506355,
+          "m_geom_km": 1.9951982744526153,
+          "interior": {
+            "r_km": 7.516830798506355,
+            "m_geom_km": 1.9951982744526153,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": null,
+            "Phi": -0.3784286899664462,
+            "Lambda": 0.3784286899664462,
+            "dPhi_dr": 0.07526888717403557,
+            "dLambda_dr": -0.07526888717403557,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -0.00037634443587017787,
+            "dn_dr": -0.3027517077464496,
+            "d2Phi_dr2": -0.03135757181522142,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 7.516830798506355,
+            "m_geom_km": 1.9951982744526153,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.3784286899664462,
+            "Lambda": 0.3784286899664462,
+            "dPhi_dr": 0.07526888717403557,
+            "dLambda_dr": -0.07526888717403557,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -0.03135757181522142,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 0.0,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "kernel_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "modes": [
+        {
+          "mode_id": "radial-0",
+          "sector": "radial",
+          "ell": 0,
+          "m": 0,
+          "omega": {
+            "real": 0.0,
+            "imag": 1680.6113244033393,
+            "unit": "rad/s"
+          },
+          "root_status": "SIGNED_RADIAL_ROOT_VALIDATED",
+          "identity_status": "IDENTIFIED_SCOPED",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "GROWTH_RESOLVED_EMPIRICAL",
+          "imag_error_rad_s": 0.47329915983868887,
+          "multiplicity": 1,
+          "family": "radial",
+          "overtone": 0,
+          "signed_omega2": {
+            "real": -2824454.423712746,
+            "imag": null,
+            "unit": "rad2/s2"
+          },
+          "evidence": {
+            "omega2": -2824454.423712746,
+            "node_count": 0,
+            "stability": "UNSTABLE",
+            "frequency_khz": null,
+            "growth_rate": 1680.6113244033393,
+            "omega2_uncertainty": 1590.639843615659,
+            "residuals": {
+              "lambda_dimensionless": -0.0017756718688075371,
+              "matrix_lambda": -0.0017756177036415347,
+              "matrix_relative_residual": 5.8085682073721e-10,
+              "matrix_nodes": 0,
+              "phase_mismatch": 4.183855484285459e-10,
+              "bracket_lambda": [
+                -0.009775617703641534,
+                0.006224382296358465
+              ],
+              "empirical_lambda_error": 1e-06,
+              "mesh": 128,
+              "rtol": 2e-08,
+              "center_fraction": 0.001,
+              "surface_fraction": 1e-05,
+              "root_tol": 1e-08,
+              "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384"
+            },
+            "background_identity": "e6dbbc87e9c1100094bb4676161a5a1197e63ee0561e48c23fc2503a3f63717a",
+            "closure": "equilibrated"
+          },
+          "observables": {
+            "frequency_hz": 0.0,
+            "amplitude_rate_per_s": -1680.6113244033393,
+            "amplitude_time_s": 0.0005950215766605203,
+            "energy_time_s": 0.00029751078833026014,
+            "damping_time_s": null,
+            "growth_time_s": 0.0005950215766605203
+          }
+        }
+      ],
+      "regions": [
+        {
+          "id": "radial",
+          "status": "ORDERED_RADIAL_SUBSET",
+          "count": null,
+          "recovered": 1,
+          "reason": "ordered n=0..n_max; not a count of every root in interval",
+          "domain": {
+            "kind": "radial_interval",
+            "lower": -1000000000.0,
+            "upper": 10000000000.0,
+            "unit": "rad2/s2",
+            "n_max": 0
+          }
+        }
+      ],
+      "zero_subspaces": []
+    },
+    {
+      "case_id": "radial_neutral",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 7719
+      },
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "e237ea12a9dfcda40118c95baf39e175000bc01d75635839f862cbbd9139956a",
+        "model": {
+          "kind": "kr_energy_polytrope",
+          "identity": "cd85811f8c58e5603fca3dd15d3479107a70d1701b95517fb8b9b8395fed1e2f",
+          "K": 100.0,
+          "index": 1.0,
+          "density": "total_energy_density/c^2",
+          "mu_surface_MeV": 939.0,
+          "source": "arXiv:gr-qc/0011093v1 Eq.1",
+          "h_max": 0.8109302162163288
+        },
+        "central_h": 0.7020583979616221,
+        "surface_h": 0.0,
+        "h_start": 0.7020583780426215,
+        "radius_km": 7.530159664283167,
+        "mass_geom_km": 1.9952103583163896,
+        "mass_msun": 1.3511963476869213,
+        "compactness": 0.2649625568737955,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          0.017615069320932167,
+          0.039838001385661986,
+          -0.0003555719183761656,
+          -0.0004473559395623413
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.003,
+          "method": "DOP853",
+          "backend": "native_point",
+          "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+          "max_evaluations": 8500,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 3827,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 7.530159664283167,
+          "m_geom_km": 1.9952103583163896,
+          "interior": {
+            "r_km": 7.530159664283167,
+            "m_geom_km": 1.9952103583163896,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": null,
+            "Phi": -0.3774316322590828,
+            "Lambda": 0.3774316322590828,
+            "dPhi_dr": 0.07485369988927365,
+            "dLambda_dr": -0.07485369988927365,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -0.00037426849944636824,
+            "dn_dr": -0.30108171282270846,
+            "d2Phi_dr2": -0.031087192015484297,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 7.530159664283167,
+            "m_geom_km": 1.9952103583163896,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.3774316322590828,
+            "Lambda": 0.3774316322590828,
+            "dPhi_dr": 0.07485369988927365,
+            "dLambda_dr": -0.07485369988927365,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -0.031087192015484297,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 0.0,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "kernel_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "modes": [
+        {
+          "mode_id": "radial-0",
+          "sector": "radial",
+          "ell": 0,
+          "m": 0,
+          "omega": {
+            "real": null,
+            "imag": null,
+            "unit": "rad/s"
+          },
+          "root_status": "NEUTRAL_UNRESOLVED",
+          "identity_status": "IDENTIFIED_SCOPED",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "NEUTRAL_UNRESOLVED",
+          "imag_error_rad_s": null,
+          "multiplicity": 1,
+          "family": "radial",
+          "overtone": 0,
+          "signed_omega2": {
+            "real": 1.2069556954201968,
+            "imag": null,
+            "unit": "rad2/s2"
+          },
+          "evidence": {
+            "omega2": 1.2069556954201968,
+            "node_count": 0,
+            "stability": "NEUTRAL_UNRESOLVED",
+            "frequency_khz": null,
+            "growth_rate": null,
+            "omega2_uncertainty": 1585.0137581200272,
+            "residuals": {
+              "lambda_dimensionless": 7.614796333703486e-10,
+              "matrix_lambda": 5.428326077259012e-08,
+              "matrix_relative_residual": 1.998151959086886e-05,
+              "matrix_nodes": 0,
+              "phase_mismatch": 4.169482537008662e-10,
+              "bracket_lambda": [
+                -0.007999945716739228,
+                0.008000054283260772
+              ],
+              "empirical_lambda_error": 1e-06,
+              "mesh": 128,
+              "rtol": 2e-08,
+              "center_fraction": 0.001,
+              "surface_fraction": 1e-05,
+              "root_tol": 1e-08,
+              "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384"
+            },
+            "background_identity": "e237ea12a9dfcda40118c95baf39e175000bc01d75635839f862cbbd9139956a",
+            "closure": "equilibrated"
+          },
+          "observables": {
+            "frequency_hz": null,
+            "amplitude_rate_per_s": null,
+            "amplitude_time_s": null,
+            "energy_time_s": null,
+            "damping_time_s": null,
+            "growth_time_s": null
+          }
+        }
+      ],
+      "regions": [
+        {
+          "id": "radial",
+          "status": "ORDERED_RADIAL_SUBSET",
+          "count": null,
+          "recovered": 1,
+          "reason": "ordered n=0..n_max; not a count of every root in interval",
+          "domain": {
+            "kind": "radial_interval",
+            "lower": -1000000000.0,
+            "upper": 10000000000.0,
+            "unit": "rad2/s2",
+            "n_max": 0
+          }
+        }
+      ],
+      "zero_subspaces": []
+    },
+    {
+      "case_id": "axial_pole",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 30451
+      },
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "f13e284de1c4bd1f6324d7e032bfa9c8a0eeb7d02920677e108c7f4fd963be83",
+        "model": {
+          "kind": "kr_energy_polytrope",
+          "identity": "cd85811f8c58e5603fca3dd15d3479107a70d1701b95517fb8b9b8395fed1e2f",
+          "K": 100.0,
+          "index": 1.0,
+          "density": "total_energy_density/c^2",
+          "mu_surface_MeV": 939.0,
+          "source": "arXiv:gr-qc/0011093v1 Eq.1",
+          "h_max": 0.8109302162163288
+        },
+        "central_h": 0.4022617741449562,
+        "surface_h": 0.0,
+        "h_start": 0.40226176636042427,
+        "radius_km": 8.861494818033414,
+        "mass_geom_km": 1.8699866703141343,
+        "mass_msun": 1.2663923623992193,
+        "compactness": 0.2110238406401428,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          0.00933198821833744,
+          0.015569063830838526,
+          -0.00011961686114445506,
+          -9.552441518888858e-05
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.003,
+          "method": "DOP853",
+          "backend": "native_point",
+          "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+          "max_evaluations": 31500,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 2372,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 8.861494818033414,
+          "m_geom_km": 1.8699866703141343,
+          "interior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -0.0002060167487055619,
+            "dn_dr": -0.16573095428065682,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 0.0,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "kernel_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "modes": [
+        {
+          "mode_id": "root-0",
+          "sector": "axial",
+          "ell": 2,
+          "m": -1,
+          "omega": {
+            "real": 65981.9553402427,
+            "imag": -33859.56712216315,
+            "unit": "rad/s"
+          },
+          "root_status": "COUNT_MATCHED_NUMERICALLY",
+          "identity_status": "AMBIGUOUS_IDENTITY",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "DAMPING_UNRESOLVED",
+          "imag_error_rad_s": null,
+          "multiplicity": 1,
+          "family": null,
+          "overtone": null,
+          "signed_omega2": null,
+          "evidence": {
+            "z": {
+              "real": 0.4115693162885251,
+              "imag": -0.2112025752864397,
+              "unit": "1"
+            },
+            "multiplicity": 1,
+            "multiplicity_scope": "tile_total_numerical",
+            "residual": 6.368848025552742e-11,
+            "validation": {
+              "accepted": true,
+              "primary": {
+                "svd_relative": 1.0367219861820753e-13,
+                "matching_relative": 9.965420685055846e-14,
+                "outgoing_mismatch": 2.0701971979650919e-13,
+                "interior_master": [
+                  {
+                    "real": 0.32532506914067233,
+                    "imag": 0.6925963872941043,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.36289810609534645,
+                    "imag": 1.3544123745306536,
+                    "unit": "1"
+                  }
+                ],
+                "exterior_master": [
+                  {
+                    "real": 0.166574258276573,
+                    "imag": 0.5556639420408005,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.42339624001907333,
+                    "imag": 0.9750356822011284,
+                    "unit": "1"
+                  }
+                ],
+                "singular_values": [
+                  1.4142135623730956,
+                  1.466146293269064e-13
+                ],
+                "amplitudes": [
+                  {
+                    "real": -0.4426638978174299,
+                    "imag": 0.0,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.5775407023043523,
+                    "imag": 0.08603446334339847,
+                    "unit": "1"
+                  }
+                ]
+              },
+              "alternate": {
+                "svd_relative": 2.60513067718922e-12,
+                "matching_relative": 2.5085021746008354e-12,
+                "outgoing_mismatch": 5.21054835347164e-12,
+                "interior_master": [
+                  {
+                    "real": 0.32532506914067233,
+                    "imag": 0.6925963872941043,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.36289810609534645,
+                    "imag": 1.3544123745306536,
+                    "unit": "1"
+                  }
+                ],
+                "exterior_master": [
+                  {
+                    "real": 0.16657425827344724,
+                    "imag": 0.5556639420414141,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.4233962400121368,
+                    "imag": 0.9750356822047693,
+                    "unit": "1"
+                  }
+                ],
+                "singular_values": [
+                  1.4142135623730951,
+                  3.684211135435201e-12
+                ],
+                "amplitudes": [
+                  {
+                    "real": 0.44266389781742976,
+                    "imag": -0.0,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.577540702304561,
+                    "imag": -0.08603446334082665,
+                    "unit": "1"
+                  }
+                ]
+              },
+              "alternate_controls": {
+                "theta": 1.5,
+                "endpoint": 55.0,
+                "order": 14,
+                "rtol": 2e-08,
+                "center": 0.0015,
+                "surface": 0.0001,
+                "match": 0.45,
+                "step": 0.05,
+                "mesh": 24,
+                "method": "complex_contour",
+                "collocation_points": 64,
+                "collocation_scale": 4.323419135738669,
+                "normalization": "raw fixed center/surface frames and phase-stripped Jost pair",
+                "sheet": "retarded_right_upper_ray",
+                "known_determinant_poles": [],
+                "background_identity": "f13e284de1c4bd1f6324d7e032bfa9c8a0eeb7d02920677e108c7f4fd963be83",
+                "exterior_identity": "b47827f3a3c14de55b922abca22d8da9d354ce37b20a2541c0046c69fbecf8b9",
+                "interior_identity": "1474b669d941c53a5aeb7bd614c7987a8d3fe0de08de1288612cb0d13b34d8b8",
+                "matching_native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+                "basis_change": [
+                  [
+                    {
+                      "real": 1.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    },
+                    {
+                      "real": 0.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    }
+                  ],
+                  [
+                    {
+                      "real": 0.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    },
+                    {
+                      "real": 1.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    }
+                  ]
+                ],
+                "window": {
+                  "center": {
+                    "real": 0.4115693162885251,
+                    "imag": -0.2112025752864397,
+                    "unit": "1"
+                  },
+                  "radius": 0.006,
+                  "ell": 2,
+                  "parity": "axial",
+                  "sheet": "retarded_right_upper_ray",
+                  "exclusions": [],
+                  "coordinate": "k=omega M/c"
+                },
+                "operator_budget": 2673
+              },
+              "scope": "same-frequency two outgoing paths; not independently polished root"
+            },
+            "tile": {
+              "center": {
+                "real": 0.4115693162885251,
+                "imag": -0.2112025752864397,
+                "unit": "1"
+              },
+              "radius": 0.0012000000000000001,
+              "ell": 2,
+              "parity": "axial",
+              "sheet": "retarded_right_upper_ray",
+              "exclusions": [],
+              "coordinate": "k=omega M/c"
+            }
+          },
+          "observables": {
+            "frequency_hz": 10501.354347268307,
+            "amplitude_rate_per_s": 33859.56712216315,
+            "amplitude_time_s": null,
+            "energy_time_s": null,
+            "damping_time_s": null,
+            "growth_time_s": null
+          }
+        }
+      ],
+      "regions": [
+        {
+          "id": "disk",
+          "status": "COUNT_MATCHED_NUMERICALLY",
+          "count": 1,
+          "recovered": 1,
+          "reason": "finite contour count; no global completeness",
+          "domain": {
+            "kind": "complex_disk",
+            "center": {
+              "real": 0.4115693162885251,
+              "imag": -0.2112025752864397,
+              "unit": "Momega"
+            },
+            "radius": 0.006,
+            "sheet": "retarded_right_upper_ray",
+            "seeds": [
+              {
+                "real": 0.4115693162885251,
+                "imag": -0.2112025752864397,
+                "unit": "Momega"
+              }
+            ]
+          }
+        }
+      ],
+      "zero_subspaces": []
+    },
+    {
+      "case_id": "polar_pole",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 70051
+      },
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "aa7ed80d9a37243f0c6fda230c48a747c5817c04c5273b94f926ce039d3ea06c",
+        "model": {
+          "kind": "kr_energy_polytrope",
+          "identity": "cd85811f8c58e5603fca3dd15d3479107a70d1701b95517fb8b9b8395fed1e2f",
+          "K": 100.0,
+          "index": 1.0,
+          "density": "total_energy_density/c^2",
+          "mu_surface_MeV": 939.0,
+          "source": "arXiv:gr-qc/0011093v1 Eq.1",
+          "h_max": 0.8109302162163288
+        },
+        "central_h": 0.4022617741449562,
+        "surface_h": 0.0,
+        "h_start": 0.40226176636042427,
+        "radius_km": 8.861494818033414,
+        "mass_geom_km": 1.8699866703141343,
+        "mass_msun": 1.2663923623992193,
+        "compactness": 0.2110238406401428,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          0.00933198821833744,
+          0.015569063830838526,
+          -0.00011961686114445506,
+          -9.552441518888858e-05
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.003,
+          "method": "DOP853",
+          "backend": "native_point",
+          "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+          "max_evaluations": 71500,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 2372,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 8.861494818033414,
+          "m_geom_km": 1.8699866703141343,
+          "interior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -0.0002060167487055619,
+            "dn_dr": -0.16573095428065682,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 0.0,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "kernel_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "modes": [
+        {
+          "mode_id": "root-0",
+          "sector": "polar",
+          "ell": 2,
+          "m": -1,
+          "omega": {
+            "real": 18031.438643456873,
+            "imag": -9.231656309212957,
+            "unit": "rad/s"
+          },
+          "root_status": "COUNT_MATCHED_NUMERICALLY",
+          "identity_status": "AMBIGUOUS_IDENTITY",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "DAMPING_UNRESOLVED",
+          "imag_error_rad_s": null,
+          "multiplicity": 1,
+          "family": null,
+          "overtone": null,
+          "signed_omega2": null,
+          "evidence": {
+            "z": {
+              "real": 0.11247297592073358,
+              "imag": -5.758341740254723e-05,
+              "unit": "1"
+            },
+            "multiplicity": 1,
+            "multiplicity_scope": "tile_total_numerical",
+            "residual": 1.1342584193886603e-10,
+            "validation": {
+              "accepted": true,
+              "primary": {
+                "svd_relative": 3.219805653885225e-13,
+                "matching_relative": 1.0224521340528732e-13,
+                "outgoing_mismatch": 6.550074155626639e-14,
+                "interior_master": [
+                  {
+                    "real": 0.02503251245216148,
+                    "imag": 8.861911429581732e-06,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.032461699566923886,
+                    "imag": 0.00010666599431920358,
+                    "unit": "1"
+                  }
+                ],
+                "exterior_master": [
+                  {
+                    "real": -10.061880354567633,
+                    "imag": 2.874195655662214,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 13.034476976304274,
+                    "imag": -3.774692888076778,
+                    "unit": "1"
+                  }
+                ],
+                "singular_values": [
+                  1.9054002084250472,
+                  0.9880340855255537,
+                  0.52416351389648,
+                  0.3442256560356383,
+                  6.135018364001054e-13
+                ],
+                "amplitudes": [
+                  {
+                    "real": -0.13840970809269362,
+                    "imag": 0.0,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.13729299311958543,
+                    "imag": -0.000166043216530771,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.04629277100319423,
+                    "imag": -0.00018805401244703518,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.03915738131864804,
+                    "imag": -0.00013202029915332283,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.31964943038658883,
+                    "imag": -0.0004151049023411825,
+                    "unit": "1"
+                  }
+                ]
+              },
+              "alternate": {
+                "svd_relative": 1.683084541266943e-13,
+                "matching_relative": 5.3445641582007134e-14,
+                "outgoing_mismatch": 3.4163900458948977e-14,
+                "interior_master": [
+                  {
+                    "real": 0.025032512452129653,
+                    "imag": 8.861911411088068e-06,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.03246169956716913,
+                    "imag": 0.00010666599460730516,
+                    "unit": "1"
+                  }
+                ],
+                "exterior_master": [
+                  {
+                    "real": -10.061880354277582,
+                    "imag": 2.8741956557839963,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 13.034476976012856,
+                    "imag": -3.774692888373284,
+                    "unit": "1"
+                  }
+                ],
+                "singular_values": [
+                  1.9054002084273391,
+                  0.9880340855258876,
+                  0.5241635138879686,
+                  0.34422565603495137,
+                  3.2069496357308656e-13
+                ],
+                "amplitudes": [
+                  {
+                    "real": -0.13840970809240605,
+                    "imag": 0.0,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.13729299311923102,
+                    "imag": -0.00016604321646931494,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.04629277100363111,
+                    "imag": -0.0001880540129382272,
+                    "unit": "1"
+                  },
+                  {
+                    "real": -0.03915738131831173,
+                    "imag": -0.00013202029938851328,
+                    "unit": "1"
+                  },
+                  {
+                    "real": 0.31964943038730825,
+                    "imag": -0.00041510490361559393,
+                    "unit": "1"
+                  }
+                ]
+              },
+              "alternate_controls": {
+                "theta": 1.5,
+                "endpoint": 219.23215813328255,
+                "order": 14,
+                "rtol": 2e-08,
+                "center": 0.0015,
+                "surface": 0.0001,
+                "match": 0.45,
+                "step": 0.05,
+                "mesh": 24,
+                "method": "complex_contour",
+                "collocation_points": 64,
+                "collocation_scale": 17.78204694513083,
+                "normalization": "raw fixed center/surface frames and phase-stripped Jost pair",
+                "sheet": "retarded_right_upper_ray",
+                "known_determinant_poles": [],
+                "background_identity": "aa7ed80d9a37243f0c6fda230c48a747c5817c04c5273b94f926ce039d3ea06c",
+                "exterior_identity": "d2728ab835ad19eafd7093c33b313e29e04d46f64461271d0b113a4ca05b36d7",
+                "interior_identity": "f5f37ee63fd52b5df085f81752dd9c416b0778dde957cfc2633b830aef26550e",
+                "matching_native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+                "basis_change": [
+                  [
+                    {
+                      "real": 1.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    },
+                    {
+                      "real": 0.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    }
+                  ],
+                  [
+                    {
+                      "real": 0.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    },
+                    {
+                      "real": 1.0,
+                      "imag": 0.0,
+                      "unit": "1"
+                    }
+                  ]
+                ],
+                "window": {
+                  "center": {
+                    "real": 0.11247297592073358,
+                    "imag": -5.758341740254723e-05,
+                    "unit": "1"
+                  },
+                  "radius": 0.003,
+                  "ell": 2,
+                  "parity": "polar",
+                  "sheet": "retarded_right_upper_ray",
+                  "exclusions": [],
+                  "coordinate": "k=omega M/c"
+                },
+                "operator_budget": 4045
+              },
+              "scope": "same-frequency two outgoing paths; not independently polished root"
+            },
+            "tile": {
+              "center": {
+                "real": 0.11247297592073358,
+                "imag": -5.758341740254723e-05,
+                "unit": "1"
+              },
+              "radius": 0.0006000000000000001,
+              "ell": 2,
+              "parity": "polar",
+              "sheet": "retarded_right_upper_ray",
+              "exclusions": [],
+              "coordinate": "k=omega M/c"
+            }
+          },
+          "observables": {
+            "frequency_hz": 2869.792591164381,
+            "amplitude_rate_per_s": 9.231656309212957,
+            "amplitude_time_s": null,
+            "energy_time_s": null,
+            "damping_time_s": null,
+            "growth_time_s": null
+          }
+        }
+      ],
+      "regions": [
+        {
+          "id": "disk",
+          "status": "COUNT_MATCHED_NUMERICALLY",
+          "count": 1,
+          "recovered": 1,
+          "reason": "finite contour count; no global completeness",
+          "domain": {
+            "kind": "complex_disk",
+            "center": {
+              "real": 0.11247297592073358,
+              "imag": -5.758341740254723e-05,
+              "unit": "Momega"
+            },
+            "radius": 0.003,
+            "sheet": "retarded_right_upper_ray",
+            "seeds": [
+              {
+                "real": 0.11247297592073358,
+                "imag": -5.758341740254723e-05,
+                "unit": "Momega"
+              }
+            ]
+          }
+        }
+      ],
+      "zero_subspaces": []
+    },
+    {
+      "case_id": "axial_incomplete",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 5232
+      },
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "dbcde3b3af040401dcdf7bd1d2b6a78a96f903fc415c9394a22cb95e0c44fca1",
+        "model": {
+          "kind": "kr_energy_polytrope",
+          "identity": "cd85811f8c58e5603fca3dd15d3479107a70d1701b95517fb8b9b8395fed1e2f",
+          "K": 100.0,
+          "index": 1.0,
+          "density": "total_energy_density/c^2",
+          "mu_surface_MeV": 939.0,
+          "source": "arXiv:gr-qc/0011093v1 Eq.1",
+          "h_max": 0.8109302162163288
+        },
+        "central_h": 0.4022617741449562,
+        "surface_h": 0.0,
+        "h_start": 0.40226176636042427,
+        "radius_km": 8.861494818033414,
+        "mass_geom_km": 1.8699866703141343,
+        "mass_msun": 1.2663923623992193,
+        "compactness": 0.2110238406401428,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          0.00933198821833744,
+          0.015569063830838526,
+          -0.00011961686114445506,
+          -9.552441518888858e-05
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.003,
+          "method": "DOP853",
+          "backend": "native_point",
+          "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+          "max_evaluations": 6500,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 2372,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 8.861494818033414,
+          "m_geom_km": 1.8699866703141343,
+          "interior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -0.0002060167487055619,
+            "dn_dr": -0.16573095428065682,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 0.0,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "kernel_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "modes": [],
+      "regions": [
+        {
+          "id": "disk",
+          "status": "INCOMPLETE_WINDOW",
+          "count": null,
+          "recovered": 0,
+          "reason": "unrecovered or unresolved contour",
+          "domain": {
+            "kind": "complex_disk",
+            "center": {
+              "real": 0.4115693162885251,
+              "imag": -0.2112025752864397,
+              "unit": "Momega"
+            },
+            "radius": 0.006,
+            "sheet": "retarded_right_upper_ray",
+            "seeds": []
+          }
+        }
+      ],
+      "zero_subspaces": []
+    },
+    {
+      "case_id": "zero",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 2396
+      },
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "24079439343926bc5ef14d721b94aadcf50ec8a1866c455950a584483c670d23",
+        "model": {
+          "kind": "kr_energy_polytrope",
+          "identity": "cd85811f8c58e5603fca3dd15d3479107a70d1701b95517fb8b9b8395fed1e2f",
+          "K": 100.0,
+          "index": 1.0,
+          "density": "total_energy_density/c^2",
+          "mu_surface_MeV": 939.0,
+          "source": "arXiv:gr-qc/0011093v1 Eq.1",
+          "h_max": 0.8109302162163288
+        },
+        "central_h": 0.4022617741449562,
+        "surface_h": 0.0,
+        "h_start": 0.40226176636042427,
+        "radius_km": 8.861494818033414,
+        "mass_geom_km": 1.8699866703141343,
+        "mass_msun": 1.2663923623992193,
+        "compactness": 0.2110238406401428,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          0.00933198821833744,
+          0.015569063830838526,
+          -0.00011961686114445506,
+          -9.552441518888858e-05
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.003,
+          "method": "DOP853",
+          "backend": "native_point",
+          "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+          "max_evaluations": 3500,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 2372,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 8.861494818033414,
+          "m_geom_km": 1.8699866703141343,
+          "interior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -0.0002060167487055619,
+            "dn_dr": -0.16573095428065682,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 8.861494818033414,
+            "m_geom_km": 1.8699866703141343,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.2741319536385244,
+            "Lambda": 0.2741319536385244,
+            "dPhi_dr": 0.04120334974111238,
+            "dLambda_dr": -0.04120334974111238,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -0.01269484498890531,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 0.0,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "kernel_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "modes": [],
+      "regions": [],
+      "zero_subspaces": [
+        {
+          "kind": "STATIONARY_CURRENT_CONSTRAINT",
+          "constraints": {
+            "closure": "equilibrated",
+            "closure_identity": "cc4ad701f0d80e2bbbcc87200d2365d296ff2c590e27cd45cc04bcecdd76a46a",
+            "sampled_discriminant": [
+              0.0,
+              0.0,
+              0.0,
+              -4.578883047335102e-17,
+              0.0,
+              9.747968249058434e-17,
+              0.0,
+              -1.0714054533681617e-16,
+              0.0,
+              -2.439887214476188e-16,
+              -2.6422039632353767e-16,
+              0.0,
+              0.0,
+              -3.598680683148971e-16,
+              -4.1016362797650347e-16,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.1134672338884343e-15,
+              -1.5449146494456476e-15,
+              0.0,
+              -2.29839011225075e-15,
+              0.0
+            ],
+            "singular_values": [
+              2.29839011225075e-15,
+              1.5449146494456476e-15,
+              1.1134672338884343e-15,
+              4.1016362797650347e-16,
+              3.598680683148971e-16,
+              2.6422039632353767e-16,
+              2.439887214476188e-16,
+              1.0714054533681617e-16,
+              9.747968249058434e-17,
+              4.578883047335102e-17,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sampled_rank": 0,
+            "sampled_size": 24,
+            "tolerance": 1e-10,
+            "axial_current_allowed": true,
+            "interpretation": "local stationary current constraint only; not a global kernel basis"
+          },
+          "physical_degeneracy": "UNRESOLVED_NULLSPACE",
+          "polar_current_allowed": true,
+          "omega": 0.0,
+          "finite_frequency_root": false
+        }
+      ]
+    },
+    {
+      "case_id": "g19_com",
+      "execution": {
+        "status": "COMPLETED",
+        "reason": null,
+        "backend": "fortran_native",
+        "evaluations": 8454
+      },
+      "background": {
+        "schema": "ns_cowling.full_gr.background.v1",
+        "identity": "b68214bab7140cf4f17f3a4318dbb6ba8c9a5e5e4f1ba43457ce4ea3761c7b15",
+        "model": {
+          "identity": "cf1a28f2a8521348ab71998dac325c92765978541f21fe31ab6e2cc760e23653",
+          "kind": "analytic",
+          "complete_to_vacuum": true,
+          "material_identity": "260c2071c9e7828cb12d631fa1ff5e139f6bfa415221b5485555173af5d69859",
+          "source_sha256": "ac36112624ff6a5c679ce4cc3004de4fa5ac0faaf16e075cf4d77d443096fd77",
+          "completion": "declared_analytic_to_zero",
+          "css_parameters": null,
+          "h_min": 0.0,
+          "h_max": 0.5197315350473791,
+          "transitions": [],
+          "source_breaks": [
+            0.04171616332224751
+          ]
+        },
+        "central_h": 0.15,
+        "surface_h": 0.0,
+        "h_start": 0.14999999947631185,
+        "radius_km": 21.5373932286261,
+        "mass_geom_km": 2.373356952710285,
+        "mass_msun": 1.6072847822249379,
+        "compactness": 0.11019703858848495,
+        "r0_km": 0.001,
+        "center_coefficients": [
+          0.0008552949650907,
+          0.0010473763146904955,
+          -2.07379320614189e-06,
+          -1.7264760899191784e-06
+        ],
+        "controls": {
+          "surface_policy": "vacuum",
+          "requested_r0_km": 0.001,
+          "center_order": 4,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.01,
+          "method": "DOP853",
+          "backend": "native_point",
+          "native_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+          "max_evaluations": 15000,
+          "source_knot_policy": "all_declared_knots",
+          "split_source_knots": false
+        },
+        "nfev": 736,
+        "interfaces": [],
+        "surface": {
+          "vacuum_matched": true,
+          "surface_policy": "vacuum",
+          "surface_type": "vanishing_density",
+          "time_normalization": "infinity_normalized",
+          "r_km": 21.5373932286261,
+          "m_geom_km": 2.373356952710285,
+          "interior": {
+            "r_km": 21.5373932286261,
+            "m_geom_km": 2.373356952710285,
+            "h": 0.0,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": 939.0,
+            "chi_eq": 0.0,
+            "chi_frozen": 0.0,
+            "Phi": -0.12448335705935051,
+            "Lambda": 0.12448335705935054,
+            "dPhi_dr": 0.006562988695531057,
+            "dLambda_dr": -0.006562988695531057,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": -7.660659272685561e-06,
+            "dn_dr": -0.006162646385103662,
+            "d2Phi_dr2": -0.0006955962489168607,
+            "phase": 0,
+            "side": "interior",
+            "scope": "VANISHING_DENSITY_LIMIT"
+          },
+          "exterior": {
+            "r_km": 21.5373932286261,
+            "m_geom_km": 2.373356952710285,
+            "h": null,
+            "pressure": 0.0,
+            "epsilon": 0.0,
+            "n": 0.0,
+            "mu": null,
+            "chi_eq": null,
+            "chi_frozen": null,
+            "Phi": -0.12448335705935054,
+            "Lambda": 0.12448335705935054,
+            "dPhi_dr": 0.006562988695531057,
+            "dLambda_dr": -0.006562988695531057,
+            "dm_dr": 0.0,
+            "dP_dr": -0.0,
+            "de_dr": 0.0,
+            "dn_dr": 0.0,
+            "d2Phi_dr2": -0.0006955962489168607,
+            "phase": null,
+            "side": "exterior",
+            "scope": "VACUUM"
+          },
+          "residuals": {
+            "r_km": 0.0,
+            "m_geom_km": 0.0,
+            "pressure": 0.0,
+            "Phi": 2.7755575615628914e-17,
+            "Lambda": 0.0,
+            "dPhi_dr": 0.0,
+            "lapse": 0.0,
+            "normal_curvature": 0.0
+          }
+        }
+      },
+      "source_sha256": "e92c4171d20c76db8fe8c702916b953d6082ab1f67eab7cedb229b370590cd2d",
+      "kernel_sha256": "df97a52f5dbe6d32c9eeb5fa34c9895ff59a194a12f47908a272d36b91c04384",
+      "modes": [
+        {
+          "mode_id": "com-internal",
+          "sector": "dipole",
+          "ell": 1,
+          "m": 0,
+          "omega": {
+            "real": 10965.55290896997,
+            "imag": 0.0,
+            "unit": "rad/s"
+          },
+          "root_status": "LOCAL_ROOT_VALIDATED",
+          "identity_status": "IDENTIFIED_SCOPED",
+          "accuracy_status": "NUMERICALLY_UNRESOLVED",
+          "rate_status": "ABSENT_BY_MODEL",
+          "imag_error_rad_s": 0.0,
+          "multiplicity": null,
+          "family": "COM_FIXED_INTERNAL_POLAR",
+          "overtone": null,
+          "signed_omega2": null,
+          "evidence": {
+            "frequency_khz": 1.745221949198283,
+            "omega": 10965.55290896997,
+            "parity": "polar",
+            "kind": "COM_FIXED_INTERNAL_POLAR",
+            "news_flux": 0.0,
+            "gw_damping_rate": 0.0,
+            "match_residual": 9.090733845636758e-15,
+            "gauge_rank": 1,
+            "profile": [
+              {
+                "h": 0.14999902833098275,
+                "r": 0.04307478645703766,
+                "a": 0.0007075817202574485,
+                "c": -1.3256632963065244e-08,
+                "U": -0.2551481875699022,
+                "v": -0.2551500662243685,
+                "D": -1.4357834015819402e-07,
+                "gauge_quotient": [
+                  0.0013084002332961876,
+                  -9.613456679080559e-09
+                ]
+              },
+              {
+                "h": 0.14347739666441828,
+                "r": 3.54772075819375,
+                "a": 0.05574417054905258,
+                "c": -0.007223126388467782,
+                "U": -0.23310839181177417,
+                "v": -0.24599091521329983,
+                "D": -1.0930293509286464e-05,
+                "gauge_quotient": [
+                  0.10066439698862388,
+                  -0.0053695122158563344
+                ]
+              },
+              {
+                "h": 0.1369557649978538,
+                "r": 5.044519426388996,
+                "a": 0.07554958535127858,
+                "c": -0.020207219226826965,
+                "U": -0.21020055298427137,
+                "v": -0.23654184387074165,
+                "D": -1.4317422218434743e-05,
+                "gauge_quotient": [
+                  0.13282679832666122,
+                  -0.015423230063878779
+                ]
+              },
+              {
+                "h": 0.13043413333128934,
+                "r": 6.213479154948541,
+                "a": 0.08835519642722267,
+                "c": -0.03665993853175055,
+                "U": -0.1863393608699941,
+                "v": -0.22677612542709297,
+                "D": -1.6185967831582186e-05,
+                "gauge_quotient": [
+                  0.15060824891350097,
+                  -0.028779731632417795
+                ]
+              },
+              {
+                "h": 0.12391250166472488,
+                "r": 7.2175036299295625,
+                "a": 0.09703428713700606,
+                "c": -0.055635829973972734,
+                "U": -0.1614271581457391,
+                "v": -0.2166633409579735,
+                "D": -1.7185882440368816e-05,
+                "gauge_quotient": [
+                  0.159449279851535,
+                  -0.04501153834099513
+                ]
+              },
+              {
+                "h": 0.11739086999816041,
+                "r": 8.119790472875462,
+                "a": 0.10272692860750259,
+                "c": -0.07648588296363698,
+                "U": -0.1353515932345799,
+                "v": -0.20616871627019664,
+                "D": -1.759257732284821e-05,
+                "gauge_quotient": [
+                  0.161443342611986,
+                  -0.06390977604487509
+                ]
+              },
+              {
+                "h": 0.11086923833159594,
+                "r": 8.952965716958943,
+                "a": 0.10603189985152026,
+                "c": -0.09867542054631498,
+                "U": -0.10798270960787645,
+                "v": -0.1952523077054793,
+                "D": -1.756024005261475e-05,
+                "gauge_quotient": [
+                  0.15759393698568935,
+                  -0.08536211270939077
+                ]
+              },
+              {
+                "h": 0.10434760666503148,
+                "r": 9.73667216435392,
+                "a": 0.10731564323348897,
+                "c": -0.12171566541441389,
+                "U": -0.07916930723891094,
+                "v": -0.18386799627904998,
+                "D": -1.7188848290747043e-05,
+                "gauge_quotient": [
+                  0.14839975863932203,
+                  -0.10930952208945531
+                ]
+              },
+              {
+                "h": 0.09782597499846701,
+                "r": 10.484000077787671,
+                "a": 0.10682732219918759,
+                "c": -0.1451290962040696,
+                "U": -0.04873435104234036,
+                "v": -0.17196223361321175,
+                "D": -1.6549579094918157e-05,
+                "gauge_quotient": [
+                  0.13406772574994993,
+                  -0.135726508511543
+                ]
+              },
+              {
+                "h": 0.09130434333190254,
+                "r": 11.204362222110394,
+                "a": 0.10475139484689408,
+                "c": -0.16842773798134392,
+                "U": -0.0164691161172055,
+                "v": -0.15947246194604137,
+                "D": -1.5696578915863788e-05,
+                "gauge_quotient": [
+                  0.11460298779308917,
+                  -0.16461063833498968
+                ]
+              },
+              {
+                "h": 0.08478271166533807,
+                "r": 11.904964222401283,
+                "a": 0.10123534247770569,
+                "c": -0.1910967959785004,
+                "U": 0.017874358335866647,
+                "v": -0.14632510539335408,
+                "D": -1.4673198742833697e-05,
+                "gauge_quotient": [
+                  0.08984694853613925,
+                  -0.19597642724483627
+                ]
+              },
+              {
+                "h": 0.0782610799987736,
+                "r": 12.591637119368396,
+                "a": 0.09640616559672222,
+                "c": -0.21258011236840518,
+                "U": 0.05459311857555843,
+                "v": -0.13243298270531476,
+                "D": -1.3515651605336549e-05,
+                "gauge_quotient": [
+                  0.05948809709656273,
+                  -0.22985149161567284
+                ]
+              },
+              {
+                "h": 0.07173944833220913,
+                "r": 13.269351786357353,
+                "a": 0.090381447285139,
+                "c": -0.23226534579935632,
+                "U": 0.09404632474485441,
+                "v": -0.11769193488154842,
+                "D": -1.2255354490406886e-05,
+                "gauge_quotient": [
+                  0.02305483366986423,
+                  -0.26627394618361755
+                ]
+              },
+              {
+                "h": 0.06521781666564466,
+                "r": 13.942565311334866,
+                "a": 0.0832778371710117,
+                "c": -0.2494671909860248,
+                "U": 0.13667274828446124,
+                "v": -0.10197636345568116,
+                "D": -1.0920562849623643e-05,
+                "gauge_quotient": [
+                  -0.02010718708912404,
+                  -0.30529047905097373
+                ]
+              },
+              {
+                "h": 0.058696184999080206,
+                "r": 14.615477672898491,
+                "a": 0.07521860670338824,
+                "c": -0.2634068531388457,
+                "U": 0.18301466974480068,
+                "v": -0.085133233062025,
+                "D": -9.537625522014727e-06,
+                "gauge_quotient": [
+                  -0.0708745470042879,
+                  -0.34695472047898146
+                ]
+              },
+              {
+                "h": 0.052174553332515736,
+                "r": 15.29224466131934,
+                "a": 0.0663414726120557,
+                "c": -0.27318546255830645,
+                "U": 0.23375114519496887,
+                "v": -0.06697386117273227,
+                "D": -8.13206159285345e-06,
+                "gauge_quotient": [
+                  -0.13040713587175629,
+                  -0.39132556597938273
+                ]
+              },
+              {
+                "h": 0.045652921665951265,
+                "r": 15.977178701310015,
+                "a": 0.05680783809263072,
+                "c": -0.2777480538308857,
+                "U": 0.28974532451347734,
+                "v": -0.047262443660215744,
+                "D": -6.7296080544517935e-06,
+                "gauge_quotient": [
+                  -0.2002398295856942,
+                  -0.43846504522305446
+                ]
+              },
+              {
+                "h": 0.039131289999386795,
+                "r": 16.674964917790316,
+                "a": 0.04681488628316487,
+                "c": -0.2758328261980049,
+                "U": 0.3521134433117899,
+                "v": -0.025699632968653324,
+                "D": -5.357378770379604e-06,
+                "gauge_quotient": [
+                  -0.28242046758836586,
+                  -0.48843511577056076
+                ]
+              },
+              {
+                "h": 0.032609658332822325,
+                "r": 17.390923055905652,
+                "a": 0.03661266952371895,
+                "c": -0.2658969773058115,
+                "U": 0.422328340913147,
+                "v": -0.0018983787916578051,
+                "D": -4.0453057791885325e-06,
+                "gauge_quotient": [
+                  -0.3797213847872913,
+                  -0.5412923001475511
+                ]
+              },
+              {
+                "h": 0.02608802666625787,
+                "r": 18.131358001482806,
+                "a": 0.02652977145294945,
+                "c": -0.246004062097106,
+                "U": 0.5023800932615842,
+                "v": 0.02465278430403288,
+                "D": -2.8281167537629575e-06,
+                "gauge_quotient": [
+                  -0.49597322579716596,
+                  -0.5970781273185966
+                ]
+              },
+              {
+                "h": 0.0195663949996934,
+                "r": 18.90406843580753,
+                "a": 0.017013990389078075,
+                "c": -0.21364551638867607,
+                "U": 0.5950354542855186,
+                "v": 0.05464772159012781,
+                "D": -1.7482786577219362e-06,
+                "gauge_quotient": [
+                  -0.636612142303459,
+                  -0.6558012975078817
+                ]
+              },
+              {
+                "h": 0.013044763333128928,
+                "r": 19.719139419601902,
+                "a": 0.008700499883101807,
+                "c": -0.16544357479999477,
+                "U": 0.704277731263079,
+                "v": 0.08905868105741008,
+                "D": -8.607093572312055e-07,
+                "gauge_quotient": [
+                  -0.8096208041811765,
+                  -0.7174028984850676
+                ]
+              },
+              {
+                "h": 0.006523131666564458,
+                "r": 20.590267984279055,
+                "a": 0.0025334243139125304,
+                "c": -0.09662623191917724,
+                "U": 0.8360988978901038,
+                "v": 0.1293047156935804,
+                "D": -2.4088681866067546e-07,
+                "gauge_quotient": [
+                  -1.0272473933682071,
+                  -0.7816849024025918
+                ]
+              },
+              {
+                "h": 1.5e-06,
+                "r": 21.537164676985665,
+                "a": 1.585585598895761e-10,
+                "c": -2.6182096864891306e-05,
+                "U": 1.0,
+                "v": 0.17757013334266653,
+                "D": -4.496437511087567e-15,
+                "gauge_quotient": [
+                  -1.3093467309400757,
+                  -0.8481185536494882
+                ]
+              }
+            ],
+            "background_identity": "b68214bab7140cf4f17f3a4318dbb6ba8c9a5e5e4f1ba43457ce4ea3761c7b15",
+            "closure": "equilibrated",
+            "endpoint_controls": {
+              "center_fraction": 0.002,
+              "surface_fraction": 1e-05,
+              "match_fraction": 0.45,
+              "rtol": 1e-08,
+              "max_evaluations": 14264,
+              "match_h": 0.0675,
+              "center_h": 0.14999902833098275,
+              "surface_h": 1.5e-06
+            },
+            "frequency_evaluations": 6,
+            "operator_evaluations": 7718
+          },
+          "observables": {
+            "frequency_hz": 1745.221949198283,
+            "amplitude_rate_per_s": -0.0,
+            "amplitude_time_s": null,
+            "energy_time_s": null,
+            "damping_time_s": null,
+            "growth_time_s": null
+          }
+        }
+      ],
+      "regions": [
+        {
+          "id": "bracket",
+          "status": "INCOMPLETE_WINDOW",
+          "count": null,
+          "recovered": 1,
+          "reason": "one real sign-bracket root; multiplicity and total count unmeasured",
+          "domain": {
+            "kind": "dipole_bracket",
+            "lower": 1.7451,
+            "upper": 1.7454,
+            "unit": "kHz"
+          }
+        }
+      ],
+      "zero_subspaces": []
+    }
+  ]
+}

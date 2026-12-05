@@ -1,0 +1,40 @@
+JOB serial0-radial_F WORKER_FAILED None 2.211 RSS 84336 charged 6500
+JOB serial0-axial_local WORKER_FAILED None 11.911 RSS 85804 charged 38000
+GROUP {'id': 'serial0', 'workers': 1, 'wall_seconds': 14.176172025036067, 'sampled_concurrent_tree_peak_pss_kib': 115647, 'cpu_seconds': 13.34, 'attempts': ['serial0-radial_F', 'serial0-axial_local']}
+JOB parallel0-radial_F WORKER_FAILED None 2.86 RSS 84964 charged 44500
+JOB parallel0-axial_local WORKER_FAILED None 13.978 RSS 85336 charged 76000
+GROUP {'id': 'parallel0', 'workers': 2, 'wall_seconds': 14.044485887046903, 'sampled_concurrent_tree_peak_pss_kib': 216635, 'cpu_seconds': 14.04, 'attempts': ['parallel0-radial_F', 'parallel0-axial_local']}
+JOB parallel1-radial_F WORKER_FAILED None 2.807 RSS 85660 charged 82500
+JOB parallel1-axial_local WORKER_FAILED None 13.17 RSS 86216 charged 114000
+GROUP {'id': 'parallel1', 'workers': 2, 'wall_seconds': 13.227064339909703, 'sampled_concurrent_tree_peak_pss_kib': 217175, 'cpu_seconds': 14.24, 'attempts': ['parallel1-radial_F', 'parallel1-axial_local']}
+JOB serial1-radial_F WORKER_FAILED None 2.315 RSS 85116 charged 120500
+JOB serial1-axial_local WORKER_FAILED None 11.551 RSS 85432 charged 152000
+GROUP {'id': 'serial1', 'workers': 1, 'wall_seconds': 13.944527545012534, 'sampled_concurrent_tree_peak_pss_kib': 115944, 'cpu_seconds': 12.98, 'attempts': ['serial1-radial_F', 'serial1-axial_local']}
+JOB coverage-radial_unstable WORKER_FAILED None 2.474 RSS 85796 charged 160500
+JOB coverage-radial_neutral NEUTRAL_UNRESOLVED 7719 2.233 RSS 85372 charged 168219
+JOB coverage-dipole_COM NUMERICALLY_UNRESOLVED None 1.282 RSS 85528 charged 173219
+JOB coverage-polar_local NUMERICALLY_UNRESOLVED None 1.18 RSS 86828 charged 179219
+JOB coverage-low_g_probe DIAGNOSTIC_ONLY 3035 1.118 RSS 87788 charged 182254
+JOB coverage-high_p_probe DIAGNOSTIC_ONLY 3911 1.215 RSS 87436 charged 186165
+JOB coverage-css_junctions NUMERICALLY_UNRESOLVED None 0.904 RSS 85536 charged 188165
+JOB coverage-zero_resume DIAGNOSTIC_ONLY 2092 3.165 RSS 85992 charged 190257
+JOB coverage-radial_n8_FE TARGET_MISSED 3070 1.785 RSS 96220 charged 193327
+JOB coverage-analytic_fixtures DIAGNOSTIC_ONLY 36 0.864 RSS 84908 charged 193363
+JOB coverage-dipole_public UNSUPPORTED_MODEL 0 1.734 RSS 85020 charged 193363
+JOB coverage-jump_public UNSUPPORTED_MODEL 0 1.882 RSS 83736 charged 193363
+JOB coverage-rotation_public UNSUPPORTED_MODEL 0 1.934 RSS 85272 charged 193363
+JOB coverage-invalid_EOS REJECTED_INPUT 0 1.815 RSS 84524 charged 193363
+JOB coverage-worker_timeout WORKER_FAILED None 0.974 RSS 84408 charged 194363
+JOB coverage-branch_track DIAGNOSTIC_ONLY 0 1.772 RSS 85180 charged 194363
+GROUP {'id': 'coverage', 'workers': 1, 'wall_seconds': 26.986853690934367, 'sampled_concurrent_tree_peak_pss_kib': 115592, 'cpu_seconds': 22.12, 'attempts': ['coverage-radial_unstable', 'coverage-radial_neutral', 'coverage-dipole_COM', 'coverage-polar_local', 'coverage-low_g_probe', 'coverage-high_p_probe', 'coverage-css_junctions', 'coverage-zero_resume', 'coverage-radial_n8_FE', 'coverage-analytic_fixtures', 'coverage-dipole_public', 'coverage-jump_public', 'coverage-rotation_public', 'coverage-invalid_EOS', 'coverage-worker_timeout', 'coverage-branch_track']}
+FINAL {'AC_G18_01': True, 'AC_G18_02': False, 'AC_G18_03': True, 'AC_G18_04': True} {'planned_attempts': 24, 'attempted': 24, 'reference_matched': 0, 'known_evaluations': 19863, 'charged_upper_evaluations': 194363, 'reference_matched_per_planned': 0.0, 'dispositions': {'WORKER_FAILED': 10, 'NEUTRAL_UNRESOLVED': 1, 'NUMERICALLY_UNRESOLVED': 3, 'DIAGNOSTIC_ONLY': 5, 'TARGET_MISSED': 1, 'UNSUPPORTED_MODEL': 3, 'REJECTED_INPUT': 1}, 'scope': 'unknown attempted evaluations charged full reservation; NOT_RUN kept in denominator'} {'serial_s': [14.176172025036067, 13.944527545012534], 'parallel_s': [14.044485887046903, 13.227064339909703], 'serial_median_s': 14.0603497850243, 'parallel_median_s': 13.635775113478303, 'observed_speedup': None, 'all_workload_target_matched': False, 'raw_wall_ratio': 1.0311368197269788, 'paired_ratios': [1.0093763587395261, 1.0542420590590194], 'scope': 'same two-case workload; includes warm verification, process start and result validation; cold native build excluded; 2 repeats, descriptive only'}
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G18_20261201/scripts/full_gr/run_campaign.py", line 323, in <module>
+    a=ap.parse_args();execute(Path(a.matrix).resolve(),a.output,a.sha256)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G18_20261201/scripts/full_gr/run_campaign.py", line 318, in execute
+    need(all(checks.values()),"G18 scoped checks failed")
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G18_20261201/scripts/full_gr/run_campaign.py", line 17, in need
+    if not ok:raise RuntimeError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: G18 scoped checks failed

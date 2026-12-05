@@ -1,0 +1,186 @@
+{
+  "background": {
+    "schema": "ns_cowling.full_gr.background.v1",
+    "identity": "90e6a3a93230d44282a9504d9ac85e2fe426f264a2d852844bf9a4782d096482",
+    "model": {
+      "kind": "rns_loglinear_pressure_probe",
+      "identity": "c875b46d4bcb2105458045e315b3f0466362d71f84109f625ab9b91cd66218f0",
+      "source_sha256": "1fd515a5d8c3c39f678c27fc76b5762a30c15e56fbc4b2ddfccfdef2ea0fef86",
+      "completion": "first_log_slope_to_zero",
+      "interpolation": "piecewise_loglinear",
+      "mu_surface_MeV": 939.0,
+      "scope": "A_TABLE_ONLY; exact historical SA interpolation and DH composition/splice unavailable"
+    },
+    "central_h": 0.7243314506012118,
+    "surface_h": 0.0,
+    "h_start": 0.7243314352001796,
+    "radius_km": 8.3674675799451,
+    "mass_geom_km": 2.441767037961828,
+    "mass_msun": 1.653613459775928,
+    "compactness": 0.29181673124305657,
+    "r0_km": 0.001,
+    "center_coefficients": [
+      0.012784823859122293,
+      0.030802064644253613,
+      -0.00021223010163943953,
+      -0.000292814723839748
+    ],
+    "controls": {
+      "surface_policy": "vacuum",
+      "requested_r0_km": 0.001,
+      "center_order": 4,
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "max_step_h": 0.003,
+      "method": "DOP853",
+      "backend": "python_point",
+      "native_sha256": null,
+      "max_evaluations": 200000,
+      "source_knot_policy": "all_declared_knots",
+      "split_source_knots": false
+    },
+    "nfev": 5337,
+    "interfaces": [],
+    "surface": {
+      "vacuum_matched": true,
+      "surface_policy": "vacuum",
+      "surface_type": "vanishing_density",
+      "time_normalization": "infinity_normalized",
+      "r_km": 8.3674675799451,
+      "m_geom_km": 2.441767037961828,
+      "interior": {
+        "r_km": 8.3674675799451,
+        "m_geom_km": 2.441767037961828,
+        "h": 0.0,
+        "pressure": 0.0,
+        "epsilon": 0.0,
+        "n": 0.0,
+        "mu": 939.0,
+        "chi_eq": 0.0,
+        "chi_frozen": null,
+        "Phi": -0.4380946534342198,
+        "Lambda": 0.4380946534342198,
+        "dPhi_dr": 0.08376070637003191,
+        "dLambda_dr": -0.08376070637003191,
+        "dm_dr": 0.0,
+        "dP_dr": -0.0,
+        "de_dr": null,
+        "dn_dr": null,
+        "d2Phi_dr2": -0.03405227497140808,
+        "phase": 0,
+        "side": "interior",
+        "scope": "PROBE_SURFACE"
+      },
+      "exterior": {
+        "r_km": 8.3674675799451,
+        "m_geom_km": 2.441767037961828,
+        "h": null,
+        "pressure": 0.0,
+        "epsilon": 0.0,
+        "n": 0.0,
+        "mu": null,
+        "chi_eq": null,
+        "chi_frozen": null,
+        "Phi": -0.4380946534342198,
+        "Lambda": 0.4380946534342198,
+        "dPhi_dr": 0.08376070637003191,
+        "dLambda_dr": -0.08376070637003191,
+        "dm_dr": 0.0,
+        "dP_dr": -0.0,
+        "de_dr": 0.0,
+        "dn_dr": 0.0,
+        "d2Phi_dr2": -0.03405227497140808,
+        "phase": null,
+        "side": "exterior",
+        "scope": "VACUUM"
+      },
+      "residuals": {
+        "r_km": 0.0,
+        "m_geom_km": 0.0,
+        "pressure": 0.0,
+        "Phi": 0.0,
+        "Lambda": 0.0,
+        "dPhi_dr": 0.0,
+        "lapse": 0.0,
+        "normal_curvature": 0.0
+      }
+    }
+  },
+  "source": "SA Table 2 A2(a); approximate RNS table, not DH splice",
+  "reference_Hz": 9107.043,
+  "reference_tau_s": 7.2028558e-05,
+  "rows": [
+    {
+      "N": 512,
+      "method": "collocation",
+      "success": true,
+      "calls": 9,
+      "w": [
+        1.5966782233913404,
+        -0.38646682262229526
+      ],
+      "frequency_Hz": 9104.66976925807,
+      "tau_s": 7.222060443548255e-05,
+      "frequency_relative": 0.00026059289957569565,
+      "tau_relative": 0.0026662540638748844,
+      "mismatch": 1.8780382683089766e-12,
+      "background_samples": 1035,
+      "interior_RK_rhs": 20480,
+      "exterior_evaluations": 1290
+    },
+    {
+      "N": 1024,
+      "method": "collocation",
+      "success": true,
+      "calls": 8,
+      "w": [
+        1.5966930226375404,
+        -0.3864719201073105
+      ],
+      "frequency_Hz": 9104.7541583651,
+      "tau_s": 7.221965186058706e-05,
+      "frequency_relative": 0.0002513265430831302,
+      "tau_relative": 0.0026530291025270714,
+      "mismatch": 1.9199596383382473e-13,
+      "background_samples": 2058,
+      "interior_RK_rhs": 36864,
+      "exterior_evaluations": 1161
+    },
+    {
+      "N": 2048,
+      "method": "collocation",
+      "success": true,
+      "calls": 7,
+      "w": [
+        1.5966954677981202,
+        -0.38647227195494427
+      ],
+      "frequency_Hz": 9104.768101299427,
+      "tau_s": 7.221958611120356e-05,
+      "frequency_relative": 0.0002497955374288763,
+      "tau_relative": 0.00265211627870654,
+      "mismatch": 1.7117016503944105e-12,
+      "background_samples": 4105,
+      "interior_RK_rhs": 65536,
+      "exterior_evaluations": 1032
+    },
+    {
+      "N": 2048,
+      "method": "contour",
+      "success": true,
+      "calls": 6,
+      "w": [
+        1.5966954678022087,
+        -0.38647227195433015
+      ],
+      "frequency_Hz": 9104.768101322741,
+      "tau_s": 7.221958611131834e-05,
+      "frequency_relative": 0.000249795534868813,
+      "tau_relative": 0.002652116280300154,
+      "mismatch": 3.2826762290599817e-15,
+      "background_samples": 4104,
+      "interior_RK_rhs": 57344,
+      "exterior_evaluations": 12698
+    }
+  ]
+}

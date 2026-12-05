@@ -1,0 +1,23 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_actual_locked_plan_and_baseline _____________________
+
+    def test_actual_locked_plan_and_baseline():
+>       m=module()
+          ^^^^^^^^
+
+python_frontend/tests/full_gr/test_g00_acceptance.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def module():
+        p=ROOT/"scripts/validate_full_gr_epoch.py"
+>       assert p.is_file(),"G00 repository-aware plan/epoch validator missing"
+E       AssertionError: G00 repository-aware plan/epoch validator missing
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/cosmosapjw/ns_cowling_wt/full_gr_g00_20261201/scripts/validate_full_gr_epoch.py').is_file
+
+python_frontend/tests/full_gr/test_g00_acceptance.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_g00_acceptance.py::test_actual_locked_plan_and_baseline
+1 failed in 0.04s

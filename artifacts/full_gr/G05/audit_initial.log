@@ -1,0 +1,32 @@
+benchmark and direct checks {'AC-G05-01': True, 'AC-G05-02': True} {'background_rhs': 11230, 'radial_rhs': 84004, 'quadrature_points': 1792, 'cases': 4}
+refinement {'mesh': [{'mesh': 48, 'lambda_values': [0.15756797163292932, 1.6248262207658142, 3.675570595074795], 'nodes': [0, 1, 2], 'residuals': [1.0384102168319068e-12, 1.026883688361317e-13, 5.1782602099756093e-14]}, {'mesh': 96, 'lambda_values': [0.15756785330018414, 1.6245185098087145, 3.665222283303823], 'nodes': [0, 1, 2], 'residuals': [6.2949525944088385e-12, 6.218359728696024e-13, 1.2404812334030432e-13]}, {'mesh': 192, 'lambda_values': [0.15756782355349203, 1.6244409523330254, 3.662593206682959], 'nodes': [0, 1, 2], 'residuals': [1.5217257080630897e-11, 1.8138228179098404e-12, 7.171291101847581e-13]}], 'phase_base': 0.15756781430530845, 'phase_perturbed': {'center_half': 0.15756781364249783, 'surface_half': 0.15756781364207892, 'surface_double': 0.15756781364198855, 'tight_rtol': 0.15756781362630037}, 'fixed_matrix_precision': {'binary64': [0.15756843536601328, 1.6260212909227043, 3.7148606578922405], 'mp_values': {'40': ['0.15756843536609127832629207592827897', '1.6260212909227282218736072361725472', '3.7148606578924064446397834304789319'], '80': ['0.157568435366091278326292075928278971259910086442119172895643708201974554077', '1.62602129092272822187360723617254724188789826507769624811631310274854986106', '3.71486065789240644463978343047893186938839510546360478632455751288090812183']}, 'scope': 'same assembled binary64 matrix; not high precision continuum or TOV'}, 'mutation': {'physical_phase': 8.04756666861195e-07, 'wrong_dirichlet_phase': 3.1333285133777187, 'frozen_minus_equilibrated_lambda': 0.013779147956585552}} {'background_rhs': 11230, 'radial_rhs': 102492, 'quadrature_points': 3232, 'cases': 4}
+Newtonian [{'rho': 0.02, 'R': 12.490240897391496, 'C': 0.0029499553061613196, 'lambda_over_C': [3.711185981526415, 15.860870891218795, 33.80504122336176], 'newtonian': [3.7548310793980364, 15.974764062916389, 34.029146656097126], 'max_relative': 0.011623718071125166, 'newtonian_radius': 12.533141373155003}, {'rho': 0.002, 'R': 12.528831792135945, 'C': 0.00029684015139114483, 'lambda_over_C': [3.7504375397524323, 15.963303975030112, 34.00660224396738], 'newtonian': [3.7548310793842785, 15.974764062930877, 34.02914665609684], 'max_relative': 0.0011701031388519079, 'newtonian_radius': 12.533141373155003}] {'background_rhs': 12572, 'radial_rhs': 102492, 'quadrature_points': 4768, 'cases': 6}
+turn {'level': 0, 'rho_mass_max': 5.6628026059133845, 'rho_zero': 5.662802671118888, 'mass': 1.3511963476869209, 'delta_rho': 6.520550321909013e-08, 'neutral': {'omega2': 7.4021196984191375, 'node_count': 0, 'stability': 'NEUTRAL_UNRESOLVED', 'frequency_khz': None, 'growth_rate': None, 'omega2_uncertainty': 1585.013745759775, 'residuals': {'lambda_dimensionless': 4.670066564546377e-09, 'matrix_lambda': 1.003617520449052e-07, 'matrix_relative_residual': 7.79526675993407e-06, 'matrix_nodes': 0, 'phase_mismatch': 4.169464773440268e-10, 'bracket_lambda': [-0.007999899638247956, 0.008000100361752045], 'empirical_lambda_error': 1e-06, 'mesh': 96, 'rtol': 2e-08, 'center_fraction': 0.001, 'surface_fraction': 1e-05, 'root_tol': 1e-08, 'native_sha256': '7f28240b8fbcbe0f5fbc6fce5da58c068074532a74e58f4da7dbdfb328916a27'}, 'background_identity': '9e6092a4e09cdb302ee9c46687554e1ce66c5df2f7a246170c3c779daa3da8f9', 'closure': 'equilibrated'}} {'background_rhs': 62368, 'radial_rhs': 109252, 'quadrature_points': 5152, 'cases': 19}
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G05_20261201/artifacts/full_gr/G05/radial_audit.py", line 161, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G05_20261201/artifacts/full_gr/G05/radial_audit.py", line 146, in main
+    res=minimize_scalar(lambda rho:-B(rho).mass_msun,bounds=(5.60,5.72),method="bounded",options=dict(xatol=1e-6))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 1027, in minimize_scalar
+    res = _minimize_scalar_bounded(fun, bounds, args, **options)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 2389, in _minimize_scalar_bounded
+    fu = func(x, *args)
+         ^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G05_20261201/artifacts/full_gr/G05/radial_audit.py", line 146, in <lambda>
+    res=minimize_scalar(lambda rho:-B(rho).mass_msun,bounds=(5.60,5.72),method="bounded",options=dict(xatol=1e-6))
+                                    ^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G05_20261201/artifacts/full_gr/G05/radial_audit.py", line 145, in B
+    def B(rho):return kr(float(rho),**opt)
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G05_20261201/artifacts/full_gr/G05/radial_audit.py", line 31, in kr
+    return background(eos,eos.central_h_from_density(rho),**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G05_20261201/artifacts/full_gr/G05/radial_audit.py", line 28, in background
+    check_budget()
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G05_20261201/artifacts/full_gr/G05/radial_audit.py", line 21, in check_budget
+    assert sum(counts[k] for k in ("background_rhs","radial_rhs","quadrature_points"))<=cap,counts
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'background_rhs': 86590, 'radial_rhs': 109252, 'quadrature_points': 5152, 'cases': 25}

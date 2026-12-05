@@ -1,0 +1,546 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "G02 material model, source manifest and response contract",
+  "description": "Structural schema only; material.py validates units, thermodynamic domains, exact source hashes, state binding and response semantics. Original N02 representation schema remains unchanged.",
+  "$defs": {
+    "analytic": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "ns_cowling.full_gr.material.v1"
+        },
+        "kind": {
+          "const": "analytic"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "n_ref": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mass_mev": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "k_mev": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "quartic_mev": {
+              "type": "number",
+              "minimum": 0
+            },
+            "susceptibility_mev": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "x_offset": {
+              "type": "number",
+              "minimum": 0
+            },
+            "x_slope": {
+              "type": "number",
+              "minimum": 0
+            },
+            "x_curvature": {
+              "type": "number",
+              "minimum": 0
+            },
+            "u_min": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "u_max": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "n_ref",
+            "mass_mev",
+            "k_mev",
+            "quartic_mev",
+            "susceptibility_mev",
+            "x_offset",
+            "x_slope",
+            "x_curvature",
+            "u_min",
+            "u_max"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "ns_cowling.full_gr.material.v1"
+        },
+        "kind": {
+          "const": "single_phase_energy_hermite"
+        },
+        "units": {
+          "const": {
+            "u": "1",
+            "F0": "MeV",
+            "F0_u": "MeV",
+            "x_eq": "1",
+            "x_eq_u": "1"
+          }
+        },
+        "n_ref": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "susceptibility_mev": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10000,
+          "items": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "prefixItems": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "units",
+        "n_ref",
+        "susceptibility_mev",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "ns_cowling.full_gr.material.v1"
+        },
+        "kind": {
+          "const": "constant_energy_geometry_only"
+        },
+        "epsilon": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "p_max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "units": {
+          "const": "MeV/fm^3"
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "epsilon",
+        "p_max",
+        "units"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "ns_cowling.full_gr.material.v1"
+        },
+        "units": {
+          "const": {
+            "n": "fm^-3",
+            "epsilon": "MeV/fm^3",
+            "pressure": "MeV/fm^3",
+            "entropy": "k_B/baryon",
+            "composition": "1",
+            "omega": "rad/s",
+            "epsilon_n": "MeV",
+            "epsilon_nn": "MeV fm^3",
+            "epsilon_x": "MeV/fm^3",
+            "epsilon_nx": "MeV",
+            "epsilon_xx": "MeV/fm^3",
+            "P_n": "MeV",
+            "P_x": "MeV/fm^3",
+            "bulk": "MeV/fm^3",
+            "chi": "1",
+            "Gamma": "1"
+          }
+        },
+        "status": {
+          "enum": [
+            "ACCEPTED",
+            "INPUT_UNDERSPECIFIED"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "closure": {
+          "enum": [
+            "equilibrated",
+            "frozen_composition",
+            "finite_rate"
+          ]
+        },
+        "state_identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "model_identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "derivative_identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "convention_identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "phase": {
+          "enum": [
+            "single",
+            "low",
+            "high"
+          ]
+        },
+        "side": {
+          "enum": [
+            "single",
+            "low",
+            "high",
+            "low_trace",
+            "high_trace"
+          ]
+        },
+        "reaction_model": {
+          "enum": [
+            "instantaneous_bulk_equilibrium",
+            "frozen_entropy_and_composition",
+            "finite_rate_model_not_supplied"
+          ]
+        },
+        "omega_rad_s": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "chi": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bulk_modulus": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gamma": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "units",
+        "status",
+        "reason",
+        "closure",
+        "state_identity",
+        "model_identity",
+        "derivative_identity",
+        "convention_identity",
+        "phase",
+        "side",
+        "reaction_model",
+        "omega_rad_s",
+        "chi",
+        "bulk_modulus",
+        "gamma",
+        "identity"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ACCEPTED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              },
+              "chi": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "bulk_modulus": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "gamma": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "chi": {
+                "type": "null"
+              },
+              "bulk_modulus": {
+                "type": "null"
+              },
+              "gamma": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "ns_cowling.full_gr.material.v1"
+        },
+        "kind": {
+          "enum": [
+            "analytic",
+            "table",
+            "locked",
+            "geometry"
+          ]
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "model_identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "derivative_identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "convention_identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "units": {
+          "const": {
+            "n": "fm^-3",
+            "epsilon": "MeV/fm^3",
+            "pressure": "MeV/fm^3",
+            "entropy": "k_B/baryon",
+            "composition": "1",
+            "omega": "rad/s",
+            "epsilon_n": "MeV",
+            "epsilon_nn": "MeV fm^3",
+            "epsilon_x": "MeV/fm^3",
+            "epsilon_nx": "MeV",
+            "epsilon_xx": "MeV/fm^3",
+            "P_n": "MeV",
+            "P_x": "MeV/fm^3",
+            "bulk": "MeV/fm^3",
+            "chi": "1",
+            "Gamma": "1"
+          }
+        },
+        "density_domain": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transitions": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "h": {
+                "type": "number",
+                "minimum": 0
+              },
+              "h_band": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "n_low": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "n_high": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "pressure": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "h",
+              "h_band",
+              "n_low",
+              "n_high",
+              "pressure"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "native_binary_identity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "available_closures": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "equilibrated",
+              "frozen_composition"
+            ]
+          }
+        },
+        "response_model": {
+          "const": "ideal_conservative_endpoints"
+        },
+        "entropy": {
+          "enum": [
+            "cold_zero",
+            null
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "source_sha256",
+        "model_identity",
+        "derivative_identity",
+        "convention_identity",
+        "units",
+        "density_domain",
+        "transitions",
+        "native_binary_identity",
+        "available_closures",
+        "response_model",
+        "entropy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/analytic"
+    },
+    {
+      "$ref": "#/$defs/table"
+    },
+    {
+      "$ref": "#/$defs/geometry"
+    },
+    {
+      "$ref": "#/$defs/response"
+    },
+    {
+      "$ref": "#/$defs/manifest"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+EEE                                                                      [100%]
+==================================== ERRORS ====================================
+_________________ ERROR at setup of test_ideal_laws_and_metric _________________
+
+    @pytest.fixture(scope="module")
+    def star():
+>       return solve_background(BackgroundEOS.piecewise_css(),central_h=.28,max_step_h=.01)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_gr_junctions.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/background.py:453: in solve_background
+    need(np.all(np.diff(sol.y[0])>0),"nonmonotone radius","NUMERICAL_UNRESOLVED")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = np.False_, msg = 'nonmonotone radius', code = 'NUMERICAL_UNRESOLVED'
+
+    def need(ok,msg,code="INVALID_INPUT"):
+>       if not ok:raise BackgroundError(code,msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.background.BackgroundError: NUMERICAL_UNRESOLVED: nonmonotone radius
+
+python_frontend/compose_modes/background.py:28: BackgroundError
+___________________ ERROR at setup of test_layered_response ____________________
+
+    @pytest.fixture(scope="module")
+    def star():
+>       return solve_background(BackgroundEOS.piecewise_css(),central_h=.28,max_step_h=.01)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_gr_junctions.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/background.py:453: in solve_background
+    need(np.all(np.diff(sol.y[0])>0),"nonmonotone radius","NUMERICAL_UNRESOLVED")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = np.False_, msg = 'nonmonotone radius', code = 'NUMERICAL_UNRESOLVED'
+
+    def need(ok,msg,code="INVALID_INPUT"):
+>       if not ok:raise BackgroundError(code,msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.background.BackgroundError: NUMERICAL_UNRESOLVED: nonmonotone radius
+
+python_frontend/compose_modes/background.py:28: BackgroundError
+__________________ ERROR at setup of test_unsupported_inputs ___________________
+
+    @pytest.fixture(scope="module")
+    def star():
+>       return solve_background(BackgroundEOS.piecewise_css(),central_h=.28,max_step_h=.01)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_gr_junctions.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_frontend/compose_modes/background.py:453: in solve_background
+    need(np.all(np.diff(sol.y[0])>0),"nonmonotone radius","NUMERICAL_UNRESOLVED")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = np.False_, msg = 'nonmonotone radius', code = 'NUMERICAL_UNRESOLVED'
+
+    def need(ok,msg,code="INVALID_INPUT"):
+>       if not ok:raise BackgroundError(code,msg)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.background.BackgroundError: NUMERICAL_UNRESOLVED: nonmonotone radius
+
+python_frontend/compose_modes/background.py:28: BackgroundError
+=========================== short test summary info ============================
+ERROR python_frontend/tests/full_gr/test_gr_junctions.py::test_ideal_laws_and_metric
+ERROR python_frontend/tests/full_gr/test_gr_junctions.py::test_layered_response
+ERROR python_frontend/tests/full_gr/test_gr_junctions.py::test_unsupported_inputs
+3 errors in 0.70s

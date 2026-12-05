@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_full_rank_is_not_adjoint_root_and_no_bridge _______________
+
+    def test_full_rank_is_not_adjoint_root_and_no_bridge():
+        from compose_modes.mode_identity import local_adjoint_condition
+        z=local_adjoint_condition(np.eye(2),np.eye(2))
+>       assert z["status"]=="AMBIGUOUS_IDENTITY"
+E       AssertionError: assert 'SIMPLE_ROOT_PAIRING' == 'AMBIGUOUS_IDENTITY'
+E         
+E         - AMBIGUOUS_IDENTITY
+E         + SIMPLE_ROOT_PAIRING
+
+python_frontend/tests/full_gr/test_mode_identity.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_mode_identity.py::test_full_rank_is_not_adjoint_root_and_no_bridge
+1 failed, 4 deselected in 0.40s

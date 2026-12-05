@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Full GR request v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "ns_cowling.full_gr.run.v1"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "operation",
+          "background",
+          "perturbation",
+          "spectral_domain",
+          "accuracy"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "operation": {
+            "enum": [
+              "spectrum",
+              "response",
+              "track"
+            ]
+          },
+          "background": {
+            "type": "object"
+          },
+          "perturbation": {
+            "type": "object"
+          },
+          "spectral_domain": {
+            "type": "object",
+            "if": {
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "dipole_bracket"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "kind",
+                "lower",
+                "upper",
+                "unit"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "dipole_bracket"
+                },
+                "lower": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "upper": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "const": "kHz"
+                }
+              },
+              "description": "Positive ordered lower and upper cyclic frequencies in kHz. Runtime also checks lower < upper."
+            },
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "interface_radial_bracket"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "kind",
+                    "lower",
+                    "upper",
+                    "unit"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "interface_radial_bracket"
+                    },
+                    "lower": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "upper": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "unit": {
+                      "const": "omegaR_over_c_squared"
+                    }
+                  },
+                  "description": "Bracket in squared angular frequency (omega R/c)^2 for two ideal CSS interfaces. Runtime checks positive ordered endpoints and explicit conversion law order."
+                }
+              }
+            ]
+          },
+          "accuracy": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

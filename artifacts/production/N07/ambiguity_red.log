@@ -1,0 +1,29 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________ test_unresolved_rival_in_step_window_is_not_silently_ignored _________
+
+    def test_unresolved_rival_in_step_window_is_not_silently_ignored():
+        a=synthetic("left",1800.,"a");b=synthetic("left",1810.,"b")
+        rival=dict(candidate_id="failed",frequency_hz=None,bracket_hz=[1805.,1815.],numerical_status="NUMERICALLY_UNRESOLVED")
+        z=select_identity(a,[b,rival],0)
+>       assert z["status"]=="identity_unresolved" and z["reason"]=="UNRESOLVED_COMPETING_ROOT_IN_STEP_WINDOW"
+E       AssertionError: assert ('identified' == 'identity_unresolved'
+E         
+E         - identity_unresolved
+E         + identified)
+
+python_frontend/tests/production/test_mode_identity.py:129: AssertionError
+_______________ test_duplicate_shooting_node_not_a_physical_node _______________
+
+    def test_duplicate_shooting_node_not_a_physical_node():
+        # A duplicate radius is permitted for the two numerically joined
+        # shooting legs, but a resolved sign change at precisely the duplicate
+        # is not evidence of a physical zero crossing.
+>       with pytest.raises(ModeIdentityError):
+E       Failed: DID NOT RAISE ModeIdentityError
+
+python_frontend/tests/production/test_mode_identity.py:135: Failed
+=========================== short test summary info ============================
+FAILED python_frontend/tests/production/test_mode_identity.py::test_unresolved_rival_in_step_window_is_not_silently_ignored
+FAILED python_frontend/tests/production/test_mode_identity.py::test_duplicate_shooting_node_not_a_physical_node
+2 failed, 13 deselected in 0.49s

@@ -1,0 +1,21 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_cluster_does_not_promote_one_candidate __________________
+
+    def test_cluster_does_not_promote_one_candidate():
+        from compose_modes.contours import SpectralWindow
+        from compose_modes.spectrum import solve_window
+        c=SpectralWindow(0j,1.,sheet="entire_fixture")
+        # Two distinct zeros in same tile; finding one does not account for two.
+        tile=SpectralWindow(.2,.1,sheet="entire_fixture")
+        a=solve_window(lambda z:(z-.2)*(z-.21),c,seeds=[.2],subdisks=[tile],n=16)
+>       assert a.status=="INCOMPLETE_WINDOW"
+E       AssertionError: assert 'COUNT_MATCHED_NUMERICALLY' == 'INCOMPLETE_WINDOW'
+E         
+E         - INCOMPLETE_WINDOW
+E         + COUNT_MATCHED_NUMERICALLY
+
+python_frontend/tests/full_gr/test_complex_spectrum.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_complex_spectrum.py::test_cluster_does_not_promote_one_candidate
+1 failed, 1 passed, 3 deselected in 0.46s

@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_forced_master_jump_actual ________________________
+
+    def test_forced_master_jump_actual():
+        c=fixture();p=dict(sector="axial",ell=2,m=-1,closure="equilibrated",boundary="retarded_outgoing")
+        a=dict(c["accuracy"],mesh=24,angle=1.5)
+        r=compute_response(c["background"],dict(kind="axial_master_derivative_jump",jump=quantity(1.,0.,"1")),
+            dict(perturbation=p,accuracy=a),dict(kind="response_points",frequencies=[quantity(.15,0.,"Momega"),quantity(.2,.03,"Momega")],sheet="retarded_right_upper_ray"))
+>       assert r.execution["status"]=="COMPLETED" and len(r.response)==2
+E       AssertionError: assert ('NUMERICALLY_UNRESOLVED' == 'COMPLETED'
+E         
+E         - COMPLETED
+E         + NUMERICALLY_UNRESOLVED)
+
+python_frontend/tests/full_gr/test_public_contract.py:105: AssertionError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_public_contract.py::test_forced_master_jump_actual
+1 failed, 8 deselected in 0.82s

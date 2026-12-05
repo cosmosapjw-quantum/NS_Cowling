@@ -1,0 +1,21 @@
+export PYTHONPATH=python_frontend:python_frontend/tests/full_gr:.
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+B=/home/cosmosapjw/ns_cowling_wt/backups/full-gr-general-modes-v1-20261201
+S=/home/cosmosapjw/ns_cowling_wt/scratch/full_gr_repair_20261202
+export COMPOSE_EOS_NATIVE_CACHE="$S/regression_native_cache"
+export G25_NATIVE_KERNEL="$B/G25_5ef55ddc/native/libgr_elastic.so"
+export G22_PACKET_ROOT="$B/G22_300e1d91/packets"
+export G21_NATIVE_KERNEL="$B/G21_35125ecb/native/libgr_laf_rotation.so"
+export G20_NATIVE_KERNEL="$B/G20_bbae87b6/native/libgr_slow_rotation.so"
+export G02_NATIVE_KERNEL="$B/G02_resume_191ee20b/native/0/libmaterial_contract.so"
+export G03_NATIVE_KERNEL="$B/G03_6cdb3403/native/0/libgr_background.so"
+export G12_LOW_NATIVE="$B/G12_01e0f91e/native/libgr_lowfreq.so"
+export G12_SCALED_NATIVE="$B/G12_01e0f91e/native/libgr_scaled.so"
+export G11_NATIVE_KERNEL="$B/G11_3b53eb87/native/libgr_matching.so"
+export G10_NATIVE_KERNEL="$B/G10_75e39ec2/native/libgr_exterior.so"
+export G09_NATIVE_KERNEL="$B/G09_31e0c42d/native/libgr_junctions.so"
+export G08_NATIVE_KERNEL="$B/G08_b58fb104/native/libgr_axial.so"
+export G04_NATIVE_KERNEL="$B/G08_b58fb104/native/libgr_operator.so"
+export G07_NATIVE_KERNEL="$B/G07_0755f4dc/native/libgr_polar.so"
+export G05_NATIVE_KERNEL="$B/G06_a9127363/native/libgr_radial.so"
+export G06_NATIVE_KERNEL="$B/G06_a9127363/native/libgr_dipole.so"

@@ -1,0 +1,13 @@
+{
+  "schema": "fullgr.G15.campaign.v1",
+  "background": {"K_km2": 100, "energy_density_index": 1, "rho_c_g_cm3": 3000000000000000, "closure": "equilibrated", "ell": 2},
+  "units": "T=ct/Mgeom; s=(rstar-rstar_center)/Mgeom; k=omega*Mgeom/c; exp(-ikT)",
+  "source": "AAKS Eqs 14-19,20,28,31,34 and G08 axial master; G14 KR3 model",
+  "polar": {"cells": [64,128,256], "courant": 0.25, "T": 235, "outer": 300, "radii": [25,35], "initials": ["spacetime","fluid"], "windows_retarded": [[60,195],[80,195]], "fit_order": 4, "temporal_refinement": {"cells":128,"courant":0.125,"initial":"spacetime"}},
+  "axial": {"cells":[96,192], "courant":0.4, "outer":300, "radii":[18,28], "initials":["interior_displacement","exterior_velocity"], "T_ring":100, "T_tail":450, "ring_windows_retarded":[[32,52],[35,55],[38,58]], "order":2, "tail_windows":[[180,250],[250,350],[350,430]], "short_outer":60,"T_reflection":120},
+  "fixed_targets": {"polar_A":[0.11247297592073358,-0.00005758341740254723],"polar_B":[0.2566777135613337,-0.000010105284696122938],"axial_local":[0.4115693162885251,-0.2112025752864397],"axial_G14_high":[0.7051305316834441,-0.3339179338332534]},
+  "target_provenance":"polar and high axial G14 committed results; axial_local exploratory G15 frequency locator, frozen before final campaign, not new contour count",
+  "tolerances":{"polar_real_relative":0.005,"axial_real_relative":0.05,"axial_imag_relative":0.15,"tail_exponent_abs":0.15,"tail_mesh_exponent_delta":0.05,"energy_drift":1e-9,"fit_residual":0.08,"min_amp_fraction":0.0001,"pre_reflection_relative":0.0001},
+  "caps":{"cases":64,"whole_semidiscrete_operator_evaluations":200000,"wall_s":7200,"memory_gib":2,"workers":1,"blas_threads":1},
+  "counter_scope":"A full semidiscrete RHS call is one operator application, each grid point update and equilibrium sample separately counted. Frequency-domain RHS columns also counted. Not a scalar-operation bound."
+}

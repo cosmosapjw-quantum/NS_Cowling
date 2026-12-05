@@ -1,0 +1,7 @@
+{
+  "scope": "Actual G00 finite symbolic counterexamples, not stellar solver validation",
+  "tool": "Wolfram Language evaluator",
+  "code": "Module[{a,b,g,L,k,z,d},d=(z-1)(z-2)/(z-3);{Expand[Det[{{a-L,g},{g,b-L}}]],Det[{{a-L,g},{g,b-L}}]/.L->a,Table[Residue[D[d,z]/d,{z,k}],{k,{1,2,3}}],Simplify[Total[Table[Residue[D[d,z]/d,{z,k}],{k,{1,2,3}}]]]}]",
+  "actual_return": "Symbol::undefined2: Warning: Global symbols \"L, L, L, L, L, L\" are undefined.\nGeneral::messages: Messages were generated which may indicate errors.\n\nOut[1]= {a$84016*b$84016 - g$84016^2 - a$84016*L$84016 - b$84016*L$84016 + L$84016^2, -g$84016^2, {1, 1, -1}, 1}",
+  "interpretation": "Algebra agrees with separately executed local SymPy scope_math.py; warning retained. No new full-GR solution."
+}

@@ -1,0 +1,361 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+____________________ test_real_com_root_and_wire_roundtrip _____________________
+
+    def test_real_com_root_and_wire_roundtrip():
+>       result = execute_case(case())
+                 ^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_public_dipole_bracket.py:22:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+python_frontend/compose_modes/api.py:76: in execute_case
+    validate_case(c)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+c = {'case_id': 'internal_dipole', 'operation': 'spectrum', 'background': {'kind': 'analytic', 'central_h': 0.15, 'quartic...ibility_mev': 300.0, ...}, 'perturbation': {'sector': 'dipole', 'ell': 1, 'm': 0, 'closure': 'equilibrated', ...}, ...}
+
+    def validate_case(c):
+        fields(c,("case_id","operation","background","perturbation","spectral_domain","accuracy"))
+        need(type(c["case_id"]) is str and ID.fullmatch(c["case_id"]),"case ID")
+        need(c["operation"] in ("spectrum","response","track"),"operation")
+        b,p,s,a=(c[k] for k in ("background","perturbation","spectral_domain","accuracy"))
+        fields(b,("kind",),("K_km2","index","rho_c_1e15","central_h","quartic_mev","susceptibility_mev","source_sha256","rtol","max_step_h"))
+        need(isinstance(b["kind"],str),"model selector")
+        if b["kind"]=="kr_polytrope":
+            fields(b,("kind","K_km2","index","rho_c_1e15"),("rtol","max_step_h"))
+            number(b["K_km2"],1e-12,1e12);number(b["index"],.1,10.);number(b["rho_c_1e15"],1e-6,100.)
+        elif b["kind"]=="analytic":
+            fields(b,("kind","central_h","quartic_mev","susceptibility_mev"),("rtol","max_step_h"))
+            number(b["central_h"],1e-6,2.);number(b["quartic_mev"],0.,1e4);number(b["susceptibility_mev"],1e-9,1e5)
+        if "rtol" in b:number(b["rtol"],5e-14,1e-4)
+        if "max_step_h" in b:number(b["max_step_h"],1e-5,.02)
+        fields(p,("sector","ell","m","closure","boundary"),("rotation","coupling"))
+        need(all(type(p[k]) is str and p[k] for k in ("sector","closure","boundary")),"perturbation strings")
+        integer(p["ell"],0,20);integer(p["m"],-p["ell"],p["ell"])
+        fields(a,("backend","precision_digits","operator_budget","frequency_budget","timeout_seconds","rtol","mesh"),
+               ("profile","kernel_sha256","center","surface","method","chart","count_n","match","step","collocation_points","angle"))
+        need(a["backend"] in ("python_reference","fortran_native"),"explicit backend")
+        integer(a["precision_digits"],16,200);integer(a["operator_budget"],1,200000)
+        integer(a["frequency_budget"],1,512);integer(a["mesh"],16,512)
+        number(a["timeout_seconds"],.001,7200);number(a["rtol"],1e-12,1e-4)
+        if "profile" in a:need(a["profile"] in ("gfortran/O2","gfortran/checked-O0"),"compiler profile")
+        if "kernel_sha256" in a:need(type(a["kernel_sha256"]) is str and re.fullmatch("[0-9a-f]{64}",a["kernel_sha256"]),"kernel digest")
+        if a["backend"]=="python_reference":need("profile" not in a and "kernel_sha256" not in a,"unused native controls")
+        for k,l,h in (("center",1e-5,.02),("surface",1e-7,.005),("match",.2,.8),("step",.001,.1),("angle",0.,2.7)):
+            if k in a:number(a[k],l,h)
+        if "collocation_points" in a:integer(a["collocation_points"],16,256)
+        if "count_n" in a:need(a["count_n"] in (4,8,16,32,64),"dyadic count resolution")
+        if "method" in a:need(a["method"] in ("compactified_collocation","complex_contour"),"exterior method")
+        if "chart" in a:need(a["chart"] in ("LD","allV"),"polar chart")
+        need(type(s) is dict and type(s.get("kind")) is str,"domain")
+        kind=s["kind"]
+        if kind=="radial_interval":
+            fields(s,("kind","lower","upper","unit","n_max"));need(s["unit"]=="rad2/s2","signed omega squared units")
+            need(number(s["lower"])<number(s["upper"]),"ordered interval");integer(s["n_max"],0,8)
+        elif kind=="complex_disk":
+            fields(s,("kind","center","radius","sheet","seeds"));complex_of(s["center"],"Momega")
+            number(s["radius"],1e-8,1.);need(type(s["sheet"]) is str,"sheet")
+            need(type(s["seeds"]) is list and len(s["seeds"])<=16,"seed cap")
+            for q in s["seeds"]:complex_of(q,"Momega")
+        elif kind=="response_points":
+            fields(s,("kind","frequencies","sheet","source"));need(type(s["sheet"]) is str,"sheet")
+            need(type(s["frequencies"]) is list and 1<=len(s["frequencies"])<=16,"frequency points")
+            for q in s["frequencies"]:complex_of(q,"Momega")
+            fields(s["source"],("kind","jump"));need(type(s["source"]["kind"]) is str,"source kind")
+            complex_of(s["source"]["jump"],"1")
+        elif kind=="zero_sector":
+            fields(s,("kind",))
+        elif kind=="branch_samples":
+            fields(s,("kind","previous","current"))
+            for group in ("previous","current"):
+                need(type(s[group]) is list and 1<=len(s[group])<=16,"sample cap")
+                for x in s[group]:
+                    fields(x,("id","omega","error","profile","comparison_space","root_status","multiplicity"),("local_rank_one_indicator",))
+                    need(type(x["id"]) is str and ID.fullmatch(x["id"]),"sample ID")
+                    complex_of(x["omega"],"rad/s");number(x["error"],0.)
+                    if x["multiplicity"] is not None:integer(x["multiplicity"],1,16)
+                    if "local_rank_one_indicator" in x:need(type(x["local_rank_one_indicator"]) is bool,"rank-one evidence type")
+                    need(type(x["comparison_space"]) is str and bool(x["comparison_space"]),"profile space")
+                    need(type(x["profile"]) is list and 1<=len(x["profile"])<=4096,"profile size")
+                    for q in x["profile"]:complex_of(q,"1")
+                need(len({x["id"] for x in s[group]})==len(s[group]),"duplicate root IDs")
+>       else:raise ContractError("unknown spectral domain kind")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.contracts.ContractError: unknown spectral domain kind
+
+python_frontend/compose_modes/contracts.py:124: ContractError
+____________ test_resource_limit_keeps_no_mode[frequency_budget-1] _____________
+
+cost = 'frequency_budget', value = 1
+
+    @pytest.mark.parametrize("cost,value", [("frequency_budget", 1), ("operator_budget", 3000)])
+    def test_resource_limit_keeps_no_mode(cost, value):
+        request = case()
+        request["accuracy"][cost] = value
+>       result = execute_case(request)
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_public_dipole_bracket.py:37:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+python_frontend/compose_modes/api.py:76: in execute_case
+    validate_case(c)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+c = {'case_id': 'internal_dipole', 'operation': 'spectrum', 'background': {'kind': 'analytic', 'central_h': 0.15, 'quartic...ibility_mev': 300.0, ...}, 'perturbation': {'sector': 'dipole', 'ell': 1, 'm': 0, 'closure': 'equilibrated', ...}, ...}
+
+    def validate_case(c):
+        fields(c,("case_id","operation","background","perturbation","spectral_domain","accuracy"))
+        need(type(c["case_id"]) is str and ID.fullmatch(c["case_id"]),"case ID")
+        need(c["operation"] in ("spectrum","response","track"),"operation")
+        b,p,s,a=(c[k] for k in ("background","perturbation","spectral_domain","accuracy"))
+        fields(b,("kind",),("K_km2","index","rho_c_1e15","central_h","quartic_mev","susceptibility_mev","source_sha256","rtol","max_step_h"))
+        need(isinstance(b["kind"],str),"model selector")
+        if b["kind"]=="kr_polytrope":
+            fields(b,("kind","K_km2","index","rho_c_1e15"),("rtol","max_step_h"))
+            number(b["K_km2"],1e-12,1e12);number(b["index"],.1,10.);number(b["rho_c_1e15"],1e-6,100.)
+        elif b["kind"]=="analytic":
+            fields(b,("kind","central_h","quartic_mev","susceptibility_mev"),("rtol","max_step_h"))
+            number(b["central_h"],1e-6,2.);number(b["quartic_mev"],0.,1e4);number(b["susceptibility_mev"],1e-9,1e5)
+        if "rtol" in b:number(b["rtol"],5e-14,1e-4)
+        if "max_step_h" in b:number(b["max_step_h"],1e-5,.02)
+        fields(p,("sector","ell","m","closure","boundary"),("rotation","coupling"))
+        need(all(type(p[k]) is str and p[k] for k in ("sector","closure","boundary")),"perturbation strings")
+        integer(p["ell"],0,20);integer(p["m"],-p["ell"],p["ell"])
+        fields(a,("backend","precision_digits","operator_budget","frequency_budget","timeout_seconds","rtol","mesh"),
+               ("profile","kernel_sha256","center","surface","method","chart","count_n","match","step","collocation_points","angle"))
+        need(a["backend"] in ("python_reference","fortran_native"),"explicit backend")
+        integer(a["precision_digits"],16,200);integer(a["operator_budget"],1,200000)
+        integer(a["frequency_budget"],1,512);integer(a["mesh"],16,512)
+        number(a["timeout_seconds"],.001,7200);number(a["rtol"],1e-12,1e-4)
+        if "profile" in a:need(a["profile"] in ("gfortran/O2","gfortran/checked-O0"),"compiler profile")
+        if "kernel_sha256" in a:need(type(a["kernel_sha256"]) is str and re.fullmatch("[0-9a-f]{64}",a["kernel_sha256"]),"kernel digest")
+        if a["backend"]=="python_reference":need("profile" not in a and "kernel_sha256" not in a,"unused native controls")
+        for k,l,h in (("center",1e-5,.02),("surface",1e-7,.005),("match",.2,.8),("step",.001,.1),("angle",0.,2.7)):
+            if k in a:number(a[k],l,h)
+        if "collocation_points" in a:integer(a["collocation_points"],16,256)
+        if "count_n" in a:need(a["count_n"] in (4,8,16,32,64),"dyadic count resolution")
+        if "method" in a:need(a["method"] in ("compactified_collocation","complex_contour"),"exterior method")
+        if "chart" in a:need(a["chart"] in ("LD","allV"),"polar chart")
+        need(type(s) is dict and type(s.get("kind")) is str,"domain")
+        kind=s["kind"]
+        if kind=="radial_interval":
+            fields(s,("kind","lower","upper","unit","n_max"));need(s["unit"]=="rad2/s2","signed omega squared units")
+            need(number(s["lower"])<number(s["upper"]),"ordered interval");integer(s["n_max"],0,8)
+        elif kind=="complex_disk":
+            fields(s,("kind","center","radius","sheet","seeds"));complex_of(s["center"],"Momega")
+            number(s["radius"],1e-8,1.);need(type(s["sheet"]) is str,"sheet")
+            need(type(s["seeds"]) is list and len(s["seeds"])<=16,"seed cap")
+            for q in s["seeds"]:complex_of(q,"Momega")
+        elif kind=="response_points":
+            fields(s,("kind","frequencies","sheet","source"));need(type(s["sheet"]) is str,"sheet")
+            need(type(s["frequencies"]) is list and 1<=len(s["frequencies"])<=16,"frequency points")
+            for q in s["frequencies"]:complex_of(q,"Momega")
+            fields(s["source"],("kind","jump"));need(type(s["source"]["kind"]) is str,"source kind")
+            complex_of(s["source"]["jump"],"1")
+        elif kind=="zero_sector":
+            fields(s,("kind",))
+        elif kind=="branch_samples":
+            fields(s,("kind","previous","current"))
+            for group in ("previous","current"):
+                need(type(s[group]) is list and 1<=len(s[group])<=16,"sample cap")
+                for x in s[group]:
+                    fields(x,("id","omega","error","profile","comparison_space","root_status","multiplicity"),("local_rank_one_indicator",))
+                    need(type(x["id"]) is str and ID.fullmatch(x["id"]),"sample ID")
+                    complex_of(x["omega"],"rad/s");number(x["error"],0.)
+                    if x["multiplicity"] is not None:integer(x["multiplicity"],1,16)
+                    if "local_rank_one_indicator" in x:need(type(x["local_rank_one_indicator"]) is bool,"rank-one evidence type")
+                    need(type(x["comparison_space"]) is str and bool(x["comparison_space"]),"profile space")
+                    need(type(x["profile"]) is list and 1<=len(x["profile"])<=4096,"profile size")
+                    for q in x["profile"]:complex_of(q,"1")
+                need(len({x["id"] for x in s[group]})==len(s[group]),"duplicate root IDs")
+>       else:raise ContractError("unknown spectral domain kind")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.contracts.ContractError: unknown spectral domain kind
+
+python_frontend/compose_modes/contracts.py:124: ContractError
+___________ test_resource_limit_keeps_no_mode[operator_budget-3000] ____________
+
+cost = 'operator_budget', value = 3000
+
+    @pytest.mark.parametrize("cost,value", [("frequency_budget", 1), ("operator_budget", 3000)])
+    def test_resource_limit_keeps_no_mode(cost, value):
+        request = case()
+        request["accuracy"][cost] = value
+>       result = execute_case(request)
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_public_dipole_bracket.py:37:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+python_frontend/compose_modes/api.py:76: in execute_case
+    validate_case(c)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+c = {'case_id': 'internal_dipole', 'operation': 'spectrum', 'background': {'kind': 'analytic', 'central_h': 0.15, 'quartic...ibility_mev': 300.0, ...}, 'perturbation': {'sector': 'dipole', 'ell': 1, 'm': 0, 'closure': 'equilibrated', ...}, ...}
+
+    def validate_case(c):
+        fields(c,("case_id","operation","background","perturbation","spectral_domain","accuracy"))
+        need(type(c["case_id"]) is str and ID.fullmatch(c["case_id"]),"case ID")
+        need(c["operation"] in ("spectrum","response","track"),"operation")
+        b,p,s,a=(c[k] for k in ("background","perturbation","spectral_domain","accuracy"))
+        fields(b,("kind",),("K_km2","index","rho_c_1e15","central_h","quartic_mev","susceptibility_mev","source_sha256","rtol","max_step_h"))
+        need(isinstance(b["kind"],str),"model selector")
+        if b["kind"]=="kr_polytrope":
+            fields(b,("kind","K_km2","index","rho_c_1e15"),("rtol","max_step_h"))
+            number(b["K_km2"],1e-12,1e12);number(b["index"],.1,10.);number(b["rho_c_1e15"],1e-6,100.)
+        elif b["kind"]=="analytic":
+            fields(b,("kind","central_h","quartic_mev","susceptibility_mev"),("rtol","max_step_h"))
+            number(b["central_h"],1e-6,2.);number(b["quartic_mev"],0.,1e4);number(b["susceptibility_mev"],1e-9,1e5)
+        if "rtol" in b:number(b["rtol"],5e-14,1e-4)
+        if "max_step_h" in b:number(b["max_step_h"],1e-5,.02)
+        fields(p,("sector","ell","m","closure","boundary"),("rotation","coupling"))
+        need(all(type(p[k]) is str and p[k] for k in ("sector","closure","boundary")),"perturbation strings")
+        integer(p["ell"],0,20);integer(p["m"],-p["ell"],p["ell"])
+        fields(a,("backend","precision_digits","operator_budget","frequency_budget","timeout_seconds","rtol","mesh"),
+               ("profile","kernel_sha256","center","surface","method","chart","count_n","match","step","collocation_points","angle"))
+        need(a["backend"] in ("python_reference","fortran_native"),"explicit backend")
+        integer(a["precision_digits"],16,200);integer(a["operator_budget"],1,200000)
+        integer(a["frequency_budget"],1,512);integer(a["mesh"],16,512)
+        number(a["timeout_seconds"],.001,7200);number(a["rtol"],1e-12,1e-4)
+        if "profile" in a:need(a["profile"] in ("gfortran/O2","gfortran/checked-O0"),"compiler profile")
+        if "kernel_sha256" in a:need(type(a["kernel_sha256"]) is str and re.fullmatch("[0-9a-f]{64}",a["kernel_sha256"]),"kernel digest")
+        if a["backend"]=="python_reference":need("profile" not in a and "kernel_sha256" not in a,"unused native controls")
+        for k,l,h in (("center",1e-5,.02),("surface",1e-7,.005),("match",.2,.8),("step",.001,.1),("angle",0.,2.7)):
+            if k in a:number(a[k],l,h)
+        if "collocation_points" in a:integer(a["collocation_points"],16,256)
+        if "count_n" in a:need(a["count_n"] in (4,8,16,32,64),"dyadic count resolution")
+        if "method" in a:need(a["method"] in ("compactified_collocation","complex_contour"),"exterior method")
+        if "chart" in a:need(a["chart"] in ("LD","allV"),"polar chart")
+        need(type(s) is dict and type(s.get("kind")) is str,"domain")
+        kind=s["kind"]
+        if kind=="radial_interval":
+            fields(s,("kind","lower","upper","unit","n_max"));need(s["unit"]=="rad2/s2","signed omega squared units")
+            need(number(s["lower"])<number(s["upper"]),"ordered interval");integer(s["n_max"],0,8)
+        elif kind=="complex_disk":
+            fields(s,("kind","center","radius","sheet","seeds"));complex_of(s["center"],"Momega")
+            number(s["radius"],1e-8,1.);need(type(s["sheet"]) is str,"sheet")
+            need(type(s["seeds"]) is list and len(s["seeds"])<=16,"seed cap")
+            for q in s["seeds"]:complex_of(q,"Momega")
+        elif kind=="response_points":
+            fields(s,("kind","frequencies","sheet","source"));need(type(s["sheet"]) is str,"sheet")
+            need(type(s["frequencies"]) is list and 1<=len(s["frequencies"])<=16,"frequency points")
+            for q in s["frequencies"]:complex_of(q,"Momega")
+            fields(s["source"],("kind","jump"));need(type(s["source"]["kind"]) is str,"source kind")
+            complex_of(s["source"]["jump"],"1")
+        elif kind=="zero_sector":
+            fields(s,("kind",))
+        elif kind=="branch_samples":
+            fields(s,("kind","previous","current"))
+            for group in ("previous","current"):
+                need(type(s[group]) is list and 1<=len(s[group])<=16,"sample cap")
+                for x in s[group]:
+                    fields(x,("id","omega","error","profile","comparison_space","root_status","multiplicity"),("local_rank_one_indicator",))
+                    need(type(x["id"]) is str and ID.fullmatch(x["id"]),"sample ID")
+                    complex_of(x["omega"],"rad/s");number(x["error"],0.)
+                    if x["multiplicity"] is not None:integer(x["multiplicity"],1,16)
+                    if "local_rank_one_indicator" in x:need(type(x["local_rank_one_indicator"]) is bool,"rank-one evidence type")
+                    need(type(x["comparison_space"]) is str and bool(x["comparison_space"]),"profile space")
+                    need(type(x["profile"]) is list and 1<=len(x["profile"])<=4096,"profile size")
+                    for q in x["profile"]:complex_of(q,"1")
+                need(len({x["id"] for x in s[group]})==len(s[group]),"duplicate root IDs")
+>       else:raise ContractError("unknown spectral domain kind")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.contracts.ContractError: unknown spectral domain kind
+
+python_frontend/compose_modes/contracts.py:124: ContractError
+_______________ test_rejects_invalid_domain_and_routes_only_com ________________
+
+    def test_rejects_invalid_domain_and_routes_only_com():
+        request = case()
+        for changes in (dict(unit="Hz"), dict(lower=0.), dict(lower=2.)):
+            invalid = copy.deepcopy(request)
+            invalid["spectral_domain"].update(changes)
+            with pytest.raises(ContractError):
+                execute_case(invalid)
+        request["perturbation"]["boundary"] = "retarded_outgoing"
+>       assert execute_case(request).execution["status"] == "UNSUPPORTED_MODEL"
+               ^^^^^^^^^^^^^^^^^^^^^
+
+python_frontend/tests/full_gr/test_public_dipole_bracket.py:51:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+python_frontend/compose_modes/api.py:76: in execute_case
+    validate_case(c)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+c = {'case_id': 'internal_dipole', 'operation': 'spectrum', 'background': {'kind': 'analytic', 'central_h': 0.15, 'quartic...ibility_mev': 300.0, ...}, 'perturbation': {'sector': 'dipole', 'ell': 1, 'm': 0, 'closure': 'equilibrated', ...}, ...}
+
+    def validate_case(c):
+        fields(c,("case_id","operation","background","perturbation","spectral_domain","accuracy"))
+        need(type(c["case_id"]) is str and ID.fullmatch(c["case_id"]),"case ID")
+        need(c["operation"] in ("spectrum","response","track"),"operation")
+        b,p,s,a=(c[k] for k in ("background","perturbation","spectral_domain","accuracy"))
+        fields(b,("kind",),("K_km2","index","rho_c_1e15","central_h","quartic_mev","susceptibility_mev","source_sha256","rtol","max_step_h"))
+        need(isinstance(b["kind"],str),"model selector")
+        if b["kind"]=="kr_polytrope":
+            fields(b,("kind","K_km2","index","rho_c_1e15"),("rtol","max_step_h"))
+            number(b["K_km2"],1e-12,1e12);number(b["index"],.1,10.);number(b["rho_c_1e15"],1e-6,100.)
+        elif b["kind"]=="analytic":
+            fields(b,("kind","central_h","quartic_mev","susceptibility_mev"),("rtol","max_step_h"))
+            number(b["central_h"],1e-6,2.);number(b["quartic_mev"],0.,1e4);number(b["susceptibility_mev"],1e-9,1e5)
+        if "rtol" in b:number(b["rtol"],5e-14,1e-4)
+        if "max_step_h" in b:number(b["max_step_h"],1e-5,.02)
+        fields(p,("sector","ell","m","closure","boundary"),("rotation","coupling"))
+        need(all(type(p[k]) is str and p[k] for k in ("sector","closure","boundary")),"perturbation strings")
+        integer(p["ell"],0,20);integer(p["m"],-p["ell"],p["ell"])
+        fields(a,("backend","precision_digits","operator_budget","frequency_budget","timeout_seconds","rtol","mesh"),
+               ("profile","kernel_sha256","center","surface","method","chart","count_n","match","step","collocation_points","angle"))
+        need(a["backend"] in ("python_reference","fortran_native"),"explicit backend")
+        integer(a["precision_digits"],16,200);integer(a["operator_budget"],1,200000)
+        integer(a["frequency_budget"],1,512);integer(a["mesh"],16,512)
+        number(a["timeout_seconds"],.001,7200);number(a["rtol"],1e-12,1e-4)
+        if "profile" in a:need(a["profile"] in ("gfortran/O2","gfortran/checked-O0"),"compiler profile")
+        if "kernel_sha256" in a:need(type(a["kernel_sha256"]) is str and re.fullmatch("[0-9a-f]{64}",a["kernel_sha256"]),"kernel digest")
+        if a["backend"]=="python_reference":need("profile" not in a and "kernel_sha256" not in a,"unused native controls")
+        for k,l,h in (("center",1e-5,.02),("surface",1e-7,.005),("match",.2,.8),("step",.001,.1),("angle",0.,2.7)):
+            if k in a:number(a[k],l,h)
+        if "collocation_points" in a:integer(a["collocation_points"],16,256)
+        if "count_n" in a:need(a["count_n"] in (4,8,16,32,64),"dyadic count resolution")
+        if "method" in a:need(a["method"] in ("compactified_collocation","complex_contour"),"exterior method")
+        if "chart" in a:need(a["chart"] in ("LD","allV"),"polar chart")
+        need(type(s) is dict and type(s.get("kind")) is str,"domain")
+        kind=s["kind"]
+        if kind=="radial_interval":
+            fields(s,("kind","lower","upper","unit","n_max"));need(s["unit"]=="rad2/s2","signed omega squared units")
+            need(number(s["lower"])<number(s["upper"]),"ordered interval");integer(s["n_max"],0,8)
+        elif kind=="complex_disk":
+            fields(s,("kind","center","radius","sheet","seeds"));complex_of(s["center"],"Momega")
+            number(s["radius"],1e-8,1.);need(type(s["sheet"]) is str,"sheet")
+            need(type(s["seeds"]) is list and len(s["seeds"])<=16,"seed cap")
+            for q in s["seeds"]:complex_of(q,"Momega")
+        elif kind=="response_points":
+            fields(s,("kind","frequencies","sheet","source"));need(type(s["sheet"]) is str,"sheet")
+            need(type(s["frequencies"]) is list and 1<=len(s["frequencies"])<=16,"frequency points")
+            for q in s["frequencies"]:complex_of(q,"Momega")
+            fields(s["source"],("kind","jump"));need(type(s["source"]["kind"]) is str,"source kind")
+            complex_of(s["source"]["jump"],"1")
+        elif kind=="zero_sector":
+            fields(s,("kind",))
+        elif kind=="branch_samples":
+            fields(s,("kind","previous","current"))
+            for group in ("previous","current"):
+                need(type(s[group]) is list and 1<=len(s[group])<=16,"sample cap")
+                for x in s[group]:
+                    fields(x,("id","omega","error","profile","comparison_space","root_status","multiplicity"),("local_rank_one_indicator",))
+                    need(type(x["id"]) is str and ID.fullmatch(x["id"]),"sample ID")
+                    complex_of(x["omega"],"rad/s");number(x["error"],0.)
+                    if x["multiplicity"] is not None:integer(x["multiplicity"],1,16)
+                    if "local_rank_one_indicator" in x:need(type(x["local_rank_one_indicator"]) is bool,"rank-one evidence type")
+                    need(type(x["comparison_space"]) is str and bool(x["comparison_space"]),"profile space")
+                    need(type(x["profile"]) is list and 1<=len(x["profile"])<=4096,"profile size")
+                    for q in x["profile"]:complex_of(q,"1")
+                need(len({x["id"] for x in s[group]})==len(s[group]),"duplicate root IDs")
+>       else:raise ContractError("unknown spectral domain kind")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       compose_modes.contracts.ContractError: unknown spectral domain kind
+
+python_frontend/compose_modes/contracts.py:124: ContractError
+=========================== short test summary info ============================
+FAILED python_frontend/tests/full_gr/test_public_dipole_bracket.py::test_real_com_root_and_wire_roundtrip
+FAILED python_frontend/tests/full_gr/test_public_dipole_bracket.py::test_resource_limit_keeps_no_mode[frequency_budget-1]
+FAILED python_frontend/tests/full_gr/test_public_dipole_bracket.py::test_resource_limit_keeps_no_mode[operator_budget-3000]
+FAILED python_frontend/tests/full_gr/test_public_dipole_bracket.py::test_rejects_invalid_domain_and_routes_only_com
+4 failed in 0.70s

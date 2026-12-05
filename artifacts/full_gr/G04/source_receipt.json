@@ -1,0 +1,82 @@
+{
+  "schema": "ns_cowling.full_gr.g04.source_receipt.v1",
+  "scope": "verified primary equations/counts and direct calculations; no numerical stellar mode benchmark",
+  "sources": [
+    {
+      "id": "TC1967",
+      "url": "https://adsabs.harvard.edu/pdf/1967ApJ...149..591T",
+      "doi": "10.1086/149288",
+      "locator": "ApJ 149 591, Sec I, nonradial ell>=2 scope",
+      "status": "PRIMARY_TEXT_VERIFIED_PARTIAL; screenshot cache miss",
+      "limit": "not a complete equation transcription"
+    },
+    {
+      "id": "DL85",
+      "url": "https://adsabs.harvard.edu/pdf/1985ApJ...292...12D",
+      "locator": "Sec II Eqs 5–11; Sec III Eqs 12–17",
+      "status": "PRIMARY_TEXT_VERIFIED_COUNTS; screenshot unavailable",
+      "limit": "machine text of Eq6 ambiguous (power of omega); no unverified coefficient used. G07 owns exact component map."
+    },
+    {
+      "id": "CT70",
+      "url": "https://adsabs.harvard.edu/pdf/1970ApJ...159..847C",
+      "locator": "Sec II, IIIc–g, Eqs 14–15,20,21b,21e; pp.852–854",
+      "status": "PRIMARY_TEXT_VERIFIED_COUNTS; screenshot cache miss",
+      "limit": "source signature +---; auxiliary origin-dependent chart; exact component reduction remains G06."
+    },
+    {
+      "id": "KR01",
+      "url": "https://arxiv.org/pdf/gr-qc/0011093v1",
+      "locator": "Sec 2.1 Eqs 2–17, rendered page 2",
+      "status": "PRIMARY_TEXT_AND_SCREENSHOT_VERIFIED",
+      "limit": "radial master and closure source; actual benchmark reproduction G05"
+    },
+    {
+      "id": "CF91I",
+      "url": "https://repository.ias.ac.in/21120/1/311.pdf",
+      "doi": "10.1098/rspa.1991.0016",
+      "locator": "bibliographic record; Sec 11 cited by companion III",
+      "status": "PRIMARY_METADATA; PDF text extraction limited; screenshot cache miss",
+      "limit": "full interior axial coefficients not certified"
+    },
+    {
+      "id": "CF91III",
+      "url": "https://blackholes.tecnico.ulisboa.pt/gritting/pdf/black_holes/Chandrasekhar-Ferrari_On-the-non-radial-oscillations-of-a-star-III-A-reconsideration-of-the-axial-modes.pdf",
+      "doi": "10.1098/rspa.1991.0104",
+      "locator": "Sec 2 Eqs 1–6",
+      "status": "PRIMARY_TEXT_VERIFIED_VACUUM_SCOPE; screenshot cache miss",
+      "limit": "vacuum RW potential, source stress normalization caution; no numerical table used"
+    },
+    {
+      "id": "MP05",
+      "url": "https://arxiv.org/pdf/gr-qc/0502028v1",
+      "locator": "Sec III, IV (4.13–4.22), V (5.14–5.18), VIII; rendered page 5",
+      "status": "PRIMARY_TEXT_AND_SCREENSHOT_VERIFIED",
+      "limit": "vacuum harmonic equations, not stellar interior fluid equation source"
+    }
+  ],
+  "plugins": {
+    "Exa": {
+      "url": "https://doi.org/10.1086/149288",
+      "scope": "primary paper discovery and abstract"
+    },
+    "SciSpace": {
+      "url": "https://scispace.com/papers/dipolar-stellar-oscillations-in-general-relativity-h6lvo9eyyd?utm_source=chatgpt&utm_medium=tool",
+      "scope": "Takata second-order reduced dipole abstract; not source of CT chart rank"
+    },
+    "Parallel": {
+      "extract_id": "extract_0f9ae5676614df4dc66992c5300171da",
+      "CT70": "text verified",
+      "DL85": "cache_miss"
+    },
+    "WolframContext": {
+      "status": "No Results Found for the exact curvature variation queries; no formula inferred from it"
+    },
+    "WolframLanguageEvaluator": {
+      "scope": "direct angular and Euler residual simplification",
+      "actual_return": "Symbol::undefined2 warning and General::messages; Out[1]={0, 0}",
+      "code": "Module[{r,f,g,L,p,e,ep,B,x,D,w,U,k,H,gp,Hp,x1,D1,b,b1,dp,dp1,a1,a2},H=e+p;k=4 Pi r H/f;L=k-g;gp=8 Pi p/f-g^2+g L-(g-L)/r;Hp=ep-H g;x1=-D/B-(2/r-g)x;D1=-(L+2g)D+H(g^2+4g/r-8 Pi p/f+w^2 U/f)x;b=-k x;b1=-k x1-k(1/r+2L+Hp/H)x;dp=D+H g x;dp1=D1+H g x1+(Hp g+H gp)x;a1=(2g+1/r)b+4 Pi r dp/f;a2=(2gp-1/r^2)b+(2g+1/r)b1+4 Pi((1+2r L)dp+r dp1)/f;Together[{f(a2+(2g-L+1/r)a1-(g+1/r)b1-2b(gp+g^2-g L+(g-L)/r))+U w^2 b-8 Pi dp,dp1+(H D/B-ep x+dp)g+H(a1-w^2 U x/f)}]]"
+    }
+  },
+  "scope_decision": "G04 exact radial elimination, source-chart dimension counts, actual local vacuum axial reconstruction. Do not label full polar/dipole/axial interior operator implemented."
+}

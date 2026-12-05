@@ -1,0 +1,28 @@
+RADIAL 0 True PASS_SCOPED [2.1373104105912004, 6.8624998458633435, 10.303291250936294] {'background_rhs': 2372, 'production': 0, 'reference': 13669, 'FE_quadrature': 1024, 'cases': 2}
+RADIAL 1 True PASS_SCOPED [0.15688547657279098, 7.568227069530733, 11.54355936252751] {'background_rhs': 6199, 'production': 0, 'reference': 18903, 'FE_quadrature': 2048, 'cases': 3}
+RADIAL 2 True PASS_SCOPED [None, 7.574911206128871, 11.556727220129607] {'background_rhs': 10041, 'production': 0, 'reference': 24164, 'FE_quadrature': 3072, 'cases': 4}
+RADIAL 3 False PASS_SCOPED [2.187944794841088, 7.479444350809252, 11.27687005541643] {'background_rhs': 13133, 'production': 0, 'reference': 30310, 'FE_quadrature': 4096, 'cases': 5}
+RADIAL 4 False PASS_SCOPED [3.8129409219041537, 8.273072949359461, 12.197855182730143] {'background_rhs': 14614, 'production': 0, 'reference': 36951, 'FE_quadrature': 5120, 'cases': 6}
+DIPOLE {'production_f_khz': 1.745221949198278, 'reference_f_khz': [1.7452219327952296, 1.745221948777206, 1.7452219490164647], 'correction_errors': [3.211629530885052e-15, 7.438218031766898e-17, 2.2829303171986532e-17], 'comparison': {'case': {'source_version': '1970ApJ...159..847C', 'input_identity': '71fdfd21b820c55242cf2e529bf9483b3138a37f9104b3365db098e7ffa4654e', 'expected_kind': 'dipole_frequency', 'tolerance': {'relative': 0.0002, 'absolute': 1e-08}, 'source_digest': 'f3f972a1c58e7f98d97ac13b207e71db174e517dcb5eec4048ac3fb7eb4fe0e7'}, 'candidate': {'method': 'G06_DOP853', 'implementation_digest': 'ce533725d6d1a3b53bbd4335d2ad1bc3410669ba063bcb937da97488ab1cf0dd', 'source_digest': 'f3f972a1c58e7f98d97ac13b207e71db174e517dcb5eec4048ac3fb7eb4fe0e7', 'input_identity': '71fdfd21b820c55242cf2e529bf9483b3138a37f9104b3365db098e7ffa4654e', 'kind': 'dipole_frequency', 'unit': 'rad/km', 'value': (0.03657714734428022,), 'error': (0.0,), 'status': 'READY'}, 'reference': {'method': 'GL6_same_dipole_equations', 'implementation_digest': 'a86427152280c3c39890e0268307405f4051b874de78816dfa8b30b55e9a6f8d', 'source_digest': 'f3f972a1c58e7f98d97ac13b207e71db174e517dcb5eec4048ac3fb7eb4fe0e7', 'input_identity': '71fdfd21b820c55242cf2e529bf9483b3138a37f9104b3365db098e7ffa4654e', 'kind': 'dipole_frequency', 'unit': 'rad/km', 'value': (0.03657714734046969,), 'error': (5.014488824173213e-12,), 'status': 'READY'}, 'input': {'background': '1c17d6eead1217282b87c120ecf87f380d50ed62e1201940a75c3d657d4fc47b', 'closure': 'equilibrated', 'sector': 'dipole', 'COM_fixed': True, 'center': 0.002, 'surface': 1e-05}, 'status': 'PASS_SCOPED', 'errors': [3.810528281800174e-12], 'limits': [7.3154294680939385e-06], 'reference_refinement': [5.014488824173213e-12], 'candidate_error': [0.0]}} {'background_rhs': 15350, 'production': 11340, 'reference': 52503, 'FE_quadrature': 5120, 'cases': 7}
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G14_20261201/artifacts/full_gr/G14/finite_audit.py", line 124, in <module>
+    cmp=compare(inp,'complex_real_only' if g else 'complex_k','Momega',[k.real] if g else [k.real,k.imag],[z.real] if g else [z.real,z.imag],[re] if g else [re,im],src,spec['targets']['g_real' if g else 'complex'],'G12_allV_contour' if g else 'G11_DOP853_contour','GL6_LD_collocation' if not ax else 'GL6_axial_metric_collocation',digest(hashes),[err] if g else [err,err])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G14_20261201/artifacts/full_gr/G14/finite_audit.py", line 49, in compare
+    identity=digest(inp);d=sources[src].get('sha256') or digest(sources[src])
+             ^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G14_20261201/python_frontend/compose_modes/benchmark.py", line 8, in digest
+    return hashlib.sha256(json.dumps(obj,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type complex is not JSON serializable

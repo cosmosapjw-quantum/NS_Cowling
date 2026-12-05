@@ -1,0 +1,60 @@
+{
+  "schema": "ns_cowling.production.run.v1",
+  "cases": [
+    {
+      "case_id": "smooth_canonical",
+      "source": {
+        "kind": "representation",
+        "path": "../../data/core_support_20261117/primary_v1/REPRESENTATION.json",
+        "members": [],
+        "fixture_id": null
+      },
+      "request": {
+        "schema": "ns_cowling.production.request.v1",
+        "source_sha256": "591ac27aa99448512e291684c98f8273efc729d17c63be88e331c20e83bd2653",
+        "central": {
+          "kind": "baryon_density",
+          "quantity": {
+            "value": 0.5377339776363226,
+            "unit": "fm^-3"
+          }
+        },
+        "ell": 2,
+        "closure": "Gamma1=Gamma_eq",
+        "source_jump_count": 0,
+        "crossed_jump_count": 0,
+        "conversion": "not_applicable_no_jump_crossed",
+        "surface": {
+          "policy": "finite_enthalpy_cutoff",
+          "cutoff": {
+            "value": 0.0001,
+            "unit": "1"
+          },
+          "time_normalization": "finite_cutoff_schwarzschild_time"
+        },
+        "frequency_window": {
+          "lower": 500.0,
+          "upper": 7500.0,
+          "unit": "Hz"
+        },
+        "controls": {
+          "tov_rtol": 1e-10,
+          "tov_atol": 1e-12,
+          "mode_rtol": 1e-09,
+          "mode_atol": 1e-12,
+          "root_xtol_hz": 1e-05,
+          "center_radius_km": 0.001,
+          "tov_max_step_h": 0.002,
+          "mode_max_step_h": 0.002,
+          "geometry_samples": 8193,
+          "source_samples": 8193,
+          "match_h_fraction": 0.15,
+          "source_restart_relative_jump": 0.01,
+          "compiler_profile": "gfortran/O2",
+          "arithmetic_profile": "binary64",
+          "requested_backend": "fortran_native"
+        }
+      }
+    }
+  ]
+}

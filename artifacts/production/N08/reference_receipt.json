@@ -1,0 +1,277 @@
+{
+  "schema": "ns_cowling.n08.reference_receipt.v1",
+  "status": "PASS_SCOPED",
+  "release": "NOT_CERTIFIED",
+  "source_commit": "259790d6b248d8c0ee446abfd2a5a6ef49e6d111",
+  "source_tree": "507dc060ce76be347af45d508ffa9ec506ba8db3",
+  "scope": "analytic smooth reference plus bounded matched-model comparator; independent B07-B14 tabular/sharp reference and N09 integrated accuracy remain NOT_RUN",
+  "reference_source_hashes": {
+    "validation/reference/algebra_checks.py": "dddab8dba6f6f7d5419f85ddde3550acc89ff93d0d9abba43bd8acf35e3f7b32",
+    "validation/reference/compare_native.py": "96a43c4fe7f2dc75da9094144c677b4d2e82f4157c00e2fa7ab7eb0bdf464b58",
+    "validation/reference/independent_cowling.py": "d34805dc7d82ff57d193965d6e41bd7910ae695b7db1aa36173e91aa5f448dec",
+    "validation/reference/run_reference.py": "477256a1e94e3004f118785dc8e0fac3b17b4f6489986618aa250180cb79a524",
+    "validation/reference/analytic_fixtures.json": "90de3421acf2dfd0b9fbff12e0410e454d27106ecd9d0886219532ef6e7ac774",
+    "validation/reference/yoshida_kojima_1997.json": "8b03b3962c7bef0f3efb61e9be0493ae768d9587b61f703a9e6b38d2ba2edc7a"
+  },
+  "analytic_result_sha256": "be384fe4ef90a7a4a916a21e0c86f53245a3d5f21882e0efc76d51f4b8eae491",
+  "comparison_sha256": "bdc9399b7e086d784fa0e81bb2ecee0ffca3cca75a1d72c0f386018f9d55178b",
+  "profile_archive_sha256": "a6b29e194562bed4a00c34ac1f6d2a83214d0b8d6b8cf1deaf210607b6a93fe5",
+  "profile_count": 165,
+  "import_audit": {
+    "independent_cowling.py": [
+      "dataclasses",
+      "math",
+      "mpmath",
+      "numpy",
+      "scipy"
+    ],
+    "run_reference.py": [
+      "gzip",
+      "hashlib",
+      "independent_cowling",
+      "json",
+      "math",
+      "mpmath",
+      "numpy",
+      "pathlib",
+      "platform",
+      "scipy",
+      "sys",
+      "time"
+    ],
+    "algebra_checks.py": [
+      "json",
+      "pathlib",
+      "sympy",
+      "sys"
+    ]
+  },
+  "reference_uses_production": false,
+  "symbolic_exact_checks": 12,
+  "reference_cases": {
+    "B03": {
+      "f_p1_hz": [
+        601.1182782651732,
+        1355.5205485043348
+      ],
+      "sigma_bar": [
+        1.5210062383675624,
+        3.42986610964607
+      ],
+      "sensitivity_hz": [
+        6.542266532960639e-06,
+        0.002830792204804311
+      ],
+      "target_hz": [
+        0.1,
+        0.13555205485043348
+      ],
+      "literature": {
+        "f": {
+          "rounded_cowling": 1.52,
+          "rounded_full_GR": 1.21,
+          "computed_sigma": 1.5210062383675624,
+          "delta_sigma": 0.0010062383675624176,
+          "inside_rounding_interval": true,
+          "sanity_pass": true,
+          "rounding_half_unit": 0.005,
+          "full_GR_not_numeric_error": true
+        },
+        "p1": {
+          "rounded_cowling": 3.43,
+          "rounded_full_GR": 3.11,
+          "computed_sigma": 3.42986610964607,
+          "delta_sigma": -0.0001338903539300773,
+          "inside_rounding_interval": true,
+          "sanity_pass": true,
+          "rounding_half_unit": 0.005,
+          "full_GR_not_numeric_error": true
+        }
+      },
+      "zero_surface_model_shift_hz": null,
+      "missing_surface_mass_negative_control": null
+    },
+    "B04": {
+      "f_p1_hz": [
+        913.2448994862526,
+        2016.1738457450995
+      ],
+      "sigma_bar": [
+        1.3548416275044441,
+        2.991088432071012
+      ],
+      "sensitivity_hz": [
+        1.1557135962902976e-05,
+        0.004118528018580037
+      ],
+      "target_hz": [
+        0.1,
+        0.20161738457450995
+      ],
+      "literature": {
+        "f": {
+          "rounded_cowling": 1.35,
+          "rounded_full_GR": 1.17,
+          "computed_sigma": 1.3548416275044441,
+          "delta_sigma": 0.004841627504444057,
+          "inside_rounding_interval": true,
+          "sanity_pass": true,
+          "rounding_half_unit": 0.005,
+          "full_GR_not_numeric_error": true
+        },
+        "p1": {
+          "rounded_cowling": 2.99,
+          "rounded_full_GR": 2.7,
+          "computed_sigma": 2.991088432071012,
+          "delta_sigma": 0.0010884320710116135,
+          "inside_rounding_interval": true,
+          "sanity_pass": true,
+          "rounding_half_unit": 0.005,
+          "full_GR_not_numeric_error": true
+        }
+      },
+      "zero_surface_model_shift_hz": null,
+      "missing_surface_mass_negative_control": null
+    },
+    "B03_cut": {
+      "f_p1_hz": [
+        601.1220918022825,
+        1355.578949541643
+      ],
+      "sigma_bar": [
+        1.5191949662777635,
+        3.4259075562525223
+      ],
+      "sensitivity_hz": [
+        6.498562356682669e-06,
+        0.002818672913235787
+      ],
+      "target_hz": [
+        0.1,
+        0.1355578949541643
+      ],
+      "literature": null,
+      "zero_surface_model_shift_hz": [
+        0.0038135371092948844,
+        0.058401037308158266
+      ],
+      "missing_surface_mass_negative_control": null
+    },
+    "B04_cut": {
+      "f_p1_hz": [
+        913.2457749102076,
+        2016.1862618506157
+      ],
+      "sigma_bar": [
+        1.3542338002460654,
+        2.9897620754482284
+      ],
+      "sensitivity_hz": [
+        1.1484935953376407e-05,
+        0.004114238457987085
+      ],
+      "target_hz": [
+        0.1,
+        0.20161862618506157
+      ],
+      "literature": null,
+      "zero_surface_model_shift_hz": [
+        0.0008754239549944032,
+        0.012416105516194875
+      ],
+      "missing_surface_mass_negative_control": null
+    },
+    "B05": {
+      "f_p1_hz": [
+        1529.0750175473288,
+        3424.405472707252
+      ],
+      "sigma_bar": [
+        1.5568246847881804,
+        3.4865516141815935
+      ],
+      "sensitivity_hz": [
+        1.6383547972509405e-05,
+        0.006767015117020492
+      ],
+      "target_hz": [
+        0.1529075017547329,
+        0.3424405472707252
+      ],
+      "literature": null,
+      "zero_surface_model_shift_hz": null,
+      "missing_surface_mass_negative_control": {
+        "frequency_hz": [
+          1535.8701264892484,
+          3449.744031972193
+        ],
+        "delta_hz": [
+          6.79510894191958,
+          25.33855926494107
+        ],
+        "status": "WRONG_BOUNDARY_MODEL"
+      }
+    },
+    "B06": {
+      "f_p1_hz": [
+        2416.719145426641,
+        5238.3082337711385
+      ],
+      "sigma_bar": [
+        1.4403948412050855,
+        3.1220972328723184
+      ],
+      "sensitivity_hz": [
+        2.7760786451835884e-05,
+        0.00983619596081553
+      ],
+      "target_hz": [
+        0.2416719145426641,
+        0.5238308233771138
+      ],
+      "literature": null,
+      "zero_surface_model_shift_hz": null,
+      "missing_surface_mass_negative_control": {
+        "frequency_hz": [
+          2421.095369958827,
+          5253.396892934144
+        ],
+        "delta_hz": [
+          4.37622453218637,
+          15.088659163005104
+        ],
+        "status": "WRONG_BOUNDARY_MODEL"
+      }
+    }
+  },
+  "max_sampled_reference_sensitivity_hz": 0.00983619596081553,
+  "max_discrete_arithmetic_difference_hz": 3.8198777474462986e-11,
+  "max_matrix_residual": 3.047576455777379e-11,
+  "max_native_reference_abs_difference_hz": 0.0006620412405027309,
+  "max_comparison_observed_sum_hz": 0.010514332434468088,
+  "native_comparator_count": 8,
+  "native_build_unchanged_vs_N07": true,
+  "anchor_identity_vs_N07": {
+    "M2": {
+      "science_sha256": "c2554d0e4e126453bbc3beffd4428765d3a610f0e9bd34f0116dfa9ac05f5b0b",
+      "decompressed_scan_sha256": "68f65bc89c4ae55137f702aafd890b4e6ddef5e4eb60ce96a08744b21ad4ae45"
+    },
+    "M3": {
+      "science_sha256": "a2c0c40faa2daa65378a00764cdc23d6187799788515135a3be14b753c52aa82",
+      "decompressed_scan_sha256": "9d97e4b943c415978d9a5ddd0eafc96112bc07d28285fbb5558a510376fd72fa"
+    }
+  },
+  "test_counts": {
+    "new": 12,
+    "total": 304,
+    "warnings": 4
+  },
+  "software": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "mpmath": "1.2.1"
+  },
+  "uncertainty_semantics": "finite sampled sensitivity, not rigorous error bound; no full arbitrary-precision continuum solve; published rounding and surface model changes separate"
+}

@@ -1,0 +1,452 @@
+{
+  "schema": "ns_cowling.full_gr.run.v1",
+  "cases": [
+    {
+      "case_id": "radial_stable",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "radial",
+        "ell": 0,
+        "m": 0,
+        "closure": "equilibrated",
+        "boundary": "free_surface"
+      },
+      "spectral_domain": {
+        "kind": "radial_interval",
+        "lower": -1000000000.0,
+        "upper": 10000000000.0,
+        "unit": "rad2/s2",
+        "n_max": 0
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 9000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 128
+      }
+    },
+    {
+      "case_id": "radial_unstable",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 5.7
+      },
+      "perturbation": {
+        "sector": "radial",
+        "ell": 0,
+        "m": 0,
+        "closure": "equilibrated",
+        "boundary": "free_surface"
+      },
+      "spectral_domain": {
+        "kind": "radial_interval",
+        "lower": -1000000000.0,
+        "upper": 10000000000.0,
+        "unit": "rad2/s2",
+        "n_max": 0
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 9000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 128
+      }
+    },
+    {
+      "case_id": "radial_neutral",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 5.662802687529674
+      },
+      "perturbation": {
+        "sector": "radial",
+        "ell": 0,
+        "m": 0,
+        "closure": "equilibrated",
+        "boundary": "free_surface"
+      },
+      "spectral_domain": {
+        "kind": "radial_interval",
+        "lower": -1000000000.0,
+        "upper": 10000000000.0,
+        "unit": "rad2/s2",
+        "n_max": 0
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 9000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 128
+      }
+    },
+    {
+      "case_id": "axial_pole",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "axial",
+        "ell": 2,
+        "m": -1,
+        "closure": "equilibrated",
+        "boundary": "retarded_outgoing"
+      },
+      "spectral_domain": {
+        "kind": "complex_disk",
+        "center": {
+          "real": 0.4115693162885251,
+          "imag": -0.2112025752864397,
+          "unit": "Momega"
+        },
+        "radius": 0.006,
+        "sheet": "retarded_right_upper_ray",
+        "seeds": [
+          {
+            "real": 0.4115693162885251,
+            "imag": -0.2112025752864397,
+            "unit": "Momega"
+          }
+        ]
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 34000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 24,
+        "angle": 1.5
+      }
+    },
+    {
+      "case_id": "axial_empty",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "axial",
+        "ell": 2,
+        "m": -1,
+        "closure": "equilibrated",
+        "boundary": "retarded_outgoing"
+      },
+      "spectral_domain": {
+        "kind": "complex_disk",
+        "center": {
+          "real": 0.44,
+          "imag": -0.2112,
+          "unit": "Momega"
+        },
+        "radius": 0.003,
+        "sheet": "retarded_right_upper_ray",
+        "seeds": []
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 47000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 24,
+        "angle": 1.5
+      }
+    },
+    {
+      "case_id": "axial_incomplete",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "axial",
+        "ell": 2,
+        "m": -1,
+        "closure": "equilibrated",
+        "boundary": "retarded_outgoing"
+      },
+      "spectral_domain": {
+        "kind": "complex_disk",
+        "center": {
+          "real": 0.4115693162885251,
+          "imag": -0.2112025752864397,
+          "unit": "Momega"
+        },
+        "radius": 0.006,
+        "sheet": "retarded_right_upper_ray",
+        "seeds": []
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 6500,
+        "frequency_budget": 4,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 24,
+        "angle": 1.5
+      }
+    },
+    {
+      "case_id": "polar_pole",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "polar",
+        "ell": 2,
+        "m": -1,
+        "closure": "equilibrated",
+        "boundary": "retarded_outgoing"
+      },
+      "spectral_domain": {
+        "kind": "complex_disk",
+        "center": {
+          "real": 0.11247297592073358,
+          "imag": -5.758341740254723e-05,
+          "unit": "Momega"
+        },
+        "radius": 0.003,
+        "sheet": "retarded_right_upper_ray",
+        "seeds": [
+          {
+            "real": 0.11247297592073358,
+            "imag": -5.758341740254723e-05,
+            "unit": "Momega"
+          }
+        ]
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 71000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 24,
+        "angle": 1.5
+      }
+    },
+    {
+      "case_id": "axial_response",
+      "operation": "response",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "axial",
+        "ell": 2,
+        "m": -1,
+        "closure": "equilibrated",
+        "boundary": "retarded_outgoing"
+      },
+      "spectral_domain": {
+        "kind": "response_points",
+        "frequencies": [
+          {
+            "real": 0.15,
+            "imag": 0.0,
+            "unit": "Momega"
+          },
+          {
+            "real": 0.2,
+            "imag": 0.03,
+            "unit": "Momega"
+          }
+        ],
+        "sheet": "retarded_right_upper_ray",
+        "source": {
+          "kind": "axial_master_derivative_jump",
+          "jump": {
+            "real": 1.0,
+            "imag": 0.0,
+            "unit": "1"
+          }
+        }
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 8500,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 24,
+        "angle": 1.5
+      }
+    },
+    {
+      "case_id": "zero",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "polar",
+        "ell": 2,
+        "m": -1,
+        "closure": "equilibrated",
+        "boundary": "stationary_constraint"
+      },
+      "spectral_domain": {
+        "kind": "zero_sector"
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 3000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 24
+      }
+    },
+    {
+      "case_id": "unsupported",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "polar",
+        "ell": 2,
+        "m": -1,
+        "closure": "equilibrated",
+        "boundary": "retarded_outgoing",
+        "rotation": 0.1
+      },
+      "spectral_domain": {
+        "kind": "complex_disk",
+        "center": {
+          "real": 0.2,
+          "imag": -0.1,
+          "unit": "Momega"
+        },
+        "radius": 0.005,
+        "sheet": "retarded_right_upper_ray",
+        "seeds": []
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 1000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 24
+      }
+    },
+    {
+      "case_id": "rejected",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 20.0
+      },
+      "perturbation": {
+        "sector": "radial",
+        "ell": 0,
+        "m": 0,
+        "closure": "equilibrated",
+        "boundary": "free_surface"
+      },
+      "spectral_domain": {
+        "kind": "radial_interval",
+        "lower": -1000000000.0,
+        "upper": 10000000000.0,
+        "unit": "rad2/s2",
+        "n_max": 0
+      },
+      "accuracy": {
+        "backend": "fortran_native",
+        "precision_digits": 16,
+        "operator_budget": 1000,
+        "frequency_budget": 64,
+        "timeout_seconds": 120,
+        "rtol": 2e-08,
+        "mesh": 128
+      }
+    },
+    {
+      "case_id": "timeout",
+      "operation": "spectrum",
+      "background": {
+        "kind": "kr_polytrope",
+        "K_km2": 100.0,
+        "index": 1.0,
+        "rho_c_1e15": 3.0
+      },
+      "perturbation": {
+        "sector": "radial",
+        "ell": 0,
+        "m": 0,
+        "closure": "equilibrated",
+        "boundary": "free_surface"
+      },
+      "spectral_domain": {
+        "kind": "radial_interval",
+        "lower": -1000000000.0,
+        "upper": 10000000000.0,
+        "unit": "rad2/s2",
+        "n_max": 0
+      },
+      "accuracy": {
+        "backend": "python_reference",
+        "precision_digits": 16,
+        "operator_budget": 1000,
+        "frequency_budget": 64,
+        "timeout_seconds": 0.001,
+        "rtol": 2e-08,
+        "mesh": 128
+      }
+    }
+  ]
+}

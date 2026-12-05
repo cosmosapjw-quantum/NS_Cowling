@@ -1,0 +1,22 @@
+  File "/home/cosmosapjw/ns_cowling_wt/repair_after_g26/python_frontend/compose_modes/radial.py", line 202, in integrate
+    sol=solve_ivp(rhs,(a,hm),[z],rtol=rtol,atol=rtol*.01,method="DOP853",
+  File "/usr/lib/python3/dist-packages/scipy/integrate/_ivp/ivp.py", line 568, in solve_ivp
+    solver = method(fun, t0, y0, tf, vectorized=vectorized, **options)
+  File "/usr/lib/python3/dist-packages/scipy/integrate/_ivp/rk.py", line 503, in __init__
+    super().__init__(fun, t0, y0, t_bound, max_step, rtol, atol,
+  File "/usr/lib/python3/dist-packages/scipy/integrate/_ivp/rk.py", line 96, in __init__
+    self.h_abs = select_initial_step(
+  File "/usr/lib/python3/dist-packages/scipy/integrate/_ivp/common.py", line 113, in select_initial_step
+    f1 = fun(t0 + h0 * direction, y1)
+  File "/usr/lib/python3/dist-packages/scipy/integrate/_ivp/base.py", line 154, in fun
+    return self.fun_single(t, y)
+  File "/usr/lib/python3/dist-packages/scipy/integrate/_ivp/base.py", line 23, in fun_wrapped
+    return np.asarray(fun(t, y), dtype=dtype)
+  File "/home/cosmosapjw/ns_cowling_wt/repair_after_g26/python_frontend/compose_modes/radial.py", line 196, in rhs
+    q=b.state_at_enthalpy(float(h));p,Q,W=self.coeff(q)
+  File "/home/cosmosapjw/ns_cowling_wt/repair_after_g26/python_frontend/compose_modes/background.py", line 321, in state_at_enthalpy
+    h=num(h,"h");need(self.surface_h<=h<=self.central_h,"outside integrated background")
+  File "/home/cosmosapjw/ns_cowling_wt/scratch/repair_after_g26/trace.py", line 9, in hook
+    traceback.print_stack(limit=10)
+[('h', 658.3265705090756)]
+{'status': 'REJECTED_INPUT', 'reason': 'INVALID_INPUT: outside integrated background', 'backend': 'fortran_native', 'evaluations': 3332}

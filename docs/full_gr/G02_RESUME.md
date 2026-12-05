@@ -1,0 +1,29 @@
+# G02 completion: bounded resource-allocation revision and exact scientific replay
+
+Decision: G02 PASS_SCOPED after actual reduced-allocation S campaign. Original G02 checkpoint dca3e62d0bd94881138fde665237bcad81ca3745, its BLOCKED_RESOURCE record, original S default and immutable plan remain historical authority. This is a disclosed correction to a G02 execution-allocation policy, not a claim that the old 8 GiB preflight passed. G03 is the next ready node; not executed here.
+
+## Defect and smallest correction
+
+The prior final L campaign ran compile, the 270-test suite, and finite_audit.py in 25.06 s with maximum RSS 146780 KiB under 2 GiB per-process RLIMIT_AS. Inspection of the original runner shows the S and L command populations identical. No scientific test or resolution is selected by S alone. The proposed 8 GiB upper limit was treated as a compulsory allocation, creating a purely administrative blocker. On resume the default S preflight remained insufficient. The explicit G02-only allocation uses 2 GiB, 600 seconds, one serial scientific worker, and the same 50% headroom inequality applied to the actual allocated cap. The original maximum limits, 64 cases and 200000 evaluations in S, all scientific tolerances, benchmark definitions, dependencies and EOS bytes are unchanged. The fixed workload is far below these campaign bounds; no claim of a new general-purpose runtime evaluation-counter enforcement. The cap is per process (inherited by compiler children), not an OS cgroup aggregate RSS cap. No host configuration or unrelated process changed. Other nodes retain their original allocation policy. The original default --profile S still requires 16 GiB MemAvailable.
+
+This correction is an agent decision within the requested node execution, using the research-loop's evidence-based policy correction; it was not an explicit user decision to change a physical assumption. The specific implementation and rationale are recorded in resume/allocation_policy.json. No retroactive promotion of the original blocked campaign.
+
+## Actual verification
+
+- Red: explicit effective-allocation helper absent; green: eight allocation tests, including 4 GiB exact boundary and rejection below it and rejection of unapproved profile/amount. New 10-test suite includes finite overlay and material-key sensitivity, final 11-test focused overlay regression passed.
+- Original compile, pytest, audit argv exactly match after substituting only absolute checkout/output directory strings. All three ran, all exited zero. Actual 270 regression tests passed, independent 1188 derivative checks (maximum error 1.519291179533176e-15), 132 derivative rows, 4 grids of 257 points, 165 source samples, 162 positive-state missing-frozen responses and four interface traces. Run wall 28.61 s and peak child RSS 147104 KiB. Actual MemAvailable 12992368640 bytes, required 4294967296 bytes. See reduced_S/preflight.json and campaign_result.json.
+- Original and new finite audit JSONs differ in exactly 22 leaves, all explicitly enumerated source/build-dependent identity hashes. All other leaves (including physical values, statuses, reference and computed derivative errors, interpolation error, original EOS SHA and scopes) are exactly equal. Native build key equal; actual native image/manifest hash identities differ and remain separate. Four table fixtures byte-identical. The raw numerical script retains its original scope text, including its conditional preflight wording; the new enclosing execution receipt is authoritative for this actual allocation. No scientific source or numerical test changed.
+- Actual same material response identity repeats on identical request; closure/reaction changes or changed raw table bytes change the key even when numerics agree. This verifies material key component, not G17 full run/resume machinery.
+
+## Acceptance and scope
+
+AC-G02-01: PASS_SCOPED for independent analytic fixture derivatives, target unchanged. AC-G02-02: PASS_SCOPED for distinct frozen/equilibrated endpoints and no implicit missing-derivative fallback. AC-G02-03: PASS_SCOPED for sampled phase-local admissibility, geometry-only fixture and explicit one-sided/gap behavior; not global arbitrary EOS convexity or multi-interface solver. AC-G02-04: PASS_SCOPED for unit/closure/phase/source/derivative/reaction identity, exact material key component and explicit INPUT_UNDERSPECIFIED. Prior literature and derivation in MATTER_CLOSURE.md remain valid within their scope. No new primary source claims or separate Wolfram research needed for this exact replay; existing CAS and source receipts retained. Native independent agent unavailable; serial review and independent numerical differentiation. Real M2/M3/smooth still lack composition susceptibility, finite-rate kernel absent, actual GR modes NOT_RUN. G03 is ready for physical background construction; original DAG and benchmark bytes unchanged.
+
+## Reproduce
+
+From this checkout, use a new unused output location:
+    python3 artifacts/full_gr/G02/run_material_validation.py --profile S --memory-gib 2 --output /absolute/new/G02-S
+    python3 artifacts/full_gr/G02/resume/compare_replay.py /absolute/new/G02-S /absolute/new/replay_comparison.json
+    python3 scripts/validate_full_gr_epoch.py --live --next
+
+The first command performs a fresh actual memory preflight, requires 4 GiB available under this explicit allocation, and executes identical scientific commands. Its exit 0 is evidence of that run; runner never promotes a node. The comparator expects live build files from the fresh output directory. Historical receipts and binaries are preserved separately in the verified backup. The final epoch overlay now records 12 PASS_SCOPED / 116 NOT_RUN. G03 only READY, full stellar solver remains NOT_RUN and release NOT_CERTIFIED.

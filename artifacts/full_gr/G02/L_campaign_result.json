@@ -1,0 +1,92 @@
+{
+  "status": "PASS_L_PREPARATORY",
+  "profile": "L",
+  "executed_commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "gfortran",
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fcheck=all",
+        "-ffpe-trap=invalid,zero,overflow",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/fortran_modes/src/material_contract.f90",
+        "-o",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/native/libmaterial_contract.so"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/native",
+      "exit_code": 0,
+      "wall_s": 0.11661331192590296,
+      "log": "compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pytest",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-rs",
+        "--basetemp",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/pytest",
+        "python_frontend/tests/full_gr/test_material.py",
+        "python_frontend/tests/full_gr/test_conventions.py",
+        "python_frontend/tests/full_gr/test_g00_acceptance.py",
+        "python_frontend/tests/production/test_units_and_contract.py"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201",
+      "exit_code": 0,
+      "wall_s": 18.350234013050795,
+      "log": "pytest.log",
+      "sha256": "e90ab443ca01d7efa6e03fee9f405dce8d23a5a540f80145c0141921e317330d"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/finite_audit.py",
+        "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/finite_audit.json"
+      ],
+      "cwd": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201",
+      "exit_code": 0,
+      "wall_s": 6.525950907031074,
+      "log": "audit.log",
+      "sha256": "958bc3c6b67c7b4a5ee38144b53d82efe0b6502c66cd5e9227793578a71f6a22"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/native/libmaterial_contract.so",
+      "sha256": "40c47449a0029d796725c57583224d85f25f6e86da95502cae780ca244d3cb90",
+      "bytes": 15480
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/cache/cowling/725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc/libcowling.so",
+      "sha256": "b9aad504a57d06f76428322cfaec2266326423be8e2e0962cce74cc153b3cf5c",
+      "bytes": 166208
+    },
+    {
+      "path": "/home/cosmosapjw/ns_cowling_wt/full_gr_g02_20261201/artifacts/full_gr/G02/scratch/final_L/cache/cowling/725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc/build_manifest.json",
+      "sha256": "5c87af4253ee051aa0d1ccd27f39e82e48249828b9fa273ad7e199dae2522a20",
+      "bytes": 40978
+    }
+  ],
+  "wall_s": 24.99511971999891,
+  "scope": "one serial worker; per-process RLIMIT_AS; no stellar solve; L result does not admit G02 S",
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "source_files": {
+    "fortran_modes/src/material_contract.f90": "6376d2883dc24ac644d9c940323d2fcf4c7b6a6c472725796c0a59ccf53a45c0",
+    "python_frontend/compose_modes/material.py": "a9287da9adc60a52396cfed59bd0f2f86c13f733b60bfaefb7177b789440277e",
+    "python_frontend/compose_modes/conventions.py": "5ff95e99ee445375bae04d4a3946a1226e3862d54f0661fb8fe8c3f6cb0a2f22",
+    "python_frontend/tests/full_gr/test_material.py": "5b293b6853fca2b8305a52bbc246f02859f0f05da69f69dc7ab0f8aab06b307b",
+    "specs/full_gr/material.schema.json": "c7b7894c0169b08111d772732c2c5c6332321ca279218d13b5b094fa98163bba",
+    "artifacts/full_gr/G02/finite_audit.py": "74ee0f366b0ebac34b7b8d880aa663bc82df66998613569648dbadc539d09a66",
+    "artifacts/full_gr/G02/run_material_validation.py": "9c5bb817f1772394a5eb39e8616727a58ac9d237522ccd26fec7547762ff590d"
+  },
+  "audit_sha256": "bd2446531c49b0d53450ecbbb385810055154d9342341dc3e40e08b60dff035b"
+}

@@ -1,0 +1,51 @@
+overlap (0.17153392690126096-6.928640423164345e-08j) (0.1715339268219248-6.928640467995432e-08j) (0.17153392723384422-6.928641207689254e-08j) 4.1191941531051403e-10 2.766818204697096e-09 count 26221
+overlap (0.28499536876154524-2.578127287007269e-11j) (0.28499536875359494-2.6052912569827764e-11j) (0.28499537221299964-2.6052438035043114e-11j) 3.459404707140156e-09 9.076312052575598e-09 count 51001
+g interior (0.005060154108940821-1.8967991411464e-15j) 0.0 used 77332
+g surface (0.005060154095625103-1.897153636919053e-15j) 1.3315717452278002e-11 used 91414
+g background (0.005060154108940821-1.8967991411464e-15j) 0.0 used 98455
+g exterior (0.005060154108940821-1.8967991411464e-15j) 0.0 used 109447
+g root (0.005060154108940821-1.8967991411464e-15j) 0.0 used 114141
+high polar (0.5556924691768331-6.64451424156084e-15j) (0.5556945349965875-8.103441914707662e-16j) NUMERICALLY_UNRESOLVED count 152421
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G12_20261201/artifacts/full_gr/G12/finite_audit.py", line 277, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G12_20261201/artifacts/full_gr/G12/finite_audit.py", line 261, in main
+    result["high_p"]=high_p(b);result["high_axial"]=high_axial(b)
+                                                    ^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G12_20261201/artifacts/full_gr/G12/finite_audit.py", line 207, in high_axial
+    z=polish(q,a["k"],h=1e-6,tol=2e-10,max_iter=2)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G12_20261201/artifacts/full_gr/G12/finite_audit.py", line 100, in polish
+    f=o.determinant(z);fp=o.determinant(z+h);fm=o.determinant(z-h)
+                                                ^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G12_20261201/python_frontend/compose_modes/spectrum.py", line 242, in determinant
+    A=self.matching_matrix(k)
+      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G12_20261201/python_frontend/compose_modes/spectrum.py", line 228, in matching_matrix
+    a=self.inside.propagate_regular(om,r0_fraction=self.center,mesh=self.mesh,rtol=self.rtol,
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G12_20261201/python_frontend/compose_modes/axial.py", line 151, in propagate_regular
+    s=solve_ivp(fun,(lo,hi),y,method="DOP853",rtol=rtol,atol=rtol*1e-3,
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/ivp.py", line 670, in solve_ivp
+    sol = solver.dense_output()
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 228, in dense_output
+    return self._dense_output_impl()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/rk.py", line 536, in _dense_output_impl
+    K[s] = self.fun(self.t_old + c * h, self.y_old + dy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 158, in fun
+    return self.fun_single(t, y)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/base.py", line 24, in fun_wrapped
+    return np.asarray(fun(t, y), dtype=dtype)
+                      ^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G12_20261201/python_frontend/compose_modes/axial.py", line 149, in fun
+    need(self.evaluations-used<max_evaluations,"RESOURCE_LIMIT axial IVP")
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G12_20261201/python_frontend/compose_modes/axial.py", line 22, in need
+    if not ok:raise AxialError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+compose_modes.axial.AxialError: RESOURCE_LIMIT axial IVP

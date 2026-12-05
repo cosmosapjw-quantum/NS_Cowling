@@ -1,0 +1,643 @@
+{
+  "schema": "ns_cowling.full_gr.node_record.v1",
+  "epoch": "full-gr-general-modes-v1-20261201",
+  "node_id": "G03",
+  "source_commit": "191ee20b6d2c2fec30be49b7fcc04cc41cb132b3",
+  "source_tree": "8b59503e64fa506f7e4a7f65c23df377ce5ae557",
+  "state": "PASS_SCOPED",
+  "scope": "actual spherical GR background only; stellar perturbation spectrum NOT_RUN",
+  "input_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e",
+    "artifacts/full_gr/G02_completion_record.json": "1ef68074667d89e3f0fb118268a9e587494318a1b3f793821970355f463d5c77",
+    "artifacts/full_gr/G02_node_record.json": "e31636c3fe5ce818d15c98a3e2082a4b4c1205998f9072c98ca13f6abadf57d4",
+    "python_frontend/compose_modes/material.py": "a9287da9adc60a52396cfed59bd0f2f86c13f733b60bfaefb7177b789440277e",
+    "python_frontend/compose_modes/conventions.py": "5ff95e99ee445375bae04d4a3946a1226e3862d54f0661fb8fe8c3f6cb0a2f22",
+    "python_frontend/compose_eos/native_source_state.py": "a27bf45d03baf5bbad6f512264530a7dce60200a1e513cc5f24505a08be42cad",
+    "python_frontend/compose_eos/stellar_sharp.py": "75a82ebd85de1fd1995065f1005d746554e1971e91456b6c7a4a84dd290a00c1",
+    "python_frontend/compose_eos/stellar_cowling_tov_native.py": "3962648b54333ecc7f43d92d6201c9ca6ceab836577997759618025721c254be",
+    "python_frontend/compose_eos/stellar_background.py": "fe74d31ae9ee2a5895af366b58c6561ddf62341afc8c035f7d27efcbca5acb35",
+    "specs/production/source_baseline_lock.json": "0aa7bb02df8cd4cf8e445de77f31f6970530e194fd6b39f5ed374cb984ecda62",
+    "specs/production/dag_status.json": "5a438a47b7d90198e0ff251a580aadc6a895e5027d31fa57bee29ed81a3f45af"
+  },
+  "immutable_plan_hashes": {
+    "docs/full_gr/PLAN.md": "82d745970e9ff16a8942392731d8c02edb1718193869e4fbb819292b722699c5",
+    "docs/full_gr/SPEC.md": "c25d9139818d6ab145a46c7064a99ccbb07d1f6a6bc3c5f8bc8ec08104b8e5f9",
+    "specs/full_gr/baseline.json": "a7f4c6715c824cbe90764ec2684c53f60b6a326e105a289fe8c9c3eca7898def",
+    "specs/full_gr/dag_lock.json": "9220f0b1ff8bbdeab6463653ebd9183134f23d81ce195572c2b0e55745dcdeab",
+    "specs/full_gr/benchmark_matrix.json": "e3e371c453198a6f88a8055ed2e09b123bc5467d0f98f502c384106064679a58",
+    "specs/full_gr/capabilities.json": "97433336e53910d14672d877a2e2b584f39fce30f776c02a7b2568217d91ea93",
+    "specs/full_gr/source_registry.json": "b07c52d07a1a2948d29f2e5bc65b2b7f781fbc920597e50146243ff8c5e97389",
+    "specs/full_gr/validate_plan.py": "16cdac7c0a49d18eeedaa7394fac513962cc63972b530134804b76fe78df0d4e"
+  },
+  "predecessor_modified_input_hashes": {
+    "scripts/validate_full_gr_epoch.py": "036e357acf5b2556da600cae3a126a370616eac80e502c1b44c9c8473f0d3c93",
+    "specs/full_gr/dag_status.json": "d53e2ed4fd2c3b55fe017c546e07e39b6dbf074350318cb20d322b257eb86f08"
+  },
+  "R": [
+    {
+      "stage": "R1",
+      "instruction": "정적 구대칭 isotropic star의 중심 regularity, 내부 phase 경계, 외부 Schwarzschild vacuum 및 observer time을 하나의 background 문제로 정의한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "R2",
+      "instruction": "기존 N03/N11의 finite-cutoff 의미와 radial/GR QNM 원전의 진공 표면을 비교하고 기존 배경 데이터의 재사용 범위를 명시한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "R3",
+      "instruction": "dm/dr=4pi r² epsilon/c², dP/dr=-(epsilon+P)Phi'의 단위·부호와 central density의 종류를 고정한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "R4",
+      "instruction": "enthalpy integration, radius integration+surface series, 검증된 outer crust completion을 비교하고 EOS 종류별 표면 접근 방법을 선택한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "R5",
+      "instruction": "중심 series와 P→0 surface behavior를 유도하고 finite-density self-bound surface와 vanishing-density polytrope를 별도로 처리한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "R6",
+      "instruction": "shell stress가 없는 interface의 mass/pressure/induced metric 연속성, jump side와 lapse integration constant를 독립 검사한다.",
+      "status": "COMPLETED_SERIAL_FALLBACK",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual derivation, finite numerical implementation and checks; no native subagent dispatch"
+    },
+    {
+      "stage": "R7",
+      "instruction": "interior Schwarzschild geometry와 두 phase analytic fixture에서 interface 위치와 total mass를 손계산/독립 적분으로 비교한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "R8",
+      "instruction": "실제 vacuum-completed model과 명시된 truncated model을 판정한다. 작은 cutoff라는 이유만으로 물리적 진공 matching을 선언하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "R9",
+      "instruction": "Background에 r,m,P,epsilon,Phi,Lambda,각 derivative,phase domain,surface type,normalization을 포함하고 섭동 소비자의 continuity 요구를 기록한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "R10",
+      "instruction": "배경 모델 identity와 표면/계면 유도·수렴 evidence를 보존하고 G04/G09/G10에서 동일 background를 사용하게 한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    }
+  ],
+  "C": [
+    {
+      "stage": "C1",
+      "instruction": "기존 solve_tov_contract와 native 배경 interpolation을 조사하고 새 endpoint contract를 별도 함수로 연결한다. old positive-cutoff 결과는 변경하지 않는다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "C2",
+      "instruction": "Background adapter에 spherical metric과 phase별 state/derivative를 노출하고 raw arrays만으로 surface semantics가 사라지지 않게 한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "C3",
+      "instruction": "phase별 적분·event matching·중심/표면 asymptotic reconstruction을 구현 설계하고 root tolerance와 EOS interpolation tolerance를 분리한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "C4",
+      "instruction": "analytic geometry, smooth star, one/two-jump, self-bound, missing-crust 사례를 고정하고 초기 실행은 이 소수 fixture에 한정한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "C5",
+      "instruction": "gr_tov_surface와 surface_map을 완성하여 진공 matched background를 입력부터 artifact까지 생성한다. 외삽 선택은 model hash에 포함한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "C6",
+      "instruction": "missing low-pressure data, wrong surface flag, swapped phase side, coincident interfaces, zero-radius core 및 invalid central state의 typed failure를 검사한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "C7",
+      "instruction": "독립 TOV 적분과 analytic interior solution으로 metric·mass·radius를 확인하고 exterior lapse와 mass matching을 별도 residual로 출력한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "C8",
+      "instruction": "center radius·grid·surface order·EOS resolution을 각각 바꾸어 M,R와 metric derivative의 오차를 평가하고 G16에 전달한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    },
+    {
+      "stage": "C9",
+      "instruction": "배경 표면과 perturbation 표면이 서로 다른 radius를 쓰거나 finite cutoff를 숨기는 경로가 없는지 한 번 검토한다.",
+      "status": "COMPLETED_SERIAL_FALLBACK",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual derivation, finite numerical implementation and checks; no native subagent dispatch"
+    },
+    {
+      "stage": "C10",
+      "instruction": "source/build/config identity, 배경 profile, interface map, residual, 실제 명령과 소요 자원을 보존하고 다음 섭동 노드가 재사용하게 한다.",
+      "status": "COMPLETED_SCOPED",
+      "artifact": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "evidence_kind": "actual G03 work"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AC-G03-01",
+      "criterion": "analytic constant-density geometry 및 매끄러운 polytrope에서 M,R,metric을 독립 해/적분기와 상대 1e-6 이내로 비교하고 중심 regularity와 TOV residual을 확인한다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G03/final/background_audit.json",
+      "sha256": "244252d619f70002804808a3641d17e37e65bccbac3b3b5614333380dfc1df5d",
+      "scope": "Actual analytic geometry, independent radius poly integration, sampled metric and center checks; max geometry M/R 5.55e-16, smooth M/R 1.31e-15, finite-difference profile derivative max 2.292e-7."
+    },
+    {
+      "id": "AC-G03-02",
+      "criterion": "P(R)=0와 e^{2Phi(R)}=1-2GM/(Rc²)의 물리적 진공 접합을 만족한다. 양의 P_cut endpoint는 vacuum_matched=true로 표시되지 않는다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G03/final/background_audit.json",
+      "sha256": "244252d619f70002804808a3641d17e37e65bccbac3b3b5614333380dfc1df5d",
+      "scope": "Actual exact h=0, P=0; vacuum junction max residual 1.11e-16; positive-cutoff models not matched and exterior query rejected."
+    },
+    {
+      "id": "AC-G03-03",
+      "criterion": "0·1·2개 sharp jump, self-bound surface density 및 tiny-core fixture에서 phase 순서와 one-sided states, M/P/metric matching을 보존한다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G03/final/background_audit.json",
+      "sha256": "244252d619f70002804808a3641d17e37e65bccbac3b3b5614333380dfc1df5d",
+      "scope": "Actual 0/1/2 jump CSS, self-bound and tiny core; separate pressure radial oracle; exact shared interface coordinates; missing side/gap and zero core rejected."
+    },
+    {
+      "id": "AC-G03-04",
+      "criterion": "표면 asymptotic order·중심 시작점·integrator/grid 변화의 오차를 분리하고, 저압 EOS 입력이 끝나면 검증되지 않은 외삽 대신 SURFACE_MODEL_INCOMPLETE를 반환한다.",
+      "status": "PASS_SCOPED",
+      "evidence": "artifacts/full_gr/G03/final/background_audit.json",
+      "sha256": "244252d619f70002804808a3641d17e37e65bccbac3b3b5614333380dfc1df5d",
+      "scope": "Actual center order/start, two integrators/max step, surface Taylor order and EOS resolution compared; incomplete surface model explicitly rejected; finite errors preserved."
+    }
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=python_frontend:python_frontend/tests/full_gr OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q python_frontend/tests/full_gr/test_background_surface.py",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G03/red.log",
+      "sha256": "cd756e8225d704578df01818e0474e9f10d430fbf63eae5ea7227b6d7307df1d",
+      "note": "initial missing module"
+    },
+    {
+      "command": "gfortran -O2 -fPIC -shared -Wall -Wextra -Werror -fcheck=all <two G03 Fortran sources> -o libgr_background.so",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G03/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "note": "actual native compile"
+    },
+    {
+      "command": "PYTHONPATH=python_frontend:python_frontend/tests/full_gr OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q python_frontend/tests/full_gr/test_background_surface.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G03/green.log",
+      "sha256": "ac0988b070cfb8585ee6cce3a7e8654f43da14bf7e316bc0b9277c6ad43db855",
+      "note": "first geometry test passed"
+    },
+    {
+      "command": "PYTHONPATH=python_frontend:python_frontend/tests/full_gr OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 G03_NATIVE_KERNEL=<compiled> python3 -m pytest -q -rs python_frontend/tests/full_gr/test_background_surface.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G03/focused.log",
+      "sha256": "6083bf2b063aa02866b02a7538b904ec575582485468d5506103e60224f2cc1d",
+      "note": "16 tests initial all-knots implementation"
+    },
+    {
+      "command": "PYTHONPATH=python_frontend:python_frontend/tests/full_gr OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 artifacts/full_gr/G03/background_audit.py <output>",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G03/audit_initial.log",
+      "sha256": "ab0ce023e6d0b2ee2fe1cd8344b5d24b7d478d3a57fa73f89ac6cb9d18dc4050",
+      "note": "initial raw over-budget attempt; retain but not acceptance"
+    },
+    {
+      "command": "PYTHONPATH=python_frontend:python_frontend/tests/full_gr OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q -k 'ordinary_locked or exact_jump or wrong_surface_side' python_frontend/tests/full_gr/test_background_surface.py",
+      "exit_code": 1,
+      "artifact": "artifacts/full_gr/G03/repair_red.log",
+      "sha256": "506cbe4bf20b8f35d9e45640d8f9fb32a799a5f6342e5b77c58e188cc8a156b1",
+      "note": "three actual failures"
+    },
+    {
+      "command": "PYTHONPATH=python_frontend:python_frontend/tests/full_gr OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q -k 'ordinary_locked or exact_jump or wrong_surface_side' python_frontend/tests/full_gr/test_background_surface.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G03/repair_green.log",
+      "sha256": "2e4640e04ea051de71e2bf57b881b19b626108130e9b48ca7e63b5108a5baebb",
+      "note": "three repaired"
+    },
+    {
+      "command": "PYTHONPATH=python_frontend:python_frontend/tests/full_gr OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 G03_NATIVE_KERNEL=<compiled> G03_TEST_COUNTS=<actual path> python3 -m pytest -q -rs python_frontend/tests/full_gr/test_background_surface.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G03/final_tests.log",
+      "sha256": "08aa555227664846fc3619a48703faa57a6370e0a9f3491b1ffee6a26ca8feec",
+      "note": "19 tests; actual S preflight and 8GiB cap"
+    },
+    {
+      "command": "PYTHONPATH=python_frontend:python_frontend/tests/full_gr OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 artifacts/full_gr/G03/background_audit.py <output>",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G03/final_audit.log",
+      "sha256": "805e959f2e117ca8d1b2ec75668397b242b943adf18de00ad5862742251f95da",
+      "note": "34 production and independent reference solves, final counted budget"
+    },
+    {
+      "command": "PYTHONPATH=python_frontend:python_frontend/tests/full_gr OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q python_frontend/tests/full_gr/test_g00_acceptance.py python_frontend/tests/full_gr/test_conventions.py python_frontend/tests/full_gr/test_g02_resume.py",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G03/prior_contracts.log",
+      "sha256": "3254871c4dc26ae3d156c3d70195bee99bd37dff515e6e6fdcfa41c696653cd4",
+      "note": "177 passed actual final overlay"
+    },
+    {
+      "command": "python3 scripts/validate_full_gr_epoch.py --live --output artifacts/full_gr/G03/final_validation.json",
+      "exit_code": 0,
+      "artifact": "artifacts/full_gr/G03/final_validation.log",
+      "sha256": "657d829f5c7520d164f402d9b205ec0753b92d9331eef7dc49401eed4a7fcc84",
+      "note": "immutable plan and 98 old source bytes, G04 only ready"
+    }
+  ],
+  "failures": [
+    {
+      "kind": "RESOURCE_ACCOUNTING",
+      "status": "REPAIRED",
+      "reason": "Initial all continuous source knots restart audit exceeded original campaign evaluation ceiling (240899+67288). Final bounded campaign 191480 including focused tests; initial attempt preserved.",
+      "evidence": "artifacts/full_gr/G03/audit_history.json"
+    },
+    {
+      "kind": "IMPLEMENTATION",
+      "status": "REPAIRED",
+      "reason": "Implicit exact-jump phase and invalid side; separate red-green three tests including continuous-knot restart economy.",
+      "evidence": "artifacts/full_gr/G03/repair_red.log"
+    },
+    {
+      "kind": "SOURCE_TOOL_TIMEOUT",
+      "reason": "Combined read-only plugin batch timed out; direct primary source verification and separate Wolfram result used. No invented tool results."
+    },
+    {
+      "kind": "MODEL_INPUT",
+      "reason": "Missing outer EOS requires explicit completion or truncated result; no arbitrary EOS, finite-rate, multi-fluid or perturbation support."
+    },
+    {
+      "kind": "REVIEW_CAPABILITY",
+      "status": "native_subagent NOT_RUN",
+      "reason": "bounded same-context review, independent numerical and symbolic checks"
+    },
+    {
+      "kind": "EVIDENCE_SCOPE",
+      "reason": "Initial exact source snapshot not separately saved; raw initial archive preserved. Final cap per process, aggregate measured RHS, legacy reference not interrupt-budget guarded; final 191480 verified. Metric derivative residual sampled on nominal smooth star, not all refinement cases. Native point kernel, not end-to-end native ODE or installed package."
+    }
+  ],
+  "validation_summary": {
+    "new_tests": 19,
+    "prior_contract_tests": 177,
+    "production_solves": 53,
+    "independent_reference_physical_solves": 10,
+    "reference_segments": 15,
+    "counted_rhs_evaluations": 191480,
+    "initial_over_budget_evaluations": 308187,
+    "background_Ac": 4,
+    "epoch_acceptances": {
+      "PASS_SCOPED": 16,
+      "NOT_RUN": 112
+    },
+    "native": [
+      {
+        "path": "/home/cosmosapjw/ns_cowling_wt/full_gr_g03_20261201/artifacts/full_gr/G03/scratch/native/libgr_background.so",
+        "sha256": "2b3ce14188a625a762264abf926acf0cb6e085f4a0dc3f303796813384fd4776",
+        "bytes": 15632
+      },
+      {
+        "path": "/home/cosmosapjw/ns_cowling_wt/full_gr_g03_20261201/artifacts/full_gr/G03/scratch/cache/cowling/725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc/libcowling.so",
+        "sha256": "9679c165ae580c3310cd232c9d093ea3915a3a880c6ad1c23641a49e955e765f",
+        "bytes": 166208
+      },
+      {
+        "path": "/home/cosmosapjw/ns_cowling_wt/full_gr_g03_20261201/artifacts/full_gr/G03/scratch/cache/cowling/725c2a2bd7ae86f161e312f1a369caa7a2edc62d88dffae0133e64f9798cdffc/build_manifest.json",
+        "sha256": "977c63677aa279c464a65c9c3a5f7fe694cdeca5ba847b153462dab813768ef3",
+        "bytes": 40290
+      }
+    ],
+    "max_MR_relative": {
+      "geometry": 5.551115123125782e-16,
+      "polytropes": 1.309800645610048e-15,
+      "css": 1.2743213999098253e-14,
+      "actual_locked_sources": 2.605520869508657e-08
+    },
+    "max_profile_relative": {
+      "geometry": 3.1456319031046953e-15,
+      "polytropes": 5.543561236303359e-15,
+      "css": 9.358906883985251e-14
+    },
+    "max_surface_residual": 1.1102230246251565e-16,
+    "max_interface_residual": 0.0,
+    "old_runtime_verified": 98
+  },
+  "preserved_outputs": [
+    {
+      "path": "scripts/validate_full_gr_epoch.py",
+      "sha256": "b778d9666a179d997448e46b6089a4eec747bbc21ad200b074d0b2e9f84040de"
+    },
+    {
+      "path": "specs/full_gr/dag_status.json",
+      "sha256": "eb5d9a083596b380871b87a30c5e7494b0b79335e71e0f6167ad11bd8702ea11"
+    },
+    {
+      "path": "docs/full_gr/SPHERICAL_BACKGROUND.md",
+      "sha256": "b5208027404aecd9ad7b7e05874ad2762ce99784990ee3b7578c17e2971fadd2"
+    },
+    {
+      "path": "python_frontend/compose_modes/background.py",
+      "sha256": "e66f035cdca185ab8a7bbbb74abe751168e0c3447c1994d0434c2a0dd4c87075"
+    },
+    {
+      "path": "fortran_modes/src/gr_background_contract.f90",
+      "sha256": "947c184d2d907a31c0f671f30478fbb77bc4b6286b2db80514c8c16bc4984da4"
+    },
+    {
+      "path": "fortran_modes/src/gr_tov_surface.f90",
+      "sha256": "75c14a73aac27ac9d6410dd4dd079e49d16eb8762ec422b9710065921947f9cf"
+    },
+    {
+      "path": "python_frontend/tests/full_gr/test_background_surface.py",
+      "sha256": "ed664a4efd087c8bef31af9dbe2a6c267d8acefc852dcdfd9b29eff3d01a26c8"
+    },
+    {
+      "path": "artifacts/full_gr/G03/N02_build_manifest.json",
+      "sha256": "977c63677aa279c464a65c9c3a5f7fe694cdeca5ba847b153462dab813768ef3"
+    },
+    {
+      "path": "artifacts/full_gr/G03/audit_history.json",
+      "sha256": "a710ef1b84451d9dfe9dd7769f677b8897f56334ca5d93c2456edbdb9e2c0fb7"
+    },
+    {
+      "path": "artifacts/full_gr/G03/audit_initial.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/full_gr/G03/audit_initial.log",
+      "sha256": "ab0ce023e6d0b2ee2fe1cd8344b5d24b7d478d3a57fa73f89ac6cb9d18dc4050"
+    },
+    {
+      "path": "artifacts/full_gr/G03/audit_initial.time",
+      "sha256": "9221b96a805524aec8a7692d851a4a41ebfc95e54e88719a5bc1ba6f5fe17493"
+    },
+    {
+      "path": "artifacts/full_gr/G03/background_audit.py",
+      "sha256": "283b1650fad57bcaecbe9c08dc92ae1239a9fd3562a463d823d38c86800808b7"
+    },
+    {
+      "path": "artifacts/full_gr/G03/build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/full_gr/G03/build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/background_audit.json",
+      "sha256": "244252d619f70002804808a3641d17e37e65bccbac3b3b5614333380dfc1df5d"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/css_0.07.json",
+      "sha256": "f7f6d5da99cc3bb7b90136b6c6c79c5afae1ed5320bf7514c0fcafd9567dcc0c"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/css_0.15.json",
+      "sha256": "d4f978ce8253eebeae70c7108fe2ccc77221b53447c5c06928d267b4a62f5d7e"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/css_0.2000001.json",
+      "sha256": "14763be4df2b40de09fdf49dd74e76444fcc87017c9e3dd6d6177b42d00b3048"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/css_0.35.json",
+      "sha256": "078e2139913ea9b3c7fba6a2030b526544c1e5cc215be9d25cc8d4ab585f5dd1"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/geometry_0.1.json",
+      "sha256": "40a225b8c218a7368718312f27fa045fa01c867f1370176b77421d1130a7b2fc"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/geometry_0.2.json",
+      "sha256": "b6040eaf90809ce1b2d3b814f65e56381e1f3db72f8caea91dda352b3c6f9bf2"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/geometry_0.36.json",
+      "sha256": "8dc09364254e51b7511a4bdeddbc2c30b84587774b62e0a89edd46566fffc613"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/locked_M2.json",
+      "sha256": "8156bcc0002eee11d0cfa0a2a53988059a97f9bae1626e1313adee35eb6435c0"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/locked_M3.json",
+      "sha256": "ea45b6ba0e3bd9193659e238efe637f160a78d04e68c7deaeb17b1c37166a73f"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/locked_smooth.json",
+      "sha256": "2c3b5ea30469d10274b5293fc73721794fd78b414cb692b273b0c05cde4b4081"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/poly_0.15_0.0.json",
+      "sha256": "ad5b6a9d47acf8dbf5479c05ed911bc07b7b02a578d02288633b800a9b81d6e2"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/poly_0.3_0.0.json",
+      "sha256": "a051458e7f5f0c433bb91505641707782209a6947cb684c630c28ad560422c0a"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/poly_0.3_0.05.json",
+      "sha256": "a92e8ecfb2c1bf02702d0b0e32a8ad194316b0c9442019404e9a6b4aab1b04f2"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/table_17.json",
+      "sha256": "f86b8388322ec6c0420946a5aa04f83f0604dc7f9b6ab1861258c89b2e96337f"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/table_33.json",
+      "sha256": "e3a040e17e0b806f227df8b3470207f099a30e2a0db26b24211c92d44697bf56"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/table_65.json",
+      "sha256": "d93ce0ab479213f59c29b3d14f2ee37bc5cb419c124d5f01366f8fc1db72c570"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final/table_9.json",
+      "sha256": "8bd6a3c02bf14476465db4aa4b568a75f2197628605bbb455836f8f176e62b6d"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final_audit.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final_audit.log",
+      "sha256": "805e959f2e117ca8d1b2ec75668397b242b943adf18de00ad5862742251f95da"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final_audit.resources",
+      "sha256": "a397e72ea8781495a85ceb4dc01035bace74518a737dabdf36b7cd5cbbc985d6"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final_tests.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final_tests.log",
+      "sha256": "08aa555227664846fc3619a48703faa57a6370e0a9f3491b1ffee6a26ca8feec"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final_tests.resources",
+      "sha256": "3e9ec2762bc619b2675c5abff18e52c706e102cf236cb4ed9a920cfa42d3a699"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final_validation.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final_validation.json",
+      "sha256": "657d829f5c7520d164f402d9b205ec0753b92d9331eef7dc49401eed4a7fcc84"
+    },
+    {
+      "path": "artifacts/full_gr/G03/final_validation.log",
+      "sha256": "657d829f5c7520d164f402d9b205ec0753b92d9331eef7dc49401eed4a7fcc84"
+    },
+    {
+      "path": "artifacts/full_gr/G03/focused.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/full_gr/G03/focused.log",
+      "sha256": "6083bf2b063aa02866b02a7538b904ec575582485468d5506103e60224f2cc1d"
+    },
+    {
+      "path": "artifacts/full_gr/G03/focused.time",
+      "sha256": "ee79b831714bfde5ebf3ed318466acf1da4590b19de662db5a161261868852f5"
+    },
+    {
+      "path": "artifacts/full_gr/G03/green.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/full_gr/G03/green.log",
+      "sha256": "ac0988b070cfb8585ee6cce3a7e8654f43da14bf7e316bc0b9277c6ad43db855"
+    },
+    {
+      "path": "artifacts/full_gr/G03/initial_all_knots.tar.gz",
+      "sha256": "20e694a357f9916858ad96bc591f943c44cce3d9202e5f67f27cc97918ea2a90"
+    },
+    {
+      "path": "artifacts/full_gr/G03/native_build_receipt.json",
+      "sha256": "e368ce1f8869ce639760cc5b8ad1121fc59c38e578c16a5d959d28f438727696"
+    },
+    {
+      "path": "artifacts/full_gr/G03/preflight.json",
+      "sha256": "0662f229b8a579dc49c67f58b2c5423890861e1a14c17b5a92b13dcbec8f25d2"
+    },
+    {
+      "path": "artifacts/full_gr/G03/prior_contracts.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/full_gr/G03/prior_contracts.log",
+      "sha256": "3254871c4dc26ae3d156c3d70195bee99bd37dff515e6e6fdcfa41c696653cd4"
+    },
+    {
+      "path": "artifacts/full_gr/G03/red.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "artifacts/full_gr/G03/red.log",
+      "sha256": "cd756e8225d704578df01818e0474e9f10d430fbf63eae5ea7227b6d7307df1d"
+    },
+    {
+      "path": "artifacts/full_gr/G03/repair_green.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "artifacts/full_gr/G03/repair_green.log",
+      "sha256": "2e4640e04ea051de71e2bf57b881b19b626108130e9b48ca7e63b5108a5baebb"
+    },
+    {
+      "path": "artifacts/full_gr/G03/repair_red.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "artifacts/full_gr/G03/repair_red.log",
+      "sha256": "506cbe4bf20b8f35d9e45640d8f9fb32a799a5f6342e5b77c58e188cc8a156b1"
+    },
+    {
+      "path": "artifacts/full_gr/G03/source_receipt.json",
+      "sha256": "43ad087a2356ebb54575270cf54ea0be9132b906e0f043fa12947433ddb9716d"
+    },
+    {
+      "path": "artifacts/full_gr/G03/test_counts.json",
+      "sha256": "c0e06398db4a8c3104ed218eba576571b4cb8adbd158cc303c3bbabc70ed66ba"
+    }
+  ],
+  "next": "G04",
+  "background_execution": "EXECUTED_SCOPED",
+  "scientific_solver_execution": "NOT_RUN",
+  "release": "NOT_CERTIFIED",
+  "usage": {
+    "preflight": {
+      "profile": "S",
+      "limits": {
+        "wall_seconds": 7200,
+        "max_cases": 64,
+        "operator_evaluations": 200000,
+        "max_processes": 2,
+        "memory_gib": 8
+      },
+      "mem_available_bytes": 21461880832,
+      "required_bytes": 17179869184,
+      "preflight": "PASS",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+      "scope": "one scientific worker; per-process RLIMIT_AS; no resource policy override"
+    },
+    "test_resources": "8.84 8.59 0.24 118964 0",
+    "audit_resources": "13.37 13.15 0.21 152016 0",
+    "budget_scope": "final bounded S campaign; separate exploratory and repair runs retained; one science worker, per-process memory cap"
+  }
+}

@@ -1,0 +1,21 @@
+ROOT KR3_axial_local base (0.4115693162881203-0.21120257528665456j) LOCAL_ROOT_VALIDATED corr 1.644450544463872e-13 count 11992
+ROOT KR3_axial_local background (0.4115693162881855-0.21120257528657305j) LOCAL_ROOT_VALIDATED corr 3.3161062667487716e-13 count 14137
+ROOT KR3_axial_local center (0.4115693162880748-0.21120257528682487j) LOCAL_ROOT_VALIDATED corr 2.557802781031372e-13 count 16276
+ROOT KR3_axial_local interior (0.41156931628826815-0.21120257528673073j) LOCAL_ROOT_VALIDATED corr 8.607315136409374e-14 count 20635
+ROOT KR3_axial_local exterior_grid (0.4115693162884869-0.21120257528666478j) LOCAL_ROOT_VALIDATED corr 2.7915681669818563e-13 count 22924
+ROOT KR3_axial_local exterior_ray (0.4115693163051691-0.21120257527535594j) LOCAL_ROOT_VALIDATED corr 1.0425194624871593e-14 count 28624
+ROOT KR3_axial_local joint (0.41156931628905075-0.21120257528642342j) LOCAL_ROOT_VALIDATED corr 6.276385845530264e-13 count 33241
+Traceback (most recent call last):
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/artifacts/full_gr/G16/finite_audit.py", line 415, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/artifacts/full_gr/G16/finite_audit.py", line 390, in main
+    out["spectral"][name]=budgets(name,b,br)
+                          ^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/artifacts/full_gr/G16/finite_audit.py", line 224, in budgets
+    mp=fixed_precision(o,row) if name in cfg["precision"]["cases"] else None
+       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cosmosapjw/ns_cowling_wt/full_gr_G16_20261201/artifacts/full_gr/G16/finite_audit.py", line 184, in fixed_precision
+    print("MP",o.parity,k,[(v["digits"],v["linearized_shift_k"]) for v in rows],"count",total(),flush=True)
+                            ~^^^^^^^^^^
+KeyError: 'digits'

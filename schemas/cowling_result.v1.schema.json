@@ -1,0 +1,5085 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NS Cowling terminal result and batch summary",
+  "description": "Structural only; accepted values require N01 semantic validation and N11 actual receipt/evidence identity. Duplicate keys and nonfinite JSON are rejected by strict parser.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/batch"
+    }
+  ],
+  "$defs": {
+    "result": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "ns_cowling.production.result.v1"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "ell": {
+          "const": 2
+        },
+        "closure": {
+          "const": "Gamma1=Gamma_eq"
+        },
+        "source_jump_count": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "crossed_jump_count": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "conversion": {
+          "enum": [
+            "slow",
+            "rapid",
+            "not_applicable_no_jump_crossed"
+          ]
+        },
+        "surface": {
+          "type": "object",
+          "properties": {
+            "policy": {
+              "enum": [
+                "finite_enthalpy_cutoff",
+                "finite_pressure_cutoff"
+              ]
+            },
+            "cutoff": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "enum": [
+                    "1",
+                    "Pa"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "time_normalization": {
+              "const": "finite_cutoff_schwarzschild_time"
+            }
+          },
+          "required": [
+            "policy",
+            "cutoff",
+            "time_normalization"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "policy": {
+                    "const": "finite_enthalpy_cutoff"
+                  }
+                },
+                "required": [
+                  "policy"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "cutoff": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "unit": {
+                        "const": "1"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "policy": {
+                    "const": "finite_pressure_cutoff"
+                  }
+                },
+                "required": [
+                  "policy"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "cutoff": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "unit": {
+                        "const": "Pa"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "frequency_window": {
+          "type": "object",
+          "properties": {
+            "lower": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "upper": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "const": "Hz"
+            }
+          },
+          "required": [
+            "lower",
+            "upper",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "solver_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "solver_tree": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "config_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "build_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "cache_identity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "completed",
+                "failed"
+              ]
+            },
+            "exit_code": {
+              "enum": [
+                0,
+                2,
+                3,
+                4
+              ]
+            },
+            "actual_backend": {
+              "anyOf": [
+                {
+                  "const": "fortran_native"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stdout": {
+              "type": "string"
+            },
+            "stderr": {
+              "type": "string"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "exit_code",
+            "actual_backend",
+            "command",
+            "stdout",
+            "stderr",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "exit_code": {
+                    "enum": [
+                      0,
+                      4
+                    ]
+                  },
+                  "actual_backend": {
+                    "const": "fortran_native"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "failed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "exit_code": {
+                    "enum": [
+                      2,
+                      3,
+                      4
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "background": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "accepted",
+                "unresolved",
+                "rejected",
+                "not_evaluated"
+              ]
+            },
+            "mass": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "const": "M_sun_nominal"
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "uncertainty": {
+                  "type": "object",
+                  "properties": {
+                    "source_law": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "representation": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "center_start": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "tov_integration": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "geometry_interpolation": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "mode_integration": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "root_polishing": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "roundoff": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "surface_model": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "cowling_model": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "closure_model": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "reference": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "M_sun_nominal"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "source_law",
+                    "representation",
+                    "center_start",
+                    "tov_integration",
+                    "geometry_interpolation",
+                    "mode_integration",
+                    "root_polishing",
+                    "roundoff",
+                    "surface_model",
+                    "cowling_model",
+                    "closure_model",
+                    "reference"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "reason",
+                "uncertainty"
+              ],
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "reason": {
+                      "type": "null"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": "null"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "radius": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "unit": {
+                  "const": "km"
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "uncertainty": {
+                  "type": "object",
+                  "properties": {
+                    "source_law": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "representation": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "center_start": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "tov_integration": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "geometry_interpolation": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "mode_integration": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "root_polishing": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "roundoff": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "surface_model": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "cowling_model": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "closure_model": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "reference": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "ESTIMATED",
+                            "UNKNOWN",
+                            "NOT_EVALUATED",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "unit": {
+                          "const": "km"
+                        },
+                        "method_or_reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "value",
+                        "unit",
+                        "method_or_reason"
+                      ],
+                      "additionalProperties": false,
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "const": "ESTIMATED"
+                              }
+                            },
+                            "required": [
+                              "status"
+                            ]
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "UNKNOWN",
+                                  "NOT_EVALUATED",
+                                  "NOT_APPLICABLE"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "value": {
+                                "type": "null"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "source_law",
+                    "representation",
+                    "center_start",
+                    "tov_integration",
+                    "geometry_interpolation",
+                    "mode_integration",
+                    "root_polishing",
+                    "roundoff",
+                    "surface_model",
+                    "cowling_model",
+                    "closure_model",
+                    "reference"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "reason",
+                "uncertainty"
+              ],
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "properties": {
+                    "value": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "reason": {
+                      "type": "null"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "value": {
+                      "type": "null"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "compactness_GM_over_Rc2": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "two_GM_over_Rc2": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "mass",
+            "radius",
+            "compactness_GM_over_Rc2",
+            "two_GM_over_Rc2"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "accepted"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "mass": {
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    }
+                  },
+                  "radius": {
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    }
+                  },
+                  "compactness_GM_over_Rc2": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 0.5
+                  },
+                  "two_GM_over_Rc2": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "unresolved",
+                      "rejected",
+                      "not_evaluated"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "mass": {
+                    "properties": {
+                      "value": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "radius": {
+                    "properties": {
+                      "value": {
+                        "type": "null"
+                      }
+                    }
+                  },
+                  "compactness_GM_over_Rc2": {
+                    "type": "null"
+                  },
+                  "two_GM_over_Rc2": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "modes": {
+          "type": "object",
+          "properties": {
+            "f": {
+              "type": "object",
+              "properties": {
+                "science_status": {
+                  "enum": [
+                    "accepted",
+                    "unresolved",
+                    "rejected",
+                    "not_applicable",
+                    "not_evaluated"
+                  ]
+                },
+                "root_status": {
+                  "enum": [
+                    "found",
+                    "not_found_in_window",
+                    "numerical_failure",
+                    "not_evaluated",
+                    "not_applicable"
+                  ]
+                },
+                "identity_status": {
+                  "enum": [
+                    "identified",
+                    "ambiguous",
+                    "rejected",
+                    "not_evaluated",
+                    "not_applicable"
+                  ]
+                },
+                "frequency": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "const": "Hz"
+                    },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "uncertainty": {
+                      "type": "object",
+                      "properties": {
+                        "source_law": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "representation": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "center_start": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "tov_integration": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "geometry_interpolation": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "mode_integration": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "root_polishing": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "roundoff": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "surface_model": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "cowling_model": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "closure_model": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "reference": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "source_law",
+                        "representation",
+                        "center_start",
+                        "tov_integration",
+                        "geometry_interpolation",
+                        "mode_integration",
+                        "root_polishing",
+                        "roundoff",
+                        "surface_model",
+                        "cowling_model",
+                        "closure_model",
+                        "reference"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "reason",
+                    "uncertainty"
+                  ],
+                  "additionalProperties": false,
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "reason": {
+                          "type": "null"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "value": {
+                          "type": "null"
+                        },
+                        "reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "science_status",
+                "root_status",
+                "identity_status",
+                "frequency",
+                "reason"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "science_status": {
+                        "const": "accepted"
+                      }
+                    },
+                    "required": [
+                      "science_status"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "root_status": {
+                        "const": "found"
+                      },
+                      "identity_status": {
+                        "const": "identified"
+                      },
+                      "frequency": {
+                        "properties": {
+                          "value": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        }
+                      },
+                      "reason": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "science_status": {
+                        "enum": [
+                          "unresolved",
+                          "rejected",
+                          "not_applicable",
+                          "not_evaluated"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "frequency": {
+                        "properties": {
+                          "value": {
+                            "type": "null"
+                          }
+                        }
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "p1": {
+              "type": "object",
+              "properties": {
+                "science_status": {
+                  "enum": [
+                    "accepted",
+                    "unresolved",
+                    "rejected",
+                    "not_applicable",
+                    "not_evaluated"
+                  ]
+                },
+                "root_status": {
+                  "enum": [
+                    "found",
+                    "not_found_in_window",
+                    "numerical_failure",
+                    "not_evaluated",
+                    "not_applicable"
+                  ]
+                },
+                "identity_status": {
+                  "enum": [
+                    "identified",
+                    "ambiguous",
+                    "rejected",
+                    "not_evaluated",
+                    "not_applicable"
+                  ]
+                },
+                "frequency": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "unit": {
+                      "const": "Hz"
+                    },
+                    "reason": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "uncertainty": {
+                      "type": "object",
+                      "properties": {
+                        "source_law": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "representation": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "center_start": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "tov_integration": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "geometry_interpolation": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "mode_integration": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "root_polishing": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "roundoff": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "surface_model": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "cowling_model": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "closure_model": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "reference": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "ESTIMATED",
+                                "UNKNOWN",
+                                "NOT_EVALUATED",
+                                "NOT_APPLICABLE"
+                              ]
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "unit": {
+                              "const": "Hz"
+                            },
+                            "method_or_reason": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "status",
+                            "value",
+                            "unit",
+                            "method_or_reason"
+                          ],
+                          "additionalProperties": false,
+                          "allOf": [
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "const": "ESTIMATED"
+                                  }
+                                },
+                                "required": [
+                                  "status"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "UNKNOWN",
+                                      "NOT_EVALUATED",
+                                      "NOT_APPLICABLE"
+                                    ]
+                                  }
+                                }
+                              },
+                              "then": {
+                                "properties": {
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "source_law",
+                        "representation",
+                        "center_start",
+                        "tov_integration",
+                        "geometry_interpolation",
+                        "mode_integration",
+                        "root_polishing",
+                        "roundoff",
+                        "surface_model",
+                        "cowling_model",
+                        "closure_model",
+                        "reference"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "reason",
+                    "uncertainty"
+                  ],
+                  "additionalProperties": false,
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "reason": {
+                          "type": "null"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "value": {
+                          "type": "null"
+                        },
+                        "reason": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "science_status",
+                "root_status",
+                "identity_status",
+                "frequency",
+                "reason"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "science_status": {
+                        "const": "accepted"
+                      }
+                    },
+                    "required": [
+                      "science_status"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "root_status": {
+                        "const": "found"
+                      },
+                      "identity_status": {
+                        "const": "identified"
+                      },
+                      "frequency": {
+                        "properties": {
+                          "value": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          }
+                        }
+                      },
+                      "reason": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "science_status": {
+                        "enum": [
+                          "unresolved",
+                          "rejected",
+                          "not_applicable",
+                          "not_evaluated"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "frequency": {
+                        "properties": {
+                          "value": {
+                            "type": "null"
+                          }
+                        }
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "f",
+            "p1"
+          ],
+          "additionalProperties": false
+        },
+        "profile_normalization": {
+          "const": "W/max_abs_W;V/max_abs_W[km^-1]"
+        },
+        "check_status": {
+          "enum": [
+            "PASS_SCOPED",
+            "FAIL",
+            "NOT_EVALUATED"
+          ]
+        },
+        "receipt_artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "source_sha256",
+        "ell",
+        "closure",
+        "source_jump_count",
+        "crossed_jump_count",
+        "conversion",
+        "surface",
+        "frequency_window",
+        "solver_commit",
+        "solver_tree",
+        "input_sha256",
+        "config_sha256",
+        "build_sha256",
+        "environment_sha256",
+        "cache_identity",
+        "execution",
+        "background",
+        "modes",
+        "profile_normalization",
+        "check_status",
+        "receipt_artifact_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "batch": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "ns_cowling.production.batch_result.v1"
+        },
+        "generation": {
+          "type": "string",
+          "pattern": "^g[0-9]{6}$"
+        },
+        "exit_code": {
+          "enum": [
+            0,
+            2,
+            3,
+            4
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "executed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reused": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "stale": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "interrupted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "accepted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unresolved": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "executed",
+            "reused",
+            "stale",
+            "interrupted",
+            "accepted",
+            "unresolved",
+            "failed"
+          ],
+          "additionalProperties": false
+        },
+        "case_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "config_error": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "generation",
+        "exit_code",
+        "counts",
+        "case_results",
+        "config_error"
+      ],
+      "additionalProperties": false
+    },
+    "row": {
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        "action": {
+          "enum": [
+            "executed",
+            "reused"
+          ]
+        },
+        "attempt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exit_code": {
+          "enum": [
+            0,
+            2,
+            3,
+            4
+          ]
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/result"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "interrupted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case_id",
+        "action",
+        "attempt",
+        "exit_code",
+        "result",
+        "reason",
+        "stale",
+        "interrupted"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "exit_code": {
+                "const": 0
+              }
+            },
+            "required": [
+              "exit_code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "$ref": "#/$defs/result"
+              },
+              "reason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

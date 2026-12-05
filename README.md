@@ -101,3 +101,7 @@ validate two current anchors and same-cutoff static backgrounds.
 ## Native sharp-Maxwell implementation and regression contract
 
 The phase-segmented Fortran implementation and its generated analytic regression fixtures are documented in [MAXWELL_NATIVE_FORTRAN_V1](docs/MAXWELL_NATIVE_FORTRAN_V1.md), [the native audit](docs/ADVERSARIAL_AUDIT_MAXWELL_NATIVE_FORTRAN_20261109.md), and [the historical research DAG](docs/MAXWELL_NATIVE_FORTRAN_DAG_20261109.md). The native one-sided EOS callbacks reject mismatched phase tags; Cowling shots reject output amplitudes that cannot be represented. The production-v1 qualification above remains the current claim boundary.
+
+## Historical mass-sequence and outer-crust diagnostics
+
+The merged v5 mass-sequence, surface-continuation and R15–R17 reconstruction work remains available with its original bounded scope. See [mass-sequence stability](docs/MASS_SEQUENCE_BRANCH_STABILITY_AUDIT_20261109.md), [R15 cutoff pilot](docs/R15_NATIVE_OUTER_CRUST_CUTOFF_PILOT_20261110.md) and [R17 joint reconstruction](docs/R17_JOINT_Q_RECONSTRUCTION_PILOT_20261110.md). Historical benchmark receipts describe their pinned inputs; main integration does not upgrade their physical acceptance.

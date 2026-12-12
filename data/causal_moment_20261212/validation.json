@@ -1,0 +1,267 @@
+{
+  "baseline": "287141e2df94d693e283f3f6ccbb22f67fef7bd1",
+  "binary_sha256": "7a72b31374365ead302b5153e25afa2ed72fcdc846cd36c0c4688369bb041f8e",
+  "changes": [
+    "858389539da52513082e1ec2c94e6d2d9fee1ae4",
+    "b63a7933c1c15d2d8d10ccaea38f50e1b18dd627",
+    "d6d8b01cd72d870f3b3ab023a365fc22524f6ea8",
+    "24b7afb49697a0a0333e7551a78dc8ae31e98824"
+  ],
+  "code": "24b7afb49697a0a0333e7551a78dc8ae31e98824",
+  "code_tree": "217e59bcc9baaf8740dee5f4c989fb2d8cdbde72",
+  "command_context": "At repository root, with OUT set to a fresh temporary directory. Use the project native executable. Log hashes describe the captured streams including run-dependent times. Timings are descriptive.",
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "date": "2026-12-12",
+  "environment": {
+    "MKL_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": 1,
+    "PYTHONDONTWRITEBYTECODE": 1,
+    "PYTHONPATH": "python_frontend:.:scripts:python_frontend/tests/full_gr"
+  },
+  "evidence_sha256": {
+    "corrections.json": "06866f6631ecdb3138483cdef7c711c30bf697a0c99854620374dc48c5106426",
+    "oracle.json": "a2dd836562467b1ce82aaf909d850fea947bafacbd90880e25504bfa9f7e9dcc",
+    "paired.json": "21105b7f2393822d7e0baeef5ff239538ef55855f29d2bd435c9f6665188dddc",
+    "prior_oracle.json": "e23d923880f14d629dd0b673868268ddc9cf6f8dfeedd2ff3b13401699f1c0cf",
+    "restricted/events.csv": "265fe43518dc7956426512062be602322a6d36565f59fa144b725b3ff90338d2",
+    "restricted/replay.json": "200965bdbedcbdd50943f1b27126e81c238a18bd2d59c4f632b609d94077d316",
+    "restricted/shape/extrema.csv": "3d4abd4075dfb5a939ba34491c35be5861b3d887c0bfb0ab88a330e653aafbe9",
+    "restricted/shape/statistics.json": "427a5163aceba58f24724b21fbe903f01b99ec5453e7f5d6d01a40f2b8dc89f1",
+    "restricted/sources.json": "5aedab0306153facbb3e8cbba56bef7d608b04d4a9871af1c3248e98af66933d",
+    "restricted/summary.json": "a59ae9fd3b1a39694c071aeae8c5ad386666e18a7d671884b2e5399f9fc467f2",
+    "restricted/timing.json": "805598a499b9f257673ba7f248fdd2907c0019614e6d935d53642a807d4c4448",
+    "unrestricted/events.csv": "127e869d1103dea39e081d42009d1c406298754271776d630b4193f23bf1f63b",
+    "unrestricted/replay.json": "77a03baf2f464f20fded8ece2fb2e2315ce43d3ca969315c122b87733c179dd0",
+    "unrestricted/shape/extrema.csv": "4c99cf399de72c0ee9d7532fcb18f5ec7f21d1677dc7b7688abc0737fbc0629c",
+    "unrestricted/shape/statistics.json": "a21d15f305bd0821a7bae2be372e505a2f8f91b9ccffe4642ef32b597b0e69ea",
+    "unrestricted/sources.json": "5aedab0306153facbb3e8cbba56bef7d608b04d4a9871af1c3248e98af66933d",
+    "unrestricted/summary.json": "6f0a35bf909b4b72c6f680f57e808acf530db24f85e081b1200a80be2965adea",
+    "unrestricted/timing.json": "9a19be7ae5630d7f2b1a433364e100ad88df614ac8a55a2295220bfc2a4a2f23"
+  },
+  "flags": [
+    "-std=f2018",
+    "-O2",
+    "-ffree-line-length-none",
+    "-fimplicit-none",
+    "-fcheck=all"
+  ],
+  "runs": {
+    "controls": {
+      "argv": [
+        "python",
+        "fortran_eos/tests/run_matching_native_adversarial.py",
+        "--build-dir",
+        "$OUT/controls",
+        "--log-dir",
+        "$OUT/controls/logs"
+      ],
+      "controls": [
+        "matching_thermodynamic_adversarial: exit=0",
+        "matching_interval_adversarial: exit=0",
+        "matching_slice_conventions: exit=0",
+        "matching_extrema_controls: exit=0"
+      ],
+      "exit": 0,
+      "seconds": 7.775928631977877,
+      "sha256": "06abd1fe1fecb170f2f7cb260a98202a2a8da5b2927c50f00733363557207039"
+    },
+    "finalreg": {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "-ra",
+        "python_frontend/tests/test_all_origin_maxwell_css_20261118.py",
+        "python_frontend/tests/test_apr_css_maxwell_audit.py",
+        "python_frontend/tests/test_causal_moment_matching.py",
+        "python_frontend/tests/test_causal_moment_shape.py",
+        "python_frontend/tests/test_certified_core_interpolation.py",
+        "python_frontend/tests/test_cowling_maxwell_native_20261119.py",
+        "python_frontend/tests/test_cowling_maxwell_sources_20261119.py",
+        "python_frontend/tests/test_cowling_rmf_onepoint_figure_20261119.py",
+        "python_frontend/tests/test_generator_integrity.py",
+        "python_frontend/tests/test_matching_convention_contract.py",
+        "python_frontend/tests/test_matching_interpolation_20261118.py",
+        "python_frontend/tests/test_matching_reaudit_20261123.py",
+        "python_frontend/tests/test_matching_slice_roundtrip.py",
+        "python_frontend/tests/test_matching_support_20261117.py",
+        "python_frontend/tests/test_maxwell_explicit_drop_20261117.py",
+        "python_frontend/tests/test_maxwell_mass_gate.py",
+        "python_frontend/tests/test_maxwell_method_comparison.py",
+        "python_frontend/tests/test_maxwell_source_convexity.py",
+        "python_frontend/tests/test_maxwell_star.py",
+        "python_frontend/tests/test_maxwell_status_taxonomy.py",
+        "python_frontend/tests/test_maxwell_three_family_campaign.py",
+        "python_frontend/tests/test_maxwell_three_family_packaging.py",
+        "python_frontend/tests/test_maxwell_v2_composition.py",
+        "python_frontend/tests/test_maxwell_v2_retention.py",
+        "python_frontend/tests/test_native_crust_core_matching.py",
+        "python_frontend/tests/test_native_matching_admission.py",
+        "python_frontend/tests/test_native_maxwell_root_isolation.py",
+        "python_frontend/tests/test_native_maxwell_transition.py",
+        "python_frontend/tests/test_native_tov_maxwell_dvode_20261118.py",
+        "python_frontend/tests/test_new_model_matching.py",
+        "python_frontend/tests/test_r18_localization.py",
+        "python_frontend/tests/test_sharp_maxwell_c6c_provider_package.py",
+        "python_frontend/tests/test_sharp_maxwell_composition_semantics_audit.py",
+        "python_frontend/tests/test_sharp_maxwell_source_probe.py",
+        "python_frontend/tests/test_slice_integrity.py",
+        "fortran_eos/tests/matching_theory_soft_barotrope.py",
+        "fortran_eos/tests/matching_theory_maxwell_topology.py"
+      ],
+      "exit": 0,
+      "result": "456 passed, 4 subtests passed in 84.86s (0:01:24)",
+      "seconds": 85.26118108301307,
+      "sha256": "727fb623eca72477090741e8388f96bbb28c9cc5b243c7f6c26dc28e2d22a2ef"
+    },
+    "oracle4": {
+      "argv": [
+        "python",
+        "scripts/check_causal_moment.py",
+        "--output",
+        "$OUT/oracle4results.json"
+      ],
+      "exit": 0,
+      "seconds": 1.4798998369951732,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "replayrestricted1": {
+      "argv": [
+        "python",
+        "scripts/replay_causal_moment.py",
+        "$OUT/restricted",
+        "--output",
+        "$OUT/restricted/replay.json"
+      ],
+      "exit": 0,
+      "seconds": 18.791013471025508,
+      "sha256": "f1486c1c500e2dc977a5c10a2482929383a93a416c3d5047d80788b8bd6b701f"
+    },
+    "replayunrestricted1": {
+      "argv": [
+        "python",
+        "scripts/replay_causal_moment.py",
+        "$OUT/unrestricted",
+        "--output",
+        "$OUT/unrestricted/replay.json"
+      ],
+      "exit": 0,
+      "seconds": 21.07633584900759,
+      "sha256": "5ee3fb8780e1a139895b80f8d9fa633a980d445ec56ca74b8253c164773ebd85"
+    },
+    "restricted": {
+      "argv": [
+        "python",
+        "scripts/benchmark_causal_moment.py",
+        "--output",
+        "$OUT/restricted",
+        "--workers",
+        "6",
+        "--n-bridge",
+        "40",
+        "--methods",
+        "causal_moment",
+        "quintic_P",
+        "first_law_constrained_hermite_pressure_bridge",
+        "quintic_F",
+        "cubic_P",
+        "cubic_F",
+        "--density-window",
+        "0.04",
+        "0.12"
+      ],
+      "exit": 0,
+      "seconds": 90.89285200199811,
+      "sha256": "e2483427a158340a4f2ccfe08fe4562b451225e9b08f60f558a67abca34d195d"
+    },
+    "shaperestricted1": {
+      "argv": [
+        "python",
+        "scripts/analyze_causal_moment_shape.py",
+        "$OUT/restricted",
+        "--output",
+        "$OUT/restricted/shape"
+      ],
+      "exit": 0,
+      "seconds": 7.324714858987136,
+      "sha256": "e889d66d5dde84f6c2a4f09ddc4e69e705c39d54549e126aa8f8c5f6a6b597cc"
+    },
+    "shapeunrestricted1": {
+      "argv": [
+        "python",
+        "scripts/analyze_causal_moment_shape.py",
+        "$OUT/unrestricted",
+        "--output",
+        "$OUT/unrestricted/shape"
+      ],
+      "exit": 0,
+      "seconds": 8.220239451999078,
+      "sha256": "fd71ade125e361f6dc0235e77475cdebfd9eeb43b4d1490a217c195b922b3fe4"
+    },
+    "strictsearch": {
+      "argv": [
+        "bash",
+        "-ec",
+        "b=\"$(dirname \"$COMPOSE_EOS_FORTRAN_EXE\")\"; gfortran -std=f2018 -O2 -ffree-line-length-none -fimplicit-none -fcheck=all -ffpe-trap=zero,invalid,overflow -I\"$b/mod\" fortran_eos/tests/test_matching_search_exhaustive_20261123.f90 \"$b/obj/compose_eos_types.o\" \"$b/obj/compose_eos_matching.o\" -o \"$TMPDIR/search\"; \"$TMPDIR/search\""
+      ],
+      "checks": [
+        "LATE_ENDPOINT_RETRY: ok",
+        "BEYOND_LAST149: ok",
+        "SUB_POINT2_MEV_SPAN: ok",
+        "BELOW_POINT045_CORE: ok",
+        "FIRSTLAW_METHOD_IDENTITY: first_law_constrained_hermite_pressure_bridge",
+        "INVALID_RETAINED_ENERGY: no certified window after exhaustive native endpoint search; constructed=0; rejected=0; last=no endpoint pair satisfies necessary ordering/integral/source conditions",
+        "ACAUSAL_RETAINED_CORE: no certified window after exhaustive native endpoint search; constructed=0; rejected=0; last=no endpoint pair satisfies necessary ordering/integral/source conditions",
+        "FAILURES=0"
+      ],
+      "exit": 0,
+      "seconds": 0.1473835239885375,
+      "sha256": "24edfa12655c555436a21927a9ae09b4cd53c6cce9099e080a7732d47753905c"
+    },
+    "unrestricted": {
+      "argv": [
+        "python",
+        "scripts/benchmark_causal_moment.py",
+        "--output",
+        "$OUT/unrestricted",
+        "--workers",
+        "6",
+        "--n-bridge",
+        "40",
+        "--methods",
+        "causal_moment",
+        "quintic_P",
+        "first_law_constrained_hermite_pressure_bridge",
+        "quintic_F",
+        "cubic_P",
+        "cubic_F"
+      ],
+      "exit": 0,
+      "seconds": 99.26508486198145,
+      "sha256": "bddbd951c75da76fd0f8907358913e065d914d367984eb29f8032c0c12d1fcae"
+    }
+  },
+  "schema": "ns_cowling.causal_moment.1",
+  "selected_versions": {
+    "numpy": "2.4.2",
+    "pytest": "9.2.0",
+    "python": "3.12.3",
+    "scipy": "1.17.0"
+  },
+  "source_sha256": {
+    "fortran_eos/app/compose_eos_fortran.f90": "841e783ec2473b5ad1d4f37f807fd554da68b4f521059d2083add9daaf5cf090",
+    "fortran_eos/src/compose_eos_matching.f90": "015fce4770ba3dc7841e93d0bb5fe368fec14d8adffdc9cddffe7da0aef2f659",
+    "python_frontend/compose_eos/api.py": "19349eb874219626efe6d3141fe1ad109005c02f7c55ec97017eb4b232309d1d",
+    "python_frontend/tests/test_causal_moment_matching.py": "7b8d0d41a49c1c7f7fdbb1fa87738e96b19ba1028ed8f4caaea12ec08aac3689",
+    "python_frontend/tests/test_causal_moment_shape.py": "1a06bd949941d5975622b3510dd341db405e387512bf311696577518efe4d1b0",
+    "scripts/analyze_causal_moment_shape.py": "723c3403cdd08024a322fda0b12d3a253db27a9314948068f8555cb8ec2f244e",
+    "scripts/benchmark_causal_moment.py": "a09cac402963c67bccef3bfc5aaa743994add5aa1c6c932592db4094ed9150ae",
+    "scripts/check_causal_moment.py": "a5ae52bd398c754daba222d0906847b6a37531e225a82b55aa2818fcf92ea924",
+    "scripts/replay_causal_moment.py": "ed74d91506c2e2f29e5a540f81fb57ded7ec10ec6b1adbf658a6099b9210e909"
+  },
+  "target": "x86_64-linux-gnu"
+}

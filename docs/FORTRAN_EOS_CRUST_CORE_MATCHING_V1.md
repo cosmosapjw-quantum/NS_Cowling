@@ -1,10 +1,10 @@
 # Native cold crust-core matching: current implementation contract
 
-**Reviewed against source: 2026-11-23.** The historical filename is retained for existing links. This document describes the current Fortran kernels and Python frontend; historical six-token behavior is recorded only in section 10. It is not a survivor census or a claim that every source pair admits a physical match.
+**Reviewed against source: 2026-12-12.** The historical filename is retained for existing links. This document describes the current Fortran kernels and Python frontend; historical six-token behavior is recorded only in section 10. It is not a survivor census or a claim that every source pair admits a physical match.
 
 The implementation authorities are [compose_eos_matching.f90](../fortran_eos/src/compose_eos_matching.f90), [compose_eos_phase_transition.f90](../fortran_eos/src/compose_eos_phase_transition.f90), [compose_eos_verify.f90](../fortran_eos/src/compose_eos_verify.f90), the [native CLI](../fortran_eos/app/compose_eos_fortran.f90), and [api.py](../python_frontend/compose_eos/api.py). Thermodynamic calculations, root solves and admission checks execute in Fortran. Python supplies source selection, serialization, provenance and orchestration.
 
-## 1. Seven methods and their dispatch
+## 1. Eight methods and their dispatch
 
 | Campaign method | Python entry point / native operation | Construction |
 |---|---|---|
@@ -13,10 +13,11 @@ The implementation authorities are [compose_eos_matching.f90](../fortran_eos/src
 | `cubic_P` | `match_crust_core` / `match-core` | Continuous pressure-potential bridge, using a quadratic or piecewise cubic profile for density as a function of chemical potential |
 | `quintic_P` | `match_crust_core` / `match-core` | Continuous pressure-potential bridge with endpoint derivative constraints and a polynomial/spline construction |
 | `first_law_constrained_hermite_pressure_bridge` | `match_crust_core` / `match-core` | Continuous near-pressure-plateau Hermite bridge; the first law fixes its integral |
+| `causal_moment` | `match_crust_core` / `match-core` | Continuous integral bridge with positive derivative of `n_B/mu_E`, exact endpoint work and both one-sided sound speeds |
 | `css` | `match_crust_core` / `match-core` | One constant-sound-speed phase, a positive crust-side density jump, and a continuous join to the selected core endpoint |
 | `maxwell` | `construct_maxwell_transition` / `maxwell-transition` | Genuine coexistence of two supplied single-phase barotropes at common pressure and chemical potential |
 
-`match_crust_core(method="maxwell")` is rejected deliberately. A campaign must dispatch that method to `construct_maxwell_transition`; it must not substitute the continuous pressure bridge. The full first-law method name is a supported public token. A Gibbs construction is not among these seven methods: a one-dimensional cold barotrope does not supply the independent charge-chemical-potential surface required for a general two-charge Gibbs construction.
+`match_crust_core(method="maxwell")` is rejected deliberately. A campaign must dispatch that method to `construct_maxwell_transition`; it must not substitute the continuous pressure bridge. The full first-law method name is a supported public token. A Gibbs construction is not among these eight methods: a one-dimensional cold barotrope does not supply the independent charge-chemical-potential surface required for a general two-charge Gibbs construction.
 
 ## 2. Variables, source conventions and input contract
 
@@ -89,6 +90,8 @@ Output assembly also imposes the cold closure: it derives `Q3` from `F+Q1`, with
 
 The native search returns the first admitted construction in a deterministic order. Historical choices remain a **preference pass**, followed by a fallback over every remaining source endpoint pair. A failed endpoint derivative or failed bridge construction causes a retry of the next candidate; it does not immediately reject the source pair.
 
+An optional `density_window_fm3=(lo, hi)` requires finite `0 < lo < hi` and enforces `lo <= n1 < n2 <= hi` on **both** passes. The corresponding native options follow `DROP_COMPOSITION` in this order, `[--density-window LO HI] [--require-causal-cells]`. A missing bound pair leaves the historical search domain unchanged. The window constrains the two joins only. It never crops the source tables or derivative stencils. The receipt includes `density_window_fm3` (null if omitted) and `window_density_filtered` (included in `window_pairs_examined`). The moment method also checks the encoded bridge and both joins during each candidate trial. `window_export_rejected` counts these retries within `window_candidates_rejected`. A change in `n_bridge` can therefore change the selected pair. Fix both endpoint indices and the profile when testing convergence.
+
 The preferred pass uses the historical core onset (`n_B >= 0.03 fm^-3` at `Abar=0` when composition is usable, otherwise `n_B >= 0.045 fm^-3`), upper-crust index bound `max(12, n_crust-148)`, endpoint margins `n2>1.1*n1`, `P2>1.1*P1`, `mu2>mu1+0.2 MeV`, `F2>F1+0.2 MeV`, and the historical normalized integral fractions in `(0.12,0.88)`. These preferences do not exclude a pair from the fallback.
 
 Using zero-based indices, the finite endpoint domain is
@@ -125,9 +128,13 @@ The native receipt exposes `window_pairs_total`, `window_pairs_examined`, `windo
 
 Exhaustion means that this implementation examined its finite source endpoint grid under the selected method and declared input domain. It does not prove that no different interpolation family, additional source data, different physically authorized support or interior endpoint choice could work. The code does not enumerate every possible bridge function or every successful endpoint pair. Internal polynomial/spline branch selection is also part of the method prescription, rather than a universal existence search.
 
-## 4. The five continuous bridge constructions
+## 4. The six continuous bridge constructions
 
 Write `x=ln(n_B)`, `Delta x=ln(n2/n1)`, `Delta mu=mu2-mu1`, and `0<=u<=1`. All methods in this section preserve continuous density, pressure, energy and effective chemical potential at the joins. Their method names identify a construction family; they do not guarantee that a successful fallback is one global polynomial of that degree.
+
+### Causal moment family
+
+The normalized squared-potential coordinate is `u=(mu_E^2-mu1^2)/(mu2^2-mu1^2)`. A positive piecewise linear rate integrates to the normalized change in `n_B/mu_E`. Its first two moments fix the density and pressure at the right join. This gives an analytic subluminal bridge with a C2 pressure function of chemical potential. The export pins every derivative breakpoint. The native `moment_profile` contains the rate ordinates `g`, their coordinates `u`, and conservative bounds `cs2_lower` and `cs2_upper`. See [the proof, finite-precision gates and comparison](production/CAUSAL_MOMENT_MATCHING.md). The default remains `quintic_P`.
 
 ### Free-energy families: `cubic_F` and `quintic_F`
 
@@ -294,7 +301,9 @@ These are necessary finite-table conditions. They do not certify a chosen interp
 
 The Python smooth/CSS API independently invokes the native consistency verifier on the assembled table. Its hard result includes C1-C6, C10-C11, pointwise physical-domain checks, resolved derivative-domain failures and thermodynamic-jump consistency. C7-C9 remain finite-difference diagnostics. The verifier records derivative masking and sample counts; phase boundaries and unresolved large log-density steps require attention to that coverage. Positive finite pressure/energy/effective-potential domains cannot be removed by derivative masking.
 
-`match_crust_core` retains its tuple return even when that independent consistency result fails: `info["diagnostic_only"]` is then **true**. Such output is not an admitted matched EOS. A campaign must require the independent hard gate and its declared source-support/representation criteria before classifying a survivor. The genuine-Maxwell Python API instead raises when its assembled output fails the independent consistency verifier.
+For each assembled interval, the native `cell_audit` checks the causal pressure-area inequality from section 3 with propagated roundoff guards. The three regions are crust, bridge (including both joins) and core. The declared equal-pressure CSS coexistence jump is handled separately. `first_bad_index` is the zero-based lower row, or -1. A violation or an unresolved interval sets `causal_cells_resolved=False`. The optional `require_causal_cells=True` vetoes the selected table before native output. This whole-table veto does not restart endpoint search. For `causal_moment` the bridge itself always needs a resolved result.
+
+The default tuple return carries `info["diagnostic_only"]=True` if the independent consistency check fails or any audited cell is unresolved or violates the bounds. Such output is not an admitted matched EOS. A campaign must require the independent hard gate and its declared source-support/representation criteria before classifying a survivor. The genuine-Maxwell Python API instead raises when its assembled output fails the independent consistency verifier.
 
 ### Whole-selected support versus a finite component
 

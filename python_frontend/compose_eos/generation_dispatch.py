@@ -4,15 +4,19 @@ Success means the requested rows and native output receipts exist. It does not
 promote a candidate to an original author calibration or a complete crust.
 """
 from __future__ import annotations
+from collections.abc import Sequence
+from copy import deepcopy
 import hashlib
 import gzip
 import json
 import math
+from numbers import Integral, Real
 import os
 from pathlib import Path
 from .native import project_root as _package_source_root
 import subprocess
 import sys
+import tempfile
 
 CORE_IDS = ("APR_APR", "BBB_BHF2", "GM_GM1", "RG_KDE0v1", "RG_SLY4")
 SPG_IDS = tuple(f"SPG_M{i}" for i in range(1, 6))
@@ -57,7 +61,8 @@ def generator_catalog():
     result.update(primary_crust_catalog())
     result.update(original_crust_catalog())
     result.update(historical_bps_catalog())
-    return result
+    # Requests expose nested coefficient maps and support intervals to callers.
+    return deepcopy(result)
 
 
 def repository_root(path=None):
@@ -69,21 +74,40 @@ def repository_root(path=None):
     return root
 
 
-def _finite_positive(values, label, integer=False):
-    if not values or any(not math.isfinite(v) or v <= 0 or
-                         (integer and (not isinstance(v, int) or isinstance(v, bool)))
-                         for v in values):
-        raise ValueError(f"{label} must contain finite positive values")
-    if any(right <= left for left, right in zip(values, values[1:])):
-        raise ValueError(f"{label} must be strictly increasing")
+def _finite_positive(values, label, *, integer=False, limit=None):
+    """Validate the ordered vector in the same precision serialized for Fortran."""
+    if not (isinstance(values, Sequence) or getattr(values, "ndim", None) == 1):
+        raise ValueError(f"{label} must be a one-dimensional sequence")
+    try:
+        size = len(values)
+    except (TypeError, OverflowError) as exc:
+        raise ValueError(f"invalid {label} length") from exc
+    if isinstance(values, (str, bytes, bytearray)) or not size or (limit and size > limit):
+        raise ValueError(f"invalid {label} length")
+    result = []
+    for value in values:
+        if isinstance(value, bool) or not isinstance(value, Integral if integer else Real):
+            raise ValueError(f"{label} must contain real numbers of the requested type")
+        try:
+            value = int(value) if integer else float(value)
+        except OverflowError as exc:
+            raise ValueError(f"{label} outside native range") from exc
+        if value <= 0 or (integer and value > 2**31 - 1) or not math.isfinite(value):
+            raise ValueError(f"{label} must contain finite positive native values")
+        if result and value <= result[-1]:
+            raise ValueError(f"{label} must be strictly increasing")
+        result.append(value)
+    return result
 
 
 def generation_request(model, *, points=None, n_min=None, n_max=None,
                        variant="AME2408_candidate", densities=None,
                        resolutions=None, workers=1, include_lower_crust=False):
     catalog = generator_catalog()
-    if model not in catalog:
+    if not isinstance(model, str) or model not in catalog:
         raise ValueError(f"unknown model: {model}")
+    if not isinstance(variant, str) or not isinstance(include_lower_crust, bool):
+        raise ValueError("variant must be a string and include_lower_crust must be boolean")
     if not isinstance(workers, int) or isinstance(workers, bool) or workers < 1:
         raise ValueError("workers must be a positive integer")
     family = catalog[model]["family"]
@@ -94,12 +118,15 @@ def generation_request(model, *, points=None, n_min=None, n_max=None,
         if densities is not None or resolutions is not None or variant != "AME2408_candidate":
             raise ValueError("core models use --points/--n-min/--n-max")
         count = 161 if points is None else points
-        if not isinstance(count, int) or isinstance(count, bool) or count < 3:
-            raise ValueError("core points must be an integer >=3")
+        if not isinstance(count, int) or not 3 <= count <= 100000:
+            raise ValueError("core points must be an integer in [3,100000]")
         lo, hi = catalog[model]["default_interval_fm3"]
         lo = lo if n_min is None else n_min
         hi = hi if n_max is None else n_max
-        _finite_positive([lo, hi], "core density range")
+        lo, hi = _finite_positive([lo, hi], "core density range")
+        lower, upper = catalog[model].get("computational_interval_fm3", catalog[model]["default_interval_fm3"])
+        if lo < lower or hi > upper:
+            raise ValueError(f"{model} core density range outside [{lower}, {upper}] fm^-3")
         request.update(points=count, n_min=lo, n_max=hi)
     elif family == "primary_crust":
         if include_lower_crust or any(x is not None for x in (n_min, n_max, densities, resolutions)) or variant != "AME2408_candidate":
@@ -114,27 +141,35 @@ def generation_request(model, *, points=None, n_min=None, n_max=None,
         if any(x is not None for x in (n_min, n_max, densities, resolutions)):
             raise ValueError("SPG uses its independently solved drip/endpoint grid; use --points/--variant")
         count = 129 if points is None else points
-        if not isinstance(count, int) or isinstance(count, bool) or count < 17 or (count - 1) % 8:
-            raise ValueError("SPG points must be 8k+1 and at least17")
+        if not isinstance(count, int) or not 17 <= count <= 100000 or (count - 1) % 8:
+            raise ValueError("SPG points must be 8k+1 in [17,100000]")
         if variant not in SPG_VARIANTS:
             raise ValueError("unknown SPG surface variant")
         request.update(points=count, variant=variant, workers=workers)
     else:
         if any(x is not None for x in (points, n_min, n_max)) or variant != "AME2408_candidate":
             raise ValueError("TF models require --densities and --resolutions, without core/SPG grid options")
-        _finite_positive(densities, "TF densities")
-        _finite_positive(resolutions, "TF resolutions", integer=True)
+        densities = _finite_positive(densities, "TF densities", limit=4096)
+        resolutions = _finite_positive(resolutions, "TF resolutions", integer=True, limit=64)
         if len(densities) < 3 or min(resolutions) < 8:
             raise ValueError("TF native output requires >=3 densities and resolutions >=8")
-        request.update(densities=list(densities), resolutions=list(resolutions), workers=workers)
+        if densities[-1] >= .3:
+            raise ValueError("TF densities must be below 0.3 fm^-3")
+        # solve_spatial_tf uses 2*N+1 variables and one equality constraint.
+        # Substitute these in minimize_slsqp_native's workspace length before
+        # Fortran allocates the grid. Addressability does not guarantee RAM.
+        mesh = resolutions[-1]
+        if 34*mesh**2 + 95*mesh + 64 > 2**31 - 1:
+            raise ValueError("TF mesh exceeds the SLSQP workspace index range")
+        request.update(densities=densities, resolutions=resolutions, workers=workers)
     if include_lower_crust:
         request["include_lower_crust"] = True
     return request
 
 
-def _command(root, output, request):
+def _command(root, output, request, *, surface=None):
     from .native_generation import write_request
-    request_file=write_request(root,output,request)
+    request_file=write_request(root,output,request,surface=surface)
     return [str(root / "fortran_eos/run-generator.sh"), str(request_file), str(output)]
 
 
@@ -264,38 +299,85 @@ def verify_generation(output, request):
             "composition": "sparse native masks; total species in companion profiles"}
 
 
+def _save_receipt(path, receipt):
+    """Publish complete JSON only, even if serialization or replacement fails."""
+    data = json.dumps(receipt, indent=2, allow_nan=False) + "\n"
+    stream = tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name, delete=False)
+    temporary = Path(stream.name)
+    try:
+        with stream:
+            stream.write(data.encode("utf-8"))
+            stream.flush()
+            os.fsync(stream.fileno())
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def _generation_sources(root, inputs):
+    from .native_generation import source_files
+    frontend = Path(__file__).resolve().parent
+    modules = ("generation_dispatch", "native_generation", "native_model_contracts",
+               "primary_model_contracts", "original_model_contracts", "api", "eos_data",
+               "physical_domain", "native")
+    tracked = [frontend / (name + ".py") for name in modules]
+    # The generator uses root, while the native reader may have an explicit override.
+    if os.environ.get("COMPOSE_EOS_FORTRAN_EXE"):
+        reader = Path(os.environ["COMPOSE_EOS_FORTRAN_EXE"]).expanduser().absolute()
+        tracked.append(reader)
+        manifest = reader.parent / "build_manifest.json"
+        if manifest.is_file():
+            tracked.append(manifest)
+    elif (reader_root := _package_source_root()) != root:
+        tracked.extend(source_files(reader_root))
+    return {str(p): _sha(p) for p in (*tracked, *source_files(root), *inputs)}
+
+
 def run_generation(model, output, *, root=None, **options):
+    from .native_generation import (DISPATCH_SCHEMA, assert_output_unchanged, surface_input,
+                                    verify_native_generation)
     root = repository_root(root)
     request = generation_request(model, **options)
     output = Path(output).expanduser().resolve()
     output.mkdir(parents=True, exist_ok=False)
     child_output = output / "generated"
-    command = _command(root, child_output, request)
-    from .native_generation import source_files, surface_input, verify_native_generation
-    tracked = [Path(__file__).resolve(), Path(__file__).with_name("native_generation.py"), *source_files(root)]
+    inputs = []
+    surface = None
     if request["family"] == "primary_crust":
-        tracked += [root / request["primary_source_path"], Path(__file__).with_name("primary_model_contracts.py"),
-                    Path(__file__).with_name("original_model_contracts.py")]
-    if request["family"] == "spg":
-        tracked.append(root / surface_input(root, model, request["variant"])["path"])
-    initial = {str(p): _sha(p) for p in tracked}
-    receipt = {"status": "RUNNING", "request": request, "command": command,
+        source = root / request["primary_source_path"]
+        inputs.append(source)
+    elif request["family"] == "spg":
+        surface = surface_input(root, model, request["variant"])
+        inputs.append(root / surface["path"])
+    if request.get("include_lower_crust"):
+        mass = root / "data/outer_crust/hfb22_ame2016_cu.csv"
+        inputs.append(mass)
+    initial = _generation_sources(root, inputs)
+    if surface and initial[str(root / surface["path"])] != surface["sha256"]:
+        raise ValueError("SPG surface changed while preparing the request")
+    command = _command(root, child_output, request, surface=surface)
+    receipt = {"schema": DISPATCH_SCHEMA, "status": "RUNNING", "request": request, "command": command,
                "repository_root": str(root), "source_sha256": initial,
                "backend": "fortran",
                "completion_scope": "requested finite native rows/readback; source equivalence and full-crust completion remain separate"}
     if request["family"] == "primary_crust":
-        source = root / request["primary_source_path"]
-        receipt["primary_source_input"] = {"path": str(source), "sha256": _sha(source),
+        receipt["primary_source_input"] = {"path": str(source), "sha256": initial[str(source)],
             "source_equivalence": request["contract"]["source_equivalence"]}
-    if request["family"] == "spg":
-        receipt["surface_input"] = surface_input(root, model, request["variant"])
+    if surface:
+        receipt["surface_input"] = surface
     if request.get("include_lower_crust"):
-        mass = root / "data/outer_crust/hfb22_ame2016_cu.csv"
-        receipt["mass_input"] = {"path": str(mass.relative_to(root)), "sha256": _sha(mass)}
-    receipt["request_sha256"] = _sha(output / "request.nml")
+        receipt["mass_input"] = {"path": str(mass.relative_to(root)), "sha256": initial[str(mass)]}
+    request_file = output / "request.nml"
+    receipt["request_sha256"] = _sha(request_file)
     path = output / "DISPATCH.json"
-    save = lambda: path.write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
-    save()
+    _save_receipt(path, receipt)
+
+    def check_inputs():
+        if initial != _generation_sources(root, inputs):
+            raise ValueError("dispatcher, runner source or input changed during execution")
+        if receipt["request_sha256"] != _sha(request_file):
+            raise ValueError("request.nml changed during execution")
+
     environment = os.environ.copy()
     environment["PYTHONPATH"] = str(root / "python_frontend") + os.pathsep + environment.get("PYTHONPATH", "")
     try:
@@ -307,9 +389,12 @@ def run_generation(model, output, *, root=None, **options):
             receipt["status"] = "CHILD_FAILED"
             code = child.returncode if child.returncode > 0 else 128 - child.returncode
         else:
-            if initial != {str(p): _sha(p) for p in tracked}:
-                raise ValueError("dispatcher or runner source changed during execution")
-            receipt["evidence"] = verify_native_generation(child_output, request)
+            check_inputs()
+            evidence = verify_native_generation(child_output, request)
+            check_inputs()
+            assert_output_unchanged(child_output, request, evidence)
+            json.dumps(evidence, allow_nan=False)
+            receipt["evidence"] = evidence
             receipt["status"] = "REQUESTED_ROWS_NATIVE_VERIFIED"
             code = 0
     except Exception as exc:
@@ -317,6 +402,6 @@ def run_generation(model, output, *, root=None, **options):
                        error_type=type(exc).__name__, error=str(exc))
         code = 1
     receipt["returncode"] = code
-    save()
+    _save_receipt(path, receipt)
     print(json.dumps({"status": receipt["status"], "receipt": str(path), "returncode": code}))
     return code

@@ -91,7 +91,20 @@ Source-checkout EOS generation (fresh output directories):
     PYTHONPATH=python_frontend python3 -m compose_eos.cli generate SPG_M1 build/spg_m1_run --points 257 --variant AME2408_candidate
     PYTHONPATH=python_frontend python3 -m compose_eos.cli generate SPG_M5 build/spg_m5_inferred --points 129 --variant public_composition_inferred_20261116
 
-The catalog exposes five core models, five SPG candidate inner-crust models and eight GPPVA spatial-TF models. TF generation requires explicit density and radial-resolution grids. Generation success is limited to requested rows and their native output verification; it does not certify original SPG calibration, a global minimum, a complete joined crust, or arbitrary interpolation across phase boundaries. Density-dependent physical support and composition availability accompany the outputs. The conditional inferred SPG variant uses a versioned public-composition reconstruction; the default remains AME2408_candidate, and neither variant asserts the missing original calibration. Explicit unsupported phase/segment boundaries are enforced when matching. All 18 declared native generation routes have execution evidence; the overall original-model fidelity and continuous full-crust goal remains **PARTIALLY_COMPLETE**.
+The 29 catalog entries include five core models, five SPG candidate inner-crust models, eight GPPVA spatial-TF models and eleven primary, original or reconstructed crust routes. TF generation requires explicit density and radial-resolution grids. Generation success is limited to requested rows and their native output verification; it does not certify original SPG calibration, a global minimum, a complete joined crust, or arbitrary interpolation across phase boundaries. Density-dependent physical support and composition availability accompany the outputs. The conditional inferred SPG variant uses a versioned public-composition reconstruction; the default remains AME2408_candidate, and neither variant asserts the missing original calibration. Explicit unsupported phase/segment boundaries are enforced when matching. The overall original-model fidelity and continuous full-crust goal remains **PARTIALLY_COMPLETE**.
+
+### Audit and query a generated cold core
+
+    compose-eos interpolate-core build/gm1_run
+    compose-eos interpolate-core build/gm1_run --density 0.16 0.32 --side right
+
+The Python equivalent is `from compose_eos import interpolate_core` followed by
+`interpolate_core("build/gm1_run", density=[0.16, 0.32])`. Use `mu=[...]` for
+chemical potentials in MeV. A request without points returns a cell audit.
+Inspect `coverage`, `counts` and `native_consistency` separately. An excluded
+cell rejects the entire query batch. The [derivation, scope, error tables and
+reproduction commands](docs/production/EOS_INTERPOLATION.md) cover the five
+native core models, the direct pressure-table provider and multi-axis cell identity.
 
 Python API:
 

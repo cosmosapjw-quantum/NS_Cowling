@@ -4,7 +4,7 @@ The original pressure and energy-density knots are never modified.  Baryon
 number density and chemical potential are derived from the cold first law.
 """
 from __future__ import annotations
-import csv
+import math
 import hashlib
 import json
 from dataclasses import dataclass
@@ -59,7 +59,10 @@ class DirectBarotrope:
             raise ValueError("P, epsilon and n_B must be positive")
         if np.any(np.diff(p) <= 0) or np.any(np.diff(e) <= 0) or np.any(np.diff(n) <= 0):
             raise ValueError("P, epsilon and n_B must be strictly increasing")
-        closure = np.abs(e + p - mu_source * n) / np.maximum(np.abs(e + p), 1e-300)
+        with np.errstate(over="ignore", invalid="ignore"):
+            closure = np.abs(e + p - mu_source*n) / (e + p)
+        if not np.all(np.isfinite(closure)):
+            raise ValueError("source Euler closure is not representable")
         self.raw_first_law_max_relative_residual = float(np.max(closure))
         if self.raw_first_law_max_relative_residual > 2e-12:
             raise ValueError("source knot first-law identity exceeds 2e-12 relative tolerance")
@@ -72,71 +75,139 @@ class DirectBarotrope:
         self.energy = e.copy()
         self.number_density_source = n.copy()
         self.u = np.log(p)
+        width = np.diff(self.u)
+        # Require at least half the mantissa to resolve the local coordinate.
+        # Distinct log knots alone do not guarantee a resolvable interior.
+        log_scale = np.maximum(1., np.maximum(abs(self.u[1:]), abs(self.u[:-1])))
+        if np.any(width <= np.sqrt(np.finfo(float).eps)*log_scale):
+            raise ValueError("pressure knots are unresolved in log-pressure coordinates")
         self.g = g
         self._g_of_u = PchipInterpolator(self.u, g, extrapolate=False)
         self._dg_du = self._g_of_u.derivative()
-        self.logn_knots = np.empty_like(p)
-        if anchor == "first":
-            self.logn_knots[0] = np.log(n[0])
-            for i in range(len(p) - 1):
-                self.logn_knots[i + 1] = self.logn_knots[i] + self._integrate_cell(i, self.u[i], self.u[i + 1])
+        # The derivative of a cubic has at most one interior minimum. Check
+        # the whole piece, independently of the samples recorded in audit().
+        a, b, c = self._dg_du.c
+        # SciPy evaluates the last knot from the left-hand polynomial. A
+        # cancellation residual there can dominate P, even when the PCHIP
+        # endpoint limiter gives exactly zero. Recover the limited slope.
+        self._last_slope = c[-1]
+        if len(p) > 2:
+            h0, h1 = width[-2:]
+            d0, d1 = np.diff(g[-3:])/width[-2:]
+            self._last_slope = max(0., ((2*h1+h0)*d1-h1*d0)/(h0+h1))
+        vertex = np.divide(-b, 2*a, out=np.zeros_like(b), where=a > 0)
+        vertex = np.clip(vertex, 0., width)
+        minimum = np.minimum.reduce([c, c+width*(b+a*width), c+vertex*(b+a*vertex)])
+        scale = np.maximum.reduce([np.abs(c), np.abs(b*width), np.abs(a*width**2)])
+        if np.any(~np.isfinite(minimum)) or np.any(minimum < -512*np.finfo(float).eps*scale):
+            raise ValueError("negative or nonfinite PCHIP derivative")
+        self._min_dg_du = max(0., float(minimum.min()))
+
+        # d ln(mu)/du = P/W, W = epsilon + P. This bounded integrand does
+        # not contain g_u. Subdivide both broad P ranges and sharp changes
+        # in W, including cells with tiny P but rapidly increasing g.
+        edges = self.u
+        for _ in range(64):
+            w = 2*np.exp(edges) + self._g_of_u(edges)
+            if not np.all(np.isfinite(w)) or np.any(w <= 0):
+                raise ValueError("invalid enthalpy density on integration panel")
+            split = (np.diff(edges) > 1.) | (w[1:]*.5 > w[:-1])
+            if not np.any(split):
+                break
+            left, right = edges[:-1][split], edges[1:][split]
+            mid = (left+right)*.5
+            if np.any((mid <= left) | (mid >= right)):
+                raise ValueError("first-law density panel is unresolved")
+            edges = np.sort(np.r_[edges, mid])
         else:
-            self.logn_knots[-1] = np.log(n[-1])
-            for i in range(len(p) - 2, -1, -1):
-                self.logn_knots[i] = self.logn_knots[i + 1] - self._integrate_cell(i, self.u[i], self.u[i + 1])
-        self.number_density_knots = np.exp(self.logn_knots)
-        self.mu_knots = (e + p) / self.number_density_knots
-        if not np.all(np.isfinite(self.mu_knots)) or np.any(self.mu_knots <= 0) or np.any(np.diff(self.mu_knots) <= 0):
-            raise ValueError("first-law chemical potential is not finite, positive and strictly increasing")
+            raise ValueError("first-law density subdivision limit")
+        self._edges = edges
+        self._indices = np.searchsorted(edges, self.u)
+        increments = self._integrate_mu(edges[:-1], edges[1:])
+        # Sum small dimensionless increments before applying the dimensional
+        # anchor. Do not repeatedly add them to a large log of an SI value.
+        if anchor == "first":
+            k = 0
+            delta = np.r_[0., np.cumsum(increments, dtype=np.longdouble)]
+        else:
+            k = -1
+            delta = np.r_[-np.cumsum(increments[::-1], dtype=np.longdouble)[::-1], 0.]
+        mu0 = (e[k]+p[k])/n[k]
+        self._panel_mu = np.asarray(mu0*np.exp(delta), dtype=float)
+        self.mu_knots = self._panel_mu[self._indices]
+        self.number_density_knots = (e+p)/self.mu_knots
+        self.number_density_knots[k] = n[k]
+        self.logn_knots = np.log(self.number_density_knots)
+        if (not np.all(np.isfinite(self.mu_knots)) or np.any(self.mu_knots <= 0)
+                or np.any(np.diff(self.mu_knots) <= 0) or not np.all(np.isfinite(self.logn_knots))
+                or np.any(np.diff(self.number_density_knots) <= 0)):
+            raise ValueError("first-law state is not finite, positive and strictly increasing")
 
-    def _integrand(self, u: np.ndarray | float) -> np.ndarray:
+    def _integrate_mu(self, left, right):
+        """Integrate d ln(mu) over one bounded panel (or a batch of panels)."""
+        half = .5*(right-left)
+        u = np.expand_dims(left, -1) + np.expand_dims(half, -1)*(1.+_GL_X)
         p = np.exp(u)
-        g = self._g_of_u(u)
-        gu = self._dg_du(u)
-        return (p + gu) / (2.0 * p + g)
+        return half*((p/(2*p+self._g_of_u(u))) @ _GL_W)
 
-    def _integrate_cell(self, i: int, ua: float, ub: float) -> float:
-        if ub == ua:
-            return 0.0
-        mid = 0.5 * (ua + ub)
-        half = 0.5 * (ub - ua)
-        points = mid + half * _GL_X
-        return float(half * np.dot(_GL_W, self._integrand(points)))
+    def _density_residual(self):
+        # Independent differential identity, not the algebraic Euler closure.
+        left, right = self._edges[:-1], self._edges[1:]
+        half = .5*(right-left)
+        u = left[:, None] + half[:, None]*(1.+_GL_X)
+        p = np.exp(u)
+        f = (p+self._dg_du(u))/(2*p+self._g_of_u(u))
+        integral = np.add.reduceat(half*(f @ _GL_W), self._indices[:-1])
+        return float(np.max(np.abs(integral-np.diff(self.logn_knots))))
 
     def evaluate(self, pressure: float) -> EOSState:
         p = float(pressure)
         if not np.isfinite(p) or p < self.pressure[0] or p > self.pressure[-1]:
             raise ValueError("pressure query outside original table domain")
         u = float(np.log(p))
-        i = min(int(np.searchsorted(self.pressure, p, side="left")) - 1, len(self.pressure) - 2)
-        i = max(i, 0)
-        g = float(self._g_of_u(u))
-        gu = float(self._dg_du(u))
-        if gu < 0 and gu > -1e-12 * max(abs(g), 1.0):
-            gu = 0.0
-        eps = p + g
-        logn = self.logn_knots[i] + self._integrate_cell(i, self.u[i], u)
-        n = float(np.exp(logn))
-        mu = (eps + p) / n
+        j = int(np.searchsorted(self.pressure, p))
+        # Whole-cell derivative admission above bounds endpoint roundoff.
+        gu = self._last_slope if u == self.u[-1] else max(0., float(self._dg_du(u)))
+        if p == self.pressure[j]:
+            eps = self.energy[j]
+            n = self.number_density_knots[j]
+            mu = self.mu_knots[j]
+        else:
+            eps = p + float(self._g_of_u(u))
+            i = max(0, int(np.searchsorted(self._edges, u))-1)
+            mu = self._panel_mu[i]*math.exp(self._integrate_mu(self._edges[i], u))
+            n = (eps+p)/mu
         chi = p / (p + gu)
         if not np.all(np.isfinite([eps, n, mu, chi])) or min(eps, n, mu, chi) <= 0 or chi > 1 + 2e-12:
             raise ArithmeticError("interpolated EOS violates positive causal thermodynamics")
-        return EOSState(p, eps, n, mu, min(chi, 1.0))
+        return EOSState(p, float(eps), float(n), float(mu), min(chi, 1.0))
 
     def evaluate_mu(self, chemical_potential: float) -> EOSState:
         mu = float(chemical_potential)
         if not np.isfinite(mu) or mu < self.mu_knots[0] or mu > self.mu_knots[-1]:
             raise ValueError("chemical-potential query outside original table domain")
-        lo, hi = float(self.pressure[0]), float(self.pressure[-1])
+        j = int(np.searchsorted(self.mu_knots, mu))
+        if mu == self.mu_knots[j]:
+            return self.evaluate(self.pressure[j])
+        # In very dilute matter d ln(mu)/du can be tiny. Compare log
+        # increments directly, and preserve exact cached knot queries above.
+        i = int(np.searchsorted(self._panel_mu, mu))-1
+        lo, hi = self._edges[i:i+2]
+        left = lo
+        target = math.log1p((mu-self._panel_mu[i])/self._panel_mu[i])
         for _ in range(80):
-            mid = lo + 0.5 * (hi - lo)
-            if self.evaluate(mid).chemical_potential < mu:
+            mid = lo + .5*(hi-lo)
+            if mid == lo or mid == hi:
+                break
+            if self._integrate_mu(left, mid) < target:
                 lo = mid
             else:
                 hi = mid
-            if hi - lo <= 8 * np.finfo(float).eps * max(abs(mid), np.finfo(float).tiny):
-                break
-        return self.evaluate(lo + 0.5 * (hi - lo))
+        p = np.clip(math.exp(lo+.5*(hi-lo)), self.pressure[j-1], self.pressure[j])
+        state = self.evaluate(p)
+        if abs(state.chemical_potential-mu) > 2e-12*mu:
+            raise ArithmeticError("chemical-potential inverse is unresolved")
+        return state
 
     def audit(self) -> dict[str, Any]:
         chi_samples = []
@@ -145,7 +216,9 @@ class DirectBarotrope:
         for i in range(len(self.pressure) - 1):
             u = np.linspace(self.u[i], self.u[i + 1], 65)
             p = np.exp(u)
-            gu = self._dg_du(u)
+            gu = np.maximum(0., self._dg_du(u))
+            if i == len(self.pressure)-2:
+                gu[-1] = self._last_slope
             chi = p / (p + gu)
             chi_samples.extend(chi.tolist())
         for p, e, n, mu in zip(self.pressure, self.energy, self.number_density_knots, self.mu_knots):
@@ -161,7 +234,10 @@ class DirectBarotrope:
             "min_chi_sampled": float(np.min(chi_samples)),
             "max_chi_sampled": float(np.max(chi_samples)),
             "g_strictly_increasing": bool(np.all(np.diff(self.g) > 0)),
-            "quadrature": "16-point Gauss-Legendre per native log-pressure cell",
+            "min_dg_du": self._min_dg_du,
+            "max_abs_log_density_integral_residual": self._density_residual(),
+            "quadrature_panels": len(self._edges)-1,
+            "quadrature": "GL16 d ln(mu), panel delta ln(P) <= 1 and W_right/W_left <= 2",
         }
 
 
@@ -202,6 +278,7 @@ def audit_directory(source_dir: Path, output_dir: Path) -> dict[str, Any]:
             r["metrics"]["min_chi_sampled"] > 0
             and r["metrics"]["max_chi_sampled"] <= 1 + 2e-12
             and r["metrics"]["first_law_max_relative_residual"] < 5e-14
+            and r["metrics"]["max_abs_log_density_integral_residual"] <= 2e-12
             for r in receipts
         ),
         "receipts": receipts,

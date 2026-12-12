@@ -9,6 +9,12 @@ def main(argv=None):
     r=sub.add_parser("read");r.add_argument("directory",type=Path);r.add_argument("--out",type=Path)
     v=sub.add_parser("verify");v.add_argument("directory",type=Path);v.add_argument("--json",type=Path)
     n=sub.add_parser("normalize");n.add_argument("directory",type=Path);n.add_argument("output",type=Path)
+    core=sub.add_parser("interpolate-core",help="Audit or query a generated cold core run")
+    core.add_argument("run",type=Path,help="directory containing DISPATCH.json")
+    axis=core.add_mutually_exclusive_group()
+    axis.add_argument("--density",type=float,nargs="+",help="baryon density in fm^-3")
+    axis.add_argument("--mu",type=float,nargs="+",help="chemical potential in MeV")
+    core.add_argument("--side",choices=("left","right"),default="right")
     sub.add_parser("generators",help="List generation representations and physical scope")
     g=sub.add_parser("generate",help="Generate one explicitly scoped model from a source checkout")
     from .generation_dispatch import MODEL_IDS,SPG_VARIANTS
@@ -22,6 +28,17 @@ def main(argv=None):
     g.add_argument("--workers",type=int,default=1)
     g.add_argument("--include-lower-crust",action="store_true",help="Regenerate separate native outer and BSk22 source-fit segments; no cross-segment interpolation claim")
     args=parser.parse_args(argv)
+    if args.command=="interpolate-core":
+        import sys
+        from .core_interpolation import interpolate_core
+        from .native import NativeExecutionError
+        try:
+            report=interpolate_core(args.run,density=args.density,mu=args.mu,side=args.side)
+            print(json.dumps(report,allow_nan=False))
+            return 0
+        except (ValueError,OSError,NativeExecutionError) as exc:
+            print(str(exc),file=sys.stderr)
+            return 2
     if args.command=="generators":
         from .generation_dispatch import generator_catalog
         print(json.dumps(generator_catalog(),indent=2));return 0

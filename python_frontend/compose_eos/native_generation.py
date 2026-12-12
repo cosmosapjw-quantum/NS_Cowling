@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path
 
+DISPATCH_SCHEMA = "compose_eos.native_dispatch.v2"
 NATIVE_FILES=("eos.nb","eos.t","eos.yq","eos.thermo","eos.compo")
 NATIVE_DIAGNOSTICS=("sound_speed.csv", "attachment_diagnostics.json", "SUPPORT.json",
                     "states.csv", "first_law.csv", "attempts.csv", "profiles.csv", "selected.csv",
@@ -21,7 +22,12 @@ NATIVE_DIAGNOSTICS=("sound_speed.csv", "attachment_diagnostics.json", "SUPPORT.j
                     "myers_bps_transitions.csv", "MYERS_BPS_GENERATION.json")
 
 def file_sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    # Multi-mesh profile diagnostics can be much larger than the EOS tables.
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 def _quoted(value):
     # Fortran namelist string quoting, not shell quoting.
@@ -33,36 +39,47 @@ def _real(value):
         raise ValueError("nonfinite native request")
     return format(value,".17e")
 
+def _surface_parameters(fit, sigma_key):
+    sigma,b=fit[sigma_key],fit["b"]
+    if type(sigma) not in (int,float) or type(b) not in (int,float):
+        raise ValueError("surface coefficients must be JSON numbers")
+    try:
+        sigma,b=float(sigma),float(b)
+    except OverflowError as exc:
+        raise ValueError("surface coefficient outside native range") from exc
+    if not math.isfinite(sigma+b) or sigma<=0 or b<=-16:
+        raise ValueError("invalid immutable surface input")
+    return sigma,b
+
 def surface_input(root, model, variant):
     root=Path(root)
     from .native_model_contracts import SPG_INFERRED_VARIANT, SPG_INFERRED_SURFACE
     if variant==SPG_INFERRED_VARIANT:
         path=root/SPG_INFERRED_SURFACE["path"]
-        if file_sha(path)!=SPG_INFERRED_SURFACE["sha256"]:
+        raw=path.read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=SPG_INFERRED_SURFACE["sha256"]:
             raise ValueError("immutable inferred SPG surface input checksum mismatch")
-        source=json.loads(path.read_text())
+        source=json.loads(raw)
         fit=source["parameters"][model]
-        sigma,b=float(fit["sigma0"]),float(fit["b"])
-        if not math.isfinite(sigma+b) or sigma<=0 or b<=-16:
-            raise ValueError("invalid immutable surface input")
+        sigma,b=_surface_parameters(fit,"sigma0")
         return {"sigma0":sigma,"surface_b":b,"label":variant,
                 **SPG_INFERRED_SURFACE,
                 "A_convention":source["A_convention"],
                 "source_equivalence":"CONDITIONAL_RECONSTRUCTION_NOT_ORIGINAL_AUTHOR_CALIBRATION"}
     if variant=="AME2408_candidate":
         path=root/"data/research_generator_20261116/candidate_surface/candidate_surface_fit.json"
-        fit=json.loads(path.read_text())["models"][model]["all_mass"]
+        raw=path.read_bytes()
+        fit=json.loads(raw)["models"][model]["all_mass"]
     else:
         path=root/"data/research_completion_20261116/theory_review/surface_fit_variants_321.json"
-        fit=json.loads(path.read_text())["models"][model]["variants"][variant]
-    sigma,b=float(fit["sigma0_MeV_fm2"]),float(fit["b"])
-    if not math.isfinite(sigma+b) or sigma<=0 or b<=-16:
-        raise ValueError("invalid immutable surface input")
+        raw=path.read_bytes()
+        fit=json.loads(raw)["models"][model]["variants"][variant]
+    sigma,b=_surface_parameters(fit,"sigma0_MeV_fm2")
     return {"sigma0":sigma,"surface_b":b,"path":str(path.relative_to(root)),
-            "sha256":file_sha(path),"label":variant,
+            "sha256":hashlib.sha256(raw).hexdigest(),"label":variant,
             "source_equivalence":"CANDIDATE_NOT_ORIGINAL_AUTHOR_CALIBRATION"}
 
-def write_request(root, output, request):
+def write_request(root, output, request, *, surface=None):
     root=Path(root);output=Path(output)
     output.parent.mkdir(parents=True,exist_ok=True)
     path=output.parent/"request.nml"
@@ -78,7 +95,8 @@ def write_request(root, output, request):
         lines += [" n_points="+str(request["points"]),
                   " primary_source_path="+_quoted(source.resolve())]
     elif request["family"]=="spg":
-        surface=surface_input(root,request["model"],request["variant"])
+        if surface is None:
+            surface=surface_input(root,request["model"],request["variant"])
         lines += [" n_points="+str(request["points"]),
                   " sigma0="+_real(surface["sigma0"])," surface_b="+_real(surface["surface_b"]),
                   " transition_policy='fixed_density_source'"]
@@ -98,24 +116,46 @@ def write_request(root, output, request):
 
 def source_files(root):
     root=Path(root)
-    files=[root/"fortran_eos/build.sh",root/"fortran_eos/run-generator.sh"]
-    files+=sorted((root/"fortran_eos/src").glob("*.f90"))
-    files+=sorted((root/"fortran_eos/app").glob("*.f90"))
-    files+=sorted((root/"fortran_eos/vendor").rglob("*.f"))
+    files=[root/"fortran_eos/build.sh",root/"fortran_eos/build_support.py",
+           root/"fortran_eos/run-generator.sh"]
+    # Mirror build_support.source_paths for the EOS target, including vendor provenance.
+    for directory in ("src","app","vendor"):
+        files+=sorted(p for p in (root/"fortran_eos"/directory).rglob("*")
+                      if p.suffix in (".f90",".f") or "LICENSE" in p.name
+                      or p.name.startswith("PROVENANCE") or p.name=="README.md")
     return [p for p in files if p.is_file()]
+
+def _output_hashes(output, request):
+    """Snapshot every table and known diagnostic, including optional sidecars."""
+    names = list(NATIVE_FILES + NATIVE_DIAGNOSTICS)
+    if request["family"] == "spg":
+        names.append("transition.json")
+    segments = ["mesh_" + str(mesh) for mesh in request.get("resolutions", ())]
+    if request.get("include_lower_crust"):
+        names.append("crust_segments.json")
+        segments.extend(("outer", "lower_source_fit"))
+    names.extend(f"{segment}/{name}" for segment in segments for name in NATIVE_FILES)
+    return {name: file_sha(output / name) for name in names if (output / name).is_file()}
+
+
+def assert_output_unchanged(output, request, evidence):
+    """Recheck all verified bytes and catch new or missing sidecars."""
+    output = Path(output)
+    if (_output_hashes(output, request) != evidence["output_sha256"] or
+            file_sha(output / "RESULT.json") != evidence["native_result_sha256"]):
+        raise ValueError("native output changed during readback")
+
 
 def _read_native_table(directory, *, require_composition=True):
     """Use the Fortran reader again; a claimed receipt is not format evidence."""
     from .api import read_compose,check_consistency
     directory=Path(directory)
-    hashes={}
     names=tuple(name for name in NATIVE_FILES if
                 name!="eos.compo" or require_composition or (directory/name).exists())
     for name in names:
         path=directory/name
         if not path.is_file() or path.stat().st_size==0:
             raise ValueError("native output missing: "+str(path))
-        hashes[name]=file_sha(path)
     try:
         table=read_compose(directory)
     except Exception as exc:
@@ -125,23 +165,57 @@ def _read_native_table(directory, *, require_composition=True):
         any(not math.isfinite(x) or x<=0 for x in grid) or
         any(b<=a for a,b in zip(grid,grid[1:]))):
         raise ValueError("invalid native density grid")
-    if table.nT>1 or table.nYq>1 or abs(table.temperature_mev)>1e-12:
+    if (table.nT>1 or table.nYq>1 or not math.isfinite(table.temperature_mev)
+            or abs(table.temperature_mev)>1e-12):
         raise ValueError("native generator returned an unexpected thermodynamic slice")
-    current_names=tuple(name for name in NATIVE_FILES if
-                        name!="eos.compo" or require_composition or (directory/name).exists())
-    if current_names!=names or hashes!={name:file_sha(directory/name) for name in names}:
-        raise ValueError("native output changed during readback")
-    return grid,hashes,check_consistency(table,verbose=False)
+    return grid,check_consistency(table,verbose=False)
 
 def _same_grid(actual,expected,label):
     if len(actual)!=len(expected) or any(
             not math.isclose(a,b,rel_tol=5e-13,abs_tol=0.) for a,b in zip(actual,expected)):
         raise ValueError(label+" density grid differs from the request")
 
+def _same_json(left, right):
+    # Python's dict equality would allow e.g. native_readback=true to become 1.
+    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
+
+
+def _check_dispatch(dispatch, output, request, result, result_sha, hashes):
+    """Old records may lack fields, but every supplied seal remains binding."""
+    current = dispatch.get("schema") == DISPATCH_SCHEMA
+    if current or "request_sha256" in dispatch:
+        path = output.parent / "request.nml"
+        if not path.is_file() or file_sha(path) != dispatch.get("request_sha256"):
+            raise ValueError("request.nml differs from DISPATCH.json seal")
+    if current and not _same_json(dispatch.get("request"), request):
+        raise ValueError("request differs from DISPATCH.json seal")
+    if "evidence" not in dispatch:
+        # The initial native readback happens before a successful receipt exists.
+        if current and dispatch.get("status") != "RUNNING":
+            raise ValueError("missing DISPATCH.json evidence")
+        return
+    seal = dispatch["evidence"]
+    if not isinstance(seal, dict):
+        raise ValueError("native generation seal must be an object: DISPATCH.json")
+    if current and (dispatch.get("status") != "REQUESTED_ROWS_NATIVE_VERIFIED" or
+                    any(type(dispatch.get(k)) is not int or dispatch[k] != 0
+                        for k in ("child_returncode", "returncode"))):
+        raise ValueError("unsuccessful DISPATCH.json status")
+    if current or "native_result_sha256" in seal:
+        if seal.get("native_result_sha256") != result_sha or "native_result" not in seal:
+            raise ValueError("RESULT.json differs from DISPATCH.json seal")
+        if seal.get("output_sha256") != hashes:
+            raise ValueError("native output checksum mismatch: DISPATCH.json")
+    if "native_result" in seal and not _same_json(seal["native_result"], result):
+        raise ValueError("RESULT.json differs from DISPATCH.json evidence")
+
+
 def verify_native_generation(output,request):
     output=Path(output)
-    receipt=json.loads((output/"RESULT.json").read_text())
-    if (receipt.get("backend")!="fortran" or receipt.get("model")!=request["model"] or
+    raw=(output/"RESULT.json").read_bytes()
+    receipt=json.loads(raw)
+    result_sha=hashlib.sha256(raw).hexdigest()
+    if (not isinstance(receipt,dict) or receipt.get("backend")!="fortran" or receipt.get("model")!=request["model"] or
         receipt.get("family")!=request["family"]):
         raise ValueError("native generator model/family/backend identity mismatch")
     if receipt.get("status")!="REQUESTED_ROWS_NATIVE_VERIFIED":
@@ -151,9 +225,18 @@ def verify_native_generation(output,request):
     rows=receipt.get("rows")
     if not isinstance(rows,int) or isinstance(rows,bool) or rows<3:
         raise ValueError("invalid native row count")
+    if request["family"]=="tf" or "held_nodes" in receipt:
+        if type(receipt.get("held_nodes")) is not int or receipt["held_nodes"]!=0:
+            raise ValueError("unresolved native density support")
+    if request["family"]=="tf" or "meshes" in receipt:
+        if not _same_json(receipt.get("meshes"),request.get("resolutions",[])):
+            raise ValueError("native meshes differ from the request")
+    if receipt.get("lower_crust_segments",False) is not request.get("include_lower_crust",False):
+        raise ValueError("lower crust segments differ from the request")
     needs_composition=(request["family"]!="primary_crust" or
                        request["contract"].get("requires_composition",request["model"]=="BPS1971_sequence"))
-    grid,hashes,checks=_read_native_table(output,require_composition=needs_composition)
+    hashes=_output_hashes(output,request)
+    grid,checks=_read_native_table(output,require_composition=needs_composition)
     if rows!=len(grid):
         raise ValueError("native receipt row count differs from actual rows")
     readbacks={"generated":rows}
@@ -215,44 +298,26 @@ def verify_native_generation(output,request):
             raise ValueError("unexpected SPG transition policy")
         if not math.isclose(float(transition["n_b"]),grid[-1],rel_tol=5e-9,abs_tol=0.):
             raise ValueError("SPG endpoint differs from its transition receipt")
-        hashes["transition.json"]=file_sha(output/"transition.json")
     else:
         _same_grid(grid,request["densities"],"TF")
-        if receipt.get("meshes")!=request["resolutions"]:
-            raise ValueError("requested TF meshes not executed")
-        if receipt.get("held_nodes")!=0:
-            raise ValueError("unresolved TF density support")
         finest=None
         for mesh in request["resolutions"]:
             segment="mesh_"+str(mesh)
-            mesh_grid,mesh_hashes,mesh_checks=_read_native_table(output/segment)
+            mesh_grid,mesh_checks=_read_native_table(output/segment)
             _same_grid(mesh_grid,request["densities"],segment)
             readbacks[segment]=len(mesh_grid)
             consistency[segment]=mesh_checks
-            for name,value in mesh_hashes.items():
-                hashes[segment+"/"+name]=value
-            finest=mesh_hashes
-        if finest is None or any(hashes[name]!=finest[name] for name in NATIVE_FILES):
+            finest=segment
+        if finest is None or any(hashes[name]!=hashes[finest+"/"+name] for name in NATIVE_FILES):
             raise ValueError("main TF table differs from the highest requested mesh")
     if request.get("include_lower_crust"):
-        if receipt.get("lower_crust_segments") is not True:
-            raise ValueError("requested lower crust not generated")
         segments=json.loads((output/"crust_segments.json").read_text())
         if segments.get("cross_segment_interpolation")!="UNAPPROVED":
             raise ValueError("missing explicit cross-segment support contract")
-        hashes["crust_segments.json"]=file_sha(output/"crust_segments.json")
         for segment in ("outer","lower_source_fit"):
-            segment_grid,segment_hashes,segment_checks=_read_native_table(output/segment)
+            segment_grid,segment_checks=_read_native_table(output/segment)
             readbacks[segment]=len(segment_grid)
             consistency[segment]=segment_checks
-            for name,value in segment_hashes.items():
-                hashes[segment+"/"+name]=value
-    # Optional native diagnostics are evidence, never a physical acceptance gate.
-    # Hash them when present while keeping historical receipts readable.
-    for name in NATIVE_DIAGNOSTICS:
-        path=output/name
-        if path.is_file():
-            hashes[name]=file_sha(path)
     seals=[("RESULT.json",receipt)]
     # Public generation seals the verified inventory in the outer dispatcher
     # receipt. Use the structural relationship so archived runs remain movable.
@@ -261,10 +326,9 @@ def verify_native_generation(output,request):
         dispatch=json.loads(dispatch_path.read_text())
         if not isinstance(dispatch,dict):
             raise ValueError("native generation dispatch receipt must be an object")
+        _check_dispatch(dispatch,output,request,receipt,result_sha,hashes)
         if "evidence" in dispatch:
             seals.append(("DISPATCH.json",dispatch["evidence"]))
-        # The first verification runs while DISPATCH is RUNNING, before the
-        # evidence field exists. Historical unsealed receipts also stay readable.
     for seal_name,seal in seals:
         if not isinstance(seal,dict):
             raise ValueError("native generation seal must be an object: "+seal_name)
@@ -283,6 +347,9 @@ def verify_native_generation(output,request):
         if any(expected_hashes.get(k)!=v for k,v in hashes.items()
                if k not in NATIVE_DIAGNOSTICS or k in expected_hashes):
             raise ValueError("native output checksum mismatch: "+seal_name)
-    return {"rows":rows,"native_directory":str(output),"backend":"fortran",
-            "native_result":receipt,"native_frontend_readback":readbacks,
-            "output_sha256":hashes,"native_consistency":consistency}
+    evidence={"rows":rows,"native_directory":str(output),"backend":"fortran",
+              "native_result":receipt,"native_result_sha256":result_sha,
+              "native_frontend_readback":readbacks,
+              "output_sha256":hashes,"native_consistency":consistency}
+    assert_output_unchanged(output,request,evidence)
+    return evidence

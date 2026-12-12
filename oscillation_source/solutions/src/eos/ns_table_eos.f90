@@ -24,7 +24,7 @@ module ns_table_eos
       0.062253523938647892863_wp, 0.027152459411754094852_wp ]
     type, private :: pchip_cell_t
         real(wp) :: u0=0._wp, h=0._wp, a0=0._wp, a1=0._wp, a2=0._wp, a3=0._wp
-        real(wp) :: min_dg_du=0._wp
+        real(wp) :: min_dg_du=0._wp, right_slope=0._wp
         logical :: ready=.false.
     end type
     type, public :: table_audit_t
@@ -53,25 +53,56 @@ contains
         real(wp),allocatable::slopes(:),logn(:)
         real(wp)::pred,scale,trap,dp,g0,g1,err
         integer::i
+        ! Conservative arithmetic envelope on the numeric SI columns. With
+        ! magnitudes in [1/M,M], mu >= O(1/M), n <= O(M**2), and 1/chi
+        ! <= O(M**2/min(delta u)), dn/dmu can scale as M**5/min(delta u).
+        ! Reserve two mantissas of exponent headroom for divided differences.
+        integer,parameter::max_exp=(maxexponent(1._wp)-2*digits(1._wp))/5
         audit=table_audit_t()
         if(.not.raw%ready.or.raw%n<2) then
             call fail_status(status,NS_UNINITIALIZED,'implementation','normalized table is not loaded');return
+        end if
+        if (.not.allocated(raw%pressure_pa).or..not.allocated(raw%energy_j_m3).or. &
+            .not.allocated(raw%n_b_m3).or..not.allocated(raw%mu_j)) then
+            call fail_status(status,NS_INVALID_INPUT,'data','missing normalized table columns');return
+        end if
+        if (any([size(raw%pressure_pa),size(raw%energy_j_m3),size(raw%n_b_m3),size(raw%mu_j)]/=raw%n)) then
+            call fail_status(status,NS_INVALID_INPUT,'data','normalized table column length mismatch');return
         end if
         audit%row_count=raw%n; audit%interval_count=raw%n-1
         audit%mu_strict_increasing=.true.; audit%pressure_strict_increasing=.true.
         audit%g_strict_increasing=.true.
         do i=1,raw%n
-            pred=raw%mu_j(i)*raw%n_b_m3(i)-raw%pressure_pa(i)
-            scale=max(abs(raw%energy_j_m3(i)),tiny(1._wp))
-            audit%raw_energy_closure_max_rel=max(audit%raw_energy_closure_max_rel,abs(pred-raw%energy_j_m3(i))/scale)
+            if (.not.all(ieee_is_finite([raw%pressure_pa(i),raw%energy_j_m3(i),raw%n_b_m3(i),raw%mu_j(i)]))) then
+                call fail_status(status,NS_NONFINITE_INPUT,'data','nonfinite normalized table coordinate');return
+            end if
+            if (min(raw%pressure_pa(i),raw%energy_j_m3(i),raw%n_b_m3(i),raw%mu_j(i))<=0._wp) then
+                call fail_status(status,NS_INVALID_INPUT,'data','nonpositive normalized table coordinate');return
+            end if
+            if (raw%energy_j_m3(i)<=raw%pressure_pa(i)) then
+                call fail_status(status,NS_MATCHING_INCONSISTENT,'physics','epsilon-P must be positive');return
+            end if
+            if (any(abs(exponent([raw%pressure_pa(i),raw%energy_j_m3(i), &
+                                 raw%n_b_m3(i),raw%mu_j(i)]))>max_exp)) then
+                call fail_status(status,NS_RANGE_ERROR,'numerics','SI columns exceed safe EOS arithmetic range');return
+            end if
+            pred=raw%mu_j(i)*raw%n_b_m3(i)
+            scale=raw%energy_j_m3(i)+raw%pressure_pa(i)
+            if (abs(pred-scale)>scale) then
+                call fail_status(status,NS_MATCHING_INCONSISTENT,'physics','invalid source Euler product');return
+            end if
+            audit%raw_energy_closure_max_rel=max(audit%raw_energy_closure_max_rel,abs(pred-scale)/scale)
         end do
+        if (any(raw%n_b_m3(2:)<=raw%n_b_m3(:raw%n-1))) then
+            call fail_status(status,NS_MATCHING_INCONSISTENT,'physics','source density must increase');return
+        end if
         do i=1,raw%n-1
             if(raw%mu_j(i+1)<=raw%mu_j(i)) audit%mu_strict_increasing=.false.
             if(raw%pressure_pa(i+1)<=raw%pressure_pa(i)) audit%pressure_strict_increasing=.false.
             g0=raw%energy_j_m3(i)-raw%pressure_pa(i)
             g1=raw%energy_j_m3(i+1)-raw%pressure_pa(i+1)
             if(g1<=g0) audit%g_strict_increasing=.false.
-            trap=0.5_wp*(raw%n_b_m3(i)+raw%n_b_m3(i+1))*(raw%mu_j(i+1)-raw%mu_j(i))
+            trap=(0.5_wp*raw%n_b_m3(i)+0.5_wp*raw%n_b_m3(i+1))*(raw%mu_j(i+1)-raw%mu_j(i))
             dp=raw%pressure_pa(i+1)-raw%pressure_pa(i)
             scale=max(abs(trap),abs(dp),tiny(1._wp))
             audit%raw_trapezoid_first_law_max_rel=max(audit%raw_trapezoid_first_law_max_rel,abs(trap-dp)/scale)
@@ -103,7 +134,12 @@ contains
                              audit%g_strict_increasing.and.audit%mu_strict_increasing
         if(audit%fully_admitted) then
             call integrate_all_density(raw,cells,logn,status)
-            if(.not.is_ok(status)) return
+            if(.not.is_ok(status)) then
+                audit%fully_admitted=.false.
+                audit%admitted_intervals=0; audit%rejected_intervals=raw%n-1
+                audit%first_rejected_interval=1
+                return
+            end if
             do i=1,raw%n
                 err=abs(exp(logn(i))/raw%n_b_m3(i)-1._wp)
                 audit%reconstructed_n_max_rel=max(audit%reconstructed_n_max_rel,err)
@@ -118,7 +154,6 @@ contains
         type(table_audit_t),intent(out)::audit
         type(status_t),intent(out)::status
         real(wp),allocatable::slopes(:)
-        integer::i
         model=table_eos_t()
         call audit_table_eos(raw,audit,status)
         if(.not.is_ok(status)) return
@@ -129,12 +164,8 @@ contains
         end if
         call construct_pchip(raw,model%p_cells,slopes,status)
         if(.not.is_ok(status)) return
-        call integrate_all_density(raw,model%p_cells,model%logn_knots,status)
+        call integrate_all_density(raw,model%p_cells,model%logn_knots,status,model%mu_knots)
         if(.not.is_ok(status)) return
-        allocate(model%mu_knots(raw%n))
-        do i=1,raw%n
-            model%mu_knots(i)=(raw%energy_j_m3(i)+raw%pressure_pa(i))/exp(model%logn_knots(i))
-        end do
         if(any(.not.ieee_is_finite(model%mu_knots)).or.any(model%mu_knots<=0._wp)) then
             call fail_status(status,NS_NONFINITE_RESULT,'numerics','reconstructed chemical potential is invalid')
             model=table_eos_t();return
@@ -163,8 +194,12 @@ contains
             call fail_status(status,NS_INVALID_INPUT,'data','pressure must be positive for log-pressure interpolation');return
         end if
         u=log(raw%pressure_pa); g=raw%energy_j_m3-raw%pressure_pa
-        h=u(2:)-u(:n-1); d=(g(2:)-g(:n-1))/h
-        if(any(h<=0._wp).or.any(d<=0._wp)) then
+        h=u(2:)-u(:n-1)
+        if(any(h<=sqrt(epsilon(1._wp))*max(1._wp,abs(u(2:)),abs(u(:n-1))))) then
+            call fail_status(status,NS_STAGNATION,'numerics','pressure knots unresolved in log pressure');return
+        end if
+        d=(g(2:)-g(:n-1))/h
+        if(any(d<=0._wp)) then
             call fail_status(status,NS_MATCHING_INCONSISTENT,'physics','P and epsilon-P must be strictly increasing');return
         end if
         if(n==2) then
@@ -187,6 +222,7 @@ contains
         do i=1,n-1
             cells(i)%u0=u(i); cells(i)%h=h(i)
             cells(i)%a0=g(i); cells(i)%a1=h(i)*slopes(i)
+            cells(i)%right_slope=slopes(i+1)
             cells(i)%a2=3._wp*(g(i+1)-g(i))-h(i)*(2._wp*slopes(i)+slopes(i+1))
             cells(i)%a3=2._wp*(g(i)-g(i+1))+h(i)*(slopes(i)+slopes(i+1))
             cells(i)%min_dg_du=min_derivative(cells(i))
@@ -205,7 +241,7 @@ contains
         c0=cell%a1/cell%h
         c1=2._wp*cell%a2/cell%h
         c2=3._wp*cell%a3/cell%h
-        vmin=min(c0,c0+c1+c2)
+        vmin=min(c0,cell%right_slope)
         if(c2>0._wp) then
             t=-c1/(2._wp*c2)
             if(t>0._wp.and.t<1._wp) vmin=min(vmin,c0+c1*t+c2*t*t)
@@ -223,15 +259,40 @@ contains
         if(gu<0._wp.and.gu>-512._wp*epsilon(1._wp)*max(abs(g),1._wp)) gu=0._wp
     end subroutine eval_cell
 
-    subroutine integrate_all_density(raw,cells,logn,status)
+    subroutine integrate_all_density(raw,cells,logn,status,mu_knots)
         type(normalized_table_t),intent(in)::raw
         type(pchip_cell_t),intent(in)::cells(:)
         real(wp),allocatable,intent(out)::logn(:)
         type(status_t),intent(out)::status
+        real(wp),allocatable,optional,intent(out)::mu_knots(:)
+        real(wp)::mu0,mu,increment,total,correction,addend,next_sum,prev_mu,prev_n,n
         integer::i
         allocate(logn(raw%n)); logn(1)=log(raw%n_b_m3(1))
+        mu0=(raw%energy_j_m3(1)+raw%pressure_pa(1))/raw%n_b_m3(1)
+        prev_mu=mu0;prev_n=raw%n_b_m3(1)
+        if(present(mu_knots)) then
+            allocate(mu_knots(raw%n));mu_knots(1)=mu0
+        end if
+        total=0._wp;correction=0._wp
         do i=1,raw%n-1
-            logn(i+1)=logn(i)+integrate_log_density(cells(i),cells(i)%u0,cells(i)%u0+cells(i)%h)
+            increment=integrate_log_mu(cells(i),cells(i)%u0,log(raw%pressure_pa(i+1)),0)
+            if(increment<=0._wp) then
+                call fail_status(status,NS_STAGNATION,'numerics','first-law panel is unresolved');return
+            end if
+            ! Compensate dimensionless increments before applying the SI anchor.
+            addend=increment-correction;next_sum=total+addend
+            correction=(next_sum-total)-addend;total=next_sum
+            if(total>=log(huge(1._wp))-max(0._wp,log(mu0))) then
+                call fail_status(status,NS_RANGE_ERROR,'numerics','first-law reconstruction overflows');return
+            end if
+            mu=mu0*exp(total)
+            n=(raw%energy_j_m3(i+1)+raw%pressure_pa(i+1))/mu
+            if(mu<=prev_mu.or.n<=prev_n) then
+                call fail_status(status,NS_STAGNATION,'numerics','first-law knots are not strictly increasing');return
+            end if
+            prev_n=n;prev_mu=mu
+            logn(i+1)=log(n)
+            if(present(mu_knots))mu_knots(i+1)=mu
             if(.not.ieee_is_finite(logn(i+1))) then
                 call fail_status(status,NS_NONFINITE_RESULT,'numerics','first-law density quadrature is nonfinite');return
             end if
@@ -239,30 +300,37 @@ contains
         call clear_status(status)
     end subroutine integrate_all_density
 
-    pure real(wp) function integrate_log_density(cell,ua,ub) result(value)
+    ! Integrate d ln(mu)/du=P/(2P+g). Limit both log-pressure span and
+    ! enthalpy-density ratio, since a narrow cell may still be very steep.
+    recursive pure real(wp) function integrate_log_mu(cell,ua,ub,depth) result(value)
         type(pchip_cell_t),intent(in)::cell
         real(wp),intent(in)::ua,ub
-        real(wp)::mid,half,up,um,gp,gm,dgp,dgm,pp,pm,fp,fm
+        integer,intent(in)::depth
+        real(wp)::mid,half,gp,gm,dg,pp,pm,fp,fm,left,right
         integer::j
         value=0._wp
-        if(ub==ua) return
-        mid=0.5_wp*(ua+ub); half=0.5_wp*(ub-ua)
+        if(ub==ua)return
+        mid=0.5_wp*(ua+ub);half=0.5_wp*(ub-ua)
+        call eval_cell(cell,ua,gm,dg)
+        call eval_cell(cell,ub,gp,dg)
+        if (ub-ua>1._wp.or.exp(ub)+0.5_wp*gp>2._wp*exp(ua)+gm) then
+            value=-1._wp
+            if(depth>=63.or.mid<=ua.or.mid>=ub)return
+            left=integrate_log_mu(cell,ua,mid,depth+1)
+            if(left<0._wp)return
+            right=integrate_log_mu(cell,mid,ub,depth+1)
+            if(right<0._wp)return
+            value=left+right
+            return
+        end if
         do j=1,8
-            up=mid+half*gl_x(j); um=mid-half*gl_x(j)
-            call integrand(up,fp)
-            call integrand(um,fm)
+            pp=exp(mid+half*gl_x(j));pm=exp(mid-half*gl_x(j))
+            call eval_cell(cell,mid+half*gl_x(j),gp,dg)
+            call eval_cell(cell,mid-half*gl_x(j),gm,dg)
+            fp=pp/(2._wp*pp+gp);fm=pm/(2._wp*pm+gm)
             value=value+half*gl_w(j)*(fp+fm)
         end do
-    contains
-        pure subroutine integrand(u,f)
-            real(wp),intent(in)::u
-            real(wp),intent(out)::f
-            real(wp)::g,gu,p
-            call eval_cell(cell,u,g,gu)
-            p=exp(u)
-            f=(p+gu)/(2._wp*p+g)
-        end subroutine integrand
-    end function integrate_log_density
+    end function integrate_log_mu
 
     subroutine eos_table_at_pressure(model,p_pa,side,state,status)
         type(table_eos_t),intent(in)::model
@@ -270,7 +338,7 @@ contains
         integer,intent(in)::side
         type(eos_state_t),intent(out)::state
         type(status_t),intent(out)::status
-        real(wp)::u,g,gu,eps,lnn,n,mu,chi
+        real(wp)::u,g,gu,eps,increment,n,mu,chi
         integer::i
         call clear_eos_state(state)
         if(.not.model%ready) then
@@ -287,9 +355,23 @@ contains
         end if
         i=locate_pressure(model,p_pa); u=log(p_pa)
         call eval_cell(model%p_cells(i),u,g,gu)
-        eps=p_pa+g
-        lnn=model%logn_knots(i)+integrate_log_density(model%p_cells(i),model%p_cells(i)%u0,u)
-        n=exp(lnn); mu=(eps+p_pa)/n
+        if (p_pa==model%raw%pressure_pa(i+1)) then
+            eps=model%raw%energy_j_m3(i+1);mu=model%mu_knots(i+1)
+            gu=model%p_cells(i)%right_slope
+            n=(eps+p_pa)/mu
+        else if (p_pa==model%raw%pressure_pa(i)) then
+            eps=model%raw%energy_j_m3(i);mu=model%mu_knots(i)
+            n=(eps+p_pa)/mu
+            if(i==1)n=model%raw%n_b_m3(1)
+        else
+            eps=p_pa+g
+            increment=integrate_log_mu(model%p_cells(i),model%p_cells(i)%u0,u,0)
+            if(increment<0._wp) then
+                call fail_status(status,NS_STAGNATION,'numerics','partial first-law panel unresolved');return
+            end if
+            mu=model%mu_knots(i)*exp(increment)
+            n=(eps+p_pa)/mu
+        end if
         chi=p_pa/(p_pa+gu)
         if(.not.all(ieee_is_finite([eps,n,mu,chi])).or.min(eps,n,mu,chi)<=0._wp.or.chi>1._wp) then
             call fail_status(status,NS_NONFINITE_RESULT,'numerics','direct EOS interpolation produced invalid thermodynamics');return
@@ -305,9 +387,8 @@ contains
         type(eos_state_t),intent(out)::state
         real(wp),intent(out)::dn_dmu
         type(status_t),intent(out)::status
-        type(eos_state_t)::trial
-        real(wp)::lo,hi,mid,dummy,tol
-        integer::k
+        real(wp)::lo,hi,mid,inc,target,p
+        integer::k,i,j,m
         call clear_eos_state(state); dn_dmu=0._wp
         if(.not.model%ready) then
             call fail_status(status,NS_UNINITIALIZED,'implementation','direct table EOS is not initialized');return
@@ -318,24 +399,53 @@ contains
         if(mu_j<model%mu_knots(1).or.mu_j>model%mu_knots(model%raw%n)) then
             call fail_status(status,NS_OUT_OF_DOMAIN,'physics','chemical-potential query outside table domain');return
         end if
-        lo=model%raw%pressure_pa(1); hi=model%raw%pressure_pa(model%raw%n)
-        do k=1,80
-            mid=lo+0.5_wp*(hi-lo)
-            call eos_table_at_pressure(model,mid,SIDE_REGULAR,trial,status)
-            if(.not.is_ok(status)) return
-            if(trial%mu_j<mu_j) then
-                lo=mid
+        i=1;j=model%raw%n
+        do while(j-i>1)
+            m=(i+j)/2
+            if(mu_j<model%mu_knots(m))then
+                j=m
             else
-                hi=mid
+                i=m
             end if
-            if(hi-lo<=8._wp*epsilon(1._wp)*max(abs(mid),tiny(1._wp))) exit
         end do
-        mid=lo+0.5_wp*(hi-lo)
-        call eos_table_at_pressure(model,mid,side,state,status)
+        if (mu_j==model%mu_knots(i)) then
+            p=model%raw%pressure_pa(i)
+        else if (mu_j==model%mu_knots(j)) then
+            p=model%raw%pressure_pa(j)
+        else
+            lo=model%p_cells(i)%u0;hi=log(model%raw%pressure_pa(j))
+            ! The atanh identity preserves close pairs but loses digits
+            ! near unity in its argument for widely separated mu.
+            if (model%mu_knots(i)<0.5_wp*mu_j) then
+                target=log(mu_j)-log(model%mu_knots(i))
+            else
+                target=2._wp*atanh((mu_j-model%mu_knots(i))/(mu_j+model%mu_knots(i)))
+            end if
+            do k=1,80
+                mid=lo+0.5_wp*(hi-lo)
+                if(mid==lo.or.mid==hi)exit
+                inc=integrate_log_mu(model%p_cells(i),model%p_cells(i)%u0,mid,0)
+                if(inc<0._wp) then
+                    call fail_status(status,NS_STAGNATION,'numerics','inverse first-law panel unresolved');return
+                end if
+                if(inc<target) then
+                    lo=mid
+                else
+                    hi=mid
+                end if
+            end do
+            p=max(model%raw%pressure_pa(i),min(model%raw%pressure_pa(j),exp(lo+.5_wp*(hi-lo))))
+        end if
+        call eos_table_at_pressure(model,p,side,state,status)
         if(.not.is_ok(status)) return
+        if (abs(state%mu_j-mu_j)>2.e-12_wp*mu_j) then
+            call clear_eos_state(state)
+            call fail_status(status,NS_STAGNATION,'numerics','chemical-potential inverse is unresolved');return
+        end if
         ! First-law closure gives dmu/dP=1/n and hence dn/dmu=n^2/[chi(epsilon+P)].
-        dn_dmu=state%n_b_m3**2/(state%chi*(state%energy_j_m3+state%pressure_pa))
+        dn_dmu=(state%n_b_m3/state%mu_j)/state%chi
         if(.not.ieee_is_finite(dn_dmu).or.dn_dmu<=0._wp) then
+            call clear_eos_state(state);dn_dmu=0._wp
             call fail_status(status,NS_NONFINITE_RESULT,'numerics','dn/dmu is invalid');return
         end if
         call clear_status(status)

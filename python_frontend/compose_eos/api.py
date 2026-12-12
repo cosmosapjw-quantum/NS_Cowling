@@ -1037,92 +1037,80 @@ def fill_density_gap(data: EOSData, n_fill: int = 60, fit_points: int = 12, *,
 
 
 def select_slice(data: EOSData, iT: int, iYq: int) -> EOSData:
-    """Materialize the (iT, iYq) cell of the full multidim thermo tensor into a
-    1D cold-slice EOSData view.
+    """Select a materialized thermodynamic cell by one-based local indices.
 
-    E390-10B phase 1: the data model carries an optional q_full tensor of shape
-    (nT, nYq, n, 7) and q_extra_full of shape (nT, nYq, n, nadd_max). When a
-    caller has populated q_full (e.g. a future multidim reader), select_slice
-    copies the chosen cell into the 1D Q1..Q7 / q_extra surface and returns a
-    new EOSData with selected_iT/selected_iYq recorded. This bridges the tensor
-    to the cold-slice surface API that M3-M6 and the app commands consume,
-    without changing their call sites.
-
-    Convention: iT/iYq are 1-based cell indices into the (nT, nYq) axes,
-    matching the Fortran select_slice subroutine. The caller is responsible
-    for converting any 0-based CompOSE axis labels to 1-based before calling.
-
-    Raises ValueError if q_full is not materialized on `data` (the cold-slice
-    reader and most production paths leave it empty by design), or if the
-    indices are out of range, or if the tensor shape is inconsistent.
+    The returned surface has the original CompOSE row labels and physical
+    coordinates. A change of cell cannot transport single-cell composition.
+    Historical synthetic tensors without axis declarations support index-only
+    access; an unknown changed coordinate is NaN, never the previous value.
+    This operation does not qualify the result as a cold barotrope.
     """
     import numpy as np
+    from .eos_data import _check_axis, _selected_local
+
     q_full = np.asarray(data.q_full)
-    if q_full.size == 0:
-        raise ValueError(
-            "q_full is not materialized on this EOSData; select_slice requires a "
-            "multidim tensor populated by a multidim reader (E390-10B phase 2+). "
-            "Cold-slice readers leave q_full empty by design."
-        )
-    # q_full has shape (nT, nYq, 7, n), matching the Fortran eos_data_t storage
-    # order q_full(nT,nYq,7,n) so the select_slice copy q(:,n)=q_full(iT,iYq,:,n)
-    # is a contiguous rank-2 slice.
-    if q_full.ndim != 4 or q_full.shape[2] != 7 or q_full.shape[3] != data.n:
-        raise ValueError(
-            f"q_full has shape {q_full.shape}; expected (nT, nYq, 7, n) = "
-            f"({data.nT}, {data.nYq}, 7, {data.n})"
-        )
+    if not q_full.size:
+        raise ValueError("q_full is not materialized on this EOSData")
+    if q_full.ndim != 4 or q_full.shape[2:] != (7, data.n):
+        raise ValueError(f"q_full has shape {q_full.shape}; expected (nT, nYq, 7, n)")
     nT, nYq, _, n = q_full.shape
-    if nT != data.nT or nYq != data.nYq:
-        raise ValueError(
-            f"q_full axis lengths {nT}x{nYq} disagree with data.nT={data.nT}, "
-            f"data.nYq={data.nYq}"
-        )
-    if iT < 1 or iT > nT or iYq < 1 or iYq > nYq:
-        raise ValueError(
-            f"iT/iYq out of range: iT={iT} (1..{nT}), iYq={iYq} (1..{nYq})"
-        )
-    # Composition (Iphase, abundances, presence masks and closure applicability)
-    # is currently materialized only for the first selected (T,Yq) cell. Until
-    # matching full composition tensors exist, selecting another thermodynamic
-    # cell would silently pair it with stale composition metadata.
-    if (data.composition_file_present or data.composition_available) and (iT != 1 or iYq != 1):
-        raise ValueError(
-            "composition is materialized only for slice (iT=1, iYq=1); "
-            "selecting another tensor cell requires full multidimensional "
-            "composition support"
-        )
-    # copy the chosen cell into the 1D Q surface. q_full[iT-1, iYq-1] has shape
-    # (7, n); transpose to (n, 7) so column k -> Q{k+1}.
-    cell = q_full[iT - 1, iYq - 1, :, :]  # shape (7, n)
-    qe_full = np.asarray(data.q_extra_full)
+    if (nT, nYq) != (data.nT, data.nYq):
+        raise ValueError(f"q_full axis lengths {nT}x{nYq} disagree with data.nT={data.nT}, data.nYq={data.nYq}")
+    if any(isinstance(k, (bool, np.bool_)) or not isinstance(k, (int, np.integer)) for k in (iT, iYq)):
+        raise ValueError("iT/iYq must be integer cell indices")
+    iT, iYq = int(iT), int(iYq)
+    if not (1 <= iT <= nT and 1 <= iYq <= nYq):
+        raise ValueError(f"iT/iYq out of range: iT={iT} (1..{nT}), iYq={iYq} (1..{nYq})")
+
+    def axis(name, count, first, last, selected, label, scalar, target):
+        values = _check_axis(data, name)
+        current = _selected_local(count, first, last, selected)
+        if last >= first and selected != label:
+            raise ValueError(f"{name} axis selection disagrees with row label")
+        if (count == 1 or last >= first) and not np.isfinite(scalar):
+            raise ValueError(f"nonfinite {name} axis coordinate")
+        if count == 1:
+            # The singleton thermo label can differ from the grid origin.
+            return current, label, scalar
+        if last < first:
+            return current, target, scalar if target == current else np.nan
+        if target != current and not values.size:
+            raise ValueError(f"missing {name} coordinate for requested slice")
+        return current, first + target - 1, float(values[target - 1]) if values.size else scalar
+
+    old_t, label_t, temperature = axis("t", nT, data.t_first, data.t_last, data.selected_iT,
+                                       data.iT, data.temperature_mev, iT)
+    old_y, label_y, charge = axis("yq", nYq, data.yq_first, data.yq_last, data.selected_iYq,
+                                 data.iYq, data.charge_fraction_grid, iYq)
+    if (iT, iYq) != (old_t, old_y):
+        markers = ("Iphase", "row_status", "Yn_present", "Yp_present", "Ye_present",
+                   "Ymu_present", "Abar_present", "Zbar_present", "Yh_present",
+                   "C3_applicable", "C4_applicable")
+        if (data.composition_file_present or data.composition_available
+                or any(np.any(getattr(data, field)) for field in markers)):
+            raise ValueError("composition is materialized only for the original slice")
+
+    cell = q_full[iT - 1, iYq - 1]
+    if not np.all(np.isfinite(cell)):
+        raise ValueError("nonfinite thermodynamic cell")
+    extras = np.asarray(data.q_extra_full)
+    if not 0 <= data.q_extra_count <= data.nadd_max:
+        raise ValueError("invalid extra count")
+    if data.nadd_max or extras.size:
+        if extras.shape != (data.nadd_max, nT, nYq, n):
+            raise ValueError(f"q_extra_full has shape {extras.shape}; expected (nadd_max, nT, nYq, n)")
+        if not np.all(np.isfinite(extras[:, iT - 1, iYq - 1])):
+            raise ValueError("nonfinite extra cell")
+
     out = data.copy()
-    out.Q1 = cell[0, :].copy(); out.Q2 = cell[1, :].copy()
-    out.Q3 = cell[2, :].copy(); out.Q4 = cell[3, :].copy()
-    out.Q5 = cell[4, :].copy(); out.Q6 = cell[5, :].copy()
-    out.Q7 = cell[6, :].copy()
-    # extra quantities: copy the first extra-quantity slot of the chosen cell.
-    # q_extra_full has shape (nadd_max, nT, nYq, n); we read slot 0.
-    nadd = int(data.q_extra_count)
-    if qe_full.size > 0 and nadd >= 1:
-        if qe_full.ndim != 4 or qe_full.shape[0] < nadd or qe_full.shape[1] != nT \
-           or qe_full.shape[2] != nYq or qe_full.shape[3] != n:
-            raise ValueError(
-                f"q_extra_full has shape {qe_full.shape}; expected "
-                f"(nadd_max, nT, nYq, n) = (>={nadd}, {nT}, {nYq}, {n})"
-            )
-        out.q_extra = qe_full[0, iT - 1, iYq - 1, :].copy()
-    else:
-        out.q_extra = np.zeros(n, dtype=float)
-        out.q_extra_count = 0
-    out.selected_iT = iT
-    out.selected_iYq = iYq
-    # reflect the selected cell on the legacy iYq/iT fields too, so consumers
-    # that read data.iYq see the materialized cell rather than the source's
-    # first-Yq default.
-    out.iYq = iYq
-    out.iT = iT
-    # preserve the tensor on the view so a caller can select another cell
+    for index, q in enumerate(cell, 1):
+        setattr(out, f"Q{index}", q.copy())
+    out.q_extra = extras[0, iT - 1, iYq - 1].copy() if data.q_extra_count else np.zeros(n)
+    out.iT = out.selected_iT = label_t
+    out.iYq = out.selected_iYq = label_y
+    out.temperature_mev, out.charge_fraction_grid = temperature, charge
+    # Match read_compose's classification of the dimensionless Q5 column.
+    out.beta_equilibrated = bool(np.max(np.abs(out.Q5)) < 1.e-8)
     return out
 
 

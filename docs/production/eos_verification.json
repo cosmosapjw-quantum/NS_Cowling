@@ -1,0 +1,654 @@
+{
+  "baseline": "ae1378fc096cdcdb7ef2f8d3b4b25383b4758bf5",
+  "checks": {
+    "core_domain": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "result": [
+        "APR_GIBBS_ENDPOINTS   2.0439495489345874E-001  2.3738424893920132E-001",
+        "FAILURES=0"
+      ],
+      "wall_seconds": 2.136
+    },
+    "final_bench": {
+      "exit": 0,
+      "log_sha256": "4c7f61b5f527ad8d3475be7d80aa38769fdf23ce8104a4a1f6e3c14a356708c0",
+      "wall_seconds": 183.791
+    },
+    "final_oracle": {
+      "exit": 0,
+      "log_sha256": "e009943cce4f16ddc10e6d0cf51b8689058d5b377c9909135c97076acdeed0a0",
+      "wall_seconds": 6.198
+    },
+    "legacy_check": {
+      "entries": 439,
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 6.08
+    },
+    "nativeCI": {
+      "exit": 0,
+      "legacy_pytest_passed": 142,
+      "log_sha256": "25b37167adfbe50de9b30e57ea9ad013b0e5321201341d2d2e76b578f8d19d9b",
+      "matching_pytest_passed": 6,
+      "steps": [
+        "Build Fortran EOS executable",
+        "Run matching thermodynamic and interval counterexamples",
+        "Verify Maxwell physical invariance under reference reencoding",
+        "Verify SPG dilute uniform-limit classification",
+        "Run native Fortran polynomial-extrema unit tests",
+        "Run native Fortran CSS segment analytic tests",
+        "Run native Fortran DD-RMF homogeneous + beta-equilibrium tests (E390-03/M3)",
+        "Run native Fortran CLD cell reconstruction tests (E390-03/M3)",
+        "Run native Fortran Wigner-Seitz TF gas composition tests (E390-03/M3)",
+        "Run native Fortran TOV-Love + Maxwell + thermodynamic-jump tests (E390-06/M6)",
+        "Run isolated legacy EOS generator tests"
+      ],
+      "wall_seconds": 51.317,
+      "warnings": [
+        "GNU linker executable stack warning for compose_eos_spg_native.o",
+        "gfortran reports temporary arrays in native probes"
+      ],
+      "workflow": ".github/workflows/fortran-eos-ci.yml"
+    },
+    "package": {
+      "artifacts": {
+        "compose_cowling_pipeline-2.0.0-py3-none-any.whl": "ef82645109322c39c42a53abb00383b8bec2e843f4b63dfdec817d7247b77e6f",
+        "compose_cowling_pipeline-2.0.0.tar.gz": "51ea991b6854d4704f23d23ac5b1929622a4536ce6f25bcbd4f8421a765e7108"
+      },
+      "exit": 0,
+      "log_sha256": "35be29a90a57b01cf1c72151b4ed517d5b1886bee7411837b76fb8273ad9165d",
+      "wall_seconds": 4.524
+    },
+    "wheel": {
+      "exit": 0,
+      "log_sha256": "06edb80b5861d5c41ddbfbb4660f755d5308c54c01fdb5199ca62d4a1c142600",
+      "smoke": "Local pip target, checkout lookup disabled, native build from installed sources, GM_GM1 at 0.2 and 0.5 fm^-3",
+      "wall_seconds": 30.183
+    }
+  },
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "native_inputs_sha256": {
+    "fortran_eos/app/compose_eos_fortran.f90": "1f90dbef355769e05e98cb15191c2cf402f0391c4aa0079323f0c50721139409",
+    "fortran_eos/app/compose_eos_generate.f90": "000f94939b76b341be9baa85d826c2b2b7d67ab782af1b0a9d7090cc7eabf2c9",
+    "fortran_eos/app/compose_eos_import_cold_table.f90": "1d8ccf1abc5c47ca85e2d45105db8f01fd467d241fc56732647cd72ba33ad411",
+    "fortran_eos/app/nv_hf_probe.f90": "6441cc1b8642ff7b50a3e700735cb0d3a4e628ea9b7a6e7f78f686eb17229d9b",
+    "fortran_eos/app/nv_profile_generate.f90": "03ad24d1314b129cba04c0d44bfc73ceff5539c26f569f066ecdf6eb04440d7e",
+    "fortran_eos/app/nv_profile_verify.f90": "3e130fe203edbc5f9e5fbc31ff600e7a16442b1119532af62cc313ffc7cfff23",
+    "fortran_eos/app/reconstruct_public_thermo.f90": "e69453e318c3f2dc06eaf3f02e9d3fa5ce9ccc0727d7ae5fc9e530ae290baf42",
+    "fortran_eos/app/rmf_original_onepoint_components.f90": "6e817350e95486471e1ff9d8749591fab02f889b46f718820c19a78a61c3eea2",
+    "fortran_eos/app/whole_crust_kernel.f90": "bc0cc951da37b7b736a80c3c6fe69cabd8e890c45ee0de919c04e58476e71dec",
+    "fortran_eos/build.sh": "f46ba6519783a3bee5fc2a99a4534977614285c2b81016801f8b3d13204cc4b6",
+    "fortran_eos/build_support.py": "2fe48979d05a112ecd34c6d1f0be75f449415a23a0269052513ba130c79045db",
+    "fortran_eos/run-generator.sh": "211391aee0ccad9af26e5a93ee260bf0cfd768ce46ff816de634762958591111",
+    "fortran_eos/src/compose_eos_bbp_original.f90": "9a512db093a9d21b6339f5fe503e0b2c5e25a9e7df5e0ba938ba5db72af1a62f",
+    "fortran_eos/src/compose_eos_bbp_primary.f90": "31d1a939efef0d845571ab694b9feaeebe7d7eb35ec9723c0c975f944e53d242",
+    "fortran_eos/src/compose_eos_bps_primary.f90": "1b17be84a2cb9b9088e00300371a2a3bb8986ac6a8c797ccb15a814488958e2b",
+    "fortran_eos/src/compose_eos_causality.f90": "1a4a5d76b8d79ddc31bdc4d0beda6a35111ab4d97fd9f4fc9a958621cb3f77a9",
+    "fortran_eos/src/compose_eos_cld.f90": "3e516c6aafa70cbecc6648426973ea78093f0f2b1dc4b3473661b378e35d2cec",
+    "fortran_eos/src/compose_eos_component.f90": "8adb3a6819edbc80d3b5b1a072bdf5d2237222aa5b57ff4c97ffef2ebed5b04b",
+    "fortran_eos/src/compose_eos_core_domain.f90": "683ef46c86fe72a9b535dc22d0511e15c93905b3879311ef8abc3e9658930c50",
+    "fortran_eos/src/compose_eos_core_interpolation.f90": "26654e6a4d9ba221f699886c40c5c2a620cb5e91dafb305ef16419cd38b01a97",
+    "fortran_eos/src/compose_eos_core_native.f90": "a8a394c36d286b658315edb221d0038e1e4e23e946082bca9f085ce8d6e086c3",
+    "fortran_eos/src/compose_eos_cowling_dvode.f90": "a72fb3fb0f72da47ef41a08751749047af55f49970cf7e1c671af4b7617b9786",
+    "fortran_eos/src/compose_eos_cowling_error_budget.f90": "d3f2456fb1ea51b4d599a79e9124309edbd8475ba8a73b6a7d799b1d8c47cb1a",
+    "fortran_eos/src/compose_eos_cowling_extended_branch.f90": "c83a644241c778ded81503c168f87f86b2a480967c00f4c366bf853de5af9950",
+    "fortran_eos/src/compose_eos_cowling_mode_nodes.f90": "bd6bfc9b31b20f15a3baa6193866a6d07502bac2301eff6e81f383bf0b70f2a7",
+    "fortran_eos/src/compose_eos_cowling_mode_overlap.f90": "14f6653cf1c63b99169f903fda6c7776e7abb767a30ea0a4b28441beeabcf125",
+    "fortran_eos/src/compose_eos_cowling_pchip.f90": "66d23a0903fd1073582379ad49e9a35f4fe539c9e01b7db36653f7b91b66ec9a",
+    "fortran_eos/src/compose_eos_cowling_sharp_root.f90": "8a0eb7213cb0bf55b234785169d6a9694713cb060d50525a5cfa1422e485abbc",
+    "fortran_eos/src/compose_eos_cowling_sharp_source_root.f90": "b8c71a184e7d9488bc7399bc0a3ce5544c496869f1d6b9635acd70bcb00e65a4",
+    "fortran_eos/src/compose_eos_cowling_source_exact.f90": "b9cf08d25b5a63389159ace96efd2ce5d62c671e86b497445b53874ce467f4fd",
+    "fortran_eos/src/compose_eos_cowling_source_scan.f90": "b0a5aeda995b0658261b3d4091975fa41250fdef9826aed69c9cfdbc187bf7f5",
+    "fortran_eos/src/compose_eos_cowling_tov_dvode.f90": "4718a9148fd3c2b537727ef0925cec40407489212c1bec6c447251c49a479617",
+    "fortran_eos/src/compose_eos_cowling_tov_geometry.f90": "f1a54fb006b01a5885eb4b232d985cd5c89cfc6b8eb0952d028199a9f91470c3",
+    "fortran_eos/src/compose_eos_cowling_tov_two_phase_sweep.f90": "8ee97c2159bd6c87c365ff903cc65a2fffe36ccf35f37b9f49e938443cee8429",
+    "fortran_eos/src/compose_eos_crust_attachment.f90": "c4dd6f0762fad107997f31c0ae3b1ea39c1cb10ed6f2b80813c13ba38b8955c2",
+    "fortran_eos/src/compose_eos_css.f90": "e6503450f4b0325f71170e21cd6af6a568b2220bd53dea7cb6c7985b415cf7d1",
+    "fortran_eos/src/compose_eos_gdfm_native.f90": "bbc04dc8708bb43f27801bc2f582db61b2845c2547bec9ed7c401d989450b147",
+    "fortran_eos/src/compose_eos_io.f90": "c7f747053342660f3dd1c7b68b35548fe4daf7f8c19d1e28bffee15b6a335abc",
+    "fortran_eos/src/compose_eos_lower_crust_native.f90": "56056c76bfcd66a6b36ae5bdd5e016494547d955f296030237fd9705540ba6b5",
+    "fortran_eos/src/compose_eos_matching.f90": "b83cfb54105a0e2fa7682909d4808eeb12c928e456c3fa1903cf699693acfe03",
+    "fortran_eos/src/compose_eos_myers1966.f90": "2e54ddb9b73895da8524b552a599fb1b9b7c100528cbd8d3c0778859438bd797",
+    "fortran_eos/src/compose_eos_nv_dme.f90": "27477ef266ee3a9a67e716daebf1e0404510099ad67c3eeca25e44fd2c8ef9f0",
+    "fortran_eos/src/compose_eos_nv_hf.f90": "69c3ecd5ab5e045c4fa0157759701e68b4897a20bb8fdb903764faaef8f72946",
+    "fortran_eos/src/compose_eos_nv_original.f90": "81e0fcd0cf7976304a275911d70ded17a613b68cc403d3fd33a973f26b1856bf",
+    "fortran_eos/src/compose_eos_nv_primary.f90": "672c4bd5f3aa47a22f8faca1446b5861f48ae3ac1c81896a9e5c0c5ef04c096d",
+    "fortran_eos/src/compose_eos_nv_uniform_branch.f90": "b450169837eaa7b4fba64a5384b0812badb06bf7436dfead5c398cb75d930efd",
+    "fortran_eos/src/compose_eos_optimize_native.f90": "ac9f7e1cedd3a0cc5823a9f5e85ea82a5a06549a715d2f8d619b167bbb6a78f5",
+    "fortran_eos/src/compose_eos_phase_transition.f90": "861d10ea8771b2b6b6e85e457719aa068a9b1b96e05950172801a794f66119e6",
+    "fortran_eos/src/compose_eos_reconstruct.f90": "be26160a1e89a7e8ecde3dc006704002480786a1dd8880f7428554c0f67f8eef",
+    "fortran_eos/src/compose_eos_rmf.f90": "5e3b682f245f244370c1506c9fe1a03d4691d26786e3606d6580d1c17ed9497a",
+    "fortran_eos/src/compose_eos_source_sampling.f90": "937510abe356aa602ccc8880669f5582642cc397e8717c3d96b0f6387531105e",
+    "fortran_eos/src/compose_eos_source_state.f90": "a8b3cd635f3a5f3ca7d0beb85d72499baaafb551abbfa41a48842e50ee6731c7",
+    "fortran_eos/src/compose_eos_spatial_tf.f90": "32f89d3597c5d5a966e5ec6f17e6455f8666dd79910c5e5ad3d241f3701f3711",
+    "fortran_eos/src/compose_eos_spg_native.f90": "ac02b84295210037de44d3a34d0d90f32c9f1e6e3001638ff0bc609b96ec2dbc",
+    "fortran_eos/src/compose_eos_tf_models.f90": "6f226cf27ae6902f1eec57c2c2e9ef8385024b3e0190e0403437466150dacf7b",
+    "fortran_eos/src/compose_eos_tov.f90": "65bc251401d13dc8146f0eefd6cff9f6fba5fe7129a73ff1dff766fa2a029ca8",
+    "fortran_eos/src/compose_eos_types.f90": "46fea3b99e0703637884ceead5ceea5e4d3ff3b83929def5d4d9d05ecf87f39b",
+    "fortran_eos/src/compose_eos_verify.f90": "de5692d5f4e4c122f4ff01aa31abc84db7c827a31bd077c136d80738e431eaf1",
+    "fortran_eos/src/compose_eos_wigner_seitz.f90": "7a5ca828f08e1c66780079923db8c7a7dfbdf79335fbf53d3f26107763a28aa0",
+    "fortran_eos/vendor/odepack/PROVENANCE.md": "91c50cf34b473c188d77a7ccf8b2346e8c0ad755953c3cd474f2c1ebfffea54f",
+    "fortran_eos/vendor/odepack/dgbfa.f": "5aa49203557431ba5dd15719985c9d31915f936f2e34d5e30afd467326071873",
+    "fortran_eos/vendor/odepack/dgbsl.f": "f46ceaa18dd52ded3257b9e1a94a85786835ec9af21c7ca3f83687f2d4b13ddf",
+    "fortran_eos/vendor/odepack/dgefa.f": "764bd0a87dba77464eeac5c232a264b9de0aee192c8db152799b939579d95317",
+    "fortran_eos/vendor/odepack/dgesl.f": "2ef2289c6cb929825fff0fc9a9fd57c556c3cde97b21351cfdff140be645fbda",
+    "fortran_eos/vendor/odepack/vode.f": "76b3858bb1e32f416a29363dcf56e0889ac25aceb5911289f3f25fe275634e95",
+    "fortran_eos/vendor/slsqp/PROVENANCE.json": "0e606dcf4c29fe04f2249e837d52ebdac6b35fa0e59bc9a6e4d113e981f8561e",
+    "fortran_eos/vendor/slsqp/README.md": "c2a53d96d3f41d10705cf737313e77009a206b47425673cbb5860967c3e176a7",
+    "fortran_eos/vendor/slsqp/SCIPY_LICENSE.txt": "c29fb8e5936f33237a8b15256b4c6e93037f05bbf58c3d7b5755aede4c200173",
+    "fortran_eos/vendor/slsqp/slsqp_optmz.f": "bb1b489a87bc6137fee6132166c8a04cdb838d9042de809179d7f4f6ef9e43ae",
+    "python_frontend/compose_eos/api.py": "6137b76d704c7fcc7bcfe2067e0fbf2d190099adec0ec4d2df4beb881f73cccf",
+    "python_frontend/compose_eos/eos_data.py": "6ae611ded54b0b976e1cb7c25cb118f78c9b2f24f6552cc2de5b9ed2c879c86b",
+    "python_frontend/compose_eos/generation_dispatch.py": "a810bb57feebeaa8ff8bbea366baa3244953f630471d13a134822f713cef8f8e",
+    "python_frontend/compose_eos/native.py": "c1bf45e66bfb16a3dbc66cf9fdbf2cbd327f7a24301dc9cfc7635b662582df0b",
+    "python_frontend/compose_eos/native_generation.py": "2fe6b0e8d53c74ef0acfaa9d2cfa5fa41bacb00626b5bd60c9c768f16b03ddf5",
+    "python_frontend/compose_eos/native_model_contracts.py": "6b1d8cf7487f1003713744fd11e97aab9a6de9dbae3a5f0f0a1fa38990372d38",
+    "python_frontend/compose_eos/original_model_contracts.py": "ada05f29efa8a77e445ed6eb9792b9a0a892a0b9b8fed6e3937d16517c27b1d3",
+    "python_frontend/compose_eos/physical_domain.py": "27e97bdad1e378df9452bd6f1e66bc33ebf200d658e37ecfb37bc7da3870a3c7",
+    "python_frontend/compose_eos/primary_model_contracts.py": "03a81e4578862df35fcf8cd7fea6bb9bcea42ae580c2e4d771996fa30f742855"
+  },
+  "numpy": "2.4.2",
+  "proof_sha256": {
+    "core_interpolation.json": "83ab38ad6c92a7ef6fc9b2e42f7862e2f75e2ad44231c7e813fc1b171c17842f",
+    "direct_integral.json": "70aaf4c41d17d0464fb638db5fa91167c04dfc802f59c9fcf3264aabee7f0b32",
+    "hermite_decimal.json": "e009943cce4f16ddc10e6d0cf51b8689058d5b377c9909135c97076acdeed0a0"
+  },
+  "pytest": "python -m pytest -q -rs -p no:cacheprovider --tb=short <files>. Set COMPOSE_EOS_FORTRAN_EXE to compose_eos.native.executable().",
+  "pytest_suites": {
+    "consumer_final": {
+      "exit": 0,
+      "files": [
+        "python_frontend/tests/test_causal_lower_bridge.py",
+        "python_frontend/tests/test_css_cowling_adapter.py",
+        "python_frontend/tests/test_direct_thermodynamic_integral.py",
+        "python_frontend/tests/test_e390_03_ddrmf_native.py",
+        "python_frontend/tests/test_e390_03a_core_only.py",
+        "python_frontend/tests/test_e390_03b_crust_only.py",
+        "python_frontend/tests/test_e390_07_readback.py",
+        "python_frontend/tests/test_e390_08_validation.py",
+        "python_frontend/tests/test_e390_10b_multi_t.py",
+        "python_frontend/tests/test_e390_10b_multi_yq.py",
+        "python_frontend/tests/test_e390_10b_nadd_relaxation.py",
+        "python_frontend/tests/test_e390_10b_round_trip.py",
+        "python_frontend/tests/test_e390_10b_tensor_model.py",
+        "python_frontend/tests/test_fortran_frontend.py",
+        "python_frontend/tests/test_m10_axis_roundtrip.py",
+        "python_frontend/tests/test_m10_generic_axes.py",
+        "python_frontend/tests/test_matching_slice_roundtrip.py",
+        "python_frontend/tests/test_native_matching_admission.py",
+        "python_frontend/tests/test_native_maxwell_root_isolation.py",
+        "python_frontend/tests/test_native_maxwell_transition.py",
+        "python_frontend/tests/test_native_reconstruct_master.py",
+        "python_frontend/tests/test_native_tov_frontend_20261118.py",
+        "python_frontend/tests/test_slice_integrity.py",
+        "pipeline/tests/test_direct_barotrope.py"
+      ],
+      "log_sha256": "2e1e7cf08d3794c871a8dc436a4008515d549e4bc1d596fff926b5084f814d18",
+      "passed": 249,
+      "skipped": [
+        "test_cold_slice_read_compose_leaves_q_full_empty",
+        "test_real_RG_SLY4_passes_slice_check",
+        "test_real_RG_KDE0v1_passes_slice_check"
+      ],
+      "wall_seconds": 17.36
+    },
+    "generator_final": {
+      "exit": 0,
+      "files": [
+        "python_frontend/tests/test_certified_core_interpolation.py",
+        "python_frontend/tests/test_core_extension.py",
+        "python_frontend/tests/test_core_native_backend.py",
+        "python_frontend/tests/test_core_regeneration.py",
+        "python_frontend/tests/test_core_support_domain_audit.py",
+        "python_frontend/tests/test_eos_reaudit_generator_20261123.py",
+        "python_frontend/tests/test_generation_closure_20261117.py",
+        "python_frontend/tests/test_generation_dispatch.py",
+        "python_frontend/tests/test_generator_integrity.py",
+        "python_frontend/tests/test_native_generation_architecture.py",
+        "python_frontend/tests/test_native_generation_diagnostic_inventory.py",
+        "python_frontend/tests/test_native_generation_receipts.py",
+        "python_frontend/tests/test_native_spatial_tf.py",
+        "python_frontend/tests/test_native_spg.py",
+        "python_frontend/tests/test_primary_generation_readback.py",
+        "python_frontend/tests/test_reference_core_regeneration.py",
+        "python_frontend/tests/test_spg_inferred_generation.py",
+        "python_frontend/tests/test_tf_generation_coverage.py",
+        "python_frontend/tests/test_tf_generation_gaps.py",
+        "python_frontend/tests/test_tf_generation_recovery.py"
+      ],
+      "log_sha256": "19184cf10c8e3cc85c1a1459c8d990f5feef85a14cbc0cd551a9a2a012a187fe",
+      "passed": 343,
+      "skipped": [],
+      "wall_seconds": 55.799
+    }
+  },
+  "python": "3.12.3",
+  "replay": "All model metrics, accepted grid and output digests agree between the first nonaligned run and fresh v2 generation. The native executable changed.",
+  "scipy": "1.17.0",
+  "scope": "Local targeted regression, 2026-12-12. Source checkout, no remote workflow result assumed.",
+  "skips": "Three optional raw CompOSE inputs unavailable",
+  "thread_count": 1,
+  "training_runs": {
+    "APR_APR": {
+      "129": {
+        "C10": {
+          "acausal_point_count": 8,
+          "acausal_point_count_first_law": 8,
+          "max_cs2": 1.1683908274574726,
+          "max_cs2_first_law": 1.1681991016783018,
+          "min_cs2": 0.0019463958311550433,
+          "min_cs2_first_law": 0.0019463956432841042,
+          "n_points": 127,
+          "pass_": false
+        },
+        "failed_checks": [
+          "C10"
+        ],
+        "request_sha256": "b6826570ae625ff91cf80e149399b28012336169cbdca6cbea9046560cd5bd0c",
+        "result_sha256": "09919345155e3e5b28b8849f9f19f6027b5bb8c0ece8441603fb8b4f51107eb1",
+        "rows": 131
+      },
+      "257": {
+        "C10": {
+          "acausal_point_count": 15,
+          "acausal_point_count_first_law": 15,
+          "max_cs2": 1.1684744984880355,
+          "max_cs2_first_law": 1.1684259210306034,
+          "min_cs2": 0.0019427407430642604,
+          "min_cs2_first_law": 0.0019427406978866101,
+          "n_points": 255,
+          "pass_": false
+        },
+        "failed_checks": [
+          "C10"
+        ],
+        "request_sha256": "06472a3d0044fce9b3406d6e9cbf62e9a645550017ba3d8688c67b27b0d62645",
+        "result_sha256": "86f5e7501c135ba5fece4a53df7a47c51ab3f06ecc4465a5a5ed0a8a00316006",
+        "rows": 259
+      },
+      "384": {
+        "C10": {
+          "acausal_point_count": 22,
+          "acausal_point_count_first_law": 22,
+          "max_cs2": 1.1684900982617175,
+          "max_cs2_first_law": 1.1684682989934432,
+          "min_cs2": 0.0019394672560744054,
+          "min_cs2_first_law": 0.0019394672365027172,
+          "n_points": 382,
+          "pass_": false
+        },
+        "failed_checks": [
+          "C10"
+        ],
+        "request_sha256": "0b6dde39d2ca9953b957c4e09b3e7e38b72aa94f3b0bc99a896e5ca3be11b58c",
+        "result_sha256": "0bb4d6227996eeaf176139fd0908ab8275854ead9cdf299c7b57a8230d701c1b",
+        "rows": 386
+      },
+      "513": {
+        "C10": {
+          "acausal_point_count": 30,
+          "acausal_point_count_first_law": 30,
+          "max_cs2": 1.1684956688518229,
+          "max_cs2_first_law": 1.168483443075304,
+          "min_cs2": 0.0019383735964409276,
+          "min_cs2_first_law": 0.0019383735855968054,
+          "n_points": 511,
+          "pass_": false
+        },
+        "failed_checks": [
+          "C10"
+        ],
+        "request_sha256": "9f306c43e32773d89d7d996bc5e0aa9e0bfa42ad02248d9fef74f5d1e72890ed",
+        "result_sha256": "235f622934016094714216aa7b95f75b9fc73730fdd2949755e6428827a9b958",
+        "rows": 515
+      },
+      "65": {
+        "C10": {
+          "acausal_point_count": 4,
+          "acausal_point_count_first_law": 4,
+          "max_cs2": 1.1680639424926957,
+          "max_cs2_first_law": 1.1673173730537207,
+          "min_cs2": 0.0019516444490034512,
+          "min_cs2_first_law": 0.0019516436413264096,
+          "n_points": 63,
+          "pass_": false
+        },
+        "failed_checks": [
+          "C10"
+        ],
+        "request_sha256": "0b1725f6baa636c7ef59228b2b3707dee0bd92c45914f7ef9239cb02a03a1568",
+        "result_sha256": "e31bb42a56dccfdd04c665101a5796809aa60967731e2c97dc556a70dc651c12",
+        "rows": 67
+      }
+    },
+    "BBB_BHF2": {
+      "129": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.5500800813722131,
+          "max_cs2_first_law": 0.5500694918590305,
+          "min_cs2": 0.013778295467562797,
+          "min_cs2_first_law": 0.013778282392574554,
+          "n_points": 129,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "81870d5620b137b8ec8dd265df80e13b741136b834f503096185004ec0abbf53",
+        "result_sha256": "59edb6c293a7c8ecb84e7e8845655d8e08eee399abd3f4c118f994e1beaa032a",
+        "rows": 129
+      },
+      "257": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.5510653921818965,
+          "max_cs2_first_law": 0.551062920488058,
+          "min_cs2": 0.013779382512473891,
+          "min_cs2_first_law": 0.013779379277037216,
+          "n_points": 257,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "e08aed2a9d6fa1d002a62f50a1c84854ced700b748d63d000fa8eded5d84d2ae",
+        "result_sha256": "fbe8f841bd9f0987403d60c0759991b1319c9c0d95b5113cd31f5af7c94857a1",
+        "rows": 257
+      },
+      "384": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.5517659669554416,
+          "max_cs2_first_law": 0.5517649427125252,
+          "min_cs2": 0.013779578047406883,
+          "min_cs2_first_law": 0.013779576606776972,
+          "n_points": 384,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "37322ee194018bc90b47889a7d8ea816e32c62026f3a2c4baf53f1817a337c46",
+        "result_sha256": "d92062d70579f926300129c12c73216f8a169352358f9e7dc1ed368d06b49c66",
+        "rows": 384
+      },
+      "513": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.5517527123825204,
+          "max_cs2_first_law": 0.5517521376807183,
+          "min_cs2": 0.013779646980614322,
+          "min_cs2_first_law": 0.013779646175847676,
+          "n_points": 513,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "5a31e3e0f3cea4e9f4009c9e4b85db9520dd351e453024a82a1002459d85600e",
+        "result_sha256": "351436db47f5ab49475d83190e4908687efd500b5bc09c6e3f7fde7a2c7282d8",
+        "rows": 513
+      },
+      "65": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.543831655594543,
+          "max_cs2_first_law": 0.5437776309049783,
+          "min_cs2": 0.013773695011474815,
+          "min_cs2_first_law": 0.01377364160809089,
+          "n_points": 65,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "3a9fb5de5c212d22129882e3c366a1966f067314991de6b969963cec3b5bec84",
+        "result_sha256": "b94db152aae93fe5ff0036e1419cf1e8e33d1078a9e1ddf5ce05fa41720841d5",
+        "rows": 65
+      }
+    },
+    "GM_GM1": {
+      "129": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7565536660457819,
+          "max_cs2_first_law": 0.7565504650263735,
+          "min_cs2": 0.0006317933554612778,
+          "min_cs2_first_law": 0.0006317932071861934,
+          "n_points": 129,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "492d3b638f04e98e51fb67772b2bc1fbb52c71b6761e9923ed9712e2f1193146",
+        "result_sha256": "0108fb20c83d13ec20eecfee57e71d6ec96b0a24e126cab3ab28955643e9752c",
+        "rows": 129
+      },
+      "257": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7565063077891995,
+          "max_cs2_first_law": 0.7565056362305438,
+          "min_cs2": 0.0006329568784923286,
+          "min_cs2_first_law": 0.0006329568441364679,
+          "n_points": 257,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "69b70427d1738644e06d9d52d4296277316344870c23f2695c7cedd6dd081f8d",
+        "result_sha256": "f80681983aa7afa81561cf97c27f6dcab752de68a82a815194882a4535341be6",
+        "rows": 257
+      },
+      "384": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7564977784016075,
+          "max_cs2_first_law": 0.756497497203924,
+          "min_cs2": 0.0006331660714323187,
+          "min_cs2_first_law": 0.0006331660564822476,
+          "n_points": 384,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "f8b7408cb011d33aaf6dd8d3fa49bc37598ba77e62f2f44b1b9a64952e2c06e3",
+        "result_sha256": "2bebdeadf4d1f30626251f6976ea2d447b3be570e846b1a1769c6610b411c467",
+        "rows": 384
+      },
+      "513": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7564947708516073,
+          "max_cs2_first_law": 0.756494618828306,
+          "min_cs2": 0.0006332397940594429,
+          "min_cs2_first_law": 0.0006332397858069109,
+          "n_points": 513,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "1796adc63f3c384838bdb7f14b8fe378b0be532f4f35c116d561be487a27e334",
+        "result_sha256": "d81a4759b36881fa8929212caccb62407d8d34624b0162f1995385e6dcc246b8",
+        "rows": 513
+      },
+      "65": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7567528697003163,
+          "max_cs2_first_law": 0.7567358339061231,
+          "min_cs2": 0.000626875450840873,
+          "min_cs2_first_law": 0.00062687477028645,
+          "n_points": 65,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "788c7c4680fc7a8c5d2c80080078516987b60bcf2001e769106834e71ccc13ec",
+        "result_sha256": "9fa14c9a43984ec5029b8747d4b775076a776bda2a814889f1fc895503f0bf11",
+        "rows": 65
+      }
+    },
+    "RG_KDE0v1": {
+      "129": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7488641884277984,
+          "max_cs2_first_law": 0.7487401680961614,
+          "min_cs2": 0.0034265266259746116,
+          "min_cs2_first_law": 0.0034265288160620485,
+          "n_points": 129,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "9b2bdaa14bd404c596415e88f808da681012af7356aa4d617a0273cdea1c198c",
+        "result_sha256": "340311ab79bcd30ff96b6c91b8b1a503189b0751c678ca0baea7a61d59c9b0c2",
+        "rows": 129
+      },
+      "257": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7489698808573853,
+          "max_cs2_first_law": 0.7489382986060801,
+          "min_cs2": 0.00342659193666314,
+          "min_cs2_first_law": 0.0034265924849996004,
+          "n_points": 257,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "4926b226328ab38b283750b397325849b9af076b13847532334221d89b2ccde0",
+        "result_sha256": "dea888b8383a59017c14d8327f12c172b997388df1b494406869015dd37fc191",
+        "rows": 257
+      },
+      "384": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7489896841456772,
+          "max_cs2_first_law": 0.7489754878898638,
+          "min_cs2": 0.003426602224213366,
+          "min_cs2_first_law": 0.003426602469296483,
+          "n_points": 384,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "82f055bd1d78142af1bf6af1e699cb567726bafd14d132aa365fb886d93087d3",
+        "result_sha256": "7a22f795c44379902b8d84a2a4a17105d3d7d4e0f21f27f47f73039df1744760",
+        "rows": 384
+      },
+      "513": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7489967678999824,
+          "max_cs2_first_law": 0.7489887994305438,
+          "min_cs2": 0.0034266056626875013,
+          "min_cs2_first_law": 0.0034266057998573515,
+          "n_points": 513,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "5831b4330269160c6aec3d2ade6144e1d67cee24e2c8770030ed320209a90aa2",
+        "result_sha256": "4283eeca14eb4a078f1ea946f8c505345b40579127130ee97fcab67f2b1d06b5",
+        "rows": 513
+      },
+      "65": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.7484561422851872,
+          "max_cs2_first_law": 0.7479781305179947,
+          "min_cs2": 0.003426177333994031,
+          "min_cs2_first_law": 0.003426186059663724,
+          "n_points": 65,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "482466d6738dca006138a98eae1bdfc69e3ff6814adfca719e633b4b8a425c35",
+        "result_sha256": "62efb4c733a8b2c87478adfd871fe8024a6f2322bc750595a6ff66c8b673ccd1",
+        "rows": 65
+      }
+    },
+    "RG_SLY4": {
+      "129": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.83176861063871,
+          "max_cs2_first_law": 0.8316129878346955,
+          "min_cs2": 0.002976986756659505,
+          "min_cs2_first_law": 0.002976989004149362,
+          "n_points": 129,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "e18dfef868432aac28fb8dd79815a05ad66b4f4ebce65483eed8e3a326f87fe8",
+        "result_sha256": "32149d706af63ca7c4b5d67f5817e40dcfeae9923eea363b2735b8483723438e",
+        "rows": 129
+      },
+      "257": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.8318388819348389,
+          "max_cs2_first_law": 0.8317993773966335,
+          "min_cs2": 0.002977051067379093,
+          "min_cs2_first_law": 0.002977051629945436,
+          "n_points": 257,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "2199d97db41eb6ed1bb5aa18f61ae5cbbed4a2810b6a27611ebd72e7cecfe3e7",
+        "result_sha256": "6d0b8740aaf2cefba538bbfb62a704f7a2fb5c9d7057312d38a29ef5bdae8bd9",
+        "rows": 257
+      },
+      "384": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.831851670622417,
+          "max_cs2_first_law": 0.8318339325113944,
+          "min_cs2": 0.0029770608353574006,
+          "min_cs2_first_law": 0.0029770610867796373,
+          "n_points": 384,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "46d5b9daed2d006406e14fba0ac2fba42814e4dc3013923d2cd6cb4f20e11090",
+        "result_sha256": "942b07d4d3032dcda4cb930d0d7d78b5487677b4061802681c9890a6ab046575",
+        "rows": 384
+      },
+      "513": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.8318561953260522,
+          "max_cs2_first_law": 0.8318462443214114,
+          "min_cs2": 0.0029770640467989998,
+          "min_cs2_first_law": 0.002977064187511133,
+          "n_points": 513,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "567a47371525db7dcdde98ab2b7cdaf5723ebfba23c714f4bd7ffaf82fdcf11c",
+        "result_sha256": "6f0b79c20d6a7849d90d51650d53c2aa9f7b8c3b4aaeac80b9e764dbeba24e0d",
+        "rows": 513
+      },
+      "65": {
+        "C10": {
+          "acausal_point_count": 0,
+          "acausal_point_count_first_law": 0,
+          "max_cs2": 0.8314810293279234,
+          "max_cs2_first_law": 0.8308776605438052,
+          "min_cs2": 0.0029766247042799657,
+          "min_cs2_first_law": 0.0029766336630067994,
+          "n_points": 65,
+          "pass_": true
+        },
+        "failed_checks": [],
+        "request_sha256": "7e974fda056a1cd30684f94bc8609a7532c3f0585d782701b32191f2ed056e0c",
+        "result_sha256": "a722fc0a38bb77485985e94f77411638eac002271fdaa627f6250f38cb0ef061",
+        "rows": 65
+      }
+    }
+  }
+}

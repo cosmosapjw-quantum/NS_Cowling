@@ -3,6 +3,7 @@ program compose_eos_generate
  use compose_eos_types,only:wp,eos_data_t,allocate_eos
  use compose_eos_io,only:write_compose,read_compose
  use compose_eos_core_native
+ use compose_eos_core_interpolation,only:query_core
  use compose_eos_core_domain
  use compose_eos_gdfm_native
  use compose_eos_spg_native
@@ -46,10 +47,25 @@ program compose_eos_generate
  character(8),parameter::seeds(6)=[character(8)::'droplet','droplet','droplet','hole','hole','uniform']
  character(256)::status,family_status
  character(1024)::directory
+ if(command_argument_count()==3)then
+  call get_command_argument(1,request_path,status=ios)
+  if(ios/=0.or.request_path/='--interpolate-core')error stop 'bad core command'
+  call get_command_argument(2,model,status=ios)
+  if(ios/=0)error stop 'truncated core model'
+  call get_command_argument(3,directory,status=ios)
+  if(ios/=0)error stop 'truncated core path'
+  call read_compose(trim(directory),eos,status)
+  if(status/='ok')error stop trim(status)
+  call query_core(eos,trim(model))
+  stop
+ endif
  if(command_argument_count()/=2)then
   write(*,'(a)')'usage: compose_eos_generate REQUEST_NML OUTPUT_DIR';stop 2
  endif
- call get_command_argument(1,request_path);call get_command_argument(2,out)
+ call get_command_argument(1,request_path,status=ios)
+ if(ios/=0)error stop 'truncated request path'
+ call get_command_argument(2,out,status=ios)
+ if(ios/=0)error stop 'truncated output path'
  open(newunit=u,file=trim(request_path),status='old',iostat=ios)
  if(ios/=0)then;write(*,'(a)')'cannot read request';stop 2;endif
  read(u,nml=generation,iostat=ios);close(u)
@@ -93,6 +109,7 @@ program compose_eos_generate
   call require_ok(status)
  case('core')
   call core_model_bounds(trim(model),lo,hi,mn,mp,status);call require_ok(status)
+  if(.not.all(ieee_is_finite([n_min,n_max])))call fail('nonfinite core density bounds')
   if(n_points<3.or.n_points>100000.or.n_min<lo.or.n_max>hi.or.n_max<=n_min)call fail('invalid core support request')
   allocate(grid(n_points))
   do i=1,n_points
@@ -126,6 +143,7 @@ program compose_eos_generate
   close(u)
   call write_core_domain_diagnostics()
  case('spg')
+  if(.not.all(ieee_is_finite([sigma0,surface_b])))call fail('nonfinite SPG surface input')
   if(n_points<3.or.n_points>100000.or.sigma0<=0.or.surface_b<=-16)call fail('invalid SPG request')
   if(transition_policy/='fixed_density_source')call fail('unsupported SPG transition policy')
   call load_gdfm_native(trim(model),gm,status);call require_ok(status)
@@ -167,7 +185,12 @@ program compose_eos_generate
  case('tf')
   call load_tf_model(trim(model),tf_model,status);call require_ok(status)
   if(n_density<3.or.n_density>4096.or.n_mesh<1.or.n_mesh>64)call fail('invalid TF request dimensions')
-  if(any(meshes(:n_mesh)<8).or.any(densities(:n_density)<=0))call fail('invalid TF mesh or density')
+  ! Largest N with 34*N**2+95*N+64 <= INT32_MAX for the SLSQP workspace.
+  ! Reject before constructing any mesh. Even squaring a raw integer can overflow.
+  if(any(meshes(:n_mesh)>7946))call fail('TF mesh exceeds SLSQP index range')
+  if(.not.all(ieee_is_finite(densities(:n_density))))call fail('nonfinite TF density')
+  if(any(meshes(:n_mesh)<8).or.any(densities(:n_density)<=0).or.any(densities(:n_density)>=.3_wp)) &
+   call fail('invalid TF mesh or density')
   do i=2,n_density
    if(densities(i)<=densities(i-1))call fail('TF densities must increase')
   enddo

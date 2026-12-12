@@ -1,0 +1,159 @@
+{
+  "schema": "direct-integral-benchmark-v1",
+  "command": "python scripts/benchmark_direct_integral.py --compare-baseline",
+  "tables": 234,
+  "table_inventory_sha256": "353bd5ca7cbba501342a972cd88ec0d9a3b7bff55af1a61b44fea629df0e61f7",
+  "harness_sha256": "eb841d2ad7c3c4645ef65fb4318491debf9b9c70583002c90b40f8ddbdeb8651",
+  "support_sha256": {
+    "oscillation_source/support/src/ns_precision.f90": "399a0091b3bd3a069f5a55b50834ee6841c3b23ae8a28d64b03caa6fb6b1877d",
+    "oscillation_source/support/src/ns_status.f90": "6a23fc94001015acdb96d500297c608147f7955ad8c736c46d65e6e71b1b8b93",
+    "oscillation_source/support/src/ns_table_io.f90": "46e0000307a5997f94872ec5642c9364705b346b4403aed485fc0ef71329333b",
+    "oscillation_source/solutions/src/eos/ns_eos_types.f90": "f08ca0a0d8395bca6fc8ab2b65e047ba7b278a8d99b2ec2759a8041d3cca0d6b"
+  },
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "numpy": "2.4.2",
+  "scipy": "1.17.0",
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "flags": [
+    "-std=f2018",
+    "-O2",
+    "-fcheck=all",
+    "-ffpe-trap=invalid,zero,overflow",
+    "-ffree-line-length-none"
+  ],
+  "reference": "GL48 dln(n)/du on the same g(u) PCHIP. SI comparison includes conversion and knot rounding.",
+  "metrics": "Max absolute relative differences except absolute log increment. Zero-based index in each comparison. Inverses sample first, lower middle and last knots. Chi sample uses one central cell per table.",
+  "timing": "One run. Native CPU includes init, every midpoint, three inverse queries and stream writes, excluding CSV parsing. Python wall includes init, three inverse queries and one midpoint per table.",
+  "baseline_commit": "ae1378fc096cdcdb7ef2f8d3b4b25383b4758bf5",
+  "baseline": {
+    "sha256": {
+      "python_frontend/compose_cowling/direct_barotrope.py": "cbb7c3fc9fb7bd06fa989d4aabb429e4bb44dc22587b47d9dc3f40859e2e8f98",
+      "oscillation_source/solutions/src/eos/ns_table_eos.f90": "466d9a548f6b0282b0f9d938d41f1069d5e726d80e6de450de06ac95f518682c"
+    },
+    "native_stream_sha256": "1982a82ae860d6e27fcec95b213943cec9897336334c5480177f53fa24688e13",
+    "native_cpu_seconds": 0.10536700000000088,
+    "python_wall_seconds": 3.0175899011665024,
+    "py_density_vs_reference": {
+      "maximum": 5.528257159773814e-12,
+      "file": "GPPVA_TW__RG_SLY4__css.csv",
+      "argmax": 218
+    },
+    "py_cell_absolute_log_increment_error": {
+      "maximum": 5.607514452776741e-12,
+      "file": "GPPVA_TW__RG_SLY4__css.csv",
+      "argmax": 216
+    },
+    "py_density_vs_source": {
+      "maximum": 0.0009882469816314687,
+      "file": "SPG_M2__BBB_BHF2__maxwell.csv",
+      "argmax": 430
+    },
+    "py_knot_inverse_pressure": {
+      "maximum": 5.346434406305889e-11,
+      "file": "GPPVA_DD2__BBB_BHF2__css.csv",
+      "argmax": 0
+    },
+    "native_knot_inverse_pressure": {
+      "maximum": 1.6377610378981444e-10,
+      "file": "GPPVA_DD2__GM_GM1__css.csv",
+      "argmax": 0
+    },
+    "native_mu_vs_reference": {
+      "maximum": 5.485485221438935e-12,
+      "file": "GPPVA_TW__BBB_BHF2__maxwell.csv",
+      "argmax": 307
+    },
+    "native_midpoint_n_vs_reference": {
+      "maximum": 5.581679053418692e-12,
+      "file": "GPPVA_TW__BBB_BHF2__maxwell.csv",
+      "argmax": 310
+    },
+    "native_midpoint_energy_vs_reference": {
+      "maximum": 2.2537527399890678e-13,
+      "file": "SPG_M5__RG_SLY4__css.csv",
+      "argmax": 216
+    },
+    "native_midpoint_chi_vs_reference": {
+      "maximum": 2.423017342323419e-11,
+      "file": "GPPVA_NL3wrL55__RG_SLY4__maxwell.csv",
+      "argmax": 317
+    },
+    "native_vs_py_mu": {
+      "maximum": 3.551603455775876e-13,
+      "file": "SPG_M5__GM_GM1__css.csv",
+      "argmax": 601
+    },
+    "native_vs_py_chi_sample": {
+      "maximum": 6.0467186813184526e-12,
+      "file": "GPPVA_FSU2R__RG_SLY4__css.csv",
+      "argmax": 0
+    },
+    "cells": 109776
+  },
+  "updated": {
+    "sha256": {
+      "python_frontend/compose_cowling/direct_barotrope.py": "eef5278b64c1029dde4e36ecae81270d0d15a6d2f10c5bb647411117374b296c",
+      "oscillation_source/solutions/src/eos/ns_table_eos.f90": "cbf937254f794524a1d61baaf4bd5a5bf518776e2ee929368456910a85b10711"
+    },
+    "native_stream_sha256": "7cff033663267147b8296c67494273062dafa1e1e02d9a9fac3dab7ecf21e9fb",
+    "native_cpu_seconds": 0.0898110000000002,
+    "python_wall_seconds": 0.23646169496350922,
+    "py_density_vs_reference": {
+      "maximum": 1.734517477564035e-14,
+      "file": "SPG_M1__BBB_BHF2__css.csv",
+      "argmax": 55
+    },
+    "py_cell_absolute_log_increment_error": {
+      "maximum": 1.1546319456101628e-14,
+      "file": "SPG_M1__RG_SLY4__css.csv",
+      "argmax": 23
+    },
+    "py_density_vs_source": {
+      "maximum": 0.0009882469816705486,
+      "file": "SPG_M2__BBB_BHF2__maxwell.csv",
+      "argmax": 430
+    },
+    "py_knot_inverse_pressure": {
+      "maximum": 0.0,
+      "file": "GPPVA_DD2__BBB_BHF2__css.csv",
+      "argmax": 0
+    },
+    "native_knot_inverse_pressure": {
+      "maximum": 0.0,
+      "file": "GPPVA_DD2__BBB_BHF2__css.csv",
+      "argmax": 0
+    },
+    "native_mu_vs_reference": {
+      "maximum": 1.744828240224372e-14,
+      "file": "GPPVA_TM1e__BBB_BHF2__css.csv",
+      "argmax": 51
+    },
+    "native_midpoint_n_vs_reference": {
+      "maximum": 2.2572427867822986e-13,
+      "file": "SPG_M5__RG_SLY4__css.csv",
+      "argmax": 216
+    },
+    "native_midpoint_energy_vs_reference": {
+      "maximum": 2.2537527399890678e-13,
+      "file": "SPG_M5__RG_SLY4__css.csv",
+      "argmax": 216
+    },
+    "native_midpoint_chi_vs_reference": {
+      "maximum": 2.423017342323419e-11,
+      "file": "GPPVA_NL3wrL55__RG_SLY4__maxwell.csv",
+      "argmax": 317
+    },
+    "native_vs_py_mu": {
+      "maximum": 3.1086244689504383e-15,
+      "file": "SPG_M5__RG_SLY4__maxwell.csv",
+      "argmax": 445
+    },
+    "native_vs_py_chi_sample": {
+      "maximum": 6.0467186813184526e-12,
+      "file": "GPPVA_FSU2R__RG_SLY4__css.csv",
+      "argmax": 0
+    },
+    "cells": 109776
+  }
+}

@@ -15,6 +15,7 @@ module compose_eos_core_native
  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
  implicit none
  private
+  real(wp),parameter,public::bbb_source_grid(16)=[.08_wp,.16_wp,.2_wp,.3_wp,.4_wp,.5_wp,.6_wp,.7_wp,.8_wp,.9_wp,1._wp,1.1_wp,1.2_wp,1.3_wp,1.4_wp,1.5_wp]
  real(wp),parameter::hc=197.3269804_wp,pi=acos(-1._wp)
  real(wp),parameter::me=.51099895_wp,mmu=105.6583755_wp
  type,public::core_state_t
@@ -27,7 +28,7 @@ module compose_eos_core_native
   real(wp)::e=0,p=0,mn=0,mp=0
  end type
  public::core_model_bounds,solve_core_state,generate_core_native,solve_apr_gibbs_fraction
- public::core_nuclear_state,core_free_fermion
+ public::core_nuclear_state,core_free_fermion,apr_endpoints,leptons
 contains
  subroutine core_model_bounds(model,lo,hi,mn,mp,status)
   character(len=*),intent(in)::model
@@ -206,7 +207,7 @@ contains
   real(wp),intent(in)::n,yp
   type(nuclear_t),intent(out)::s
   character(len=*),intent(out)::status
-  real(wp),parameter::x(16)=[.08_wp,.16_wp,.2_wp,.3_wp,.4_wp,.5_wp,.6_wp,.7_wp,.8_wp,.9_wp,1._wp,1.1_wp,1.2_wp,1.3_wp,1.4_wp,1.5_wp]
+  real(wp),parameter::x(16)=bbb_source_grid
   real(wp),parameter::es(16)=[-10.8_wp,-15.88_wp,-15.74_wp,-9.4_wp,3.2_wp,20.46_wp,41.78_wp,67.17_wp,&
     96.7_wp,130.22_wp,167.4_wp,207.76_wp,250.87_wp,296.27_wp,343.6_wp,392.52_wp]
   real(wp),parameter::en(16)=[9.47_wp,17._wp,22.1_wp,38.8_wp,61.4_wp,90.3_wp,125.55_wp,166.7_wp,&

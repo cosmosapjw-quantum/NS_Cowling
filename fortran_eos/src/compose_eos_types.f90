@@ -168,70 +168,120 @@ contains
     ieee_finite=ieee_is_finite(x)
   end function
 
-  !--- E390-10B phase 1: select_slice --------------------------------------
-  ! Materialize the (iT,iYq) cell of the full multidim thermo tensor into the
-  ! 1D q(7,n)/q_extra(n) surface that M3-M6 and the app commands consume. This
-  ! bridges the tensor to the cold-slice surface API without changing their
-  ! call sites. The 1D fields q/q_extra are the contract for downstream code;
-  ! select_slice is the only sanctioned way to populate them from q_full.
-  !
-  ! Convention: iT/iYq are 1-based cell indices into q_full(nT,nYq,n). The
-  ! caller is responsible for converting any 0-based CompOSE axis labels to
-  ! 1-based before calling. selected_iT/selected_iYq are updated to record the
-  ! chosen cell labels for provenance.
-  !
-  ! status: 'ok' on success; otherwise a human-readable reason:
-  !   'q_full not allocated' (cold-slice reader or opt-out caller)
-  !   'iT/iYq out of range [1,nT]/[1,nYq]'
-  !   'q_full cell shape mismatch'
+  ! Storage positions are 1-based. Preserve the actual thermo row labels,
+  ! including singleton aliases (e.g. grid origin 0, thermo row label 1).
+  subroutine resolve_slice_axis(values,count,first,last,selected,label,scalar,target,current,new_label,value,status)
+    use, intrinsic :: ieee_arithmetic, only: ieee_value,ieee_quiet_nan
+    real(wp),allocatable,intent(in)::values(:)
+    integer,intent(in)::count,first,last,selected,label,target
+    real(wp),intent(in)::scalar
+    integer,intent(out)::current,new_label
+    real(wp),intent(out)::value
+    character(len=*),intent(out)::status
+    integer::nv
+    status='invalid slice axis metadata'
+    nv=0
+    if(allocated(values)) nv=size(values)
+    if(nv>0)then
+      if(nv/=count)return
+      if(.not.all(ieee_finite(values)))return
+    endif
+    if(last>=first)then
+      if(last-first+1/=count.or.selected/=label)return
+    endif
+    if(count==1)then
+      if(.not.ieee_finite(scalar))return
+      if(nv==1)then
+        if(values(1)/=scalar)return
+      endif
+      current=1;new_label=label;value=scalar
+    else if(last>=first)then
+      if(selected<first.or.selected>last.or..not.ieee_finite(scalar))return
+      current=selected-first+1;new_label=first+(target-1)
+      if(nv==0)then
+        status='missing physical coordinate for requested slice'
+        if(target/=current)return
+        value=scalar
+      else
+        if(any(values(2:)<=values(:count-1)))return
+        if(values(current)/=scalar)return
+        value=values(target)
+      endif
+    else
+      ! Legacy synthetic tensors lack both labels and coordinates. They
+      ! support index-only access; a changed coordinate is unknown.
+      if(nv>0.or.selected<0.or.selected>count)return
+      current=max(1,selected);new_label=target;value=scalar
+      if(current/=target)value=ieee_value(0._wp,ieee_quiet_nan)
+    endif
+    status='ok'
+  end subroutine resolve_slice_axis
+
+  logical function has_slice_composition(eos) result(present)
+    type(eos_data_t),intent(in)::eos
+    present=eos%composition_file_present.or.eos%composition_available
+    if(allocated(eos%iphase))present=present.or.any(eos%iphase/=0)
+    if(allocated(eos%row_status))present=present.or.any(eos%row_status/=0)
+    if(allocated(eos%yn_present))present=present.or.any(eos%yn_present)
+    if(allocated(eos%yp_present))present=present.or.any(eos%yp_present)
+    if(allocated(eos%ye_present))present=present.or.any(eos%ye_present)
+    if(allocated(eos%ymu_present))present=present.or.any(eos%ymu_present)
+    if(allocated(eos%abar_present))present=present.or.any(eos%abar_present)
+    if(allocated(eos%zbar_present))present=present.or.any(eos%zbar_present)
+    if(allocated(eos%yh_present))present=present.or.any(eos%yh_present)
+    if(allocated(eos%c3_applicable))present=present.or.any(eos%c3_applicable)
+    if(allocated(eos%c4_applicable))present=present.or.any(eos%c4_applicable)
+  end function has_slice_composition
+
+  ! Validate the entire target before modifying the in-place 1D view.
   subroutine select_slice(eos,iT,iYq,status)
     type(eos_data_t),intent(inout)::eos
     integer,intent(in)::iT,iYq
     character(len=*),intent(out)::status
-    integer::n
-    status='uninitialized'
-    if(.not.allocated(eos%q_full)) then
-      status='q_full not allocated';return
-    endif
+    integer::n,old_t,old_y,label_t,label_y
+    real(wp)::temperature,charge
+    status='q_full not allocated'
+    if(.not.allocated(eos%q_full))return
     n=eos%n
-    if(n<1) then;status='eos%n must be >= 1';return;endif
-    if(iT<1.or.iT>eos%nT.or.iYq<1.or.iYq>eos%nYq) then
-      write(status,'(a,2(a,i0),a)')'iT/iYq out of range',' (iT=',iT,', nT=',eos%nT,')'
-      return
+    if(n<1)then;status='eos%n must be >= 1';return;endif
+    status='iT/iYq out of range'
+    if(iT<1.or.iT>eos%nT.or.iYq<1.or.iYq>eos%nYq)return
+    call resolve_slice_axis(eos%t_axis,eos%nT,eos%t_first,eos%t_last,eos%selected_iT,eos%iT, &
+      eos%temperature_mev,iT,old_t,label_t,temperature,status)
+    if(status/='ok')return
+    call resolve_slice_axis(eos%yq_axis,eos%nYq,eos%yq_first,eos%yq_last,eos%selected_iYq,eos%iYq, &
+      eos%charge_fraction_grid,iYq,old_y,label_y,charge,status)
+    if(status/='ok')return
+    if(iT/=old_t.or.iYq/=old_y)then
+      status='composition is materialized only for the original slice'
+      if(has_slice_composition(eos))return
     endif
-    ! Composition/Iphase/presence masks currently belong only to the first
-    ! materialized (T,Yq) cell. Do not copy a different thermo tensor cell into
-    ! the legacy 1D view while leaving stale composition attached to it.
-    if((eos%composition_file_present.or.eos%composition_available).and.(iT/=1.or.iYq/=1)) then
-      status='composition is materialized only for slice (iT=1, iYq=1); full multidimensional composition support is required'
-      return
+    status='q_full cell shape mismatch'
+    if(any(shape(eos%q_full)/=[eos%nT,eos%nYq,7,n]))return
+    status='q surface not allocated to (7,n)'
+    if(.not.allocated(eos%q))return
+    if(any(shape(eos%q)/=[7,n]))return
+    status='nonfinite thermodynamic cell'
+    if(.not.all(ieee_finite(eos%q_full(iT,iYq,:,:))))return
+    status='q_extra surface not allocated to eos%n'
+    if(.not.allocated(eos%q_extra))return
+    if(size(eos%q_extra)/=n)return
+    status='q_extra_full cell shape mismatch'
+    if(eos%nadd<0.or.eos%nadd>eos%nadd_max)return
+    if(eos%nadd_max>0.and..not.allocated(eos%q_extra_full))return
+    if(allocated(eos%q_extra_full))then
+      if(any(shape(eos%q_extra_full)/=[eos%nadd_max,eos%nT,eos%nYq,n]))return
+      status='nonfinite extra cell'
+      if(.not.all(ieee_finite(eos%q_extra_full(:,iT,iYq,:))))return
     endif
-    if(size(eos%q_full,1)/=eos%nT.or.size(eos%q_full,2)/=eos%nYq.or.size(eos%q_full,3)/=7 &
-       .or.size(eos%q_full,4)/=n) then
-      status='q_full cell shape mismatch';return
-    endif
-    if(.not.allocated(eos%q).or.size(eos%q,2)/=n) then
-      status='q surface not allocated to eos%n';return
-    endif
-    eos%q(:,1:n)=eos%q_full(iT,iYq,:,1:n)
-    ! extra quantities: only copy if the tensor carries them and the surface
-    ! exists. nadd records how many extra columns this cell uses (<= nadd_max).
-    if(allocated(eos%q_extra_full)) then
-      if(size(eos%q_extra_full,1)/=eos%nadd_max.or.size(eos%q_extra_full,2)/=eos%nT &
-         .or.size(eos%q_extra_full,3)/=eos%nYq.or.size(eos%q_extra_full,4)/=n) then
-        status='q_extra_full cell shape mismatch';return
-      endif
-      if(allocated(eos%q_extra).and.size(eos%q_extra)/=n) then
-        status='q_extra surface not allocated to eos%n';return
-      endif
-      eos%q_extra(1:n)=0._wp
-      if(eos%nadd_max>=1.and.eos%nadd>=1) then
-        eos%q_extra(1:n)=eos%q_extra_full(1,iT,iYq,1:n)
-      endif
-    else
-      if(allocated(eos%q_extra)) eos%q_extra(1:n)=0._wp
-    endif
-    eos%selected_iT=iT;eos%selected_iYq=iYq
+
+    eos%q=eos%q_full(iT,iYq,:,:)
+    eos%q_extra=0._wp
+    if(eos%nadd>0)eos%q_extra=eos%q_extra_full(1,iT,iYq,:)
+    eos%iT=label_t;eos%selected_iT=label_t
+    eos%iYq=label_y;eos%selected_iYq=label_y
+    eos%temperature_mev=temperature;eos%charge_fraction_grid=charge
+    eos%beta_equilibrated=maxval(abs(eos%q(5,:)))<1.e-8_wp
     status='ok'
   end subroutine select_slice
 end module compose_eos_types

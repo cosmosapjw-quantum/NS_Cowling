@@ -25,7 +25,10 @@ program compose_eos_fortran
   type(wigner_seitz_state_t), allocatable :: ws_states(:)
   character(len=32)::action
   character(len=2048)::arg1,arg2,arg3
-  character(len=128)::arg4,arg5,arg6,arg7
+  character(len=128)::arg4,arg5,arg6,arg7,window_arg
+  logical :: strict_cells,bounded_match
+  real(wp) :: density_window(2)
+  integer :: bound_index
   character(len=512)::status
   character(len=512)::phase_diagnostic_global_status
   character(len=40)::phase_diagnostic_global_category
@@ -248,8 +251,35 @@ program compose_eos_fortran
       ',"composition_omitted":'//logical_text(causal_report%composition_omitted)// &
       ',"sound_speed_continuous":'//logical_text(causal_report%sound_speed_continuous)//'}'
   case('match-core')
-    if(narg<7.or.narg>8.or.(narg==8.and.trim(arg7)/='--require-causal-cells'))then
-      call emit_failure('match-core requires CRUST_INTERNAL CORE_INTERNAL OUTPUT METHOD N_BRIDGE DROP_COMPOSITION [--require-causal-cells]');stop 2
+    bounded_match=narg==10.or.narg==11
+    strict_cells=narg==8.or.narg==11
+    if(.not.bounded_match.and.narg/=7.and.narg/=8)then
+      call emit_failure('match-core requires CRUST_INTERNAL CORE_INTERNAL OUTPUT METHOD N_BRIDGE DROP_COMPOSITION [--density-window LO HI] [--require-causal-cells]');stop 2
+    endif
+    if(bounded_match)then
+      if(trim(arg7)/='--density-window')then
+        call emit_failure('expected --density-window LO HI');stop 2
+      endif
+      do bound_index=1,2
+        call get_command_argument(8+bound_index,window_arg,status=ios)
+        if(ios/=0.or.len_trim(window_arg)==0.or.verify(trim(window_arg),'0123456789eEdD.+-')/=0)then
+          call emit_failure('invalid --density-window value');stop 2
+        endif
+        read(window_arg,*,iostat=ios)density_window(bound_index)
+        if(ios/=0)then;call emit_failure('invalid --density-window value');stop 2;endif
+      enddo
+      if(.not.all(ieee_is_finite(density_window)))then
+        call emit_failure('nonfinite --density-window value');stop 2
+      endif
+      if(density_window(1)<=0._wp.or.density_window(1)>=density_window(2))then
+        call emit_failure('--density-window requires 0 < LO < HI in fm^-3');stop 2
+      endif
+    endif
+    if(strict_cells)then
+      call get_command_argument(narg,window_arg,status=ios)
+      if(ios/=0.or.trim(window_arg)/='--require-causal-cells')then
+        call emit_failure('expected [--density-window LO HI] [--require-causal-cells]');stop 2
+      endif
     endif
     read(arg5,*,iostat=ios)n_bridge
     if(ios/=0)then;call emit_failure('invalid n_bridge');stop 2;endif
@@ -265,9 +295,13 @@ program compose_eos_fortran
     if(status/='ok')then;call emit_failure('invalid crust input: '//trim(status));stop 3;endif
     call read_internal_csv(trim(arg2)//'/eos_data.csv',trim(arg2)//'/eos_data.nml',core,status)
     if(status/='ok')then;call emit_failure('invalid core input: '//trim(status));stop 3;endif
-    call match_crust_core(crust,core,trim(arg4),n_bridge,drop_composition,out,match_report,status)
+    if(bounded_match)then
+      call match_crust_core(crust,core,trim(arg4),n_bridge,drop_composition,out,match_report,status,density_window)
+    else
+      call match_crust_core(crust,core,trim(arg4),n_bridge,drop_composition,out,match_report,status)
+    endif
     if(status/='ok')then;call emit_match_failure(trim(status));stop 3;endif
-    if(narg==8.and.any(match_report%cell_counts(:,2:3)/=0))then
+    if(strict_cells.and.any(match_report%cell_counts(:,2:3)/=0))then
       call emit_match_failure('causal cell audit contains violating or unresolved cells');stop 3
     endif
     call write_internal_csv(trim(arg3)//'/eos_data.csv',out,status)
@@ -740,6 +774,13 @@ contains
       ',"window_preferred_candidates":'//integer_text(match_report%window_preferred_candidates)// &
       ',"window_fallback_used":'//logical_text(match_report%window_fallback_used)// &
       ',"window_search_exhausted":'//logical_text(match_report%window_search_exhausted)
+    s=s//',"window_density_filtered":'//integer_text(match_report%window_density_filtered)
+    if(match_report%density_window_active)then
+      s=s//',"density_window_fm3":['//real_text(match_report%density_window(1))//','// &
+        real_text(match_report%density_window(2))//']'
+    else
+      s=s//',"density_window_fm3":null'
+    endif
     if(sum(match_report%cell_counts(:,1))>0)then
       s=s//',"cell_audit":{"crust":'//cell_json(1)//',"bridge":'//cell_json(2)// &
         ',"core":'//cell_json(3)//'}'//moment_json()

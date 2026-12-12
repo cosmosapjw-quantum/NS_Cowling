@@ -139,13 +139,20 @@ def trial(args, job):
     row = dict(crust=crust.name, core=core.name, method=method)
     with tempfile.TemporaryDirectory(prefix="moment-") as tmp:
         path = Path(tmp)
+        bounds = args.density_window
+        flags = () if bounds is None else ("--density-window", *map(repr, bounds))
         report, seconds = call(args.native_exe, "match-core", crust.path, core.path,
-                               path, method, str(args.n_bridge), "true")
+                               path, method, str(args.n_bridge), "true", *flags)
+        require(report["density_window_fm3"] == bounds, row)
         total, seen = report["window_pairs_total"], report["window_pairs_examined"]
         full = (len(crust.density)-2)*(len(core.density)-2)
         exhausted = report["window_search_exhausted"]
         require(type(exhausted) is bool and total in (0, full) and 0 <= seen <= total, row)
-        row.update(examined=seen, constructed=report["window_candidates_constructed"])
+        filtered = report["window_density_filtered"]
+        require(type(filtered) is int and 0 <= filtered <= seen
+                and (bounds is not None or filtered == 0), row)
+        row.update(examined=seen, density_filtered=filtered,
+                   constructed=report["window_candidates_constructed"])
         if report["status"] == "error":
             require(not exhausted or seen == total == full, row)
             row.update(status="exhausted" if exhausted else "source_rejected" if not total
@@ -156,6 +163,7 @@ def trial(args, job):
                 and report["n_bridge"] == args.n_bridge and report["is_exact_maxwell"] is False
                 and report["dm_mass_gauge_meV"] == 0, row)
         i, j = report["i1"], report["i2"]
+        require(bounds is None or bounds[0] <= report["n1"] < report["n2"] <= bounds[1], row)
         require(2 <= i < len(crust.phases) and 0 <= j <= len(core.phases)-3
                 and report["n1"] == crust.density[i] and report["n2"] == core.density[j], row)
         low, high = crust.phases[:i+1], core.phases[j:]
@@ -246,6 +254,7 @@ def run(args, out):
     dump(out / "summary.json", dict(
         schema="ns_cowling.public_full_view_matching.v1", catalog_sha256=CATALOG_SHA,
         executable_sha256=binary, script_sha256=digest(Path(__file__)), n_bridge=args.n_bridge,
+        density_window_fm3=args.density_window,
         source_count=dict(crust=69, core=31), full_view_only=True, methods=report,
         events_sha256=digest(ledger), sources_sha256=digest(out / "sources.json"),
         scope="Native construction and verify-csv on full selected public inputs. "
@@ -261,8 +270,13 @@ def main():
     parser.add_argument("--native-exe", type=Path)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--n-bridge", type=int, default=40)
+    parser.add_argument("--density-window", type=float, nargs=2, metavar=("LO", "HI"))
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=list(METHODS[:2]))
     args = parser.parse_args()
+    if args.density_window is not None:
+        lo, hi = args.density_window
+        if not 0 < lo < hi < math.inf:
+            parser.error("require finite positive ordered density bounds in fm^-3")
     if args.workers < 1 or args.n_bridge < 8 or len(set(args.methods)) != len(args.methods):
         parser.error("require positive workers, at least eight bridge points and unique methods")
     if args.output.exists() or args.output.is_symlink():

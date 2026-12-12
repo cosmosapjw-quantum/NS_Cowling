@@ -1476,7 +1476,8 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
                     cr_name: str = "", co_name: str = "",
                     method: str = "quintic_P", n_bridge: int = 40, *,
                     core_compo_mode: str = "strict_thermo_only",
-                    drop_composition: bool = False, require_causal_cells: bool = False):
+                    drop_composition: bool = False, require_causal_cells: bool = False,
+                    density_window_fm3: tuple[float, float] | None = None):
     """Join cold crust/core barotropes with a native smooth or CSS bridge.
 
     The native v1 implementation is deliberately strict-thermo-only. Any input
@@ -1488,6 +1489,8 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
     profile. require_causal_cells rejects any unresolved/violating exported
     interval before native output. This necessary test does not certify a
     downstream interpolator. A declared CSS coexistence pair is separate.
+    density_window_fm3=(lo, hi) confines both source endpoints to the closed
+    density interval in fm^-3, including fallback searches.
     """
     import math
     if d_cr is None or d_co is None:
@@ -1504,6 +1507,17 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
         )
     if not isinstance(require_causal_cells, bool):
         raise TypeError("require_causal_cells must be bool")
+    window_args = ()
+    if density_window_fm3 is not None:
+        from numbers import Real
+        if (not isinstance(density_window_fm3, (tuple, list)) or len(density_window_fm3) != 2
+                or any(isinstance(v, bool) or not isinstance(v, Real) for v in density_window_fm3)):
+            raise TypeError("density_window_fm3 requires two real numbers")
+        lo, hi = map(float, density_window_fm3)
+        if not 0 < lo < hi < math.inf:
+            raise ValueError("density_window_fm3 requires finite 0 < lo < hi")
+        density_window_fm3 = lo, hi
+        window_args = ("--density-window", repr(lo), repr(hi))
     methods = {"causal_moment", "first_law_constrained_hermite_pressure_bridge",
                "css", "cubic_F", "cubic_P", "quintic_F", "quintic_P"}
     if method not in methods:
@@ -1565,6 +1579,7 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
         payload = run_native(
             "match-core", crust_dir, core_dir, target_dir, method, str(n_bridge),
             "true" if drop_composition else "false",
+            *window_args,
             *(("--require-causal-cells",) if require_causal_cells else ()),
         )
         matched = EOSData.from_internal_directory(target_dir, source_dir=d_cr.source_dir)
@@ -1577,6 +1592,15 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
             or payload.get("is_exact_maxwell") is not (method == "css")):
         raise NativeExecutionError("invalid native matching indices or method")
     left, right = payload["i1"] + 1, payload["i2"]
+    filtered = payload.get("window_density_filtered")
+    seen = payload.get("window_pairs_examined")
+    requested = list(density_window_fm3) if density_window_fm3 is not None else None
+    if ("density_window_fm3" not in payload or payload["density_window_fm3"] != requested
+            or type(filtered) is not int or type(seen) is not int or not 0 <= filtered < seen
+            or (requested is None and filtered)
+            or payload.get("n1") != d_cr.nb[left-1] or payload.get("n2") != d_co.nb[right]
+            or (requested is not None and not requested[0] <= payload["n1"] < payload["n2"] <= requested[1])):
+        raise NativeExecutionError("native density window or endpoint mismatch")
     core_start = matched.n - (d_co.n - right)
     labels = [int(tag) for tag in matched.Iphase]
     if (labels != payload.get("output_phase_ids")
@@ -1692,8 +1716,9 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
         "diagnostic_only": not (resolved and bool(consistency["overall"]["pass_"])),
         "cell_audit": audit, "causal_cells_resolved": resolved,
         "require_causal_cells": require_causal_cells,
+        "density_window_fm3": density_window_fm3,
         "window_search": {key.removeprefix("window_"): payload[key] for key in (
-            "window_pairs_total", "window_pairs_examined", "window_candidates_constructed",
+            "window_density_filtered", "window_pairs_total", "window_pairs_examined", "window_candidates_constructed",
             "window_candidates_rejected", "window_preferred_candidates", "window_fallback_used",
             "window_search_exhausted") if key in payload},
         "consistency": consistency,

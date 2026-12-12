@@ -80,7 +80,7 @@ def test_every_legacy_bridge_has_audited_intervals(method):
 
 
 @pytest.mark.parametrize("damage", ["absent", "order", "mass", "negative", "nan", "boolean",
-                                    "pressure", "endpoint", "index", "bounds", "counts"])
+                                    "pressure", "endpoint", "index", "bounds", "counts", "domain", "filter"])
 def test_bad_native_receipt_is_rejected(monkeypatch, damage):
     import compose_eos.api as api
     native = api.run_native
@@ -92,6 +92,10 @@ def test_bad_native_receipt_is_rejected(monkeypatch, damage):
         shape = payload["moment_profile"]
         if damage == "absent":
             del shape["g"]
+        elif damage == "domain":
+            payload["density_window_fm3"] = [.01, .03]
+        elif damage == "filter":
+            payload["window_density_filtered"] = -1
         elif damage == "order":
             shape["u"][1] = shape["u"][0]
         elif damage == "mass":
@@ -117,3 +121,48 @@ def test_bad_native_receipt_is_rejected(monkeypatch, damage):
     monkeypatch.setattr(api, "run_native", tamper)
     with pytest.raises(NativeExecutionError):
         match_crust_core(*pair(), method="causal_moment", require_causal_cells=True)
+
+
+@pytest.mark.parametrize("method", ["causal_moment", "quintic_P"])
+def test_inclusive_density_window(method):
+    cr, co = pair()
+    window = (.035, .075)
+    _, info = match_crust_core(cr, co, method=method, density_window_fm3=window,
+                              require_causal_cells=True)
+    assert info["density_window_fm3"] == window
+    assert window[0] <= info["n1"] < info["n2"] <= window[1]
+    exact = (info["n1"], info["n2"])
+    _, second = match_crust_core(cr, co, method=method, density_window_fm3=exact)
+    assert (second["n1"], second["n2"]) == exact
+    with pytest.raises(NativeExecutionError, match="no certified window"):
+        match_crust_core(cr, co, method=method, density_window_fm3=(.07, .09))
+
+
+def test_bounded_search_changes_pair():
+    _, info = match_crust_core(*pair(), method="causal_moment")
+    assert info["density_window_fm3"] is None
+    assert info["window_search"]["density_filtered"] == 0
+    cr, co = pair()
+    # Exclude leading crust candidates while keeping both sides feasible.
+    co = quadratic_source(.03, .15, 40)
+    _, selected = match_crust_core(cr, co, method="causal_moment",
+                                   density_window_fm3=(.02, .039))
+    assert selected["window_search"]["density_filtered"] > 0
+    assert .02 <= selected["n1"] < selected["n2"] <= .039
+
+
+@pytest.mark.parametrize("bad", [0, True, "12", (.02,), (.02, .04, .08), (0, .1),
+                                 (.1, .1), (.2, .1), (False, .1), (.1, True),
+                                 (np.nan, .1), (.01, np.inf), ("0.01", .1)])
+def test_invalid_density_request(bad):
+    with pytest.raises((TypeError, ValueError), match="density_window_fm3 requires"):
+        match_crust_core(*pair(), density_window_fm3=bad)
+
+
+@pytest.mark.parametrize("flags", [("0.1",), ("/", ".12"), ("0.01", "nan"),
+                                   ("0", ".11"), (".1", ".05"), (".1", ".12", "--invalid")])
+def test_cli_rejects_bad_bounds_before_io(flags):
+    from compose_eos.native import run_native
+    with pytest.raises(NativeExecutionError, match="density-window"):
+        run_native("match-core", "absent", "absent", "absent", "causal_moment",
+                   "40", "true", "--density-window", *flags)

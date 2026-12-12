@@ -26,7 +26,9 @@ module compose_eos_matching
     ! has no matching window. Count the exhaustive finite endpoint search.
     integer :: window_pairs_total=0, window_pairs_examined=0
     integer :: window_candidates_constructed=0, window_candidates_rejected=0
-    integer :: window_preferred_candidates=0
+    integer :: window_preferred_candidates=0, window_density_filtered=0
+    logical :: density_window_active=.false.
+    real(wp) :: density_window(2)=0._wp
     logical :: window_fallback_used=.false., window_search_exhausted=.false.
     real(wp) :: n1=0._wp, n2=0._wp, p1=0._wp, p2=0._wp
     real(wp) :: f1=0._wp, f2=0._wp, mu1=0._wp, mu2=0._wp
@@ -1283,6 +1285,14 @@ contains
           endif
           if((pass==1.and..not.preferred).or.(pass==2.and.preferred))cycle
           report%window_pairs_examined=report%window_pairs_examined+1
+          ! Apply the same closed physical prior on both search passes.
+          if(report%density_window_active)then
+            if(n1<report%density_window(1).or.n2>report%density_window(2).or. &
+               n2<report%density_window(1).or.n1>report%density_window(2))then
+              report%window_density_filtered=report%window_density_filtered+1
+              cycle
+            endif
+          endif
           if(.not.left_valid(j).or..not.right_valid(k))cycle
           if(n2<=n1.or.p2<=p1.or.mu2<=mu1.or.f2<=f1)cycle
           nbar=(p2-p1)/(mu2-mu1);dx=log(n2/n1);qbar=(f2-f1)/dx
@@ -1357,11 +1367,12 @@ contains
     ok=.true.;message='ok'
   end subroutine validate_bridge
 
-  subroutine match_crust_core(cr,co,method,n_bridge,drop_composition,out,report,status)
+  subroutine match_crust_core(cr,co,method,n_bridge,drop_composition,out,report,status,density_window)
     type(eos_data_t),intent(in)::cr,co
     character(len=*),intent(in)::method
     integer,intent(in)::n_bridge
     logical,intent(in)::drop_composition
+    real(wp),optional,intent(in)::density_window(2)
     type(eos_data_t),intent(out)::out
     type(match_report_t),intent(out)::report
     character(len=*),intent(out)::status
@@ -1375,6 +1386,15 @@ contains
     logical::ok1,ok2,ok3,css_mode
     character(len=512)::msg
     status='uninitialized';report=match_report_t()
+    if(present(density_window))then
+      if(.not.all(ieee_is_finite(density_window)))then
+        status='density-window requires finite bounds';return
+      endif
+      if(density_window(1)<=0._wp.or.density_window(1)>=density_window(2))then
+        status='density-window requires 0 < LO < HI in fm^-3';return
+      endif
+      report%density_window_active=.true.;report%density_window=density_window
+    endif
     css_mode=trim(method)=='css'
     ! The public method="maxwell" remains reserved for the separate sharp
     ! coexistence kernel. The CSS method below is a distinct high-density

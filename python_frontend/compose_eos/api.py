@@ -1430,6 +1430,48 @@ def _matching_source_support(data: EOSData) -> dict[str, Any]:
     return {"status": "DECLARED_BOUNDARIES_RESPECTED", **support}
 
 
+def _validate_moment_profile(payload):
+    """Check the serialized shape against both moments and the native endpoints."""
+    import math
+
+    def scalar(x):
+        return type(x) in (float, int) and math.isfinite(x)
+
+    profile = payload.get("moment_profile")
+    if not isinstance(profile, dict):
+        raise NativeExecutionError("missing causal moment certificate")
+    u, g = profile.get("u"), profile.get("g")
+    if (not isinstance(u, list) or not isinstance(g, list)
+            or len(u) not in (4, 6, 7) or len(u) != len(g)
+            or not all(map(scalar, u + g)) or min(g) <= 0
+            or u[0] != 0 or u[-1] != 1 or any(a >= b for a, b in zip(u, u[1:]))):
+        raise NativeExecutionError("invalid causal moment breakpoints or rates")
+    fields = ("mu1", "mu2", "P1", "P2", "n1", "n2", "cs2_min", "cs2_max",
+              "cs2_left", "cs2_right", "cs2_source_left", "cs2_source_right")
+    lo, hi = profile.get("cs2_lower"), profile.get("cs2_upper")
+    if (not all(scalar(payload.get(k)) and payload[k] > 0 for k in fields)
+            or not scalar(lo) or not scalar(hi)
+            or not 0 < lo <= payload["cs2_min"] <= payload["cs2_max"] <= hi < 1):
+        raise NativeExecutionError("invalid causal moment endpoint or speed enclosure")
+    m1, m2 = payload["mu1"], payload["mu2"]
+    q1, q2 = payload["n1"]/m1, payload["n2"]/m2
+    span = (m2-m1)*(m2+m1)/2
+    dp = payload["P2"]-payload["P1"]
+    if not (span > 0 and dp > 0 and q2 > q1 > 0):
+        raise NativeExecutionError("invalid causal moment endpoint order")
+    area = math.fsum((b-a)*(l+r)/2 for a, b, l, r in zip(u, u[1:], g, g[1:]))
+    moment = math.fsum((b-a)*((1-a)*(2*l+r)+(1-b)*(l+2*r))/6
+                       for a, b, l, r in zip(u, u[1:], g, g[1:]))
+    work = span*(q1+(q2-q1)*moment)
+    if abs(area-1) > 1e-9 or not math.isclose(work, dp, rel_tol=1e-9):
+        raise NativeExecutionError("invalid causal moment normalization or pressure work")
+    for side, mu, q, rate in (("left", m1, q1, g[0]), ("right", m2, q2, g[-1])):
+        speed = q/(q+mu**2*(q2-q1)*rate/span)
+        if (not math.isclose(speed, payload["cs2_"+side], rel_tol=1e-9, abs_tol=1e-13)
+                or payload["cs2_"+side] != payload["cs2_source_"+side]):
+            raise NativeExecutionError("invalid causal moment endpoint speed")
+
+
 def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
                     cr_name: str = "", co_name: str = "",
                     method: str = "quintic_P", n_bridge: int = 40, *,
@@ -1529,7 +1571,12 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
 
     # Bind retained labels to source ranges independently of the native receipt.
     # This is categorical transport validation, not an interpolation approval.
-    left, right = int(payload["i1"]) + 1, int(payload["i2"])
+    if (not all(type(payload.get(k)) is int for k in ("i1", "i2", "n", "n_bridge"))
+            or not 2 <= payload["i1"] < d_cr.n or not 0 <= payload["i2"] < d_co.n-2
+            or payload["n"] != matched.n or payload.get("method") != method
+            or payload.get("is_exact_maxwell") is not (method == "css")):
+        raise NativeExecutionError("invalid native matching indices or method")
+    left, right = payload["i1"] + 1, payload["i2"]
     core_start = matched.n - (d_co.n - right)
     labels = [int(tag) for tag in matched.Iphase]
     if (labels != payload.get("output_phase_ids")
@@ -1547,7 +1594,7 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
     }
 
     audit = payload.get("cell_audit")
-    if (not isinstance(audit, dict) or payload.get("method") != method
+    if (not isinstance(audit, dict)
             or payload.get("n_bridge") != n_bridge
             or core_start - left != n_bridge + int(method == "css")):
         raise NativeExecutionError("missing or inconsistent native matching receipt")
@@ -1567,11 +1614,9 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
     if require_causal_cells and not resolved:
         raise NativeExecutionError("native causal cell audit did not pass")
     if method == "causal_moment":
-        profile = payload.get("moment_profile", {})
-        if (not isinstance(profile, dict) or audit["bridge"]["first_bad_index"] != -1
-                or not 0 < profile.get("cs2_lower", 0) <= payload["cs2_min"]
-                <= payload["cs2_max"] <= profile.get("cs2_upper", 0) < 1):
-            raise NativeExecutionError("invalid causal moment certificate")
+        if audit["bridge"]["first_bad_index"] != -1:
+            raise NativeExecutionError("unresolved causal moment bridge")
+        _validate_moment_profile(payload)
 
     # Preserve the legacy tuple return while adding the complete native report
     # and an independently generated C1-C11 consistency record.

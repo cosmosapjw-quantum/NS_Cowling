@@ -891,17 +891,32 @@ contains
     else
       ! Two disjoint endpoint ramps and a symmetric interior tent.
       a=min(frac,1-frac)
-      b=min(l,r,a)/4;h=a/(4*(1+l+r))
+      ! Reserve a larger baseline rate to limit artificial stiffening on
+      ! the flanks. Endpoint ramps can descend below b, staying positive.
+      b=a;h=a/(4*(1+l+r))
       al=(l-b)*h/2;ar=(r-b)*h/2
       area=1-b-al-ar
       weight=b/2+al*(1-h/3)+ar*h/3
       z=1-(frac-weight)/area
-      w=0.9_hp*(min(z,1-z)-h)
+      w=min(z,1-z)-h
       message='causal_moment unresolved derivative layer'
       if(min(h,w)<=guard)return
-      k=7
-      profile%u=[0._hp,h,z-w,z,z+w,1-h,1._hp]
-      profile%g=[l,b,b,b+area/w,b,b,r]
+      ! A narrow residual tent can leave a numerically unresolvable
+      ! constant-rate sliver. Join it to the nearest ramp in the outer
+      ! thirds. In the center leave space on both sides, even at z=1/2.
+      if(3*z<=1)then
+        k=6
+        profile%u(:k)=[0._hp,h,z,z+w,1-h,1._hp]
+        profile%g(:k)=[l,b,b+area/w,b,b,r]
+      else if(3*z>=2)then
+        k=6
+        profile%u(:k)=[0._hp,h,z-w,z,1-h,1._hp]
+        profile%g(:k)=[l,b,b,b+area/w,b,r]
+      else
+        k=7;w=0.9_hp*w
+        profile%u=[0._hp,h,z-w,z,z+w,1-h,1._hp]
+        profile%g=[l,b,b,b+area/w,b,b,r]
+      endif
     endif
     profile%count=k
     message='causal_moment unresolved profile'
@@ -934,12 +949,14 @@ contains
     type(moment_t),intent(in)::profile
     real(wp),intent(out)::u(:)
     integer::counts(6),k,i,j,index,part
-    real(hp)::width(6)
+    real(hp)::width(6),weight(6)
     k=profile%count-1
     width(:k)=profile%u(2:k+1)-profile%u(:k)
+    ! Give density changes and pressure-coordinate span equal total weight.
+    weight(:k)=width(:k)+profile%y(2:k+1)-profile%y(:k)
     counts=1
     do i=1,size(u)+1-k
-      part=maxloc(width(:k)/counts(:k),dim=1)
+      part=maxloc(weight(:k)/counts(:k),dim=1)
       counts(part)=counts(part)+1
     enddo
     index=0

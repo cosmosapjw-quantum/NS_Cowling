@@ -42,11 +42,19 @@ def profile(f, l, r):
     if min(a, b) > 0:
         return [0*one, one/3, 2*one/3, one], [l, a, b, r]
     m = min(f, 1-f)
-    floor, h = min(l, r, m)/4, m/(4*(1+l+r))
+    floor, h = m, m/(4*(1+l+r))
     left, right = h*(l-floor)/2, h*(r-floor)/2
     mass = 1 - floor - left - right
     # Compute the centroid directly from the FIRST moment of g.
     center = (1-f - floor/2 - left*h/3 - right*(1-h/3))/mass
+    if center <= one/3:
+        width = center-h
+        return ([0*one, h, center, center+width, 1-h, one],
+                [l, floor, floor+mass/width, floor, floor, r])
+    if center >= 2*one/3:
+        width = 1-center-h
+        return ([0*one, h, center-width, center, 1-h, one],
+                [l, floor, floor, floor+mass/width, floor, r])
     width = 9*(min(center, 1-center) - h)/10
     return ([0*one, h, center-width, center, center+width, 1-h, one],
             [l, floor, floor, floor+mass/width, floor, floor, r])
@@ -150,9 +158,11 @@ def check_export(crust, core, out, info, count, analytic):
     low, high = cert["cs2_lower"], cert["cs2_upper"]
     require(0 < low <= high < 1, "strict speed enclosure")
     speed_error = 0.
+    speeds = []
     for t, rate in zip(xn, gn, strict=True):
         q = q0+dq*primitive(xn, gn, t)[0]
         speed = float(q/(q+(mu0**2+2*scale*t)*dq*rate/scale))
+        speeds.append(speed)
         require(low-TOL <= speed <= high+TOL, "speed outside enclosure")
         if t in (0, 1):
             target = float(s0 if t == 0 else s1)
@@ -186,7 +196,9 @@ def check_export(crust, core, out, info, count, analytic):
         trap += abs(dm*(n[k+1]+n[k])/2 - dp)
         _, pm = state(coord(mu[k]+dm/2))
         mid = max(mid, abs((p[k+1]+p[k])/2-pm))
-    return dict(n_bridge=count, diagnostic_only=info["diagnostic_only"],
+    return dict(n_bridge=count, cs2_at_cuts=speeds,
+                peak_at_cuts_over_endpoint=max(speeds)/max(speeds[0], speeds[-1]),
+                diagnostic_only=info["diagnostic_only"],
                 n_rel=float(n_error), pressure_rel=float(p_error), euler_rel=float(euler),
                 endpoint_speed_abs=speed_error, breakpoint_abs=float(pin_error),
                 moment_abs=float(max(abs(mass-1), abs(moment-f))),

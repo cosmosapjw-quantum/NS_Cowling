@@ -19,10 +19,10 @@ u=(\mu^2-\mu_1^2)/(2L),\quad q_i=n_i/\mu_i,\quad D=q_2-q_1.
 $$
 Then $dP/du=Lq$ and $s=q/(q+\mu^2 q'/L)$, with primes in $u$. For $\mu_2>\mu_1>0$, $q_2>q_1>0$, strict causal area $0<f=(\Delta P/L-q_1)/D<1$ and $0<s_i<1$, write $q=q_1+D y$, $g=y'$. It suffices to construct continuous positive $g$ with
 $$
-g(0)=l,\quad g(1)=r,\quad (l,r)_i=\frac{Lq_i(1-s_i)}{D\mu_i^2 s_i},\quad
+g(0)=l=r_1,\quad g(1)=r=r_2,\quad r_i=\frac{Lq_i(1-s_i)}{D\mu_i^2 s_i},\quad
 \int_0^1 g=1,\qquad \int_0^1 (1-u)g(u)\,du=f .
 $$
-The second moment constraint here means a second linear constraint, of degree one. It follows by exchanging the order of integration in $\int y$. Define $y(0)=Y(0)=0,\ Y'=y$. The physical reconstruction is
+The weighted integral follows by exchanging the order of integration in $\int y$. Define $y(0)=Y(0)=0,\ Y'=y$. The physical reconstruction is
 $$
 \mu=\sqrt{\mu_1^2+2Lu},\quad n=\mu q,\quad P=P_1+L(q_1u+D Y),\quad
 F=\mu-P/n,\quad \epsilon=\mu n-P .
@@ -30,7 +30,7 @@ $$
 The two integrals enforce $n_2,P_2$ and hence $F_2$. The endpoint slopes enforce $s_1,s_2$. Positivity gives $0<s<1$ and $d\epsilon/d\mu>0$. Also $dF=P\,dn/n^2$, so positive $P_1,F_1$ suffice. The pressure is $C^2$ inside the bridge. Endpoint smoothness is relative to the supplied derivatives.
 
 1. **Three equal pieces.** Linear interpolation of $g$ at thirds has the two required integrals when its inner ordinates are $(-18+54f-5l+2r)/6$ and $(36-54f+2l-5r)/6$. Use this branch only for safely positive ordinates.
-2. **Adaptive positive profile.** Put $m=\min(f,1-f)$, $b=\min(l,r,m)/4$, $h=m/[4(1+l+r)]$. Start from floor $b$ with two linear ramps of width $h$ reaching $l,r$ at the endpoints. Their excess areas are $a_L=h(l-b)/2$, $a_R=h(r-b)/2$. The base area $A=b+a_L+a_R\le3m/8$ and weighted moment $J=b/2+a_L(1-h/3)+a_R h/3$ leave mass $B=1-A$. Add a triangular tent of area $B$ centered at $z=1-(f-J)/B$, half-width $w=0.9[\min(z,1-z)-h]$ and height $B/w$. Its moment is $B(1-z)$. Since $J,A-J\le A$, both $z$ and $1-z$ are at least $m-A\ge5m/8>h$. Thus the tent is disjoint from both ramps and $g\ge b$. The width factor is a deterministic shape choice. Neither the formula nor the two moments imply microscopic uniqueness.
+2. **Adaptive positive profile.** Put $m=\min(f,1-f)$, $b=m$, $h=m/[4(1+l+r)]$. Start from floor $b$ with two linear ramps of width $h$ reaching $l,r$ at the endpoints. Their signed excess areas are $a_L=h(l-b)/2$, $a_R=h(r-b)/2$. The base area $A=b+a_L+a_R\le9m/8$ and weighted moment $J=b/2+a_L(1-h/3)+a_R h/3$ leave mass $B=1-A$. Add a triangular tent of area $B$ centered at $z=1-(f-J)/B$, half-width $w=\min(z,1-z)-h$ in the outer thirds ($z\le1/3$ or $z\ge2/3$) and $0.9[\min(z,1-z)-h]$ otherwise and height $B/w$. Its moment is $B(1-z)$. The positive base has $0<A\le9m/8<1$. Both $J$ and $A-J$ are bounded above by $m/2+h(l+r)/2\le5m/8$, so both $z$ and $1-z$ are at least $3m/8>h$. The tent meets at most one ramp at a shared knot and $g\ge\min(b,l,r)>0$. In the central third the reduced width prevents a vanishing gap near $z=1/2$. The branch boundaries can change the profile discontinuously as input data change. This is a deterministic shape choice. Neither the formula nor the two moments imply microscopic uniqueness.
 
 ## R6–R10. Checks, limits and computational contract
 

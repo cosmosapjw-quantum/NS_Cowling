@@ -118,7 +118,20 @@ def profile_check(report):
     lo, hi = profile["cs2_lower"], profile["cs2_upper"]
     require(0 < lo <= hi <= 1 and lo-1e-12 <= report["cs2_min"]
             <= report["cs2_max"] <= hi+1e-12, "invalid sound speed bounds")
-    return dict(area_error=abs(area-1), pressure_error=error, cs2_lower=lo, cs2_upper=hi)
+    # A shape diagnostic only. A maximum over breakpoints need not be
+    # the true maximum between them. The analytic enclosure is separate.
+    accum = 0.
+    speeds = []
+    for j, point in enumerate(u):
+        if j:
+            accum += (point-u[j-1])*(g[j-1]+g[j])/2
+        ratio = q1+(q2-q1)*accum
+        speeds.append(ratio/(ratio+(m1*m1+2*span*point)*(q2-q1)*g[j]/span))
+    require(all(lo-1e-12 <= s <= hi+1e-12 for s in speeds), "breakpoint speed")
+    scale = max(report["cs2_source_left"], report["cs2_source_right"])
+    return dict(area_error=abs(area-1), pressure_error=error, cs2_lower=lo, cs2_upper=hi,
+                cut_max_over_endpoint=max(speeds)/scale,
+                cut_min=min(speeds), cut_max=max(speeds))
 
 
 def trial(args, job):
@@ -200,8 +213,11 @@ def summarize(rows):
                 all_cells_resolved=sum(r["all_cells_resolved"] for r in built),
                 resolved_and_verified=len(clean),
                 resolved_verified_single_phase_per_side=sum(not r["phase_boundary_retained"] for r in clean),
+                cut_overshoot_count=sum(r["cut_max_over_endpoint"] > 1+1e-9 for r in built)
+                    if built and "cut_max_over_endpoint" in built[0] else None,
                 maxima={k: max((r[k] for r in built if k in r), default=None) for k in
-                        ("residual", "max_endpoint_cs2_mismatch", "area_error", "pressure_error")})
+                        ("residual", "max_endpoint_cs2_mismatch", "area_error", "pressure_error",
+                         "cut_max_over_endpoint")})
 
 
 def run(args, out):

@@ -77,3 +77,43 @@ def test_every_legacy_bridge_has_audited_intervals(method):
     assert counts["crust"]["total"] == report["i1"]
     assert counts["core"]["total"] == co.n-report["i2"]-1
     assert "moment_profile" not in report["native_report"]
+
+
+@pytest.mark.parametrize("damage", ["absent", "order", "mass", "negative", "nan", "boolean",
+                                    "pressure", "endpoint", "index", "bounds", "counts"])
+def test_bad_native_receipt_is_rejected(monkeypatch, damage):
+    import compose_eos.api as api
+    native = api.run_native
+
+    def tamper(operation, *args, **kwargs):
+        payload = native(operation, *args, **kwargs)
+        if operation != "match-core":
+            return payload
+        shape = payload["moment_profile"]
+        if damage == "absent":
+            del shape["g"]
+        elif damage == "order":
+            shape["u"][1] = shape["u"][0]
+        elif damage == "mass":
+            shape["g"][1] *= 1.5
+        elif damage == "negative":
+            shape["g"][1] *= -1.
+        elif damage == "nan":
+            shape["g"][0] = float("nan")
+        elif damage == "boolean":
+            shape["u"][0] = False
+        elif damage == "pressure":
+            payload["P2"] *= 1.01
+        elif damage == "endpoint":
+            payload["cs2_source_left"] *= .5
+        elif damage == "index":
+            payload["i1"] = 3.2
+        elif damage == "bounds":
+            shape["cs2_upper"] = .0001
+        else:
+            payload["cell_audit"]["crust"]["total"] += 2
+        return payload
+
+    monkeypatch.setattr(api, "run_native", tamper)
+    with pytest.raises(NativeExecutionError):
+        match_crust_core(*pair(), method="causal_moment", require_causal_cells=True)

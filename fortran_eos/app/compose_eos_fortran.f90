@@ -248,8 +248,8 @@ program compose_eos_fortran
       ',"composition_omitted":'//logical_text(causal_report%composition_omitted)// &
       ',"sound_speed_continuous":'//logical_text(causal_report%sound_speed_continuous)//'}'
   case('match-core')
-    if(narg/=7)then
-      call emit_failure('match-core requires CRUST_INTERNAL CORE_INTERNAL OUTPUT METHOD N_BRIDGE DROP_COMPOSITION');stop 2
+    if(narg<7.or.narg>8.or.(narg==8.and.trim(arg7)/='--require-causal-cells'))then
+      call emit_failure('match-core requires CRUST_INTERNAL CORE_INTERNAL OUTPUT METHOD N_BRIDGE DROP_COMPOSITION [--require-causal-cells]');stop 2
     endif
     read(arg5,*,iostat=ios)n_bridge
     if(ios/=0)then;call emit_failure('invalid n_bridge');stop 2;endif
@@ -267,6 +267,9 @@ program compose_eos_fortran
     if(status/='ok')then;call emit_failure('invalid core input: '//trim(status));stop 3;endif
     call match_crust_core(crust,core,trim(arg4),n_bridge,drop_composition,out,match_report,status)
     if(status/='ok')then;call emit_match_failure(trim(status));stop 3;endif
+    if(narg==8.and.any(match_report%cell_counts(:,2:3)/=0))then
+      call emit_match_failure('causal cell audit contains violating or unresolved cells');stop 3
+    endif
     call write_internal_csv(trim(arg3)//'/eos_data.csv',out,status)
     if(status/='ok')then;call emit_failure(trim(status));stop 3;endif
     call write_metadata(trim(arg3)//'/eos_data.nml',out,status)
@@ -702,6 +705,32 @@ contains
     character(len=*),intent(in)::message
     write(*,'(a)')'{"status":"error","message":"'//trim(message)//'"}'
   end subroutine
+  function cell_json(region) result(s)
+    integer,intent(in)::region
+    character(len=:),allocatable::s
+    associate(row=>match_report%cell_counts(region,:))
+      s='{"total":'//integer_text(row(1))//',"violations":'//integer_text(row(2))// &
+        ',"unresolved":'//integer_text(row(3))//',"first_bad_index":'//integer_text(row(4))//'}'
+    end associate
+  end function
+
+  function moment_json() result(s)
+    character(len=:),allocatable::s,u,g
+    integer::j
+    s=''
+    associate(m=>match_report%moment)
+      if(m%count==0)return
+      u='[';g='['
+      do j=1,m%count
+        if(j>1)then;u=u//',';g=g//',';endif
+        u=u//trim(real_text(real(m%u(j),wp)))
+        g=g//trim(real_text(real(m%g(j),wp)))
+      enddo
+      s=',"moment_profile":{"u":'//u//'],"g":'//g//'],"cs2_lower":'//real_text(m%cs2_lower)// &
+        ',"cs2_upper":'//real_text(m%cs2_upper)//'}'
+    end associate
+  end function
+
   function match_search_json() result(s)
     character(len=:),allocatable :: s
     s=',"window_pairs_total":'//integer_text(match_report%window_pairs_total)// &
@@ -711,6 +740,10 @@ contains
       ',"window_preferred_candidates":'//integer_text(match_report%window_preferred_candidates)// &
       ',"window_fallback_used":'//logical_text(match_report%window_fallback_used)// &
       ',"window_search_exhausted":'//logical_text(match_report%window_search_exhausted)
+    if(sum(match_report%cell_counts(:,1))>0)then
+      s=s//',"cell_audit":{"crust":'//cell_json(1)//',"bridge":'//cell_json(2)// &
+        ',"core":'//cell_json(3)//'}'//moment_json()
+    endif
   end function match_search_json
   subroutine emit_match_failure(message)
     character(len=*),intent(in)::message

@@ -1,0 +1,79 @@
+"""Physical and API regressions for the cold single-charge matching path."""
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from compose_eos import NativeExecutionError, match_crust_core, read_compose, write_compose
+from test_matching_slice_roundtrip import quadratic_source
+
+SOURCES = Path(__file__).resolve().parents[2] / "eos_generator/eos_data_normalized"
+
+
+def pair():
+    return quadratic_source(.01, .04, 20), quadratic_source(.06, .15, 30)
+
+
+@pytest.mark.parametrize("il", [0, 1])
+@pytest.mark.parametrize("count", [8, 40, 137])
+def test_moment_strict_export(il, count, tmp_path):
+    crust, core = pair()
+    for source in (crust, core):
+        source.Il = il
+        if il == 0:
+            source.charge_fraction_grid = .25
+            source.Q4[:] = -.015
+            source.Q3 -= .25 * source.Q4
+    out, info = match_crust_core(crust, core, method="causal_moment", n_bridge=count,
+                                 require_causal_cells=True)
+    assert info["causal_cells_resolved"]
+    assert info["cell_audit"]["bridge"]["total"] == count + 1
+    assert sum(r["total"] for r in info["cell_audit"].values()) == out.n - 1
+    assert info["dcs2_left"] < 1e-11 and info["dcs2_right"] < 1e-11
+    assert info["first_law_relative_residual"] < 1e-11
+    assert not info["is_exact_maxwell"]
+    profile = info["native_report"]["moment_profile"]
+    assert 0 < profile["cs2_lower"] <= info["cs2_min_bridge"]
+    assert info["cs2_max_bridge"] <= profile["cs2_upper"] < 1
+    write_compose(tmp_path / "export", out)
+    table = read_compose(tmp_path / "export")
+    mu = table.mub + (1-il) * table.charge_fraction_grid * table.Q4 * table.mn
+    q = table.nb / mu
+    dp = np.diff(table.p)
+    area = np.diff(mu) * (mu[1:] + mu[:-1])/2
+    assert np.all(area*q[:-1] < dp) and np.all(dp < area*q[1:])
+    u = (mu-info["mu1"])*(mu+info["mu1"])/(info["dmu"]*(info["mu1"]+info["mu2"]))
+    for cut in profile["u"]:
+        assert min(abs(u-cut)) < 1e-11
+
+
+def test_retained_source_failures_survive_bridge_success():
+    cr = read_compose(SOURCES / "GPPVA_FSU2H")
+    co = read_compose(SOURCES / "GM_GM1")
+    opts = dict(drop_composition=True, method="causal_moment")
+    _, report = match_crust_core(cr, co, **opts)
+    assert report["cell_audit"]["crust"]["violations"] > 0
+    assert report["cell_audit"]["crust"]["first_bad_index"] >= 0
+    assert not report["causal_cells_resolved"]
+    assert report["diagnostic_only"]
+    with pytest.raises(NativeExecutionError, match="causal cell"):
+        match_crust_core(cr, co, **opts, require_causal_cells=True)
+
+
+def test_cell_strict_switch_is_typed():
+    with pytest.raises(TypeError, match="require_causal_cells"):
+        match_crust_core(*pair(), require_causal_cells="false")
+
+
+@pytest.mark.parametrize("method", ["cubic_F", "quintic_F", "cubic_P", "quintic_P",
+                                   "first_law_constrained_hermite_pressure_bridge", "css"])
+def test_every_legacy_bridge_has_audited_intervals(method):
+    cr = read_compose(SOURCES / "GPPVA_FSU2H")
+    co = read_compose(SOURCES / "GM_GM1")
+    eos, report = match_crust_core(cr, co, method=method, drop_composition=True)
+    counts = report["cell_audit"]
+    assert sum(row["total"] for row in counts.values()) == eos.n-1-int(method == "css")
+    assert counts["bridge"]["total"] == report["n_bridge"]+1
+    assert counts["crust"]["total"] == report["i1"]
+    assert counts["core"]["total"] == co.n-report["i2"]-1
+    assert "moment_profile" not in report["native_report"]

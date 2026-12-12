@@ -1,5 +1,6 @@
 module compose_eos_matching
   use compose_eos_types
+  use, intrinsic :: iso_fortran_env, only: hp=>real128
   use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
   implicit none
   private
@@ -9,7 +10,17 @@ module compose_eos_matching
     real(wp) :: basis(4,work_order), density(work_order), weight(work_order)
   end type
 
+  ! See docs/production/CAUSAL_MOMENT_MATCHING.md. The compressed
+  ! representation is independent of both trial and output resolutions.
+  type :: moment_t
+    integer :: count=0
+    real(hp) :: u(7)=0, g(7)=0, y(7)=0, primitive(7)=0
+    real(hp) :: span=0, q0=0, dq=0
+    real(wp) :: cs2_lower=0, cs2_upper=0
+  end type
   type, public :: match_report_t
+    type(moment_t) :: moment
+    integer :: cell_counts(3,4)=0
     integer :: i1=0, i2=0, n_bridge=0
     ! A failed preferred construction is not evidence that the source pair
     ! has no matching window. Count the exhaustive finite endpoint search.
@@ -850,6 +861,196 @@ contains
     res=ia+ib-(p2-p1)
   end subroutine css_residual
 
+  subroutine prepare_moment(n1,n2,p1,p2,mu1,mu2,cs1,cs2,profile,ok,message)
+    !! Exact pressure work from two moments of a positive continuous rate.
+    real(wp),intent(in)::n1,n2,p1,p2,mu1,mu2,cs1,cs2
+    type(moment_t),intent(out)::profile
+    logical,intent(out)::ok
+    character(len=*),intent(out)::message
+    real(hp)::q1,q2,m1,m2,span,dq,frac,l,r,a,b,h,al,ar,area,weight,z,w,t,minimum,maximum
+    real(hp),parameter::guard=128._hp*epsilon(1._wp)
+    integer::j,k
+    ok=.false.;message='causal_moment needs resolved positive endpoints with 0 < s < 1'
+    if(min(cs1,cs2)<=0.or.max(cs1,cs2)>=1.or.mu2<=mu1.or.p2<=p1)return
+    m1=mu1;m2=mu2
+    span=(m2-m1)*(m2+m1)/2
+    q1=n1/m1;q2=n2/m2;dq=q2-q1
+    if(m2-m1<=guard*m2.or.dq<=guard*q2)return
+    frac=((real(p2,hp)-p1)/span-q1)/dq
+    message='causal_moment needs a strictly interior pressure area'
+    if(min(frac,1-frac)<=guard)return
+    l=span*q1*(1._hp-cs1)/(dq*m1*m1*cs1)
+    r=span*q2*(1._hp-cs2)/(dq*m2*m2*cs2)
+    profile%span=span;profile%q0=q1;profile%dq=dq
+    a=(-18+54*frac-5*l+2*r)/6
+    b=(36-54*frac+2*l-5*r)/6
+    if(min(a,b)>guard)then
+      k=4
+      profile%u(:k)=[0._hp,1._hp/3,2._hp/3,1._hp]
+      profile%g(:k)=[l,a,b,r]
+    else
+      ! Two disjoint endpoint ramps and a symmetric interior tent.
+      a=min(frac,1-frac)
+      b=min(l,r,a)/4;h=a/(4*(1+l+r))
+      al=(l-b)*h/2;ar=(r-b)*h/2
+      area=1-b-al-ar
+      weight=b/2+al*(1-h/3)+ar*h/3
+      z=1-(frac-weight)/area
+      w=0.9_hp*(min(z,1-z)-h)
+      message='causal_moment unresolved derivative layer'
+      if(min(h,w)<=guard)return
+      k=7
+      profile%u=[0._hp,h,z-w,z,z+w,1-h,1._hp]
+      profile%g=[l,b,b,b+area/w,b,b,r]
+    endif
+    profile%count=k
+    message='causal_moment unresolved profile'
+    if(.not.all(ieee_is_finite(profile%g(:k))).or.minval(profile%g(:k))<=0)return
+    do j=1,k-1
+      t=profile%u(j+1)-profile%u(j)
+      if(t<=guard.or.t*(m2-m1)<=guard*m2)return
+      profile%y(j+1)=profile%y(j)+t*(profile%g(j)+profile%g(j+1))/2
+      profile%primitive(j+1)=profile%primitive(j)+t*profile%y(j)+t*t*(2*profile%g(j)+profile%g(j+1))/6
+    enddo
+    message='causal_moment integral closure failed'
+    if(abs(profile%y(k)-1)>1.e-23_hp.or.abs(profile%primitive(k)-frac)>1.e-23_hp)return
+    ! Conservative continuous enclosure, outward padded for binary64 reporting.
+    minimum=1/(1+m2*m2*dq*maxval(profile%g(:k))/(span*q1))
+    maximum=1/(1+m1*m1*dq*minval(profile%g(:k))/(span*q2))
+    profile%cs2_lower=nearest(real(minimum,wp),-1._wp)
+    profile%cs2_upper=nearest(real(maximum,wp),1._wp)
+    message='causal_moment sound-speed bound unresolved'
+    if(profile%cs2_lower<=0.or.profile%cs2_upper>=1)return
+    ok=.true.
+    if(k==4)then
+      message='causal_moment_thirds'
+    else
+      message='causal_moment_adaptive'
+    endif
+  end subroutine
+
+  subroutine moment_grid(profile,u)
+    !! Include all changes of slope. Allocate remaining cells by longest spacing.
+    type(moment_t),intent(in)::profile
+    real(wp),intent(out)::u(:)
+    integer::counts(6),k,i,j,index,part
+    real(hp)::width(6)
+    k=profile%count-1
+    width(:k)=profile%u(2:k+1)-profile%u(:k)
+    counts=1
+    do i=1,size(u)+1-k
+      part=maxloc(width(:k)/counts(:k),dim=1)
+      counts(part)=counts(part)+1
+    enddo
+    index=0
+    do i=1,k
+      do j=1,counts(i)
+        index=index+1
+        if(index<=size(u))u(index)=real(profile%u(i)+width(i)*j/counts(i),wp)
+      enddo
+    enddo
+  end subroutine
+
+  subroutine moment_values(profile,mu1,p1,u,nb,p,f,mu,q,cs)
+    type(moment_t),intent(in)::profile
+    real(wp),intent(in)::mu1,p1,u(:)
+    real(wp),intent(out)::nb(:),p(:),f(:),mu(:),q(:),cs(:)
+    integer::i,j
+    real(hp)::x,t,g,y,primitive,m,ratio,press
+    do i=1,size(u)
+      x=u(i);j=1
+      do while(j<profile%count-1)
+        if(x<=profile%u(j+1))exit
+        j=j+1
+      enddo
+      t=x-profile%u(j)
+      g=profile%g(j)+(profile%g(j+1)-profile%g(j))*t/(profile%u(j+1)-profile%u(j))
+      y=profile%y(j)+t*(profile%g(j)+g)/2
+      primitive=profile%primitive(j)+t*profile%y(j)+t*t*(2*profile%g(j)+g)/6
+      ratio=profile%q0+profile%dq*y
+      m=sqrt(real(mu1,hp)**2+2*profile%span*x)
+      press=p1+profile%span*(profile%q0*x+profile%dq*primitive)
+      mu(i)=real(m,wp);nb(i)=real(m*ratio,wp);p(i)=real(press,wp)
+      ! Output q is CompOSE Q1=P/n, not the internal n/mu.
+      q(i)=real(press/(m*ratio),wp);f(i)=real(m-press/(m*ratio),wp)
+      cs(i)=real(ratio/(ratio+m*m*profile%dq*g/profile%span),wp)
+    enddo
+  end subroutine
+
+  subroutine audit_matching_cells(out,report)
+    ! Necessary causal-area test on the exported knots, independent of the
+    ! analytic bridge. This does not authorize interpolation across phases.
+    type(eos_data_t),intent(in)::out
+    type(match_report_t),intent(inout)::report
+    real(hp),parameter::guard=16._hp*epsilon(1._wp)
+    real(wp)::p64(2),mu64(2),charge64(2)
+    real(hp)::n(2),p(2),mu(2),q(2),mu_err(2),q_err(2),area_err(2)
+    real(hp)::dn,dp,dm,dq,area,low,high,tol_n,tol_p,tol_m,tol_q
+    integer::k,j,region,core_start,result
+    logical::css
+    ! k is the zero-based output index of the lower knot. A smooth bridge
+    ! owns both joins. The CSS bridge starts on its high-density jump side.
+    report%cell_counts=0
+    report%cell_counts(:,4)=-1
+    css=trim(report%method)=='css'
+    core_start=report%i1+report%n_bridge+1+merge(1,0,css)
+    do k=0,out%n-2
+      j=k+1
+      region=2
+      if(k<report%i1)region=1
+      if(k>=core_start)region=3
+      ! Match the binary64 consumer (compose_eos_verify), then form all
+      ! differences and margins in binary128. Retain the charge scale for
+      ! the cancellation guard when Il=0.
+      p64=out%nb(j:j+1)*out%q(1,j:j+1)
+      mu64=(1._wp+out%q(3,j:j+1))*out%mn
+      charge64=0._wp
+      if(out%il==0)then
+        charge64=out%q(4,j:j+1)*out%mn
+        charge64=out%charge_fraction_grid*charge64
+        mu64=mu64+charge64
+      endif
+      result=2
+      if(all(ieee_is_finite(out%nb(j:j+1))).and.all(ieee_is_finite(p64)).and.all(ieee_is_finite(mu64)))then
+        n=real(out%nb(j:j+1),hp);p=real(p64,hp);mu=real(mu64,hp)
+        if(all(n>0).and.all(p>0).and.all(mu>0).and.all(n*mu>p))then
+          dn=n(2)-n(1);dp=p(2)-p(1);dm=mu(2)-mu(1)
+          tol_n=guard*sum(n);tol_p=guard*sum(p)
+          mu_err=guard*max(real(out%mn,hp),mu,abs(real(charge64,hp)))
+          tol_m=sum(mu_err)
+          if(css.and.k==report%i1)then
+            ! Omit only the declared coexistence pair. Count a malformed
+            ! jump as a bridge violation rather than dropping that cell.
+            if(report%is_exact_maxwell.and.report%css_transition_low_index==k.and. &
+               report%css_transition_high_index==k+1.and.dn>0.and. &
+               abs(dp)<=tol_p.and.abs(dm)<=tol_m)cycle
+          else
+            ! q=n/mu is nondecreasing, so area*q_left <= dP <= area*q_right.
+            ! Propagate a binary64 roundoff allowance from the endpoint
+            ! scales. Near-equality cannot certify a strictly smooth cell.
+            q=n/mu;dq=q(2)-q(1)
+            area=dm*sum(mu)/2
+            low=dp-area*q(1);high=area*q(2)-dp
+            q_err=q*(guard+mu_err/mu);tol_q=sum(q_err)
+            area_err=tol_p+q*sum(mu*mu_err)+abs(area)*q_err
+            if(dn>0.and.dp>=-tol_p.and.dm>=-tol_m.and.dq>=-tol_q.and. &
+               low>=-area_err(1).and.high>=-area_err(2))then
+              result=3
+              if(dn>tol_n.and.dp>tol_p.and.dm>tol_m.and.dq>tol_q.and. &
+                 low>area_err(1).and.high>area_err(2))result=0
+            endif
+          endif
+        endif
+      endif
+      report%cell_counts(region,1)=report%cell_counts(region,1)+1
+      if(result/=0)then
+        report%cell_counts(region,result)=report%cell_counts(region,result)+1
+        if(report%cell_counts(region,4)<0)report%cell_counts(region,4)=k
+      endif
+    enddo
+  end subroutine audit_matching_cells
+
+
   subroutine construct_bridge(method,u,n1,n2,p1,p2,f1,f2,mu1,mu2,q1_1,q1_2,cs1,cs2, &
                                nb,p,f,mu,q,cs,ok,message)
     character(len=*),intent(in)::method
@@ -857,6 +1058,7 @@ contains
     real(wp),intent(out)::nb(:),p(:),f(:),mu(:),q(:),cs(:)
     logical,intent(out)::ok
     character(len=*),intent(out)::message
+    type(moment_t)::profile
     real(wp)::dx,dmu,nbar,qbar,dpdu1,dpdu2,lo,hi,mid,fa,fb,fm,pt
     real(wp)::um,nm,csa,csb,ga,gb,pm,nbv,muv,pp,dnbdu,dqdu,d0,d1
     real(wp),allocatable::yy(:),ddy(:),anti(:)
@@ -878,6 +1080,10 @@ contains
     dx=log(n2/n1);dmu=mu2-mu1
     nbar=(p2-p1)/dmu;qbar=(f2-f1)/dx
     select case(trim(method))
+    case('causal_moment')
+      call prepare_moment(n1,n2,p1,p2,mu1,mu2,cs1,cs2,profile,ok,message)
+      if(.not.ok)return
+      call moment_values(profile,mu1,p1,u,nb,p,f,mu,q,cs)
     case('cubic_F','quintic_F')
       allocate(yy(size(u)),ddy(size(u)),anti(size(u)))
       dqdu=(mu1*cs1-q1_1)*dx;dpdu2=(mu2*cs2-q1_2)*dx
@@ -968,7 +1174,7 @@ contains
       !$omp end parallel do
       ok=.true.;message='first_law_constrained_hermite_pressure_bridge_no_density_jump'
     case default
-      message='unknown smooth matching method; valid methods: first_law_constrained_hermite_pressure_bridge, css, cubic_F, cubic_P, quintic_F, quintic_P'
+      message='unknown smooth matching method; valid methods: causal_moment, first_law_constrained_hermite_pressure_bridge, css, cubic_F, cubic_P, quintic_F, quintic_P'
     end select
   end subroutine construct_bridge
 
@@ -1208,7 +1414,7 @@ contains
       status='composition-bearing inputs require explicit drop_composition=True; native composition bridge is not yet ported';return
     endif
     if(n_bridge<8)then;status='n_bridge must be >= 8';return;endif
-    if(trim(method)/='maxwell'.and.trim(method)/='first_law_constrained_hermite_pressure_bridge'.and. &
+    if(trim(method)/='causal_moment'.and.trim(method)/='maxwell'.and.trim(method)/='first_law_constrained_hermite_pressure_bridge'.and. &
        trim(method)/='css'.and.trim(method)/='cubic_F'.and.trim(method)/='cubic_P'.and. &
        trim(method)/='quintic_F'.and.trim(method)/='quintic_P')then
       status='unknown matching method';return
@@ -1278,7 +1484,14 @@ contains
 
     allocate(u(n_bridge),nb(n_bridge),p(n_bridge),f(n_bridge),mu(n_bridge),q(n_bridge),cs(n_bridge),museq(n_bridge))
     do j=1,n_bridge;u(j)=real(j,wp)/real(n_bridge+1,wp);enddo
-    if(css_mode)then
+    if(trim(method)=='causal_moment')then
+      ff=(cr%q(6,i1)+1._wp)*cr%mn
+      call prepare_moment(cr%nb(i1),co%nb(i2),css_p_t,co%nb(i2)*co%q(1,i2), &
+        ff+cr%q(1,i1),css_mu_core,cs1,cs2,report%moment,ok3,msg)
+      if(.not.ok3)then;status=trim(msg);return;endif
+      call moment_grid(report%moment,u)
+      call moment_values(report%moment,ff+cr%q(1,i1),css_p_t,u,nb,p,f,mu,q,cs)
+    else if(css_mode)then
       call construct_bridge(trim(method),u,css_nb_high,co%nb(i2),css_p_t,co%nb(i2)*co%q(1,i2), &
         css_f_high,css_f_core,css_mu_t,css_mu_core,css_p_t/css_nb_high,co%q(1,i2), &
         cs1,cs2,nb,p,f,mu,q,cs,ok3,msg)
@@ -1399,6 +1612,7 @@ contains
     if(.not.css_mode)then
       select case(trim(method))
       case('first_law_constrained_hermite_pressure_bridge');report%construction_kind='smooth_near_pressure_plateau'
+      case('causal_moment');report%construction_kind='causal_moment_continuous'
       case('cubic_F');report%construction_kind='cubic_free_energy_bridge'
       case('quintic_F');report%construction_kind='quintic_C2_free_energy_bridge'
       case('cubic_P');report%construction_kind='cubic_pressure_chemical_potential_bridge'
@@ -1419,6 +1633,12 @@ contains
       co%composition_file_present.or.co%composition_available
     if(report%first_law_relative_residual>5.e-9_wp)then
       status='matching candidate violates the endpoint first-law integral tolerance';return
+    endif
+    call audit_matching_cells(out,report)
+    if(trim(method)=='causal_moment')then
+      if(any(report%cell_counts(2,2:3)/=0).or.report%cell_counts(2,1)/=n_bridge+1)then
+        status='causal_moment bridge failed exported causal cell audit';return
+      endif
     endif
     status='ok'
   end subroutine match_crust_core

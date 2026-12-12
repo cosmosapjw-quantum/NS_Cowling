@@ -1434,7 +1434,7 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
                     cr_name: str = "", co_name: str = "",
                     method: str = "quintic_P", n_bridge: int = 40, *,
                     core_compo_mode: str = "strict_thermo_only",
-                    drop_composition: bool = False):
+                    drop_composition: bool = False, require_causal_cells: bool = False):
     """Join cold crust/core barotropes with a native smooth or CSS bridge.
 
     The native v1 implementation is deliberately strict-thermo-only. Any input
@@ -1442,6 +1442,10 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
     in to dropping that information with drop_composition=True.
     Both inputs must describe the same lepton-content convention and actual
     charge-fraction value. Axis indices alone do not identify physical slices.
+    causal_moment matches both endpoint speeds using a positive integral
+    profile. require_causal_cells rejects any unresolved/violating exported
+    interval before native output. This necessary test does not certify a
+    downstream interpolator. A declared CSS coexistence pair is separate.
     """
     import math
     if d_cr is None or d_co is None:
@@ -1456,7 +1460,9 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
             "method='maxwell' is disabled until the sharp composition-aware transition is integrated into match_crust_core; "
             "the legacy smooth pressure plateau is not a first-order transition"
         )
-    methods = {"first_law_constrained_hermite_pressure_bridge",
+    if not isinstance(require_causal_cells, bool):
+        raise TypeError("require_causal_cells must be bool")
+    methods = {"causal_moment", "first_law_constrained_hermite_pressure_bridge",
                "css", "cubic_F", "cubic_P", "quintic_F", "quintic_P"}
     if method not in methods:
         raise ValueError(f"method must be one of {sorted(methods)}")
@@ -1517,6 +1523,7 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
         payload = run_native(
             "match-core", crust_dir, core_dir, target_dir, method, str(n_bridge),
             "true" if drop_composition else "false",
+            *(("--require-causal-cells",) if require_causal_cells else ()),
         )
         matched = EOSData.from_internal_directory(target_dir, source_dir=d_cr.source_dir)
 
@@ -1538,6 +1545,33 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
         "interpolation_across_source_boundaries": "NOT_AUTHORIZED_BY_LABEL_RETENTION",
         "composition": "phase_only_no_abundances",
     }
+
+    audit = payload.get("cell_audit")
+    if (not isinstance(audit, dict) or payload.get("method") != method
+            or payload.get("n_bridge") != n_bridge
+            or core_start - left != n_bridge + int(method == "css")):
+        raise NativeExecutionError("missing or inconsistent native matching receipt")
+    for region, size, start in (("crust", left-1, 0),
+                                ("bridge", n_bridge+1, left-1+int(method == "css")),
+                                ("core", d_co.n-right-1, core_start)):
+        fields = audit.get(region)
+        keys = ("total", "violations", "unresolved", "first_bad_index")
+        if not isinstance(fields, dict) or not all(type(fields.get(k)) is int for k in keys):
+            raise NativeExecutionError(f"missing native causal cell counts for {region}")
+        total, violations, unresolved, first = (fields[k] for k in keys)
+        bad = violations + unresolved
+        if (total != size or min(violations, unresolved) < 0 or bad > size
+                or (first != -1 if bad == 0 else not start <= first < start+size)):
+            raise NativeExecutionError(f"inconsistent native causal cell counts for {region}")
+    resolved = all(audit[r]["first_bad_index"] == -1 for r in ("crust", "bridge", "core"))
+    if require_causal_cells and not resolved:
+        raise NativeExecutionError("native causal cell audit did not pass")
+    if method == "causal_moment":
+        profile = payload.get("moment_profile", {})
+        if (not isinstance(profile, dict) or audit["bridge"]["first_bad_index"] != -1
+                or not 0 < profile.get("cs2_lower", 0) <= payload["cs2_min"]
+                <= payload["cs2_max"] <= profile.get("cs2_upper", 0) < 1):
+            raise NativeExecutionError("invalid causal moment certificate")
 
     # Preserve the legacy tuple return while adding the complete native report
     # and an independently generated C1-C11 consistency record.
@@ -1610,7 +1644,9 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
         "composition_dropped": bool(payload["composition_dropped"]),
         "phase_provenance": phase_provenance,
         "source_support": source_support,
-        "diagnostic_only": not bool(consistency["overall"]["pass_"]),
+        "diagnostic_only": not (resolved and bool(consistency["overall"]["pass_"])),
+        "cell_audit": audit, "causal_cells_resolved": resolved,
+        "require_causal_cells": require_causal_cells,
         "window_search": {key.removeprefix("window_"): payload[key] for key in (
             "window_pairs_total", "window_pairs_examined", "window_candidates_constructed",
             "window_candidates_rejected", "window_preferred_candidates", "window_fallback_used",

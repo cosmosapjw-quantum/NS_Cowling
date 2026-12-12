@@ -52,8 +52,15 @@ def test_onepoint_csv_uses_original_source_hash_and_correct_difference_sign():
         assert row["source_has_original_meson_field_data"]=="False"
 
 
-def test_five_native_RMF_original_onepoint_independent_fortran_parities():
+def test_five_native_RMF_original_onepoint_independent_fortran_parities(tmp_path, monkeypatch):
+    from scripts import check_rmf_onepoint_fortran_parity_20261119 as replay
+
+    # Keep the November receipt bound to its actual build, including the
+    # types module before the cold-core interpolation changes in 72a32aff.
+    assert sha(D/"FORTRAN_COMPONENT_PARITY.json") == (
+        "313be670a80410ac22e7693c1388e750d4a1e05eac584ee7ed8e20c0330f9037")
     z=read(D/"FORTRAN_COMPONENT_PARITY.json")
+    assert z["source_provider_comparison_sha256"] == sha(D/"RESULT.json")
     assert z["status"]=="ALL_FIVE_LOCAL_STATES_INDEPENDENT_NATIVE_F90_COMPONENT_PARITY_VERIFIED"
     assert len(z["independent_cases"])==5
     assert all(x["compiled_with_bounds_check"] for x in [z["build"]])
@@ -64,8 +71,32 @@ def test_five_native_RMF_original_onepoint_independent_fortran_parities():
         assert case["maximum_total_and_field_delta"]<1e-8
         assert max(abs(x) for x in case["Fortran_EOM_fm3"].values())<1e-7
         assert len(case["termwise_fortran_minus_python"])>=18
-    for source,expected in z["build"]["source_sha256"].items():
-        assert sha(ROOT/source)==expected
+    def type_hash(manifest):
+        suffix = "  fortran_eos/src/compose_eos_types.f90"
+        digest, = [s[:64] for s in manifest.read_text().splitlines() if s.endswith(suffix)]
+        return digest
+
+    types = "fortran_eos/src/compose_eos_types.f90"
+    historical = z["build"]["source_sha256"]
+    assert historical[types] == type_hash(
+        ROOT/"research/historical/eos_ci/SHA256SUMS_v4.pre_unification_20261205.txt")
+    current = {**historical, types: type_hash(ROOT/"SHA256SUMS_v4.txt")}
+    assert {source: sha(ROOT/source) for source in replay.SRC} == current
+
+    # Compile with bounds checking and repeat the five component comparisons
+    # against the same inputs. Keep the archived evidence read-only.
+    monkeypatch.setattr(replay, "DATA", tmp_path)
+    monkeypatch.setattr(replay, "BIN", tmp_path/"bin"/"rmf_onepoint_components")
+    (tmp_path/"RESULT.json").write_bytes((D/"RESULT.json").read_bytes())
+    replay.main()
+    live = read(tmp_path/"FORTRAN_COMPONENT_PARITY.json")
+    assert live["build"]["source_sha256"] == current
+    assert live["build"]["compiled_with_bounds_check"]
+    assert live["status"] == z["status"]
+    assert live["independent_cases"].keys() == z["independent_cases"].keys()
+    for key, baseline in z["independent_cases"].items():
+        assert live["independent_cases"][key]["fortran_raw_values"] == pytest.approx(
+            baseline["fortran_raw_values"], rel=1e-12, abs=1e-12)
 
 
 

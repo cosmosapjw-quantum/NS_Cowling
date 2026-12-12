@@ -183,3 +183,5 @@ The phase-segmented Fortran implementation and its generated analytic regression
 ## Historical mass-sequence and outer-crust diagnostics
 
 The merged v5 mass-sequence, surface-continuation and R15–R17 reconstruction work remains available with its original bounded scope. See [mass-sequence stability](docs/MASS_SEQUENCE_BRANCH_STABILITY_AUDIT_20261109.md), [R15 cutoff pilot](docs/R15_NATIVE_OUTER_CRUST_CUTOFF_PILOT_20261110.md) and [R17 joint reconstruction](docs/R17_JOINT_Q_RECONSTRUCTION_PILOT_20261110.md). Historical benchmark receipts describe their pinned inputs; main integration does not upgrade their physical acceptance.
+
+[R18 source and matching audit](docs/R18_SOURCE_MATCHING_LOCALIZATION_20261212.md) locates all 447 frozen secant decreases. The [ledger](data/r18_localization/events.csv) separates 324 crust events from 123 inside historical smooth bridges. The current native sharp Maxwell implementation is outside this audit.

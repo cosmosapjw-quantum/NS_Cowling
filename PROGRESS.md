@@ -153,3 +153,9 @@ Detailed evidence: `docs/R17_JOINT_Q_RECONSTRUCTION_PILOT_20261110.md`.
 Detailed report: `docs/R16_MINIMAL_REPAIR_MATCHED_PRESSURE_TOV_PILOT_20261110.md`.
 
 **Next:** R18 source/matching localization of the 447 raw pressure-secant decreases remains the gate before any full 234-table minimal-repair propagation. Preserve raw CompOSE, normalized matched input, q-linear projected input, and minimal-repair diagnostic EOS as separate identities. MD-31/32, radial (\omega_0^2), and complete-star Cowling modes remain blocked.
+
+## R18 source and matching localization (2026-12-12)
+
+The [audit](docs/R18_SOURCE_MATCHING_LOCALIZATION_20261212.md) reproduced the exact R16 violation CSV digest and localized all [447 events](data/r18_localization/events.csv). Of 324 crust events, 252 change sign under Euler reconstruction and 72 already decrease with the parent Q3. The other 123 are internal to smooth pressure bridges. Splitting their free-energy quadrature at the two polynomial joins removes those decreases in a controlled replay. Among the 213 events beyond the shared row 191, 18 are at lower density and 195 at higher density.
+
+The localization gate is closed. The reconstruction choice remains open. No frozen inputs changed and no structural or spectral campaign was launched. See the [updated DAG](docs/MASS_DEPENDENT_COWLING_DAG_20261109.md) for the remaining conditions.

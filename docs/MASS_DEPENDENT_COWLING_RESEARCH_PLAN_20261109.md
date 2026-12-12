@@ -369,3 +369,7 @@ This remains a bounded three-pair pilot. Do not promote the minimal-repair const
 Full report: `docs/R16_MINIMAL_REPAIR_MATCHED_PRESSURE_TOV_PILOT_20261110.md`.
 
 **Next stage remains R18**, as specified in Section 22: localize all 447 raw pressure-secant decreases by exact source row/density, matching metadata/bridge construction and available phase/composition provenance. Preserve raw CompOSE package, normalized matched table, q-linear projected solver input and minimal-repair derived EOS as distinct identity layers. Only after source/matching localization and a meaningful physically interpretable reconstruction advantage should any full-cohort TOV or mode propagation be considered. MD-31/MD-32, radial (omega_0^2), and complete-star Cowling modes remain blocked.
+
+## 24. R18 outcome (2026-12-12)
+
+[Source and matching localization](R18_SOURCE_MATCHING_LOCALIZATION_20261212.md) is complete for the frozen 234-table cohort. Section 22's 213 additional events split into 18 below and 195 above the common density. The [mechanism counts](../data/r18_localization/summary.json) separate the crust thermodynamic-coordinate issue from the two quadrature choices in the historical smooth bridge. The remaining comparison and propagation conditions in Section 23 continue to apply.

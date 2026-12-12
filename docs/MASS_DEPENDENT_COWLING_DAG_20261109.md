@@ -275,3 +275,17 @@ This is a 144-case pilot, not an authorization to replace or rerun the complete 
 R18 remains the next gate: localize the 447 raw pressure-secant decreases by exact source row/density, matching bridge metadata, and available source phase/composition provenance. Preserve raw CompOSE package, normalized matched source, q-linear projected solver input, and minimal-repair derived EOS as separate identities.
 
 Full report: `docs/R16_MINIMAL_REPAIR_MATCHED_PRESSURE_TOV_PILOT_20261110.md`. The original R15 1,872-case projected-EOS diagnostic remains frozen and unchanged.
+
+## R18 source and matching localization (2026-12-12)
+
+| ID | Check | Outcome |
+|---|---|---|
+| R18-01 | Frozen R16 input and ledger identity | 234 normalized and 234 projected hashes matched. The regenerated violations CSV matches the published SHA-256. |
+| R18-02 | Source and composition joins | 447/447 events mapped to matched rows. Matched composition is present for 160 and unavailable for 287. |
+| R18-03 | Crust mechanism | 324 events reduce to 18 distinct parent triplets. A parent-Q3 control separates 252 sign reversals from 72 pre-existing decreases. |
+| R18-04 | Smooth bridge mechanism | 123/123 locations reproduced. Piecewise integration of the primitive leaves zero internal decreases in the replay. |
+| R18-05 | Independent count | Exact decimal cross-products on 109,542 triples give 447 matched and normalized decreases at identical locations and zero projected decreases. |
+
+[Report and limitations](R18_SOURCE_MATCHING_LOCALIZATION_20261212.md) · [Machine-readable summary](../data/r18_localization/summary.json) · [Event ledger](../data/r18_localization/events.csv)
+
+**Next decision.** Before any propagation, compare proposed changes against the frozen baseline on a bounded set with the pressure, chemical-potential and density changes declared in advance. A smooth-bridge integration change cannot resolve the 324 crust events. A source-backed choice of thermodynamic coordinates and a demonstrated fidelity advantage remain open. No replacement EOS or propagation has been approved. MD-31/32, radial stability and complete-star modes retain their separate prerequisites.

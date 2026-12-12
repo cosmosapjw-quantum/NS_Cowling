@@ -151,7 +151,11 @@ def trial(args, job):
         filtered = report["window_density_filtered"]
         require(type(filtered) is int and 0 <= filtered <= seen
                 and (bounds is not None or filtered == 0), row)
-        row.update(examined=seen, density_filtered=filtered,
+        retry = report["window_export_rejected"]
+        require(type(retry) is int and 0 <= retry <= report["window_candidates_rejected"]
+                <= report["window_candidates_constructed"] <= seen-filtered
+                and (method == "causal_moment" or retry == 0), row)
+        row.update(examined=seen, density_filtered=filtered, export_rejected=retry,
                    constructed=report["window_candidates_constructed"])
         if report["status"] == "error":
             require(not exhausted or seen == total == full, row)
@@ -214,7 +218,9 @@ def trial(args, job):
 def summarize(rows):
     built = [r for r in rows if r["status"] == "constructed"]
     clean = [r for r in built if r["all_cells_resolved"] and r["verify"] == "PASS"]
-    return dict(attempts=len(rows), outcomes=Counter(r["status"] for r in rows),
+    return dict(attempts=len(rows), export_rejections=sum(r["export_rejected"] for r in rows),
+                constructed_after_export_rejection=sum(r["export_rejected"] > 0 for r in built),
+                outcomes=Counter(r["status"] for r in rows),
                 modes=Counter(r["mode"] for r in built), verify=Counter(r["verify"] for r in built),
                 with_violations={s: sum(r[s+"_violations"] > 0 for r in built) for s in REGIONS},
                 with_unresolved={s: sum(r[s+"_unresolved"] > 0 for r in built) for s in REGIONS},

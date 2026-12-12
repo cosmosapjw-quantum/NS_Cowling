@@ -1594,9 +1594,15 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
     left, right = payload["i1"] + 1, payload["i2"]
     filtered = payload.get("window_density_filtered")
     seen = payload.get("window_pairs_examined")
+    rejected = payload.get("window_candidates_rejected")
+    export_rejected = payload.get("window_export_rejected")
     requested = list(density_window_fm3) if density_window_fm3 is not None else None
     if ("density_window_fm3" not in payload or payload["density_window_fm3"] != requested
             or type(filtered) is not int or type(seen) is not int or not 0 <= filtered < seen
+            or type(rejected) is not int or type(export_rejected) is not int
+            or not 0 <= export_rejected <= rejected < seen-filtered
+            or payload.get("window_candidates_constructed") != rejected+1
+            or (method != "causal_moment" and export_rejected)
             or (requested is None and filtered)
             or payload.get("n1") != d_cr.nb[left-1] or payload.get("n2") != d_co.nb[right]
             or (requested is not None and not requested[0] <= payload["n1"] < payload["n2"] <= requested[1])):
@@ -1718,7 +1724,8 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
         "require_causal_cells": require_causal_cells,
         "density_window_fm3": density_window_fm3,
         "window_search": {key.removeprefix("window_"): payload[key] for key in (
-            "window_density_filtered", "window_pairs_total", "window_pairs_examined", "window_candidates_constructed",
+            "window_density_filtered", "window_export_rejected",
+            "window_pairs_total", "window_pairs_examined", "window_candidates_constructed",
             "window_candidates_rejected", "window_preferred_candidates", "window_fallback_used",
             "window_search_exhausted") if key in payload},
         "consistency": consistency,

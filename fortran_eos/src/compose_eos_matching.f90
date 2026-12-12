@@ -26,7 +26,7 @@ module compose_eos_matching
     ! has no matching window. Count the exhaustive finite endpoint search.
     integer :: window_pairs_total=0, window_pairs_examined=0
     integer :: window_candidates_constructed=0, window_candidates_rejected=0
-    integer :: window_preferred_candidates=0, window_density_filtered=0
+    integer :: window_preferred_candidates=0, window_density_filtered=0, window_export_rejected=0
     logical :: density_window_active=.false.
     real(wp) :: density_window(2)=0._wp
     logical :: window_fallback_used=.false., window_search_exhausted=.false.
@@ -1197,7 +1197,74 @@ contains
     end select
   end subroutine construct_bridge
 
-  subroutine find_window(cr,co,i1,i2,nbar,qbar,ok,message,method,report)
+  subroutine pack_source_row(source,i,out,k)
+    type(eos_data_t),intent(in)::source
+    type(eos_data_t),intent(inout)::out
+    integer,intent(in)::i,k
+    real(wp)::ff
+    ff=(source%q(6,i)+1._wp)*source%mn
+    out%nb(k)=source%nb(i);out%iphase(k)=source%iphase(i)
+    out%q(1,k)=source%q(1,i)
+    out%q(3,k)=(ff+source%q(1,i))/out%mn-1._wp;out%q(6,k)=ff/out%mn-1._wp
+    out%q(4,k)=source%q(4,i)*source%mn/out%mn
+  end subroutine
+
+  subroutine pack_bridge_rows(out,offset,u,nb,q,mu,f,muq1,muq2)
+    type(eos_data_t),intent(inout)::out
+    integer,intent(in)::offset
+    real(wp),intent(in)::u(:),nb(:),q(:),mu(:),f(:),muq1,muq2
+    integer::j,k
+    real(wp)::su,muq
+    do j=1,size(u)
+      k=offset+j;out%nb(k)=nb(j);out%q(1,k)=q(j)
+      out%q(3,k)=mu(j)/out%mn-1._wp;out%q(6,k)=f(j)/out%mn-1._wp
+      su=u(j)**3*(10._wp-15._wp*u(j)+6._wp*u(j)**2)
+      muq=muq1+(muq2-muq1)*su;out%q(4,k)=muq/out%mn
+    enddo
+  end subroutine
+
+  subroutine apply_charge_convention(out)
+    type(eos_data_t),intent(inout)::out
+    ! The construction evolves (epsilon+P)/n. When Il=0, CompOSE Q3
+    ! excludes Yq*mu_q at the retained nonzero charge fraction.
+    if(out%il==0)out%q(3,:)=out%q(3,:)-out%charge_fraction_grid*out%q(4,:)
+  end subroutine
+
+  subroutine check_moment_export(cr,co,i1,i2,n_bridge,cs1,cs2,ok,message)
+    ! Use the same encoding and guard as the final table, including both
+    ! joins. Only a failure local to this bridge can trigger a new trial.
+    type(eos_data_t),intent(in)::cr,co
+    integer,intent(in)::i1,i2,n_bridge
+    real(wp),intent(in)::cs1,cs2
+    logical,intent(out)::ok
+    character(len=*),intent(out)::message
+    type(eos_data_t)::segment
+    type(match_report_t)::trial
+    real(wp),allocatable::u(:),nb(:),p(:),f(:),mu(:),q(:),cs(:)
+    real(wp)::mu1,mu2,p1,p2
+    mu1=(cr%q(6,i1)+1._wp)*cr%mn+cr%q(1,i1)
+    mu2=(co%q(6,i2)+1._wp)*co%mn+co%q(1,i2)
+    p1=cr%nb(i1)*cr%q(1,i1);p2=co%nb(i2)*co%q(1,i2)
+    call prepare_moment(cr%nb(i1),co%nb(i2),p1,p2,mu1,mu2,cs1,cs2,trial%moment,ok,message)
+    if(.not.ok)return
+    allocate(u(n_bridge),nb(n_bridge),p(n_bridge),f(n_bridge),mu(n_bridge),q(n_bridge),cs(n_bridge))
+    call moment_grid(trial%moment,u)
+    call moment_values(trial%moment,mu1,p1,u,nb,p,f,mu,q,cs)
+    call allocate_eos(segment,n_bridge+2)
+    segment%mn=co%mn;segment%il=co%il;segment%charge_fraction_grid=co%charge_fraction_grid
+    segment%q=0._wp
+    call pack_source_row(cr,i1,segment,1)
+    call pack_bridge_rows(segment,1,u,nb,q,mu,f,cr%q(4,i1)*cr%mn,co%q(4,i2)*co%mn)
+    call pack_source_row(co,i2,segment,n_bridge+2)
+    call apply_charge_convention(segment)
+    trial%i1=0;trial%n_bridge=n_bridge;trial%method='causal_moment'
+    call audit_matching_cells(segment,trial)
+    ok=all(trial%cell_counts(2,2:3)==0).and.trial%cell_counts(2,1)==n_bridge+1
+    if(.not.ok)message='causal_moment bridge failed exported causal cell audit'
+  end subroutine
+
+  subroutine find_window(cr,co,i1,i2,nbar,qbar,ok,message,method,report,n_bridge)
+    integer,intent(in)::n_bridge
     type(eos_data_t),intent(in)::cr,co
     integer,intent(out)::i1,i2
     real(wp),intent(out)::nbar,qbar
@@ -1333,6 +1400,10 @@ contains
               candidate_ok=.false.;trial_message='candidate violates endpoint first-law integral tolerance'
             endif
           endif
+          if(candidate_ok.and.trim(method)=='causal_moment')then
+            call check_moment_export(cr,co,j,k,n_bridge,cl(j),ch(k),candidate_ok,trial_message)
+            if(.not.candidate_ok)report%window_export_rejected=report%window_export_rejected+1
+          endif
           if(.not.candidate_ok)then
             report%window_candidates_rejected=report%window_candidates_rejected+1
             last_rejection=trim(trial_message)
@@ -1376,9 +1447,9 @@ contains
     type(eos_data_t),intent(out)::out
     type(match_report_t),intent(out)::report
     character(len=*),intent(out)::status
-    real(wp),allocatable::u(:),nb(:),p(:),f(:),mu(:),q(:),cs(:),museq(:)
+    real(wp),allocatable::u(:),nb(:),p(:),f(:),mu(:),q(:),cs(:)
     real(wp),allocatable::ud(:),nbd(:),pd(:),fd(:),mud(:),qd(:),csd(:)
-    real(wp)::nbar,qbar,cs1,cs2,muq1,muq2,su,ff,qq
+    real(wp)::nbar,qbar,cs1,cs2,muq1,muq2,ff
     real(wp)::css_cs2,css_nb_high,css_delta_eps,css_p_t,css_mu_t,css_f_high
     real(wp)::css_eps_low,css_eps_high,css_critical,css_mu_core,css_f_core
     real(wp)::css_source_cs1,css_source_cs2
@@ -1469,7 +1540,7 @@ contains
       status='source rows violate the provider Q3 Euler relation mu_B = F + P/n_B '// &
         '(relative tolerance 5e-4)';return
     endif
-    call find_window(cr,co,i1,i2,nbar,qbar,ok1,msg,method,report)
+    call find_window(cr,co,i1,i2,nbar,qbar,ok1,msg,method,report,n_bridge)
     if(.not.ok1)then;status=trim(msg);return;endif
     call endpoint_cs2(cr,i1,'left',cs1,ok1,msg)
     if(.not.ok1)then;status='invalid crust endpoint sound speed: '//trim(msg);return;endif
@@ -1519,7 +1590,7 @@ contains
     call validate_bridge(nbd,pd,fd,mud,csd,ok2,msg)
     if(.not.ok2)then;status='matching candidate rejected: '//trim(msg);return;endif
 
-    allocate(u(n_bridge),nb(n_bridge),p(n_bridge),f(n_bridge),mu(n_bridge),q(n_bridge),cs(n_bridge),museq(n_bridge))
+    allocate(u(n_bridge),nb(n_bridge),p(n_bridge),f(n_bridge),mu(n_bridge),q(n_bridge),cs(n_bridge))
     do j=1,n_bridge;u(j)=real(j,wp)/real(n_bridge+1,wp);enddo
     if(trim(method)=='causal_moment')then
       ff=(cr%q(6,i1)+1._wp)*cr%mn
@@ -1569,53 +1640,25 @@ contains
     out%yn=0._wp;out%yp=0._wp;out%ye=0._wp;out%ymu=0._wp;out%abar=0._wp;out%zbar=0._wp;out%yh=0._wp
     ! Retain crust source rows, then (for CSS) an explicit high-density
     ! transition row, the bridge interior, and finally the continuous core.
-    out%nb(1:nleft)=cr%nb(1:i1)
-    out%iphase(1:nleft)=cr%iphase(1:i1)
-    out%q(1,1:nleft)=cr%q(1,1:i1)
     do j=1,nleft
-      ff=(cr%q(6,j)+1._wp)*cr%mn;qq=cr%q(1,j)
-      out%q(3,j)=(ff+qq)/out%mn-1._wp;out%q(6,j)=ff/out%mn-1._wp
-      out%q(4,j)=cr%q(4,j)*cr%mn/out%mn
+      call pack_source_row(cr,j,out,j)
     enddo
     muq1=cr%q(4,i1)*cr%mn;muq2=co%q(4,i2)*co%mn
+    k=nleft
     if(css_mode)then
       ! Two adjacent rows share P_t and mu_t, but differ in n_B and epsilon.
       k=nleft+1;out%nb(k)=css_nb_high;out%q(1,k)=css_p_t/css_nb_high
       out%q(3,k)=css_mu_t/out%mn-1._wp;out%q(6,k)=css_f_high/out%mn-1._wp
       out%q(4,k)=muq1/out%mn
-      do j=1,n_bridge
-        k=nleft+1+j;out%nb(k)=nb(j);out%q(1,k)=q(j)
-        out%q(3,k)=mu(j)/out%mn-1._wp;out%q(6,k)=f(j)/out%mn-1._wp
-        su=u(j)**3*(10._wp-15._wp*u(j)+6._wp*u(j)**2)
-        museq(j)=muq1+(muq2-muq1)*su;out%q(4,k)=museq(j)/out%mn
-      enddo
       report%css_transition_low_index=i1-1
       report%css_transition_high_index=i1
       report%css_core_bridge_index=i1+n_bridge+1
-    else
-      do j=1,n_bridge
-        k=nleft+j;out%nb(k)=nb(j);out%q(1,k)=q(j)
-        out%q(3,k)=mu(j)/out%mn-1._wp;out%q(6,k)=f(j)/out%mn-1._wp
-        su=u(j)**3*(10._wp-15._wp*u(j)+6._wp*u(j)**2)
-        museq(j)=muq1+(muq2-muq1)*su;out%q(4,k)=museq(j)/out%mn
-      enddo
     endif
+    call pack_bridge_rows(out,k,u,nb,q,mu,f,muq1,muq2)
     do j=1,nright
-      if(css_mode)then
-        k=nleft+n_bridge+1+j
-      else
-        k=nleft+n_bridge+j
-      endif
-      out%nb(k)=co%nb(i2+j-1);out%q(1,k)=co%q(1,i2+j-1)
-      out%iphase(k)=co%iphase(i2+j-1)
-      ff=(co%q(6,i2+j-1)+1._wp)*co%mn;qq=co%q(1,i2+j-1)
-      out%q(3,k)=(ff+qq)/out%mn-1._wp;out%q(6,k)=ff/out%mn-1._wp
-      out%q(4,k)=co%q(4,i2+j-1)*co%mn/out%mn
+      call pack_source_row(co,i2+j-1,out,k+n_bridge+j)
     enddo
-    ! The construction evolves the Euler combination (epsilon+P)/n_B.  For
-    ! Il=0, CompOSE Q3 excludes Yq*mu_q; preserve that source convention at
-    ! the retained nonzero charge fraction rather than relabelling Yq=0.
-    if(out%il==0)out%q(3,:)=out%q(3,:)-out%charge_fraction_grid*out%q(4,:)
+    call apply_charge_convention(out)
     out%q(7,:)=out%q(6,:);out%q(2,:)=0._wp;out%q(5,:)=0._wp
     if(any(out%nb(2:)<=out%nb(:nout-1)))then;status='assembled EOS density grid is not strictly increasing';return;endif
 

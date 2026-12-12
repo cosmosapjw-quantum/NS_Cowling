@@ -774,6 +774,7 @@ contains
       ',"window_preferred_candidates":'//integer_text(match_report%window_preferred_candidates)// &
       ',"window_fallback_used":'//logical_text(match_report%window_fallback_used)// &
       ',"window_search_exhausted":'//logical_text(match_report%window_search_exhausted)
+    s=s//',"window_export_rejected":'//integer_text(match_report%window_export_rejected)
     s=s//',"window_density_filtered":'//integer_text(match_report%window_density_filtered)
     if(match_report%density_window_active)then
       s=s//',"density_window_fm3":['//real_text(match_report%density_window(1))//','// &

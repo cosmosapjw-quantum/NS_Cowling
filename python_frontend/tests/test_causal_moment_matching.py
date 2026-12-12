@@ -166,3 +166,20 @@ def test_cli_rejects_bad_bounds_before_io(flags):
     with pytest.raises(NativeExecutionError, match="density-window"):
         run_native("match-core", "absent", "absent", "absent", "causal_moment",
                    "40", "true", "--density-window", *flags)
+
+
+def test_unresolved_first_export_retries_inside_domain(tmp_path):
+    import json
+    from compose_eos.native import run_native
+
+    root = SOURCES.parents[1]
+    catalog = root / "data/eos_matching_reaudit_20261123/SOURCE_CATALOG_EXPANDED.json"
+    inputs = {r["source_id"]: root / r["internal_path"] for r in json.loads(catalog.read_bytes())["sources"]
+              if r["available"] and not r["private"]}
+    result = run_native("match-core", inputs["external_nuda:2022-GMRS-RATP:crust"],
+                        inputs["public_original:GM_GM1:core"], tmp_path, "causal_moment", "40",
+                        "true", "--density-window", "0.04", "0.12")
+    assert .04 <= result["n1"] < result["n2"] <= .12
+    assert 0 < result["window_export_rejected"] <= result["window_candidates_rejected"]
+    assert result["window_candidates_constructed"] == result["window_candidates_rejected"] + 1
+    assert result["cell_audit"]["bridge"]["first_bad_index"] == -1

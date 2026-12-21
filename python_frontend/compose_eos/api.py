@@ -1448,15 +1448,54 @@ def _validate_moment_profile(payload):
         raise NativeExecutionError("invalid causal moment breakpoints or rates")
     fields = ("mu1", "mu2", "P1", "P2", "n1", "n2", "cs2_min", "cs2_max",
               "cs2_left", "cs2_right", "cs2_source_left", "cs2_source_right")
+    residual = payload.get("first_law_relative_residual")
+    if not scalar(residual) or not 0 <= residual <= 5e-9:
+        raise NativeExecutionError("invalid bridge first-law residual")
     lo, hi = profile.get("cs2_lower"), profile.get("cs2_upper")
     if (not all(scalar(payload.get(k)) and payload[k] > 0 for k in fields)
             or not scalar(lo) or not scalar(hi)
             or not 0 < lo <= payload["cs2_min"] <= payload["cs2_max"] <= hi < 1):
         raise NativeExecutionError("invalid causal moment endpoint or speed enclosure")
     m1, m2 = payload["mu1"], payload["mu2"]
-    q1, q2 = payload["n1"]/m1, payload["n2"]/m2
-    span = (m2-m1)*(m2+m1)/2
+    n1, n2 = payload["n1"], payload["n2"]
     dp = payload["P2"]-payload["P1"]
+    if not (0 < n1 < n2 and 0 < m1 < m2 and dp > 0):
+        raise NativeExecutionError("invalid causal moment endpoint order")
+    for index, n, mu, side in (("1", n1, m1, "left"), ("2", n2, m2, "right")):
+        energy = payload.get("F"+index)
+        if (not scalar(energy) or energy <= 0 or
+                not math.isclose(energy+payload["P"+index]/n, mu, rel_tol=1e-13) or
+                not payload["cs2_min"] <= payload["cs2_"+side] <= payload["cs2_max"]):
+            raise NativeExecutionError("inconsistent moment energy or speed range")
+    capped = payload["method"] == "capped_moment"
+    if capped:
+        floor, cap, power = (profile.get(k) for k in ("peak_floor", "peak_cap", "power"))
+        if (not all(scalar(x) for x in (floor, cap, power)) or not 0 < floor < cap < 1
+                or hi > cap or not math.isclose(power*cap, 1., rel_tol=1e-14)
+                or not math.isclose(cap, min(1.01*floor, (1+floor)/2), rel_tol=1e-14)
+                or hi < floor-1e-13):
+            raise NativeExecutionError("invalid peak cap or exponent")
+        ell = math.log1p((m2-m1)/m1)
+        left = max(payload["cs2_source_left"], payload["cs2_source_right"],
+                   ell/math.log1p((n2-n1)/n1))
+        right = 1.
+        for _ in range(64):
+            mid = (left+right)/2
+            r = 1 + 1/mid
+            if n1*m1*math.expm1(r*ell)/r <= dp <= -n2*m2*math.expm1(-r*ell)/r:
+                right = mid
+            else:
+                left = mid
+        if not math.isclose(left, floor, rel_tol=1e-9, abs_tol=1e-13):
+            raise NativeExecutionError("inconsistent peak infimum")
+        if power*ell > math.log(n2)-math.log(n1)+1e-11:
+            raise NativeExecutionError("infeasible moment density ratio")
+        scale = math.exp(power*ell)
+        q1, q2 = n1, n2/scale
+        span = m1*math.expm1((power+1)*ell)/(power+1)
+    else:
+        q1, q2 = n1/m1, n2/m2
+        span = (m2-m1)*(m2+m1)/2
     if not (span > 0 and dp > 0 and q2 > q1 > 0):
         raise NativeExecutionError("invalid causal moment endpoint order")
     area = math.fsum((b-a)*(l+r)/2 for a, b, l, r in zip(u, u[1:], g, g[1:]))
@@ -1466,7 +1505,11 @@ def _validate_moment_profile(payload):
     if abs(area-1) > 1e-9 or not math.isclose(work, dp, rel_tol=1e-9):
         raise NativeExecutionError("invalid causal moment normalization or pressure work")
     for side, mu, q, rate in (("left", m1, q1, g[0]), ("right", m2, q2, g[-1])):
-        speed = q/(q+mu**2*(q2-q1)*rate/span)
+        if capped:
+            factor = 1. if side == "left" else scale
+            speed = 1/(power+mu*factor*(q2-q1)*rate/(span*q))
+        else:
+            speed = q/(q+mu**2*(q2-q1)*rate/span)
         if (not math.isclose(speed, payload["cs2_"+side], rel_tol=1e-9, abs_tol=1e-13)
                 or payload["cs2_"+side] != payload["cs2_source_"+side]):
             raise NativeExecutionError("invalid causal moment endpoint speed")
@@ -1486,7 +1529,9 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
     Both inputs must describe the same lepton-content convention and actual
     charge-fraction value. Axis indices alone do not identify physical slices.
     causal_moment matches both endpoint speeds using a positive integral
-    profile. require_causal_cells rejects any unresolved/violating exported
+    profile. capped_moment bounds peak dP/d(epsilon) to within 1% of the
+    infimum for the selected endpoints. Each family can select different
+    endpoints. require_causal_cells rejects any unresolved/violating exported
     interval before native output. This necessary test does not certify a
     downstream interpolator. A declared CSS coexistence pair is separate.
     density_window_fm3=(lo, hi) confines both source endpoints to the closed
@@ -1518,7 +1563,7 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
             raise ValueError("density_window_fm3 requires finite 0 < lo < hi")
         density_window_fm3 = lo, hi
         window_args = ("--density-window", repr(lo), repr(hi))
-    methods = {"causal_moment", "first_law_constrained_hermite_pressure_bridge",
+    methods = {"causal_moment", "capped_moment", "first_law_constrained_hermite_pressure_bridge",
                "css", "cubic_F", "cubic_P", "quintic_F", "quintic_P"}
     if method not in methods:
         raise ValueError(f"method must be one of {sorted(methods)}")
@@ -1602,7 +1647,7 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
             or type(rejected) is not int or type(export_rejected) is not int
             or not 0 <= export_rejected <= rejected < seen-filtered
             or payload.get("window_candidates_constructed") != rejected+1
-            or (method != "causal_moment" and export_rejected)
+            or (method not in ("causal_moment", "capped_moment") and export_rejected)
             or (requested is None and filtered)
             or payload.get("n1") != d_cr.nb[left-1] or payload.get("n2") != d_co.nb[right]
             or (requested is not None and not requested[0] <= payload["n1"] < payload["n2"] <= requested[1])):
@@ -1643,10 +1688,20 @@ def match_crust_core(d_cr: EOSData | None = None, d_co: EOSData | None = None,
     resolved = all(audit[r]["first_bad_index"] == -1 for r in ("crust", "bridge", "core"))
     if require_causal_cells and not resolved:
         raise NativeExecutionError("native causal cell audit did not pass")
-    if method == "causal_moment":
+    if method in ("causal_moment", "capped_moment"):
         if audit["bridge"]["first_bad_index"] != -1:
             raise NativeExecutionError("unresolved causal moment bridge")
         _validate_moment_profile(payload)
+        # The pressure work is insensitive to a common pressure shift. Bind
+        # both ends separately to the selected rows and their re-encoding.
+        for idx, src, k, dest in (("1", d_cr, left-1, left-1), ("2", d_co, right, core_start)):
+            n, q1 = float(src.nb[k]), float(src.Q1[k])
+            energy = (1.+float(src.Q6[k]))*src.mn
+            if (payload["P"+idx] != n*q1 or payload["F"+idx] != energy
+                    or payload["mu"+idx] != energy+q1
+                    or matched.nb[dest] != n or matched.Q1[dest] != q1
+                    or not math.isclose((1.+matched.Q6[dest])*matched.mn, energy, rel_tol=1e-13)):
+                raise NativeExecutionError("moment endpoint differs from the retained source")
 
     # Preserve the legacy tuple return while adding the complete native report
     # and an independently generated C1-C11 consistency record.

@@ -761,7 +761,12 @@ contains
         g=g//trim(real_text(real(m%g(j),wp)))
       enddo
       s=',"moment_profile":{"u":'//u//'],"g":'//g//'],"cs2_lower":'//real_text(m%cs2_lower)// &
-        ',"cs2_upper":'//real_text(m%cs2_upper)//'}'
+        ',"cs2_upper":'//real_text(m%cs2_upper)
+      if(m%power>0)then
+        s=s//',"peak_floor":'//real_text(m%peak_floor)//',"peak_cap":'//real_text(m%peak_cap)// &
+          ',"power":'//real_text(real(m%power,wp))
+      endif
+      s=s//'}'
     end associate
   end function
 

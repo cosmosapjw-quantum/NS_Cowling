@@ -158,6 +158,7 @@ contains
   result%radius_m=rr;result%mass_kg=mm
   result%terminal_w=y(3);result%terminal_v=y(4)
   call table_cell_state(model,is,ts,s0,dn,st)
+  if(.not.is_ok(st))then;result%status=st;return;endif
   result%terminal_mu=s0%mu_j
   if(2._wp*g_si*mm/(rr*c_si*c_si)>=1._wp)then
    call fail_status(result%status,NS_OUT_OF_DOMAIN,'physics','invalid surface compactness');return
@@ -184,14 +185,24 @@ contains
    type(status_t),intent(out)::status
    real(wp)::u0,u1,p
    dn_dmu=0._wp
-   if(cell_index<1.or.cell_index>=eos%raw%n.or.t<0._wp.or.t>1._wp)then
+   if(cell_index<1.or.cell_index>=eos%raw%n.or..not.ieee_is_finite(t).or.t<0._wp.or.t>1._wp)then
     call clear_eos_state(state)
     call fail_status(status,NS_OUT_OF_DOMAIN,'physics','invalid log-pressure cell coordinate')
     return
    endif
-   u0=log(eos%raw%pressure_pa(cell_index))
-   u1=log(eos%raw%pressure_pa(cell_index+1))
-   p=exp(u0+t*(u1-u0))
+   ! Exact knots must stay on their tabulated side. The log round trip
+   ! can move a physical endpoint outside the domain by several ulps.
+   associate(lo=>eos%raw%pressure_pa(cell_index), hi=>eos%raw%pressure_pa(cell_index+1))
+    if(t==0._wp)then
+     p=lo
+    else if(t==1._wp)then
+     p=hi
+    else
+     u0=log(lo);u1=log(hi)
+     ! Only constrain roundoff of an already validated interior coordinate.
+     p=min(hi,max(lo,exp(u0+t*(u1-u0))))
+    endif
+   end associate
    call eos_table_at_pressure(eos,p,SIDE_REGULAR,state,status)
    if(.not.is_ok(status))return
    dn_dmu=state%n_b_m3**2/(state%chi*(state%energy_j_m3+state%pressure_pa))

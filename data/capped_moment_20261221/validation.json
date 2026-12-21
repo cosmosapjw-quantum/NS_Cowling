@@ -1,0 +1,243 @@
+{
+  "baseline": "fd37d4ec620fa1cc1bdc8cf88ceceb400888844e",
+  "code": "0adcc1400d823152a67afe833246a0bfb7792c23",
+  "code_tree": "0c82459a0a9514266b0092a724b6dd286cefc2a9",
+  "compile_flags": [
+    "-std=f2018",
+    "-O2",
+    "-ffree-line-length-none",
+    "-fimplicit-none",
+    "-fcheck=all"
+  ],
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "date": "2026-12-21",
+  "environment": {
+    "MKL_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": 1,
+    "PYTHONDONTWRITEBYTECODE": 1,
+    "PYTHONPATH": "python_frontend:.:scripts:python_frontend/tests/full_gr"
+  },
+  "evidence_sha256": {
+    "oracle.json": "456d11ffcdb1dd6ac9997f9e2bf2575ba71119b3a8cc4354bcc076fbe3692c0e",
+    "physical_transition.json": "19a7c498b2398c17edcc9ceb1e3bb091bb31cc96790f4a07a77137e4aa390004",
+    "restricted/events.csv": "39de67864a5bf03400f61f845506ebb0d2a7ced73fa27b7f870c13d5cd5dbe46",
+    "restricted/summary.json": "5555b3f3b95bf83498b055a48720ca5bfd3e618a1cc6517590ad7a1cd56842fc",
+    "stars.json": "6f993e1b8855f7f97c09c60388e3e598a14f0028ef76de62384ad37307850a15",
+    "unrestricted/events.csv": "8990c834fedfd608b69fd2bd2a9214f090bdbec3b52ed5f49f5ee7fad015eda4",
+    "unrestricted/summary.json": "e2583321fe230aeb18edca6a2d1671ec06fa227f7050330899deac22814f3e45"
+  },
+  "regressions": {
+    "oracle_correction": "Restore mu2=2 in the exact upper area for the five manufactured cases before comparing with the independent work inequalities.",
+    "pressure_endpoint": {
+      "diagnostic_sha256": "6f0dbe1978e9e57dc114dcf4bbfc5a93a193043da45a512fbc1b632f2f84d643",
+      "failure": "('cell_solve', 3, ' out_of_domainphysicspressure query outside original table domain\\n', 'STOP 3\\n')",
+      "fixed_solver_sha256": "9df5160becd7b4bd7f8ee60765bf61907e4a456f1e9a23a1fe42ae3319f12cc7",
+      "index_zero_based": 9,
+      "log_roundtrip_ulp": -35,
+      "pair": [
+        "native_reconstructed:SPG_M1:crust",
+        "native_reconstructed:RG_SLY4:core"
+      ],
+      "pre_fix_solver_sha256": "b6e75e436cc1a2e71db63e7eeaa039cc2417eebac1e491789f35f286710d395d",
+      "pressure_pa": 9.068763602058643e+28,
+      "trial": "raised_cutoff"
+    },
+    "prior_receipts_accepted": [
+      "pressure offset",
+      "incorrect sampled range",
+      "infinite work residual",
+      "inconsistent endpoint energy"
+    ]
+  },
+  "repeated_runs": {
+    "both_pair_ledgers_and_summaries_byte_identical": true,
+    "stellar_records_identical": true
+  },
+  "runs": {
+    "adversarial": {
+      "argv": [
+        "python",
+        "fortran_eos/tests/run_matching_native_adversarial.py",
+        "--build-dir",
+        "$OUT/controls",
+        "--log-dir",
+        "$OUT/controls/logs"
+      ],
+      "checks": [
+        "matching_thermodynamic_adversarial: exit=0",
+        "matching_interval_adversarial: exit=0",
+        "matching_slice_conventions: exit=0",
+        "matching_extrema_controls: exit=0"
+      ],
+      "exit": 0,
+      "seconds": 11.002065740991384,
+      "stdout_sha256": "06abd1fe1fecb170f2f7cb260a98202a2a8da5b2927c50f00733363557207039"
+    },
+    "confirmed": {
+      "argv": [
+        "python",
+        "scripts/compare_matching_stars.py",
+        "--output",
+        "$OUT/confirmed"
+      ],
+      "exit": 0,
+      "seconds": 132.95679909002502,
+      "stdout_sha256": "8e7d15980a71d2232429ef4847bd9cb6b1661aefebd259a7a6450f2962af2e13"
+    },
+    "finaltests": {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "-ra",
+        "python_frontend/tests/test_all_origin_maxwell_css_20261118.py",
+        "python_frontend/tests/test_apr_css_maxwell_audit.py",
+        "python_frontend/tests/test_capped_moment.py",
+        "python_frontend/tests/test_causal_lower_bridge.py",
+        "python_frontend/tests/test_causal_moment_matching.py",
+        "python_frontend/tests/test_causal_moment_shape.py",
+        "python_frontend/tests/test_certified_core_interpolation.py",
+        "python_frontend/tests/test_cowling_end_to_end.py",
+        "python_frontend/tests/test_cowling_maxwell_native_20261119.py",
+        "python_frontend/tests/test_cowling_maxwell_sources_20261119.py",
+        "python_frontend/tests/test_cowling_rmf_onepoint_figure_20261119.py",
+        "python_frontend/tests/test_generator_integrity.py",
+        "python_frontend/tests/test_independent_tov_scipy.py",
+        "python_frontend/tests/test_matching_convention_contract.py",
+        "python_frontend/tests/test_matching_interpolation_20261118.py",
+        "python_frontend/tests/test_matching_reaudit_20261123.py",
+        "python_frontend/tests/test_matching_slice_roundtrip.py",
+        "python_frontend/tests/test_matching_support_20261117.py",
+        "python_frontend/tests/test_maxwell_explicit_drop_20261117.py",
+        "python_frontend/tests/test_maxwell_mass_gate.py",
+        "python_frontend/tests/test_maxwell_method_comparison.py",
+        "python_frontend/tests/test_maxwell_source_convexity.py",
+        "python_frontend/tests/test_maxwell_star.py",
+        "python_frontend/tests/test_maxwell_status_taxonomy.py",
+        "python_frontend/tests/test_maxwell_three_family_campaign.py",
+        "python_frontend/tests/test_maxwell_three_family_packaging.py",
+        "python_frontend/tests/test_maxwell_v2_composition.py",
+        "python_frontend/tests/test_maxwell_v2_retention.py",
+        "python_frontend/tests/test_native_crust_core_matching.py",
+        "python_frontend/tests/test_native_matching_admission.py",
+        "python_frontend/tests/test_native_maxwell_root_isolation.py",
+        "python_frontend/tests/test_native_maxwell_transition.py",
+        "python_frontend/tests/test_native_tov_maxwell_dvode_20261118.py",
+        "python_frontend/tests/test_new_model_matching.py",
+        "python_frontend/tests/test_r16_minimal_repair_tov_pilot.py",
+        "python_frontend/tests/test_r16_raw_cell_admissibility.py",
+        "python_frontend/tests/test_r18_localization.py",
+        "python_frontend/tests/test_sharp_maxwell_c6c_provider_package.py",
+        "python_frontend/tests/test_sharp_maxwell_composition_semantics_audit.py",
+        "python_frontend/tests/test_sharp_maxwell_source_probe.py",
+        "python_frontend/tests/test_slice_integrity.py",
+        "python_frontend/tests/test_v5_background_profile_export.py",
+        "fortran_eos/tests/matching_theory_soft_barotrope.py",
+        "fortran_eos/tests/matching_theory_maxwell_topology.py"
+      ],
+      "exit": 0,
+      "result": "514 passed, 4 subtests passed in 153.92s (0:02:33)",
+      "seconds": 154.9411307600094,
+      "stdout_sha256": "c2724077926c17dedbe1d11f3f1365696e611b1af7519b7c90b6b45251942794"
+    },
+    "oracle_pass": {
+      "argv": [
+        "python",
+        "scripts/verify_capped_profiles.py",
+        "--output",
+        "$OUT/oracle.json"
+      ],
+      "exit": 0,
+      "seconds": 3.984022244985681,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "physical": {
+      "argv": [
+        "python",
+        "scripts/check_physical_transition.py",
+        "--output",
+        "$OUT/physical_transition.json"
+      ],
+      "exit": 0,
+      "seconds": 0.10204751702258363,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "replay": {
+      "argv": [
+        "python",
+        "scripts/check_capped_moment.py",
+        "--output",
+        "$OUT/replay"
+      ],
+      "exit": 0,
+      "seconds": 56.217320702038705,
+      "stdout_sha256": "a32c55ef5f13c2adf464ab7afdd690324c5ad332241381a7b6c03d1a9a61e44e"
+    },
+    "sums": {
+      "argv": [
+        "bash",
+        "-ec",
+        "sha256sum --quiet -c SHA256SUMS_v4.txt; (cd eos_generator && sha256sum --quiet -c SHA256SUMS_v3_3.txt); wc -l SHA256SUMS_v4.txt eos_generator/SHA256SUMS_v3_3.txt"
+      ],
+      "exit": 0,
+      "result": [
+        "  16863 SHA256SUMS_v4.txt",
+        "    439 eos_generator/SHA256SUMS_v3_3.txt",
+        "  17302 total"
+      ],
+      "seconds": 3.7923564900411293,
+      "stdout_sha256": "52fbfa348eb6e8e5f22bdf17f47512f8b4c9730f132b87bdb371bdd41f74bf09"
+    }
+  },
+  "schema": "ns_cowling.capped_moment.1",
+  "scope": {
+    "excluded": [
+      "universal nuclear optimum",
+      "sub-grid phase equilibrium",
+      "vacuum completion",
+      "full-GR mode bias",
+      "public redistribution",
+      "historical release equivalence"
+    ],
+    "fixed_endpoint_peak": "RESOLVED_SHARP_INFIMUM_AND_ATTAINMENT_CLASSIFICATION",
+    "mass_radius_tidal_f_mode": "RESOLVED_FINITE_CUTOFF_PAIRED_SENSITIVITY",
+    "physical_transition_from_endpoints": "RESOLVED_NON_IDENTIFIABLE_BY_COUNTEREXAMPLE",
+    "physical_transition_with_provider": "RESOLVED_FIVE_GRID_BRACKETS"
+  },
+  "source_sha256": {
+    "fortran_eos/app/compose_eos_fortran.f90": "14bb1c1b48721c87107955e54158640604f5ded6d3f86462c71407889b4b95b8",
+    "fortran_eos/src/compose_eos_matching.f90": "a059db9990dd95890c5ea211c28213ec37e0936c7c7d2ce15d0f5110a87fbd0d",
+    "oscillation_source/solutions/src/modes/ns_cell_shooting.f90": "ed7815569bd3d566d83110f8fa623a569da64eb6269eb88e924069504f43f7e5",
+    "python_frontend/compose_eos/api.py": "b4bd41556daa69c100d802f218a57c495372853d382bc917a0ae30fca11e03d1",
+    "python_frontend/tests/test_capped_moment.py": "b487dd19d1c5e2ec937d85b2911c811bbfe3e19a456ca2bf560841efbbf78764",
+    "scripts/check_capped_moment.py": "da2ac80b8fd8b94848aef434a542edca3a425345b699ac5fe35a20820f9ea7e6",
+    "scripts/check_physical_transition.py": "c1a7b27967581f67371f35ee208b44ea4e3065db49a66acd3ac5c17238e47c11",
+    "scripts/compare_matching_stars.py": "3b1550983db94f273ed39c62a1d10685c3be28a50305da1882f64d06a05c0f15",
+    "scripts/verify_capped_profiles.py": "a3236826f8ab503ab74c1100da4c4013128f5eab4175e2a2c4720eaed47938f9"
+  },
+  "staged_inputs": {
+    "APR_APR": {
+      "eos.nb": "35216571b367befd05388f804016b0950da9455cc83d96f4723cc3b0316cdc33",
+      "eos.t": "5fa22f861097c3aa7becf2480adfe981726144c8e4029df34751e2802e7e3835",
+      "eos.thermo": "45011d7e94607825b6f00f9e70ba48470aa21652a138aafaaa6b31bc0f2f291a",
+      "eos.yq": "6d94b4b46e6a9ce1c02b581166cda0e13681bbdc31d7ab340bba5cec53075554"
+    },
+    "BBB_BHF2": {
+      "eos.nb": "9527b71b0f6428645b67c362c744d8c9514e2f9802ee4af3b12f8ce34ae2b953",
+      "eos.t": "5fa22f861097c3aa7becf2480adfe981726144c8e4029df34751e2802e7e3835",
+      "eos.thermo": "7a1b83379695a19512e58b7ac46b25b960d2f7c9cd05c3ff3a92e389b0366bda",
+      "eos.yq": "6d94b4b46e6a9ce1c02b581166cda0e13681bbdc31d7ab340bba5cec53075554"
+    }
+  },
+  "versions": {
+    "numpy": "2.4.2",
+    "pytest": "9.2.0",
+    "python": "3.12.13",
+    "scipy": "1.17.0"
+  },
+  "workflow": "From repository root. Replace $OUT by a fresh temporary directory, $ROOT by checkout. Logs may include timings. Native cache under $OUT/cache. Pre-test staging links inputs/raw_compose/{APR_APR,BBB_BHF2} to matching eos_generator/eos_data directories in a clean isolated checkout only."
+}

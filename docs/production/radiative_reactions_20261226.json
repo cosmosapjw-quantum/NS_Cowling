@@ -1,0 +1,688 @@
+{
+  "schema": "ns_cowling.sfho_reacting_gr.v1",
+  "seed": null,
+  "status": "LOCAL_REACTIVE_POLES_CHECKED",
+  "reason": null,
+  "levels": [
+    {
+      "model": {
+        "kind": "SFHo_RKTE_cold_npe_v1",
+        "inputs_sha256": {
+          "beta_slices.json": "61fbf5c3593262b8983f7334af387f3d52801ea3f767c80ad434cdbaaa6be283",
+          "sfho_slices.npy": "6071336ea164e63a2689a414aa5e8911e6fead20cfc6d4cf45212959d1cfb63f"
+        },
+        "model": "pressure_integrated_0.1_MeV_quadratic_npe",
+        "entropy_kB": 0.0,
+        "muons": false,
+        "taper_fm3": [
+          0.08,
+          0.15848932
+        ],
+        "density_fm3": 0.55,
+        "surface_h": 3e-08,
+        "response_points": 513,
+        "knots": 535,
+        "response_sha256": "3d06f5312204fb05a3c35c1c6025d14ff0ed8b65ec5d612e108f871ed0f1a4cb",
+        "inverse_gap_max": 1.3669854257503462,
+        "tov": {
+          "r0_km": 0.001,
+          "surface_h": 3e-08,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.001,
+          "method": "adams",
+          "native_samples": 8193,
+          "source_backend": "python_reference"
+        },
+        "equilibrium_derivative": "direct_pressure_pchip",
+        "native": {
+          "native_key": "59b1265ae7a8deb72dcd32a10ffefa14984732b254315628badc1d577033aa2e",
+          "abi": {
+            "byteorder": "little",
+            "libc": [
+              "glibc",
+              "2.39"
+            ],
+            "machine": "x86_64",
+            "pointer_bits": 64,
+            "python": "3.12.3",
+            "soabi": "cpython-312-x86_64-linux-gnu",
+            "system": "Linux",
+            "versions": {
+              "numpy": "2.4.2",
+              "scipy": "1.17.0"
+            }
+          },
+          "runtime_endian_override": null
+        },
+        "native_sha256": "5f490df11f506c4b4f891c82a5b25b17434e365026f4b82ed4537dfa84aeac82",
+        "solar_mass_unit": "IAU nominal GM",
+        "mass_geom_km": 2.241068476923787,
+        "mass_msun": 1.5176963813935496,
+        "radius_km": 11.83237915990563
+      },
+      "rate_model": {
+        "schema": "ns_cowling.sfho_beta_rates.v1",
+        "inputs_sha256": {
+          "beta_slices.json": "61fbf5c3593262b8983f7334af387f3d52801ea3f767c80ad434cdbaaa6be283",
+          "sfho_slices.npy": "6071336ea164e63a2689a414aa5e8911e6fead20cfc6d4cf45212959d1cfb63f"
+        },
+        "density_fm3": 0.55,
+        "gate_fm3": [
+          0.16,
+          0.2
+        ],
+        "frame": "proper_time",
+        "units": "s^-1",
+        "rate_sha256": "34877fe8487b252003747a5e356198de71e38343cb460a0377fdbdcf3d862462",
+        "peak_s_inv": 0.023293602156114517,
+        "knots": 344,
+        "source": "RKTE_neutron_spectator_MU_FSA",
+        "points": 513,
+        "kbt_infinity_mev": 0.5,
+        "peak_kbt_local_mev": 0.8270234502450836,
+        "max_kbt_over_kinetic_fermi": 0.06218826769495248,
+        "min_direct_deficit_mev": 76.85869238938585,
+        "effective_mass": "leading_baryon_entropy_0.1_MeV_common_scalar_shift",
+        "background": "cold_npe",
+        "pairing": false,
+        "neutrino_blocking": false
+      },
+      "controls": {
+        "cells": 768,
+        "subdivisions": 4,
+        "method": "collocation",
+        "chart": "V",
+        "center": 0.003,
+        "surface": 0.0001,
+        "match": 0.45
+      },
+      "branches": {
+        "g2": [
+          {
+            "fraction": 0.0,
+            "stage_bound": 0.023857235626272028,
+            "kinetic_overlap": {},
+            "frequency_hz": 36.81932910473449,
+            "omega_imag_rad_s": 7.123888807834287e-11,
+            "count": 1,
+            "disk_center_hz": 36.82,
+            "radius_hz": 0.65,
+            "frequencies": 21,
+            "max_phase_rad": 1.6200000563169499,
+            "moment_rank_ratio": 2.1121582868151045e-12,
+            "moment_defect": 1.961854456520913e-12,
+            "moment_spread_hz": 1.3496515182809352e-09,
+            "svd_relative": 7.246015425405904e-14,
+            "outgoing_mismatch": 9.959736921053886e-13,
+            "correction_hz": 3.5943464346047353e-13,
+            "roundoff_indicator_hz": 1.1014135814852737e-15
+          },
+          {
+            "fraction": 0.5,
+            "stage_bound": 0.023857235626272028,
+            "kinetic_overlap": {},
+            "frequency_hz": 36.819329101709535,
+            "omega_imag_rad_s": -0.0008519479882574787,
+            "count": 1,
+            "disk_center_hz": 36.82,
+            "radius_hz": 0.65,
+            "frequencies": 21,
+            "max_phase_rad": 1.619794904818477,
+            "moment_rank_ratio": 4.030282735340924e-12,
+            "moment_defect": 9.682830013858622e-12,
+            "moment_spread_hz": 1.3469277014751562e-09,
+            "svd_relative": 3.9784427623370363e-13,
+            "outgoing_mismatch": 5.271077138947894e-12,
+            "correction_hz": 1.9733800634037613e-12,
+            "roundoff_indicator_hz": 1.1014135818485238e-15
+          },
+          {
+            "fraction": 1.0,
+            "stage_bound": 0.023857235626272028,
+            "kinetic_overlap": {},
+            "frequency_hz": 36.81932909263712,
+            "omega_imag_rad_s": -0.0017038960309360878,
+            "count": 1,
+            "disk_center_hz": 36.82,
+            "radius_hz": 0.65,
+            "frequencies": 21,
+            "max_phase_rad": 1.6195897436750009,
+            "moment_rank_ratio": 3.2918205680313567e-12,
+            "moment_defect": 8.172173740763204e-12,
+            "moment_spread_hz": 1.347052731663501e-09,
+            "svd_relative": 3.343711802360008e-13,
+            "outgoing_mismatch": 4.418000889122856e-12,
+            "correction_hz": 1.6585306595557829e-12,
+            "roundoff_indicator_hz": 1.101413581451308e-15
+          }
+        ],
+        "g1": [
+          {
+            "fraction": 0.0,
+            "stage_bound": 0.0049762365595831,
+            "kinetic_overlap": {},
+            "frequency_hz": 104.9147888718126,
+            "omega_imag_rad_s": 8.553915813162585e-12,
+            "count": 1,
+            "disk_center_hz": 105.0,
+            "radius_hz": 3.0,
+            "frequencies": 21,
+            "max_phase_rad": 1.7358060450220765,
+            "moment_rank_ratio": 1.9227527146957683e-12,
+            "moment_defect": 1.2929188539055414e-12,
+            "moment_spread_hz": 3.661733904618636e-10,
+            "svd_relative": 2.698892516158574e-14,
+            "outgoing_mismatch": 2.220462989844635e-16,
+            "correction_hz": 3.245234996294118e-13,
+            "roundoff_indicator_hz": 2.6730042260092247e-15
+          },
+          {
+            "fraction": 0.5,
+            "stage_bound": 0.0049762365595831,
+            "kinetic_overlap": {},
+            "frequency_hz": 104.91478887155186,
+            "omega_imag_rad_s": -0.0002210335145685423,
+            "count": 1,
+            "disk_center_hz": 105.0,
+            "radius_hz": 3.0,
+            "frequencies": 21,
+            "max_phase_rad": 1.735818266613299,
+            "moment_rank_ratio": 2.098345399448565e-12,
+            "moment_defect": 4.281139997859755e-12,
+            "moment_spread_hz": 3.676692919846321e-10,
+            "svd_relative": 1.1086333490149449e-13,
+            "outgoing_mismatch": 5.599859614134626e-17,
+            "correction_hz": 1.3343558872712995e-12,
+            "roundoff_indicator_hz": 2.6730042273164848e-15
+          },
+          {
+            "fraction": 1.0,
+            "stage_bound": 0.0049762365595831,
+            "kinetic_overlap": {},
+            "frequency_hz": 104.91478887077285,
+            "omega_imag_rad_s": -0.00044206704473851496,
+            "count": 1,
+            "disk_center_hz": 105.0,
+            "radius_hz": 3.0,
+            "frequencies": 21,
+            "max_phase_rad": 1.7358304883890245,
+            "moment_rank_ratio": 1.6460700003328314e-12,
+            "moment_defect": 1.7813137328961255e-12,
+            "moment_spread_hz": 3.667089442677094e-10,
+            "svd_relative": 3.6044263441178185e-14,
+            "outgoing_mismatch": 1.1132766142240573e-16,
+            "correction_hz": 4.341481797682335e-13,
+            "roundoff_indicator_hz": 2.6730042286565808e-15
+          }
+        ]
+      }
+    },
+    {
+      "model": {
+        "kind": "SFHo_RKTE_cold_npe_v1",
+        "inputs_sha256": {
+          "beta_slices.json": "61fbf5c3593262b8983f7334af387f3d52801ea3f767c80ad434cdbaaa6be283",
+          "sfho_slices.npy": "6071336ea164e63a2689a414aa5e8911e6fead20cfc6d4cf45212959d1cfb63f"
+        },
+        "model": "pressure_integrated_0.1_MeV_quadratic_npe",
+        "entropy_kB": 0.0,
+        "muons": false,
+        "taper_fm3": [
+          0.08,
+          0.15848932
+        ],
+        "density_fm3": 0.55,
+        "surface_h": 3e-08,
+        "response_points": 1025,
+        "knots": 1047,
+        "response_sha256": "d924554f58152f76768b93bde7761460b99ca148b35433b7465aa46e140fddeb",
+        "inverse_gap_max": 1.3669854257503462,
+        "tov": {
+          "r0_km": 0.001,
+          "surface_h": 3e-08,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.001,
+          "method": "adams",
+          "native_samples": 16385,
+          "source_backend": "python_reference"
+        },
+        "equilibrium_derivative": "direct_pressure_pchip",
+        "native": {
+          "native_key": "59b1265ae7a8deb72dcd32a10ffefa14984732b254315628badc1d577033aa2e",
+          "abi": {
+            "byteorder": "little",
+            "libc": [
+              "glibc",
+              "2.39"
+            ],
+            "machine": "x86_64",
+            "pointer_bits": 64,
+            "python": "3.12.3",
+            "soabi": "cpython-312-x86_64-linux-gnu",
+            "system": "Linux",
+            "versions": {
+              "numpy": "2.4.2",
+              "scipy": "1.17.0"
+            }
+          },
+          "runtime_endian_override": null
+        },
+        "native_sha256": "5f490df11f506c4b4f891c82a5b25b17434e365026f4b82ed4537dfa84aeac82",
+        "solar_mass_unit": "IAU nominal GM",
+        "mass_geom_km": 2.2410684779389216,
+        "mass_msun": 1.517696382081019,
+        "radius_km": 11.832379158075202
+      },
+      "rate_model": {
+        "schema": "ns_cowling.sfho_beta_rates.v1",
+        "inputs_sha256": {
+          "beta_slices.json": "61fbf5c3593262b8983f7334af387f3d52801ea3f767c80ad434cdbaaa6be283",
+          "sfho_slices.npy": "6071336ea164e63a2689a414aa5e8911e6fead20cfc6d4cf45212959d1cfb63f"
+        },
+        "density_fm3": 0.55,
+        "gate_fm3": [
+          0.16,
+          0.2
+        ],
+        "frame": "proper_time",
+        "units": "s^-1",
+        "rate_sha256": "f246e1f80b877656b17f61aab82d81321a2e8e81f7928ac25cdb3638a43e3d21",
+        "peak_s_inv": 0.023293602182008922,
+        "knots": 672,
+        "source": "RKTE_neutron_spectator_MU_FSA",
+        "points": 1025,
+        "kbt_infinity_mev": 0.5,
+        "peak_kbt_local_mev": 0.8270234503983108,
+        "max_kbt_over_kinetic_fermi": 0.062188267706474454,
+        "min_direct_deficit_mev": 76.85867342160498,
+        "effective_mass": "leading_baryon_entropy_0.1_MeV_common_scalar_shift",
+        "background": "cold_npe",
+        "pairing": false,
+        "neutrino_blocking": false
+      },
+      "controls": {
+        "cells": 1280,
+        "subdivisions": 8,
+        "method": "ray",
+        "chart": "V",
+        "center": 0.002,
+        "surface": 3e-05,
+        "match": 0.38
+      },
+      "branches": {
+        "g2": [
+          {
+            "fraction": 0.0,
+            "stage_bound": 0.012079202879013708,
+            "kinetic_overlap": {},
+            "frequency_hz": 36.81896657901935,
+            "omega_imag_rad_s": -4.5249921860058785e-11,
+            "count": 1,
+            "disk_center_hz": 36.82,
+            "radius_hz": 0.65,
+            "frequencies": 21,
+            "max_phase_rad": 1.6006248416348063,
+            "moment_rank_ratio": 3.8189658366821996e-10,
+            "moment_defect": 1.0007039585860577e-09,
+            "moment_spread_hz": 2.8419020998193046e-09,
+            "svd_relative": 1.7434930541522876e-12,
+            "outgoing_mismatch": 4.423544863740858e-17,
+            "correction_hz": 7.302165632218518e-12,
+            "roundoff_indicator_hz": 9.299757189808422e-16
+          },
+          {
+            "fraction": 0.5,
+            "stage_bound": 0.012079202879013708,
+            "kinetic_overlap": {},
+            "frequency_hz": 36.81896657599561,
+            "omega_imag_rad_s": -0.0008518804005202379,
+            "count": 1,
+            "disk_center_hz": 36.82,
+            "radius_hz": 0.65,
+            "frequencies": 21,
+            "max_phase_rad": 1.6008303463525273,
+            "moment_rank_ratio": 4.094543739114634e-10,
+            "moment_defect": 1.0834172233561755e-09,
+            "moment_spread_hz": 2.8419020153328524e-09,
+            "svd_relative": 1.8318182070451324e-12,
+            "outgoing_mismatch": 1.1951036172747165e-16,
+            "correction_hz": 7.672071763020666e-12,
+            "roundoff_indicator_hz": 9.299757188796027e-16
+          },
+          {
+            "fraction": 1.0,
+            "stage_bound": 0.012079202879013708,
+            "kinetic_overlap": {},
+            "frequency_hz": 36.81896656692319,
+            "omega_imag_rad_s": -0.0017037607475972223,
+            "count": 1,
+            "disk_center_hz": 36.82,
+            "radius_hz": 0.65,
+            "frequencies": 21,
+            "max_phase_rad": 1.6010358607877087,
+            "moment_rank_ratio": 5.059327460263066e-10,
+            "moment_defect": 9.658989572569167e-10,
+            "moment_spread_hz": 2.841458655408329e-09,
+            "svd_relative": 1.70575460934292e-12,
+            "outgoing_mismatch": 2.2640799785446196e-16,
+            "correction_hz": 7.144103056869671e-12,
+            "roundoff_indicator_hz": 9.299757186075226e-16
+          }
+        ],
+        "g1": [
+          {
+            "fraction": 0.0,
+            "stage_bound": 0.0024956431814885187,
+            "kinetic_overlap": {},
+            "frequency_hz": 104.91534346419618,
+            "omega_imag_rad_s": 3.057018108563389e-11,
+            "count": 1,
+            "disk_center_hz": 105.0,
+            "radius_hz": 3.0,
+            "frequencies": 21,
+            "max_phase_rad": 1.7325881544409563,
+            "moment_rank_ratio": 3.519637420010074e-11,
+            "moment_defect": 2.8255420578497505e-11,
+            "moment_spread_hz": 3.039684684614904e-10,
+            "svd_relative": 3.0065871902226816e-13,
+            "outgoing_mismatch": 8.290907553106882e-17,
+            "correction_hz": 4.988947739720231e-12,
+            "roundoff_indicator_hz": 3.684393324661093e-15
+          },
+          {
+            "fraction": 0.5,
+            "stage_bound": 0.0024956431814885187,
+            "kinetic_overlap": {},
+            "frequency_hz": 104.91534346393615,
+            "omega_imag_rad_s": -0.00022099956345837454,
+            "count": 1,
+            "disk_center_hz": 105.0,
+            "radius_hz": 3.0,
+            "frequencies": 21,
+            "max_phase_rad": 1.7326003696739587,
+            "moment_rank_ratio": 3.653767601170871e-11,
+            "moment_defect": 2.7381348837182922e-11,
+            "moment_spread_hz": 3.052613304444689e-10,
+            "svd_relative": 2.741348188258134e-13,
+            "outgoing_mismatch": 7.97406927610739e-17,
+            "correction_hz": 4.548506510783346e-12,
+            "roundoff_indicator_hz": 3.684393324770353e-15
+          },
+          {
+            "fraction": 1.0,
+            "stage_bound": 0.0024956431814885187,
+            "kinetic_overlap": {},
+            "frequency_hz": 104.91534346315645,
+            "omega_imag_rad_s": -0.0004419991557029545,
+            "count": 1,
+            "disk_center_hz": 105.0,
+            "radius_hz": 3.0,
+            "frequencies": 21,
+            "max_phase_rad": 1.7326125850913767,
+            "moment_rank_ratio": 3.3253140376444454e-11,
+            "moment_defect": 2.70815916583578e-11,
+            "moment_spread_hz": 3.0339538782953065e-10,
+            "svd_relative": 2.6413349756512925e-13,
+            "outgoing_mismatch": 2.276721302528256e-16,
+            "correction_hz": 4.382850329786497e-12,
+            "roundoff_indicator_hz": 3.684393324839331e-15
+          }
+        ]
+      }
+    },
+    {
+      "model": {
+        "kind": "SFHo_RKTE_cold_npe_v1",
+        "inputs_sha256": {
+          "beta_slices.json": "61fbf5c3593262b8983f7334af387f3d52801ea3f767c80ad434cdbaaa6be283",
+          "sfho_slices.npy": "6071336ea164e63a2689a414aa5e8911e6fead20cfc6d4cf45212959d1cfb63f"
+        },
+        "model": "pressure_integrated_0.1_MeV_quadratic_npe",
+        "entropy_kB": 0.0,
+        "muons": false,
+        "taper_fm3": [
+          0.08,
+          0.15848932
+        ],
+        "density_fm3": 0.55,
+        "surface_h": 3e-08,
+        "response_points": 1537,
+        "knots": 1559,
+        "response_sha256": "92a5ef1bcebec0876b5c55fcac15772246f23c384174e6431bb842bf8029f845",
+        "inverse_gap_max": 1.3669854257503462,
+        "tov": {
+          "r0_km": 0.001,
+          "surface_h": 3e-08,
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "max_step_h": 0.001,
+          "method": "adams",
+          "native_samples": 24577,
+          "source_backend": "python_reference"
+        },
+        "equilibrium_derivative": "direct_pressure_pchip",
+        "native": {
+          "native_key": "59b1265ae7a8deb72dcd32a10ffefa14984732b254315628badc1d577033aa2e",
+          "abi": {
+            "byteorder": "little",
+            "libc": [
+              "glibc",
+              "2.39"
+            ],
+            "machine": "x86_64",
+            "pointer_bits": 64,
+            "python": "3.12.3",
+            "soabi": "cpython-312-x86_64-linux-gnu",
+            "system": "Linux",
+            "versions": {
+              "numpy": "2.4.2",
+              "scipy": "1.17.0"
+            }
+          },
+          "runtime_endian_override": null
+        },
+        "native_sha256": "5f490df11f506c4b4f891c82a5b25b17434e365026f4b82ed4537dfa84aeac82",
+        "solar_mass_unit": "IAU nominal GM",
+        "mass_geom_km": 2.241068481010157,
+        "mass_msun": 1.517696384160921,
+        "radius_km": 11.832379155581327
+      },
+      "rate_model": {
+        "schema": "ns_cowling.sfho_beta_rates.v1",
+        "inputs_sha256": {
+          "beta_slices.json": "61fbf5c3593262b8983f7334af387f3d52801ea3f767c80ad434cdbaaa6be283",
+          "sfho_slices.npy": "6071336ea164e63a2689a414aa5e8911e6fead20cfc6d4cf45212959d1cfb63f"
+        },
+        "density_fm3": 0.55,
+        "gate_fm3": [
+          0.16,
+          0.2
+        ],
+        "frame": "proper_time",
+        "units": "s^-1",
+        "rate_sha256": "7ed98b843d6c18d80a0b2db0c31094a2a8de798d40cf2aa28998c4db90d3fb64",
+        "peak_s_inv": 0.023293602249388517,
+        "knots": 1000,
+        "source": "RKTE_neutron_spectator_MU_FSA",
+        "points": 1537,
+        "kbt_infinity_mev": 0.5,
+        "peak_kbt_local_mev": 0.8270234507970219,
+        "max_kbt_over_kinetic_fermi": 0.062188267736455645,
+        "min_direct_deficit_mev": 76.8586589548425,
+        "effective_mass": "leading_baryon_entropy_0.1_MeV_common_scalar_shift",
+        "background": "cold_npe",
+        "pairing": false,
+        "neutrino_blocking": false
+      },
+      "controls": {
+        "cells": 2048,
+        "subdivisions": 16,
+        "method": "collocation",
+        "chart": "V",
+        "center": 0.0015,
+        "surface": 1e-05,
+        "match": 0.5
+      },
+      "branches": {
+        "g2": [
+          {
+            "fraction": 0.0,
+            "stage_bound": 0.00808791565369914,
+            "kinetic_overlap": {},
+            "frequency_hz": 36.81889741149384,
+            "omega_imag_rad_s": 7.148615572854132e-11,
+            "count": 1,
+            "disk_center_hz": 36.82,
+            "radius_hz": 0.65,
+            "frequencies": 21,
+            "max_phase_rad": 1.581474428363096,
+            "moment_rank_ratio": 1.4158978274085851e-11,
+            "moment_defect": 1.4339797471895836e-11,
+            "moment_spread_hz": 3.819964611838675e-09,
+            "svd_relative": 7.483193580376453e-13,
+            "outgoing_mismatch": 1.191345461342385e-11,
+            "correction_hz": 3.323838012924169e-12,
+            "roundoff_indicator_hz": 9.86300494433417e-16
+          },
+          {
+            "fraction": 0.5,
+            "stage_bound": 0.00808791565369914,
+            "kinetic_overlap": {},
+            "frequency_hz": 36.81889740847488,
+            "omega_imag_rad_s": -0.0008518677381597063,
+            "count": 1,
+            "disk_center_hz": 36.82,
+            "radius_hz": 0.65,
+            "frequencies": 21,
+            "max_phase_rad": 1.5812695730894943,
+            "moment_rank_ratio": 4.1676714864392995e-11,
+            "moment_defect": 1.7251682912566118e-11,
+            "moment_spread_hz": 3.819711448550091e-09,
+            "svd_relative": 7.920517172097347e-13,
+            "outgoing_mismatch": 1.2599015125087747e-11,
+            "correction_hz": 3.5182736170840114e-12,
+            "roundoff_indicator_hz": 9.86300494020016e-16
+          },
+          {
+            "fraction": 1.0,
+            "stage_bound": 0.00808791565369914,
+            "kinetic_overlap": {},
+            "frequency_hz": 36.8188973993982,
+            "omega_imag_rad_s": -0.0017037355236579474,
+            "count": 1,
+            "disk_center_hz": 36.82,
+            "radius_hz": 0.65,
+            "frequencies": 21,
+            "max_phase_rad": 1.5810647081135358,
+            "moment_rank_ratio": 1.6830237092340882e-11,
+            "moment_defect": 4.3515635921572056e-11,
+            "moment_spread_hz": 3.814300039815256e-09,
+            "svd_relative": 2.1371817421589888e-12,
+            "outgoing_mismatch": 3.3998927101838696e-11,
+            "correction_hz": 9.493131189293836e-12,
+            "roundoff_indicator_hz": 9.863004937542728e-16
+          }
+        ],
+        "g1": [
+          {
+            "fraction": 0.0,
+            "stage_bound": 0.001665659547412102,
+            "kinetic_overlap": {},
+            "frequency_hz": 104.91544552411389,
+            "omega_imag_rad_s": 8.532163384771592e-12,
+            "count": 1,
+            "disk_center_hz": 105.0,
+            "radius_hz": 3.0,
+            "frequencies": 21,
+            "max_phase_rad": 1.7361888825200407,
+            "moment_rank_ratio": 4.064901270839042e-12,
+            "moment_defect": 2.535535457347365e-12,
+            "moment_spread_hz": 3.9082625169563033e-10,
+            "svd_relative": 8.293078615121744e-15,
+            "outgoing_mismatch": 3.3306944847669525e-16,
+            "correction_hz": 7.821151208257723e-14,
+            "roundoff_indicator_hz": 2.09167208367441e-15
+          },
+          {
+            "fraction": 0.5,
+            "stage_bound": 0.001665659547412102,
+            "kinetic_overlap": {},
+            "frequency_hz": 104.91544552385311,
+            "omega_imag_rad_s": -0.00022099328773840274,
+            "count": 1,
+            "disk_center_hz": 105.0,
+            "radius_hz": 3.0,
+            "frequencies": 21,
+            "max_phase_rad": 1.7362010965799726,
+            "moment_rank_ratio": 4.07337793067282e-12,
+            "moment_defect": 5.164013519086989e-12,
+            "moment_spread_hz": 3.8947887412593276e-10,
+            "svd_relative": 1.5286635838505588e-13,
+            "outgoing_mismatch": 3.90047664857545e-16,
+            "correction_hz": 1.4402777682323181e-12,
+            "roundoff_indicator_hz": 2.0916720847642792e-15
+          },
+          {
+            "fraction": 1.0,
+            "stage_bound": 0.001665659547412102,
+            "kinetic_overlap": {},
+            "frequency_hz": 104.91544552307344,
+            "omega_imag_rad_s": -0.00044198657296618904,
+            "count": 1,
+            "disk_center_hz": 105.0,
+            "radius_hz": 3.0,
+            "frequencies": 21,
+            "max_phase_rad": 1.7362133108243856,
+            "moment_rank_ratio": 4.0814008064095354e-12,
+            "moment_defect": 4.007231774395597e-12,
+            "moment_spread_hz": 3.8951518743144527e-10,
+            "svd_relative": 1.094612890285611e-13,
+            "outgoing_mismatch": 2.224004970681493e-16,
+            "correction_hz": 1.0311335185413727e-12,
+            "roundoff_indicator_hz": 2.0916720858410077e-15
+          }
+        ]
+      }
+    }
+  ],
+  "modes": {
+    "g2": {
+      "real_hz": 36.8188973993982,
+      "imag_rad_s": -0.0017037355236579474,
+      "amplitude_time_s": 586.9455593982005,
+      "sensitivity_hz": 0.0004317173042407017,
+      "imag_sensitivity_rad_s": 3.1171417336073204e-07,
+      "frozen_damping": "UNRESOLVED",
+      "real_shift": "UNRESOLVED"
+    },
+    "g1": {
+      "real_hz": 104.91544552307344,
+      "imag_rad_s": -0.00044198657296618904,
+      "amplitude_time_s": 2262.5121692927482,
+      "sensitivity_hz": 0.0006566555021769603,
+      "imag_sensitivity_rad_s": 1.005879268521935e-07,
+      "frozen_damping": "UNRESOLVED",
+      "real_shift": "UNRESOLVED"
+    }
+  },
+  "ell": 2,
+  "m": 0,
+  "reference_sha256": "561c85c8ca05bca7d86360767f9efbe64a30e4f92d86c5befa40c005c422984e",
+  "script_sha256": "2032b95bd8919158b906a3cca08114039331e9f5824bdd684777910d12469d42",
+  "python": {
+    "version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "python": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+    "dependencies": {
+      "numpy": "2.4.2",
+      "scipy": "1.17.0",
+      "setuptools": "68.1.2",
+      "compose-cowling-pipeline": "2.0.0"
+    },
+    "endian": "little",
+    "machine": "x86_64"
+  },
+  "sources_sha256": "ec7776b94458f7617df08f2f7b789c775bf71d62c0edea5323cdf4b0727499f2",
+  "completeness": "NOT_CERTIFIED"
+}

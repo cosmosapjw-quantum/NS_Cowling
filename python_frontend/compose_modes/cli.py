@@ -16,10 +16,13 @@ def main(argv=None):
     cowling_cli.add_arguments(sub.add_parser("cowling", allow_abbrev=False, help="Finite-window Cowling survey"))
     from . import sfho_spectrum as sfho
     sfho.add_arguments(sub.add_parser("sfho",allow_abbrev=False,help="Pinned SFHo cold npe spectra"))
+    from . import reactive_cli
+    reactive_cli.add_arguments(sub.add_parser("sfho-reactive",allow_abbrev=False,
+                                                help="Finite-rate SFHo mode continuation"))
     a=p.parse_args(argv)
-    if a.cmd in ("cowling","sfho"):
+    if a.cmd in ("cowling","sfho","sfho-reactive"):
         try:
-            return cowling_cli.run(a) if a.cmd=="cowling" else sfho.run(a)
+            return {"cowling":cowling_cli,"sfho":sfho,"sfho-reactive":reactive_cli}[a.cmd].run(a)
         except (OSError,ValueError,RuntimeError,ArithmeticError) as e:
             print(json.dumps(dict(status="INVALID_CONTRACT_OR_ENV",reason=str(e)),allow_nan=False),file=sys.stderr)
             return 3

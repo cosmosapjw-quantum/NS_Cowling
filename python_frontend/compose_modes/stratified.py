@@ -18,7 +18,7 @@ from compose_eos.artifact import digest
 _C = 299792.458
 
 
-def _coefficients(bg, ell, gap, n, match, *, diagnostics=False):
+def _coefficients(bg, ell, gap, n, match, *, diagnostics=False, rate_knots=None):
     geometry = NativeCowlingDVODE(bg, CowlingSettings(ell=ell, surface_h=bg.surface_h),
                                  samples=4*n+1)
     end = geometry.surface_s
@@ -51,6 +51,16 @@ def _coefficients(bg, ell, gap, n, match, *, diagnostics=False):
             raise ValueError("response interval below grid precision")
     elif np.min(cap-gap) < 1:
         raise ValueError("acausal frozen response")
+    if rate_knots is not None:
+        # Union with composition knots. Integrate a complete step on each
+        # side of a rate knot even when the rate is zero in a narrow shell.
+        hr = np.asarray(rate_knots, dtype=float)
+        hr = hr[(hr > bg.surface_h) & (hr < bg.h_start)]
+        sr = np.sqrt(bg.h_start-hr)
+        tr = np.log((sr+a)/(end-sr+b))
+        edges = np.unique(np.r_[edges,tr])
+        if len(np.unique(tr)) != len(hr) or np.any(np.diff(edges)<1e-13):
+            raise ValueError("rate interval below grid precision")
     direct = getattr(bg.eos,"sound_speed2_grid",None)
     if direct is not None:
         # Resolve the original thermodynamic knots and both sides of the
@@ -68,6 +78,9 @@ def _coefficients(bg, ell, gap, n, match, *, diagnostics=False):
     z = np.exp(t)
     s = ((end+b)*z-a)/(1+z)
     s[0],s[-1] = 0.,end
+    if rate_knots is not None:
+        ir = 2*np.searchsorted(edges,tr)
+        s[ir] = sr
     if isinstance(gap, list):
         idx = 2*np.searchsorted(edges, extra)
         s[idx] = knots
@@ -105,7 +118,18 @@ def _coefficients(bg, ell, gap, n, match, *, diagnostics=False):
     dlog = -(1+1/chi)*g*dr
     delta = np.diff(edges)*(dlog[:-1:2]+4*dlog[1::2]+dlog[2::2])/6
     log_weight = np.r_[0.,np.cumsum(delta)] + lam[::2]-phi[::2]
-    return result, r[::2]/bg.radius_km, np.exp(.5*log_weight)
+    fields = result, r[::2]/bg.radius_km, np.exp(.5*log_weight)
+    if rate_knots is None:
+        return fields
+    # Linear perturbation of the coefficient matrix w.r.t. 1/chi_ad,
+    # holding the equilibrium geometry and equilibrium chi fixed.
+    zero = np.zeros_like(g)
+    slopes = np.column_stack((dr*g,zero,dr*u,zero,-dr*g*g/u,-dr*g))
+    enthalpy = bg.h_start-s*s
+    enthalpy[0],enthalpy[-1] = bg.h_start,bg.surface_h
+    enthalpy[ir] = hr
+    return fields, dict(steps=np.diff(edges),slopes=slopes,h=enthalpy,r=r,
+                        phi=phi,lam=lam,g=g,u=u,chi=chi,gap=np.broadcast_to(gap,r.shape))
 
 
 

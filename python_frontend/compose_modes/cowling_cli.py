@@ -80,7 +80,8 @@ def _runtime():
     from compose_eos.artifact import python_identity, source_hashes
     root = Path(__file__).resolve().parents[2]
     files = source_hashes(root, ["python_frontend/compose_modes", "python_frontend/compose_eos",
-                                 "python_frontend/compose_cowling", "fortran_eos/src"])
+                                 "python_frontend/compose_cowling", "fortran_eos/src",
+                                 "requirements/production-reference.lock"])
     return dict(sources_sha256=digest_obj(files), files=files, python=python_identity())
 
 

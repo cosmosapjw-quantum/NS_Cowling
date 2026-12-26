@@ -1,4 +1,4 @@
-"""Local full-GR research CLI, separate from compose-cowling v1."""
+"""Local full-GR and finite-window Cowling research CLI."""
 import argparse,json,sys
 from pathlib import Path
 from .contracts import ContractError
@@ -12,7 +12,15 @@ def main(argv=None):
     for cmd in ("resume","inspect"):
         q=sub.add_parser(cmd);q.add_argument("--run-dir",required=True)
     q=sub.add_parser("source-receipt");q.add_argument("--output",required=True)
+    from . import cowling_cli
+    cowling_cli.add_arguments(sub.add_parser("cowling", allow_abbrev=False, help="Finite-window Cowling survey"))
     a=p.parse_args(argv)
+    if a.cmd=="cowling":
+        try:
+            return cowling_cli.run(a)
+        except (OSError,ValueError,RuntimeError,ArithmeticError) as e:
+            print(json.dumps(dict(status="INVALID_CONTRACT_OR_ENV",reason=str(e)),allow_nan=False),file=sys.stderr)
+            return 3
     try:
         if a.cmd=="source-receipt":
             v=checkout_receipt();write_json(a.output,v);print(json.dumps(v,allow_nan=False));return 0

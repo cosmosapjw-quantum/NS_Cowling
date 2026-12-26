@@ -96,13 +96,14 @@ def prepare_profile(star,profile,*,background_id):
         weights.append((s.epsilon_geom_km2+s.p_geom_km2)*math.exp(s.Lambda-s.Phi))
     return profile_arrays(pp,rr,ww,vv,weights,expected_phases=nph,background_id=background_id)
 
-def kinetic_pair(a,b=None,*,transport_intervals=0):
+def kinetic_pair(a,b=None,*,transport_intervals=0,ell=2):
     """Same mesh/background K or coordinate-dependent cross-star diagnostic.
 
     0 uses native physical trapezoid on exactly common mesh/weights. Positive
-    grid size transports q=sqrt(weight dr/du)*(W/r,sqrt(6)V) to phasewise u.
+    grid size transports q=sqrt(weight dr/du)*(W/r,sqrt(ell*(ell+1))V) to phasewise u.
     K values use geometric km^3. A zero phase is not assigned overlap zero.
     """
+    require(type(ell) is int and 2<=ell<=20,"invalid angular degree")
     b=a if b is None else b
     require(a.nph==b.nph,"phase topology mismatch")
     require(type(transport_intervals) is int and (transport_intervals==0 or 16<=transport_intervals<=4096),"invalid transport grid")
@@ -111,7 +112,7 @@ def kinetic_pair(a,b=None,*,transport_intervals=0):
                 "same-background product requires explicit common background identity")
     out=np.zeros(15);status=ct.c_int(-1)
     with native._LOCK:
-        native._native_library().cowling_native_kinetic_pair(*a.args(),*b.args(),a.nph,2,transport_intervals,out,ct.byref(status))
+        native._native_library().cowling_native_kinetic_pair(*a.args(),*b.args(),a.nph,ell,transport_intervals,out,ct.byref(status))
     require(status.value==0,"native kinetic product unresolved (mesh, phase norm, scale or weight)")
     return dict(K_a_geom_km3=float(out[0]),K_b_geom_km3=float(out[1]),normalized_signed=float(out[2]),
                 normalized_abs=abs(float(out[2])),phase_signed=out[3:3+a.nph].tolist(),
@@ -146,7 +147,7 @@ def select_identity(previous,candidates,target_nodes,*,anchor=False):
     New kinetic diagnostics do not participate in the selector.
     """
     if previous is None:return dict(status="identity_unresolved",reason="NO_IDENTIFIED_PREDECESSOR",candidate_id=None,frequency_hz=None)
-    require(target_nodes in (0,1),"only f/p1 target signatures")
+    require(type(target_nodes) is int and target_nodes in (0,1),"only f/p1 target signatures")
     require(len(candidates)<=128,"candidate budget")
     if not candidates:return dict(status="identity_unresolved",reason="NO_CANDIDATES",candidate_id=None,frequency_hz=None)
     fp=float(previous["frequency_hz"]);require(math.isfinite(fp) and fp>0,"invalid predecessor")

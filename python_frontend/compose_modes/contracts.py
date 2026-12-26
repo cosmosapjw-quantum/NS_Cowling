@@ -107,8 +107,9 @@ def validate_case(c):
     need(type(s) is dict and type(s.get("kind")) is str,"domain")
     kind=s["kind"]
     if kind=="radial_interval":
-        fields(s,("kind","lower","upper","unit","n_max"));need(s["unit"]=="rad2/s2","signed omega squared units")
-        need(number(s["lower"])<number(s["upper"]),"ordered interval");integer(s["n_max"],0,8)
+        fields(s,("kind","lower","upper","unit","n_max"),("n_min",));need(s["unit"]=="rad2/s2","signed omega squared units")
+        need(number(s["lower"])<number(s["upper"]),"ordered interval");integer(s["n_max"],0,20)
+        integer(s.get("n_min",0),0,s["n_max"])
     elif kind=="interface_radial_bracket":
         fields(s,("kind","lower","upper","unit"))
         need(s["unit"]=="omegaR_over_c_squared" and 0<number(s["lower"])<number(s["upper"]),"positive CSS radial bracket")

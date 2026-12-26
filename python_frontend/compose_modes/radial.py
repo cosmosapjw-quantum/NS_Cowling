@@ -191,8 +191,8 @@ class RadialProblem:
         outer=math.atan2(1.,flux) if not wrong_surface else 0.
         inner=math.atan2(center_fraction**3,3*self.p0)
         def rhs(h,y):
+            need(self.evaluations<budget,"RESOURCE_LIMIT: phase evaluation budget")
             self.evaluations+=1
-            need(self.evaluations<=budget,"RESOURCE_LIMIT: phase evaluation budget")
             q=b.state_at_enthalpy(float(h));p,Q,W=self.coeff(q)
             t=float(y[0])
             v=(self.native_kernel.phase_rhs(p,Q,W,lam,t) if self.native_kernel else
@@ -243,12 +243,18 @@ class RadialProblem:
 
 def solve_radial(problem,omega2_interval,n_max,*,mesh=128,center_fraction=1e-3,
                  surface_fraction=1e-5,rtol=2e-8,root_tol=1e-8,
-                 budget=200000,neutral_lambda_tol=1e-6):
-    """Return F..H_n for the requested signed SI interval; reject missed roots.
+                 budget=200000,neutral_lambda_tol=1e-6,n_min=0,frequency_budget=None):
+    """Return n_min..n_max inside the requested signed SI interval.
+
+    Ordering stays absolute across windows. The matrix still covers 0..n_max,
+    while only the requested phase targets consume the shooting budget.
     Matrix comparison is an empirical error indicator, not a certified bound.
     """
     need(isinstance(problem,RadialProblem),"typed radial problem required")
     need(type(n_max) is int and 0<=n_max<=20,"finite overtone range")
+    need(type(n_min) is int and 0<=n_min<=n_max,"ordered overtone window")
+    need(frequency_budget is None or (type(frequency_budget) is int and frequency_budget>0),
+         "invalid radial frequency budget")
     lo,hi=map(float,omega2_interval)
     need(math.isfinite(lo) and math.isfinite(hi) and lo<hi,"signed finite interval")
     need(0<center_fraction<.03 and 0<surface_fraction<.01 and
@@ -257,14 +263,18 @@ def solve_radial(problem,omega2_interval,n_max,*,mesh=128,center_fraction=1e-3,
     scale=problem.scale; lo/=scale; hi/=scale
     # Lower and upper endpoints verify each ordered branch is actually contained.
     vals,nodes,matres=problem.matrix(mesh,n_max)
+    shots=0
     @lru_cache(maxsize=256)
     def ph(lam):
+        nonlocal shots
+        need(frequency_budget is None or shots<frequency_budget,"RESOURCE_LIMIT: radial frequency budget")
+        shots+=1
         return problem.phase(lam,center_fraction=center_fraction,surface_fraction=surface_fraction,
                              rtol=rtol,budget=budget)
     # Use per-mode disjoint brackets from matrix neighbors when available,
     # falling back to the complete requested interval, not filtering roots.
     out=[]
-    for n in range(n_max+1):
+    for n in range(n_min,n_max+1):
         target=n*math.pi
         left=lo if n==0 else max(lo,float((vals[n-1]+vals[n])/2))
         right=hi if n==n_max else min(hi,float((vals[n]+vals[n+1])/2))
@@ -281,7 +291,7 @@ def solve_radial(problem,omega2_interval,n_max,*,mesh=128,center_fraction=1e-3,
         out.append(RadialMode(omega2,n,status,math.sqrt(omega2)/(2*math.pi*1000) if status=="STABLE" else None,
             math.sqrt(-omega2) if status=="UNSTABLE" else None,err*scale,
             dict(lambda_dimensionless=lam,matrix_lambda=float(vals[n]),matrix_relative_residual=matres[n],
-                 matrix_nodes=nodes[n],phase_mismatch=mismatch,bracket_lambda=[a,b],
+                 matrix_nodes=nodes[n],phase_mismatch=mismatch,frequency_evaluations_cumulative=shots,bracket_lambda=[a,b],
                  empirical_lambda_error=err,mesh=mesh,rtol=rtol,center_fraction=center_fraction,
                  surface_fraction=surface_fraction,root_tol=root_tol,native_sha256=problem.native_kernel.sha256 if problem.native_kernel else None),problem.background.identity,problem.closure))
     return out

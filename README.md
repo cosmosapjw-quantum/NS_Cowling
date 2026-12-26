@@ -7,6 +7,10 @@ into one `main` history. The integration record is
 Source integration preserves each component's physical scope and acceptance gates;
 it does not establish a coupled full-GR–RKTE–NS_URCA dynamical model.
 
+See [mode calculations and reproducible benchmarks](docs/production/MODE_SUPPORT_20261226.md)
+for the finite-window Cowling CLI, stratified stars, radial overtones,
+rotation, elastic and superfluid sectors, and the limits of mode identification.
+
 ## Components and scope
 
 | Component | Active source | Scope and authority |

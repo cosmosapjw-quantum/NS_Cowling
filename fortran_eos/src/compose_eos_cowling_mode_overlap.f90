@@ -189,7 +189,7 @@ contains
     integer::i,j,p,a,b,c,e,k1,k2
     integer(c_int)::nw(2),nv(2),st
     out=0;status=1
-    if(ell/=2.or.nph<1.or.nph>2.or.n1<3.or.n2<3.or.n1>100000.or.n2>100000)return
+    if(ell<2.or.ell>20.or.nph<1.or.nph>2.or.n1<3.or.n2<3.or.n1>100000.or.n2>100000)return
     if(grid/=0.and.(grid<16.or.grid>4096))return
     call cowling_native_phase_signature(n1,p1,r1,w1,v1,nph,1.e-9_c_double,nw,nv,st)
     if(st/=0)return

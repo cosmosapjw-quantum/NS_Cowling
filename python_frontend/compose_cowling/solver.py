@@ -407,13 +407,128 @@ def _cell_request(d,exe,table,task,options,coeff=None,background=None):
         result["backend"]="Fortran"
         atomic_json(d/"result.json",result)
 
-def cell_artifact(table,task,options,upstream=None,*,require_f_p1=True):
+def _single_mode_options(options, order, bracket):
+    if type(order) is not int or order < 0:
+        raise ValueError("Expected a nonnegative integer radial order")
+    if (not isinstance(bracket, (list, tuple)) or len(bracket) != 2 or
+            any(type(x) not in (float, int) for x in bracket)):
+        raise ValueError("Expected two frequencies in Hz")
+    try:
+        lo, hi = map(float, bracket)
+    except OverflowError as exc:
+        raise ValueError("Frequency overflows binary64") from exc
+    if not 0 < lo < hi < math.inf:
+        raise ValueError("Expected two positive finite increasing frequencies in Hz")
+    if {"frequency_lo", "frequency_hi", "frequency_hz", "nmode"} & options.keys():
+        raise ValueError("A single mode takes its bracket only from bracket_hz")
+    opts = effective_options(options)
+    if opts["shooting"] != "matched" or not opts["emit_mode_profiles"]:
+        raise ValueError("Single-mode identification requires both matched profiles")
+    # The native namelist has fixed-size arrays. Only the first slot is solved.
+    return dict(opts, nmode=1, frequency_lo=[lo, lo], frequency_hi=[hi, hi])
+
+
+def _direct_nodes(path, region):
+    """Count crossings on each continuous radial leg, without sign products."""
+    with path.open(newline="") as stream:
+        header = next(csv.reader(stream))
+        columns = tuple(header.index(k) for k in ("r_m", "m_kg", "p_pa", "w_over_r3", "v_over_r2"))
+        trace = np.loadtxt(stream, delimiter=",", usecols=columns, ndmin=2)
+    r, mass, pressure, w, v = trace.T
+    # The last point of a cell can be repeated at the next cell's start.
+    direction = 1 if region == "inner" else -1
+    if (len(r) < 2 or not np.isfinite(trace).all() or np.any(r <= 0)
+            or direction * (r[-1]-r[0]) <= 0 or np.any(direction * np.diff(r) < 0)):
+        raise ValueError("Invalid mode profile or radial orientation")
+    same_r = np.diff(r) == 0
+    if np.any((trace[1:, -2:] != trace[:-1, -2:])[same_r]):
+        raise ValueError("Inconsistent repeated profile point")
+    counts = {}
+    for name, values in (("W", w), ("V", v)):
+        # r**3 and r**2 are positive. Scaled and physical nodes coincide.
+        if values[-1] == 0 or values[0] == 0:
+            raise ValueError("Ambiguous node at match or boundary")
+        signs = np.signbit(values[values != 0])
+        counts[name] = int(np.count_nonzero(signs[1:] != signs[:-1]))
+    return counts, (r[-1], mass[-1], pressure[-1], w[-1], v[-1])
+
+
+def _check_direct_mode(directory, result, opts, order):
+    m = result["mode"]
+    lo, hi = opts["frequency_lo"][0], opts["frequency_hi"][0]
+    if (m["order"] != order or m["label"] != ("f" if order == 0 else f"p{order}")
+            or m["input_bracket_hz"] != [lo, hi] or not lo <= m["frequency_hz"] <= hi
+            or not 0 <= m["final_bracket_width_hz"] <= hi-lo
+            or not abs(m["residual"]) <= opts["residual_tol"]
+            or not abs(m["surface_residual"]) <= opts["residual_tol"]):
+        raise ValueError("Invalid mode or failed boundary residual")
+    counts, vectors, shells = {}, {}, {}
+    for region in ("inner", "outer"):
+        counts[region], end = _direct_nodes(directory/f"result_mode1_{region}.csv", region)
+        radius, mass, pressure, w, v = end
+        shells[region] = (radius, mass, pressure)
+        # Native match_cells divides W and V by R^3 and R^2. Cancel (r/R)^2
+        # before independently reconstructing the normalized determinant.
+        x = w * (radius / result["radius_m"])
+        norm = math.hypot(x, v)
+        vectors[region] = (x/norm, v/norm)
+    (ri, mi, pi), (ro, mo, po) = shells["inner"], shells["outer"]
+    eps = 128*np.finfo(float).eps
+    if (min(mi, mo, pi, po) <= 0 or not math.isclose(pi, po, rel_tol=eps)
+            or abs(ri-ro-m["match_radius_mismatch_m"]) > eps*result["radius_m"]
+            or abs(mi-mo-m["match_mass_mismatch_kg"]) > eps*result["mass_kg"]):
+        raise ValueError("Inconsistent matching shell")
+    (a, b), (c, d) = vectors["inner"], vectors["outer"]
+    if not math.isclose(a*d-b*c, m["residual"], rel_tol=0, abs_tol=eps):
+        raise ValueError("Profile and native matching determinants disagree")
+    # The two arbitrary normalizations can differ by an overall sign.
+    if ((a < 0) != (c < 0)) != ((b < 0) != (d < 0)):
+        raise ValueError("Unresolved node at the match point")
+    if counts != m["nodes"] or any(sum(leg[k] for leg in counts.values()) != order for k in ("W", "V")):
+        raise ValueError("Requested radial order disagrees with profile node counts")
+
+
+def _name_direct_mode(directory, opts, order):
+    """Remove the native f/p1 slot names and unused second-slot zero values."""
+    path = directory/"result.json"
+    raw = _valid_result(path)
+    mode = {k[2:]: value for k,value in raw.items() if k.startswith("f_")}
+    mode["frequency_hz"] = mode.pop("hz")
+    mode["input_bracket_hz"] = [opts["frequency_lo"][0], opts["frequency_hi"][0]]
+    mode["final_bracket_width_hz"] = mode.pop("bracket_hz")
+    mode.update(order=order, label="f" if order == 0 else f"p{order}",
+                nodes=raw["node_counts"]["f"], ell=2)
+    result = {k:v for k,v in raw.items() if not k.startswith(("f_", "p1_"))
+              and k not in ("node_counts", "node_identity_pass")}
+    result.update(task="mode", mode=mode, identity_scope="matched_quadrupole_local_node_count")
+    try:
+        _check_direct_mode(directory, result, opts, order)
+    except ValueError:
+        result["status"] = "identity_or_profile_failed"
+        mode["label"] = None
+        mode["trial_frequency_hz"] = mode.pop("frequency_hz")
+        atomic_json(path, result)
+        raise
+    atomic_json(path, result)
+
+
+def cell_artifact(table,task,options,upstream=None,*,require_f_p1=True,order=None,bracket_hz=None):
     """Build/reuse native coefficients, background and modes independently.
     The manifest references parents; the mode directory never contains a full
     background CSV. Matched shots still integrate their coupled ODEs.
+
+    For task="mode", order=0 selects f and any positive integer n selects
+    a local p_n candidate in a supplied bracket_hz=(lo, hi). This does not
+    establish uniqueness of all roots within an arbitrary search interval.
     """
-    if task not in ("coefficients","star","spectrum","shot"):raise ValueError(task)
-    table=Path(table).expanduser().resolve();opts=effective_options(options)
+    if task not in ("coefficients","star","spectrum","shot","mode"):raise ValueError(task)
+    if task == "mode":
+        opts = _single_mode_options(options, order, bracket_hz)
+    else:
+        if order is not None or bracket_hz is not None:
+            raise ValueError("order and bracket_hz require the mode stage")
+        opts = effective_options(options)
+    table=Path(table).expanduser().resolve()
     if task=="spectrum" and not opts["emit_mode_profiles"]:
         raise ValueError("Spectrum requires profiles for node identification")
     if opts["target_mass_kg"]==0:
@@ -453,10 +568,13 @@ def cell_artifact(table,task,options,upstream=None,*,require_f_p1=True):
     def mspec():return {**common(),"coefficients":coeff.ref("result.coeff"),
                        "background_state":bg.ref("result.star"),"background_profile":bg.ref("result_background.csv"),
                        "options":opts,"boundary":"matched-or-outward-Cowling-l2",
+                       **({"radial_order": order} if task == "mode" else {}),
                        "require_f_p1":bool(require_f_p1 and task=="spectrum" and opts["shooting"]=="matched")}
     def validate_mode(d):
         res=_valid_result(d/"result.json")
         if (d/"result_background.csv").exists():raise ValueError("Duplicate background output")
+        if task=="mode":
+            _check_direct_mode(d, res, opts, order)
         if task=="spectrum":
             for j,label in enumerate(("f","p1")[:opts["nmode"]],1):
                 if res[label+"_hz"]<=0 or abs(res[label+"_residual"])>opts["residual_tol"]:raise ValueError("Invalid eigenmode")
@@ -465,8 +583,12 @@ def cell_artifact(table,task,options,upstream=None,*,require_f_p1=True):
                     if require_f_p1 and not res["node_identity_pass"]:
                         raise ValueError("Native eigenmode node identity mismatch")
                 else:_require_file(d/f"result_mode{j}.csv")
-    return artifact("cell-"+task,mspec,lambda d:_cell_request(d,exe,table,task,opts,coeff.path/"result.coeff",bg.path/"result.star"),
-                    validate_mode,root=root)
+    def build_mode(d):
+        native_task = "spectrum" if task == "mode" else task
+        _cell_request(d, exe, table, native_task, opts, coeff.path/"result.coeff", bg.path/"result.star")
+        if task == "mode":
+            _name_direct_mode(d, opts, order)
+    return artifact("cell-"+task, mspec, build_mode, validate_mode, root=root)
 
 def _require_file(p):
     if not p.is_file() or p.stat().st_size==0:raise ValueError("Missing artifact: "+str(p))

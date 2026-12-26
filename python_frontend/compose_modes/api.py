@@ -154,10 +154,16 @@ def execute_case(c,build=None):
                 count=None,recovered=1,reason="one real sign-bracket root; multiplicity and total count unmeasured",domain=s)])
         if s["kind"]=="radial_interval":
             native=NativeRadialKernel(build["path"]) if build else None
-            problem_class = HighOvertoneRadialProblem if s["n_max"] == 8 else RadialProblem
+            problem_class = HighOvertoneRadialProblem if s["n_max"] >= 8 else RadialProblem
             obj=problem_class(star,"frozen" if p["closure"]=="frozen_composition" else "equilibrated",native_kernel=native)
-            ops.append(obj);extra+=4*a["mesh"];need(count()<a["operator_budget"],"RESOURCE_LIMIT FE")
-            modes=obj.solve_radial((s["lower"],s["upper"]),s["n_max"],mesh=a["mesh"],rtol=a["rtol"],center_fraction=a.get("center",.001),
+            ops.append(obj)
+            # Match HighOvertoneRadialProblem.matrix, including odd meshes and P1 fallback.
+            p2=s["n_max"]>=8 and a["mesh"]//2>=max(12,s["n_max"]+3)
+            samples=8*(a["mesh"]//2) if p2 else 4*a["mesh"]
+            need(count()+samples<a["operator_budget"],"RESOURCE_LIMIT FE")
+            extra+=samples
+            modes=obj.solve_radial((s["lower"],s["upper"]),s["n_max"],mesh=a["mesh"],rtol=a["rtol"],
+                n_min=s.get("n_min",0),frequency_budget=a["frequency_budget"],center_fraction=a.get("center",.001),
                 surface_fraction=a.get("surface",1e-5),budget=cap())
             rows=[]
             for v in modes:
@@ -172,9 +178,10 @@ def execute_case(c,build=None):
                     rate="GROWTH_RESOLVED_EMPIRICAL" if err>0 and g>5*err else "DAMPING_UNRESOLVED"
                 rows.append(make_mode("radial-"+str(v.node_count),sector,ell,m,q,root_status=root_status,
                     identity_status="IDENTIFIED_SCOPED",family="radial",overtone=v.node_count,rate_status=rate,imag_error=err,
-                    signed_omega2=signed,multiplicity=1,evidence=plain(v)))
+                    signed_omega2=signed,multiplicity=1,
+                    evidence={**plain(v),"radial_label":"F" if v.node_count==0 else f"H{v.node_count}"}))
             return completed(modes=rows,regions=[dict(id="radial",status="ORDERED_RADIAL_SUBSET",count=None,recovered=len(rows),
-                 reason="ordered n=0..n_max; not a count of every root in interval",domain=s)])
+                 reason=f"ordered n={s.get('n_min',0)}..{s['n_max']}; finite requested subset",domain=s)])
         if s["kind"]=="response_points":
             rows=[]
             for q in s["frequencies"]:

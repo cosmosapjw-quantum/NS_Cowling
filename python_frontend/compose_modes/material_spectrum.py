@@ -133,13 +133,17 @@ def _real_pairs(solve, mesh, radius, has_zero):
     return result
 
 
-def _polar(material, *, ell, mesh=64, count=3, compression_projection=True):
+def _polar(material, *, ell, mesh=64, count=3, compression_projection=True,
+           solid_projection=False, split_shell_mesh=False):
     _integer(ell, 2, 8, "ell")
     _integer(mesh, 20, 256, "mesh")
     _integer(count, 1, 64, "count")
     _require(type(compression_projection) is bool, "boolean compression projection required")
     _require(material.ratio > 0 and material.top < 1, "positive shear and finite ocean required")
-    p = polar_cowling(material, ell, mesh, compression_projection=compression_projection)
+    _require(type(solid_projection) is bool and type(split_shell_mesh) is bool,
+             "boolean shell controls")
+    p = polar_cowling(material, ell, mesh, compression_projection=compression_projection,
+                      solid_projection=solid_projection, split_shell_mesh=split_shell_mesh)
     lam = p["lambda_values"]
     # Keep the underlying weak form's numerical null band. Small positive
     # eigenvalues can be polluted by the fluid displacement nullspace.
@@ -156,7 +160,8 @@ def _polar(material, *, ell, mesh=64, count=3, compression_projection=True):
     return dict(scope="polar Cowling shear and compression, possible nullspace pollution",
                 status="DISCRETE_POLAR_DIAGNOSTIC", candidates=rows, ell=ell, mesh=mesh,
                 material_id=material.identity, radius_km=material.background.radius_km,
-                compression_projection=compression_projection,
+                compression_projection=compression_projection, solid_projection=solid_projection,
+                split_shell_mesh=split_shell_mesh, zone_cells=[len(a)-1 for a in p["pieces"]],
                 null_band_lambda=1e-7, discarded_near_zero=p["nullity"])
 
 

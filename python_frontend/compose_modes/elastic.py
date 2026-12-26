@@ -299,18 +299,32 @@ class ElasticAxialProblem:
             energy_scope="positive variable-space diagnostics only; physical full-GR canonical energies not derived"),
           frequency_Hz=float(w.real*C_KM/(2*math.pi*self.R)),controls=dict(N=self.N,mesh=self.mesh,rtol=self.rtol,exterior_points=self.exterior_points,method=self.exterior_method,ray=self.ray))
 
-def polar_cowling(m,ell,mesh=64,*,compression_projection=False):
+def polar_cowling(m,ell,mesh=64,*,compression_projection=False,solid_projection=False,
+                  split_shell_mesh=False):
     """Conservative variational polar shear/compression fixture.
     Single barotrope, smooth zero-density surface, Cowling only.
     xi^hat_r=U Y, xi^hat_A=V D_A Y, coordinates x=r/R.
     U continuous, V split at material boundaries (free slip); origin
     U=V=0 for ell>=2. No frequency-dependent constraints.
+    Optional solid_projection replaces the bulk strain term by its
+    weighted P0 projection on each solid cell. All deviatoric and mass
+    terms retain the same quadrature. split_shell_mesh assigns half of
+    the nominal cells to the solid, with two per region as a minimum.
     Nullspace/discretization pollution not labelled as physical modes.
     """
     need(isinstance(m,ElasticMaterial) and 2<=ell<=8 and type(mesh) is int and 20<=mesh<=256,"polar controls")
     b=m.background;need(b.state_at_enthalpy(0.).epsilon==0.,"POLAR_COWLING_FINITE_SURFACE_UNSUPPORTED")
     cut=[0.,m.base,m.top,1.] if m.ratio>0 else [0.,1.]
-    pieces=[np.linspace(a,z,max(2,round(mesh*(z-a)))+1) for a,z in zip(cut[:-1],cut[1:])]
+    need(type(solid_projection) is bool and type(split_shell_mesh) is bool,
+         "boolean shell controls")
+    need(not (solid_projection or split_shell_mesh) or m.ratio>0,"solid required")
+    def cells(a,z):
+        if not split_shell_mesh:
+            return max(2,round(mesh*(z-a)))
+        if a == m.base and z == m.top:
+            return mesh//2
+        return max(2,round((mesh-mesh//2)*(z-a)/(1+m.base-m.top)))
+    pieces=[np.linspace(a,z,cells(a,z)+1) for a,z in zip(cut[:-1],cut[1:])]
     xs=np.concatenate([a[:-1] for a in pieces]+[pieces[-1][-1:]])
     nr=len(xs);nv=sum(len(a) for a in pieces);nd=nr+nv
     K=np.zeros((nd,nd));S=K.copy();M=K.copy()
@@ -319,6 +333,7 @@ def polar_cowling(m,ell,mesh=64,*,compression_projection=False):
     cell=[]
     for piece,xx in enumerate(pieces):
         solid=m.ratio>0 and piece==1
+        project=solid_projection if solid else compression_projection
         for i,(a,z) in enumerate(zip(xx[:-1],xx[1:])):
             dx=z-a;indices=np.array([i0+i,i0+i+1,j0+i,j0+i+1]);idx=np.ix_(indices,indices)
             avg=np.zeros(4);norm=0.
@@ -333,14 +348,14 @@ def polar_cowling(m,ell,mesh=64,*,compression_projection=False):
                 ra=.5*(E*(Vp-V/x)+U/x)
                 measure=el*x*x*wt*dx/2;Nlap=math.sqrt(A)
                 weight=measure*Nlap*H/chi
-                if compression_projection and not solid:
+                if project:
                     avg+=weight*dh;norm+=weight
                 else:K[idx]+=weight*np.outer(dh,dh)
                 if solid:
                     mu=m.ratio*H;st=1.5*np.outer(rr,rr)+2*J*np.outer(ra,ra)+J*(J-2)/2*np.outer(V/x,V/x)
                     S[idx]+=measure*Nlap*2*mu*st
                 M[idx]+=measure*H/Nlap*(np.outer(U,U)+J*np.outer(V,V))
-            if compression_projection and not solid:K[idx]+=np.outer(avg,avg)/norm
+            if project:K[idx]+=np.outer(avg,avg)/norm
             cell.append(dict(a=float(a),b=float(z),indices=indices.tolist(),solid=bool(solid)))
         i0+=len(xx)-1;j0+=len(xx)
     keep=np.delete(np.arange(nd),[0,nr]);ix=np.ix_(keep,keep)

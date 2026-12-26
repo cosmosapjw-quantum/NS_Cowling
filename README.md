@@ -7,6 +7,13 @@ into one `main` history. The integration record is
 Source integration preserves each component's physical scope and acceptance gates;
 it does not establish a coupled full-GR–RKTE–NS_URCA dynamical model.
 
+## Mode identification and numerical checks
+
+- [Signed orders and continuation](docs/production/SIGNED_ORDERS_20261226.md) includes the SFHo CLI, the two 49-star sequences and pressure cross-checks.
+- [Cold npe model](docs/production/FROZEN_EOS.md) describes the pinned input slices, thermodynamic derivatives and missing composition physics.
+- [Material refinement](docs/production/MATERIAL_REFINEMENT.md) compares seven rotation, elasticity and superfluid calculations across resolutions.
+- [Radiative pole checks](docs/production/RADIATIVE_CHECK.md) gives local estimates and damping sensitivity in three full-GR disks.
+
 See [mode calculations and reproducible benchmarks](docs/production/MODE_SUPPORT_20261226.md)
 for the finite-window Cowling CLI, stratified stars, radial overtones,
 rotation, elastic and superfluid sectors, and the limits of mode identification.

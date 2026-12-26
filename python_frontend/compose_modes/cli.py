@@ -14,10 +14,12 @@ def main(argv=None):
     q=sub.add_parser("source-receipt");q.add_argument("--output",required=True)
     from . import cowling_cli
     cowling_cli.add_arguments(sub.add_parser("cowling", allow_abbrev=False, help="Finite-window Cowling survey"))
+    from . import sfho_spectrum as sfho
+    sfho.add_arguments(sub.add_parser("sfho",allow_abbrev=False,help="Pinned SFHo cold npe spectra"))
     a=p.parse_args(argv)
-    if a.cmd=="cowling":
+    if a.cmd in ("cowling","sfho"):
         try:
-            return cowling_cli.run(a)
+            return cowling_cli.run(a) if a.cmd=="cowling" else sfho.run(a)
         except (OSError,ValueError,RuntimeError,ArithmeticError) as e:
             print(json.dumps(dict(status="INVALID_CONTRACT_OR_ENV",reason=str(e)),allow_nan=False),file=sys.stderr)
             return 3

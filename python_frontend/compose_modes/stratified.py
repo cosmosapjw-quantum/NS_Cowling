@@ -18,7 +18,7 @@ from compose_eos.artifact import digest
 _C = 299792.458
 
 
-def _coefficients(bg, ell, gap, n, match):
+def _coefficients(bg, ell, gap, n, match, *, diagnostics=False):
     geometry = NativeCowlingDVODE(bg, CowlingSettings(ell=ell, surface_h=bg.surface_h),
                                  samples=4*n+1)
     end = geometry.surface_s
@@ -51,6 +51,17 @@ def _coefficients(bg, ell, gap, n, match):
             raise ValueError("response interval below grid precision")
     elif np.min(cap-gap) < 1:
         raise ValueError("acausal frozen response")
+    direct = getattr(bg.eos,"sound_speed2_grid",None)
+    if direct is not None:
+        # Resolve the original thermodynamic knots and both sides of the
+        # gamma-law tail. Retain exact response edges if the two sets coincide.
+        h0 = bg.eos.hnodes[0]
+        hs = np.r_[bg.eos.hnodes,h0*(1-1e-7),h0*(1+1e-7)]
+        sk = np.sqrt(bg.h_start-hs[(hs>bg.surface_h)&(hs<bg.h_start)])
+        ts = np.log((sk+a)/(end-sk+b))
+        j = np.clip(np.searchsorted(edges,ts),1,len(edges)-1)
+        distinct = np.minimum(abs(ts-edges[j]),abs(ts-edges[j-1])) > 1e-10
+        edges = np.unique(np.r_[edges,ts[distinct]])
     t = np.empty(2*len(edges)-1)
     t[::2] = edges
     t[1::2] = .5*(edges[1:]+edges[:-1])
@@ -63,6 +74,10 @@ def _coefficients(bg, ell, gap, n, match):
         gap = np.interp(bg.h_start-s**2,h,values)
         gap[idx] = values[inside]
     r, phi, lam, g, chi = geometry._pchip(s).T
+    if direct is not None:
+        heval = bg.h_start-s*s
+        heval[-1] = bg.surface_h
+        chi = direct(heval)
     inv = 1./chi-gap
     if not (np.all(np.isfinite(inv)) and np.all(inv >= 1) and np.all(geometry._values[4] > 0)):
         raise ValueError("frozen sound speed must be positive and causal")
@@ -81,12 +96,24 @@ def _coefficients(bg, ell, gap, n, match):
     rows = np.column_stack(coef)
     triples = np.stack([rows[:-1:2],rows[1::2],rows[2::2]],axis=1)
     triples *= np.diff(edges)[:,None,None]
-    return triples.reshape(-1,6).tolist(), 3*i, float(-g[-1]/u[-1]), float(peak)
+    result = triples.reshape(-1,6).tolist(), 3*i, float(-g[-1]/u[-1]), float(peak)
+    if not diagnostics:
+        return result
+    # Hydrostatic balance fixes (epsilon + P) up to an arbitrary constant
+    # which cancels in a normalized kinetic product. Integrate in t using
+    # the same cell endpoints and midpoints as the propagation.
+    dlog = -(1+1/chi)*g*dr
+    delta = np.diff(edges)*(dlog[:-1:2]+4*dlog[1::2]+dlog[2::2])/6
+    log_weight = np.r_[0.,np.cumsum(delta)] + lam[::2]-phi[::2]
+    return result, r[::2]/bg.radius_km, np.exp(.5*log_weight)
 
 
-def _advance(y, grid, k2, direction):
+
+def _advance(y, grid, k2, direction, *, trace=None):
     w, v = y
     sign = direction
+    if trace is not None:
+        trace.append((w,v))
     for i in range(0, len(grid), 3):
         a,b,c,d,e,f = grid[i]
         k = sign*(a*w+(b+c*k2)*v)
@@ -103,6 +130,8 @@ def _advance(y, grid, k2, direction):
         w3, v3 = w+k2w, v+l2
         w += (k+2*(k1+k2w)+sign*(a*w3+(b+c*k2)*v3))/6
         v += (l+2*(l1+l2)+sign*((d+e/k2)*w3+f*v3))/6
+        if trace is not None:
+            trace.append((w,v))
     return w,v
 
 
@@ -157,7 +186,8 @@ def _scan(bg, ell, gap, n, match, frequencies):
                 determinant_sha256=digest(y.tolist()), peak_buoyancy_hz=float(peak), trials=roots)
 
 
-def survey_stratified(background, window_hz, *, inverse_gap, ell=2, m=0, step_hz=5.):
+def survey_stratified(background, window_hz, *, inverse_gap, ell=2, m=0, step_hz=5.,
+                      base_intervals=2048):
     """Find local candidates on a smooth, spherical, stably stratified star.
 
     inverse_gap is a constant or a piecewise-linear table of (enthalpy, gap).
@@ -170,6 +200,8 @@ def survey_stratified(background, window_hz, *, inverse_gap, ell=2, m=0, step_hz
     if (getattr(bg,"interfaces",[]) or not 0 < bg.surface_h < bg.h_start or
             not 0 < 2*bg.mass_geom_km < bg.radius_km):
         raise ValueError("require a smooth TOV background")
+    if type(base_intervals) is not int or base_intervals not in (2048,4096,8192,16384):
+        raise ValueError("base_intervals must be 2048, 4096, 8192 or 16384")
     gap = _response(bg,inverse_gap)
     lo,hi = window_hz
     if (not all(type(x) in (int,float) and math.isfinite(x) and x>0 for x in (lo,hi,step_hz))
@@ -180,11 +212,12 @@ def survey_stratified(background, window_hz, *, inverse_gap, ell=2, m=0, step_hz
     out = dict(schema="ns_cowling.frozen_composition.v1", frequency_unit="Hz", ell=ell, m=m,
                status="UNRESOLVED", reason=None, completeness="NOT_CERTIFIED", modes=[], scans=scans,
                response_sha256=digest(gap), inverse_gap=gap, initial_step_hz=step_hz, seed=None,
+               base_intervals=base_intervals,
                window_hz=[lo,hi], azimuthal_degeneracy=2*ell+1, background=dict(
                    surface_h=bg.surface_h, h_start=bg.h_start, mass_geom_km=bg.mass_geom_km,
                    radius_km=bg.radius_km))
     try:
-        for n,match,points in [(2048,.53,count+1),(4096,.68,2*count+1)]:
+        for n,match,points in [(base_intervals,.53,count+1),(2*base_intervals,.68,2*count+1)]:
             scans.append(_scan(bg,ell,gap,n,match,np.linspace(lo,hi,points)))
         coarse,fine = [s["trials"] for s in scans]
         if len(coarse) != len(fine):

@@ -11,7 +11,26 @@ _PUBLIC_API = {"solve_spectrum", "compute_response", "track_branch"}
 _RUN_API = {"run_request", "resume_run", "inspect_run"}
 __all__ += sorted(_PUBLIC_API | _RUN_API | {"SpectralResult", "solve_damped_spectrum"})
 __all__ += ["solve_material_spectrum","MaterialSpectrumError","survey_cowling","survey_stratified"]
+__all__ += ["prepare_sfho", "identify_stratified", "track_stratified",
+            "refine_material_spectrum", "check_radiative_pole", "refine_sfho", "survey_sfho"]
+
+
 def __getattr__(name):
+    if name in {"identify_stratified", "track_stratified"}:
+        from . import buoyancy
+        return getattr(buoyancy, name)
+    if name in {"refine_sfho", "survey_sfho"}:
+        from .sfho_spectrum import refine_sfho, sfho_spectrum
+        return refine_sfho if name=="refine_sfho" else sfho_spectrum
+    if name == "prepare_sfho":
+        from .frozen_eos import prepare_sfho
+        return prepare_sfho
+    if name == "refine_material_spectrum":
+        from .material_refinement import refine_material_spectrum
+        return refine_material_spectrum
+    if name == "check_radiative_pole":
+        from .radiative_check import check_radiative_pole
+        return check_radiative_pole
     if name in {"solve_material_spectrum","MaterialSpectrumError"}:
         from . import material_spectrum
         return getattr(material_spectrum, name)

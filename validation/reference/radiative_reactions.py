@@ -27,12 +27,28 @@ def _transfer(m):
 
 
 class _MaterialGrid:
+    @staticmethod
+    def _spectrum(rate,h,lapse):
+        # Effective inverse-response poles already include the thermodynamic
+        # mixing. The local scalar chi_eq/chi_frozen factor must not be
+        # applied a second time. Where the total gap vanishes, both
+        # operator matrices coincide and we set both weights to zero.
+        a = np.asarray(rate, dtype=float)
+        ss._require(a.ndim==2 and a.shape[1]==5 and len(a)>1 and np.isfinite(a).all()
+                    and np.all(np.diff(a[:,0])>0) and np.all(a[:,1:]>=0)
+                    and np.all(a[:,3]<=a[:,4]),"invalid two-pole table")
+        d1,d2,b1,b2 = [np.interp(h,a[:,0],column) for column in a[:,1:].T]
+        d = np.stack((d1,d2),axis=-1)
+        total = d.sum(axis=-1,keepdims=True)
+        beta = np.stack((b1,b2),axis=-1)*np.asarray(lapse)[...,None]
+        return beta,np.divide(d,total,out=np.zeros_like(d),where=total>0)
+
     def __init__(self, op, eq, h0, h1, rate, controls):
         b = op.background
         hc = b.central_h
         table = np.asarray(b.eos.breaks)
         extra = np.linspace(table[:-1],table[1:],controls["subdivisions"],endpoint=False)
-        hrate,nu = np.asarray(rate).T
+        hrate = np.asarray(rate)[:,0]
         knots = np.unique(np.r_[table,b.eos.h,hrate,extra.ravel()])
         cuts = knots[(min(h0,h1)<knots)&(knots<max(h0,h1))]
         t0,t1 = np.log((hc-np.array([h0,h1]))/[h0,h1])
@@ -43,8 +59,14 @@ class _MaterialGrid:
         stages = t[:-1,None]+dt[:,None]*_C
         h = hc/(1+np.exp(stages))
         states = [b.state_at_enthalpy(float(a)) for a in h.ravel()]
-        coeff = np.array([math.exp(z.Phi)*z.chi_eq/z.chi_frozen for z in states])
-        self.beta = np.interp(h,hrate,nu)*coeff.reshape(h.shape)*op.R/ss.C_KM
+        self.weights = None
+        if len(rate[0])==2:
+            nu = np.asarray(rate)[:,1]
+            coeff = np.array([math.exp(z.Phi)*z.chi_eq/z.chi_frozen for z in states])
+            self.beta = np.interp(h,hrate,nu)*coeff.reshape(h.shape)*op.R/ss.C_KM
+        else:
+            lapse = np.exp([z.Phi for z in states]).reshape(h.shape)
+            self.beta,self.weights = self._spectrum(rate,h,lapse*op.R/ss.C_KM)
 
         def powers(oper):
             ws = np.array([.25,.5,1.])
@@ -59,11 +81,15 @@ class _MaterialGrid:
 
     def stage_bound(self,w,radius):
         """Upper estimate for the relative perturbation of each implicit solve."""
-        b = self.fraction*self.beta[...,None,None]
+        b = self.fraction*self.beta
         dist = np.hypot(b,w)
         ss._require(0<radius<w,"disk touches the relaxation axis")
         v = b/(b-1j*w)
         dv = (b/dist)*(radius/(dist-radius))
+        if self.weights is not None:
+            v = np.sum(self.weights*v,axis=-1)
+            dv = np.sum(self.weights*dv,axis=-1)
+        v,dv = v[...,None,None],dv[...,None,None]
         a,c,d = self.frozen
         e,f,g = self.change
         delta2 = radius*(2*w+radius)
@@ -85,7 +111,10 @@ class _MaterialGrid:
         if trace is not None:
             raise ValueError("profile not sampled in this cross-check")
         beta = self.fraction*self.beta
-        weight = (beta/(beta-1j*w))[...,None,None]
+        weight = beta/(beta-1j*w)
+        if self.weights is not None:
+            weight = np.sum(self.weights*weight,axis=-1)
+        weight = weight[...,None,None]
         a,b,c = self.frozen
         d,e,f = self.change
         m = a+w*w*b+c/(w*w)+weight*(d+w*w*e+f/(w*w))
@@ -111,7 +140,11 @@ class _ReactiveDisk(ss._Disk):
         self.right = _MaterialGrid(op,self.eq,self.hs,hm,rate,controls)
         c = star.state_at_radius(0.)
         ss._require(rate[-1][0]==star.central_h,"rate does not reach centre")
-        self.beta = rate[-1][1]*math.exp(c.Phi)*c.chi_eq/c.chi_frozen
+        self.weights = None
+        if len(rate[0])==2:
+            self.beta = rate[-1][1]*math.exp(c.Phi)*c.chi_eq/c.chi_frozen
+        else:
+            self.beta,self.weights = _MaterialGrid._spectrum(rate,star.central_h,math.exp(c.Phi))
         self.scale = ss.C_KM/star.mass_geom_km
         self.cache = {}
         self.k0 = None
@@ -125,11 +158,14 @@ class _ReactiveDisk(ss._Disk):
         else:
             eq = self.eq.regular_basis(omega,self.center)
             eq[3] *= self.hratio
-        return y+b/(b-1j*omega)*(eq-y),outer,master
+        weight = b/(b-1j*omega)
+        if self.weights is not None:
+            weight = self.weights@weight
+        return y+weight*(eq-y),outer,master
 
-    def sample(self,fraction,label):
+    def sample(self,fraction,label,*,window=None):
         self.left.fraction = self.right.fraction = fraction
-        center,radius = ss._DISKS["frozen_composition"][label]
+        center,radius = ss._DISKS["frozen_composition"][label] if window is None else window
         u = math.tau*self.op.R/ss.C_KM
         bound = max(grid.stage_bound(center*u,radius*u) for grid in (self.left,self.right))
         ss._require(0<=bound<1,"implicit stages may introduce poles in the disk")

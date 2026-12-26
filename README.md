@@ -9,6 +9,8 @@ it does not establish a coupled full-GR–RKTE–NS_URCA dynamical model.
 
 ## Mode identification and numerical checks
 
+- [Coupled npeμ response and exact single-channel reduction](docs/production/MULTICOMPONENT.md) derives the inverse sound-speed poles and checks nine earlier cold npe frequencies.
+- [Two-current radiating modes](docs/production/MUON_GR.md) compares local g2 and g1 solutions on the fixed-entropy SFHo star.
 - [Finite-rate SFHo calculations](docs/production/FINITE_REACTIONS.md) cover complex Cowling continuation, a damping work integral and two local radiating GR poles with modified Urca.
 - [Same-star Cowling and full GR](docs/production/SAME_STAR.md) compares frozen and equilibrated polar oscillations on a common cold model.
 - [Signed orders and continuation](docs/production/SIGNED_ORDERS_20261226.md) includes the SFHo CLI, the two 49-star sequences and pressure cross-checks.

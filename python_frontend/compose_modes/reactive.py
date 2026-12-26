@@ -43,8 +43,10 @@ def _work(data, weight, x, ell, profile, k2, da):
 
 
 class _Problem:
-    def __init__(self, bg, ell, gap, rate, n, match):
+    def __init__(self, bg, ell, gap, rate, n, match, response=None):
         knots,values = np.asarray(rate).T if isinstance(rate,list) else ([],None)
+        if response is not None:
+            knots = response.knots
         fields,data = _coefficients(bg,ell,gap,n,match,diagnostics=True,rate_knots=knots)
         (grid,self.i,self.bc,_),self.x,self.weight = fields
         self.data,self.ell = data,ell
@@ -52,13 +54,21 @@ class _Problem:
         self.slopes = (_triples(data["slopes"])*data["steps"][:,None,None]).reshape(-1,6)
         self.lapse = np.exp(data["phi"])
         self.ratio = 1-data["gap"]*data["chi"]
-        self.rate = np.interp(data["h"],knots,values) if len(knots) else rate
+        self.matrix = response is not None
+        if self.matrix:
+            self.weights,self.poles = response.stages(data)
+        else:
+            self.rate = np.interp(data["h"],knots,values) if len(knots) else rate
         _check(np.all(self.ratio>0),"nonpositive sound-speed ratio")
 
     def shoot(self, hz, fraction, *, profile=False):
         _check(np.isfinite(hz) and hz.real>0,"left the positive-frequency domain")
         k2 = (math.tau*hz/_C)**2
-        da = _inverse_change(hz,self.data["gap"],self.ratio,self.lapse,fraction*self.rate)
+        if self.matrix:
+            from .matrix_response import inverse_change
+            da = inverse_change(hz,self.weights,self.poles,self.lapse,fraction)
+        else:
+            da = _inverse_change(hz,self.data["gap"],self.ratio,self.lapse,fraction*self.rate)
         grid = (self.base+self.slopes*_triples(da).reshape(-1,1)).tolist()
         left,right = ([],[]) if profile else (None,None)
         w,v = _advance((1.,-1./self.ell),grid[:self.i],k2,1,trace=left)
@@ -151,8 +161,6 @@ def continue_reactive(background, window_hz, *, inverse_gap, rate_s_inv, ell=2,
     labels refer to frozen ancestors only. Any unresolved branch withholds
     the entire window. No continuation through the imaginary axis.
     """
-    if type(steps) is not int or not 1<=steps<=32:
-        raise ValueError("require 1..32 coarse rate increments")
     try:
         if isinstance(rate_s_inv,(list,tuple)) and any(
                 isinstance(x,(bool,np.bool_)) for row in rate_s_inv for x in row):
@@ -160,12 +168,22 @@ def continue_reactive(background, window_hz, *, inverse_gap, rate_s_inv, ell=2,
         rate = _response(background,rate_s_inv)
     except (TypeError,ValueError) as ex:
         raise ValueError("invalid proper rate or (h,rate) table") from ex
+    return _continue(background,window_hz,inverse_gap,rate,ell,m,step_hz,base_intervals,steps)
+
+
+def _continue(background,window_hz,inverse_gap,rate,ell,m,step_hz,base_intervals,steps,
+              response=None):
+    if type(steps) is not int or not 1<=steps<=32:
+        raise ValueError("require 1..32 coarse rate increments")
     seed = identify_stratified(background,window_hz,inverse_gap=inverse_gap,ell=ell,m=m,
                               step_hz=step_hz,base_intervals=base_intervals,keep_profiles=True)
     receipt = dict(schema="ns_cowling.reactive.v1",status="UNRESOLVED",reason=None,
                    convention="exp(-2pi i f t)",frequency_unit="Hz at infinity",
                    rate_s_inv=rate,rate_sha256=digest(rate),seed_window=seed,steps=steps,
                    paths=[],modes=[],completeness="NOT_CERTIFIED")
+    if response is not None:
+        del receipt["rate_s_inv"],receipt["rate_sha256"]
+        receipt.update(schema="ns_cowling.matrix_reactions.v1",response=response.meta)
     modes = seed["modes"]
     try:
         _check(seed["status"]=="SIGNED_WINDOW_CHECKED",seed["reason"])
@@ -174,7 +192,7 @@ def continue_reactive(background, window_hz, *, inverse_gap, rate_s_inv, ell=2,
         with np.errstate(over="raise",invalid="raise",divide="raise"):
             for multiplier,radius in ((1,.53),(2,.68)):
                 n = multiplier*base_intervals
-                p = _Problem(background,ell,seed["survey"]["inverse_gap"],rate,n,radius)
+                p = _Problem(background,ell,seed["survey"]["inverse_gap"],rate,n,radius,response)
                 ledger = []
                 receipt["paths"].append(dict(intervals=len(p.base)//3,
                     match_radius_fraction=radius,samples=ledger))

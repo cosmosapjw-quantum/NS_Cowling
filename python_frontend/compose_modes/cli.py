@@ -19,10 +19,15 @@ def main(argv=None):
     from . import reactive_cli
     reactive_cli.add_arguments(sub.add_parser("sfho-reactive",allow_abbrev=False,
                                                 help="Finite-rate SFHo mode continuation"))
+    reactive_cli.add_arguments(sub.add_parser("sfho-npemu",allow_abbrev=False,
+                                                help="Isentropic two-channel SFHo modes"),
+                               multicomponent=True)
     a=p.parse_args(argv)
-    if a.cmd in ("cowling","sfho","sfho-reactive"):
+    if a.cmd in ("cowling","sfho","sfho-reactive","sfho-npemu"):
         try:
-            return {"cowling":cowling_cli,"sfho":sfho,"sfho-reactive":reactive_cli}[a.cmd].run(a)
+            if a.cmd in ("sfho-reactive","sfho-npemu"):
+                return reactive_cli.run(a)
+            return cowling_cli.run(a) if a.cmd=="cowling" else sfho.run(a)
         except (OSError,ValueError,RuntimeError,ArithmeticError) as e:
             print(json.dumps(dict(status="INVALID_CONTRACT_OR_ENV",reason=str(e)),allow_nan=False),file=sys.stderr)
             return 3

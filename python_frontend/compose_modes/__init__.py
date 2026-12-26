@@ -15,7 +15,17 @@ __all__ += ["continue_reactive", "prepare_sfho", "identify_stratified", "track_s
             "refine_material_spectrum", "check_radiative_pole", "refine_sfho", "survey_sfho"]
 
 
+__all__ += ["continue_matrix", "inverse_poles", "recover_scalar",
+            "prepare_reactive_npemu", "npemu_spectrum"]
+
+
 def __getattr__(name):
+    if name in {"continue_matrix", "inverse_poles", "recover_scalar"}:
+        from . import matrix_response
+        return getattr(matrix_response, name)
+    if name in {"prepare_reactive_npemu", "npemu_spectrum"}:
+        from . import npemu
+        return getattr(npemu, name)
     if name in {"identify_stratified", "track_stratified"}:
         from . import buoyancy
         return getattr(buoyancy, name)

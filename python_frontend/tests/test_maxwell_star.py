@@ -224,6 +224,9 @@ def test_vanishing_density_jump_recovers_smooth_fortran_tov_solution():
         step_cap=0.02, mass_rtol=2e-8, residual_tol=1e-5,
     )
     assert smooth_modes["backend"] == "Fortran"
+    # These high-frequency brackets select overtones, not f and p1.
+    assert smooth_modes["node_identity_pass"] is False
+    assert sum(side["W"] for side in smooth_modes["node_counts"]["f"].values()) > 1
     grid = np.array([4.0e4, 5.0e4, 6.0e4, 7.0e4])
     phase_mode_roots = {}
     for conversion in ("slow", "rapid"):

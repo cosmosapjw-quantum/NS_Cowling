@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 from compose_eos.native import project_root as _package_source_root
 from collections import Counter
-from .adapter import build_adapter_csv, sha256
+from .adapter import build_adapter_csv, sha256, adapter_artifact
+from compose_eos.artifact import admit_large,atomic_json,upstream_key
 from .intake import prepare_from_matched
 from .direct_barotrope import audit_directory
 
@@ -38,11 +39,15 @@ def main(argv=None) -> int:
     p.add_argument("--matched-root", type=Path, required=True)
     p.add_argument("--classifier", type=Path, required=True)
     p.add_argument("--output-dir", type=Path, required=True)
-    p.add_argument("--generator-package", type=Path, default=_package_source_root()/"eos_generator"/"compose_eos_pkg")
+    p.add_argument("--references-only",action="store_true",default=True,help="Default: write manifest references")
+    p.add_argument("--materialize",dest="references_only",action="store_false",help="Explicit compatibility CSV export")
+    p.add_argument("--generator-package", type=Path, default=Path(__file__).resolve().parents[2]/"eos_generator"/"compose_eos_pkg")
     a = sub.add_parser("build-adapters", help="build the optional legacy q-linear Hermite solver representation")
     a.add_argument("--prepared-dir", type=Path, required=True)
     a.add_argument("--output-dir", type=Path, required=True)
     a.add_argument("--no-pav-repair", action="store_true")
+    a.add_argument("--references-only",action="store_true",default=True,help="Default: write adapter references")
+    a.add_argument("--materialize",dest="references_only",action="store_false",help="Explicit compatibility CSV export")
     d = sub.add_parser("audit-direct", help="audit original P-epsilon EOS knots with the default no-rewrite barotrope")
     d.add_argument("--source-dir", type=Path, default=_package_source_root()/"data"/"eos_original_normalized")
     d.add_argument("--output-dir", type=Path, required=True)
@@ -67,18 +72,40 @@ def main(argv=None) -> int:
         print(json.dumps(result,indent=2,allow_nan=False))
         return result["exit_code"]
     if args.command == "prepare":
-        result = prepare_from_matched(args.matched_root,args.classifier,args.output_dir,args.generator_package)
+        result = prepare_from_matched(args.matched_root,args.classifier,args.output_dir,args.generator_package,references_only=args.references_only)
         print(json.dumps({"counts":result["counts"],"prepared":len(result["entries"])},indent=2))
     elif args.command == "build-adapters":
         args.output_dir.mkdir(parents=True,exist_ok=True)
         receipts = []
-        for source in sorted(args.prepared_dir.glob("*.csv")):
+        sources=[(p.name,p) for p in sorted(args.prepared_dir.glob("*.csv"))]
+        manifest_path=args.prepared_dir/"prepared_eos_manifest.json"
+        if manifest_path.is_file():
+            sources=[]
+            for entry in json.loads(manifest_path.read_text())["entries"]:
+                name=entry["directory"]+".csv"
+                if Path(name).name!=name:
+                    raise ValueError("Invalid logical table name")
+                path=Path(entry["table_path"]) if "table_path" in entry else args.prepared_dir/name
+                ref=entry.get("normalized_ref")
+                if ref and (sha256(path)!=ref["sha256"] or upstream_key(path)!=ref["key"]):
+                    raise ValueError("Invalid normalized reference")
+                sources.append((name,path))
+        estimated=sum(p.stat().st_size for _,p in sources)*3
+        if estimated>=64*1024**2:admit_large(estimated)
+        for logical_name,source in sources:
             if source.name in {"spectrum_summary_234.csv"}:
                 continue
-            target = args.output_dir/source.name
-            receipts.append(build_adapter_csv(source,target,enforce_monotone_q=not args.no_pav_repair))
+            target = args.output_dir/logical_name
+            if args.references_only:
+                a=adapter_artifact(source,enforce_monotone_q=not args.no_pav_repair)
+                receipt=json.loads((a.path/"adapter.adapter.json").read_text())
+                receipt.update(source_path=str(source),adapter_path=str(a.path/"adapter.csv"),artifact=a.ref("adapter.csv"))
+                receipt["logical_name"]=logical_name
+                receipts.append(receipt)
+            else:
+                receipts.append(build_adapter_csv(source,target,enforce_monotone_q=not args.no_pav_repair))
         manifest = {"schema":"compose-cowling-adapter-manifest-v1","n_adapters":len(receipts),"receipts":receipts}
-        (args.output_dir/"adapter_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+        atomic_json(args.output_dir/"adapter_manifest.json",manifest)
         print(json.dumps({"n_adapters":len(receipts),"pooled_knots":sum(x["metrics"]["pav_pooled_knots"] for x in receipts)},indent=2))
     elif args.command == "audit-direct":
         manifest = audit_directory(args.source_dir,args.output_dir)

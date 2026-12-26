@@ -1,9 +1,13 @@
 """Python orchestration for the native Fortran TOV and Cowling executables."""
 from __future__ import annotations
+import math
 import csv,hashlib,json,shutil,subprocess,tempfile
 from pathlib import Path
 import numpy as np
-from compose_eos import EOSData,write_compose,normalize_compose
+from compose_eos import EOSData,write_compose
+from compose_eos.api import normalize_artifact
+from compose_eos.artifact import (artifact, atomic_json, build_key, python_identity, run_checked,
+                                  sha256, source_hashes, upstream_key)
 from compose_eos.native import NativeExecutionError,project_root
 
 
@@ -223,7 +227,7 @@ def _normalised_file(eos:EOSData | str | Path,td:Path)->Path:
         return path
     compose=td/'compose';compose.mkdir()
     write_compose(compose,eos)
-    return normalize_compose(compose,td/'normalized_eos.csv')
+    return normalize_artifact(compose).path/'normalized.csv'
 
 
 def _surface_pressure(eos:EOSData | str | Path)->float:
@@ -255,21 +259,37 @@ def solve_tov_star(eos:EOSData | str | Path,pc_pa:float,*,p_cut_pa:float|None=No
                    max_steps:int=30000,emit_profile:bool=False)->dict:
     case_driver,_=_compile_solver()
     with tempfile.TemporaryDirectory(prefix='compose-tov-') as td0:
-        td=Path(td0);table=_normalised_file(eos,td)
+        table=_normalised_file(eos,Path(td0))
         if p_cut_pa is None:p_cut_pa=_surface_pressure(eos)
-        nml=td/'request.nml'
-        nml.write_text(
-          "&request request_token='python-frontend' /\n&parameters\n"
-          f" table_path='{table}',pc_pa={pc_pa:.17e},p_cut_pa={p_cut_pa:.17e},"
-          f"r0_m=1.0,r_limit_m=1.0e6,rtol={rtol:.17e},atol_r_m=1.0e-6,"
-          f"atol_mass_kg=1.0e14,atol_nu=1.0e-12,dq_initial=1.0e-5,dq_min=1.0e-16,"
-          f"dq_max=0.2,nu_start=0.0,max_steps={max_steps},emit_profile={'.true.' if emit_profile else '.false.'}\n/\n"
-        )
-        run=subprocess.run([str(case_driver),'real_table_star',str(nml)],capture_output=True,text=True)
-        result=_parse_tsv(run.stdout)
-        if run.returncode or result.get('status')!='ok':
-            raise NativeExecutionError(f"TOV Fortran solve failed: {run.stdout}\n{run.stderr}")
-        result['backend']='Fortran';return result
+        inputs={"pc_pa":float(pc_pa),"p_cut_pa":float(p_cut_pa),"rtol":float(rtol),
+                "max_steps":int(max_steps),"emit_profile":bool(emit_profile),"seed":None,
+                "r0_m":1.0,"r_limit_m":1e6,"atol_r_m":1e-6,"atol_mass_kg":1e14,
+                "atol_nu":1e-12,"dq_initial":1e-5,"dq_min":1e-16,"dq_max":0.2,"nu_start":0.0}
+        root=project_root()
+        def spec():
+            return {"table":sha256(table),"upstream":upstream_key(table),"executable":sha256(case_driver),
+                    "sources":source_hashes(root,["python_frontend/compose_cowling","python_frontend/compose_eos"]),
+                    "compiler":build_key(case_driver),"units":"SI","options":inputs,"python":python_identity()}
+        def build(d):
+            nml=d/"request.nml"
+            opts={k:v for k,v in inputs.items() if k!="seed"}
+            nml.write_text("&request request_token='python-frontend' /\n&parameters\n"+
+                           " table_path="+_nml_value(str(table))+",\n"+",\n".join(k+"="+_nml_value(v) for k,v in opts.items())+"\n/\n")
+            run=run_checked([case_driver,"real_table_star",nml],d)
+            result=_parse_tsv(run.stdout)
+            if result.get("status")!="ok":raise NativeExecutionError("TOV result failed")
+            result["backend"]="Fortran";atomic_json(d/"result.json",result)
+        def validate(d):
+            result=json.loads((d/"result.json").read_text())
+            if result["status"]!="ok" or not all(math.isfinite(result[x]) and result[x]>0 for x in ("radius_m","mass_kg")):
+                raise ValueError("Invalid cached TOV result")
+        try:
+            a=artifact("tov-case",spec,build,validate,root=root)
+        except NativeExecutionError:
+            raise
+        except (RuntimeError, ValueError) as exc:
+            raise NativeExecutionError(f"TOV Fortran solve failed: {exc}") from exc
+        return json.loads((a.path/"result.json").read_text())
 
 
 def solve_cowling_tov_star(eos:EOSData | str | Path,pc_pa:float,*,p_cut_pa:float|None=None,
@@ -280,7 +300,6 @@ def solve_cowling_tov_star(eos:EOSData | str | Path,pc_pa:float,*,p_cut_pa:float
     This is the comparison-preserving backend for the historical spectrum cohort.
     The general real_table_star case_driver API remains available independently.
     """
-    _,cell_solve=_compile_solver()
     if not np.all(np.isfinite([pc_pa,r0_m,r_limit_m,rtol,step_cap])) or pc_pa<=0:
         raise ValueError("Pc, radii, tolerances and step cap must be finite; Pc must be positive")
     if r0_m<=0 or r_limit_m<=r0_m or rtol<=0 or step_cap<=0:
@@ -290,28 +309,22 @@ def solve_cowling_tov_star(eos:EOSData | str | Path,pc_pa:float,*,p_cut_pa:float
         if p_cut_pa is None:p_cut_pa=_surface_pressure(eos)
         if not np.isfinite(p_cut_pa) or p_cut_pa<=0 or pc_pa<=p_cut_pa:
             raise ValueError("require finite 0 < surface cutoff < central pressure")
-        prefix=td/'background'
-        nml=td/'background.nml'
-        nml.write_text(
-          "&precision\n"
-          f" table_path='{table}'\n task='star'\n method='dopri'\n shooting='matched'\n"
-          f" match_index=72\n split_index=69\n alpha=0.0\n pc_pa={pc_pa:.17e}\n"
-          f" p_cut_pa={p_cut_pa:.17e}\n r0_m={r0_m:.17e}\n r_limit_m={r_limit_m:.17e}\n"
-          " target_mass_kg=0.0\n pc_lo_pa=1.0e30\n pc_hi_pa=2.0e30\n"
-          f" rtol={rtol:.17e}\n mode_rtol={rtol:.17e}\n step_cap={step_cap:.17e}\n"
-          " mass_rtol=1.0e-10\n frequency_lo=2000.0,6500.0\n"
-          " frequency_hi=3000.0,8000.0\n frequency_hz=2500.0\n"
-          " root_atol_hz=1.0e-8\n residual_tol=1.0e-6\n nmode=2\n/\n"
-        )
-        run=subprocess.run([str(cell_solve),str(nml),str(prefix)],capture_output=True,text=True)
-        result_path=prefix.with_suffix('.json')
-        if not result_path.is_file():
-            raise NativeExecutionError(f"cell_solve TOV-only run produced no JSON: {run.stdout}\n{run.stderr}")
-        result=json.loads(result_path.read_text())
-        if run.returncode or result.get('status')!='ok':
-            raise NativeExecutionError(f"cell_solve TOV-only result invalid: {result}; {run.stderr}")
-        result['backend']='Fortran cell_solve task=star'
+        opts=dict(pc_pa=pc_pa,p_cut_pa=p_cut_pa,r0_m=r0_m,r_limit_m=r_limit_m,
+                  target_mass_kg=0.,rtol=rtol,step_cap=step_cap,mass_rtol=1e-10)
+        result=_cell_result(table,"star",opts)
+        result["backend"]="Fortran cell_solve task=star"
         return result
+
+
+def _cell_result(table,task,options):
+    try:
+        # Custom brackets can select overtones. Record their node counts.
+        item=cell_artifact(table,task,options,require_f_p1=False)
+        return json.loads((item.path/"result.json").read_text())
+    except NativeExecutionError:
+        raise
+    except (ValueError,RuntimeError) as exc:
+        raise NativeExecutionError(f"cell_solve {task} failed: {exc}") from exc
 
 
 def solve_tov_sequence(eos:EOSData | str | Path,central_pressures_pa,**kwargs)->list[dict]:
@@ -329,6 +342,142 @@ def _node_count(path:Path,column:str)->int|None:
     return int(np.count_nonzero(values[1:]*values[:-1]<0))
 
 
+CELL_DEFAULTS={"method":"dopri","shooting":"matched","match_index":72,"split_index":69,
+    "alpha":0.0,"r_limit_m":1e6,"pc_pa":1.5e34,"p_cut_pa":1e20,"r0_m":1.0,
+    "target_mass_kg":2.644606257493485e30,"pc_lo_pa":1.2e34,"pc_hi_pa":1.8e34,
+    "rtol":1e-10,"mode_rtol":1e-10,"step_cap":0.05,"mass_rtol":1e-12,
+    "frequency_lo":[2000.0,6500.0],"frequency_hi":[3000.0,8000.0],"frequency_hz":2500.0,
+    "root_atol_hz":1e-11,"residual_tol":1e-8,"nmode":2,"emit_mode_profiles":True}
+BG_KEYS=("method","split_index","alpha","pc_pa","p_cut_pa","r0_m","r_limit_m","target_mass_kg",
+         "pc_lo_pa","pc_hi_pa","rtol","step_cap","mass_rtol")
+
+def effective_options(options):
+    unknown=set(options)-set(CELL_DEFAULTS)
+    if unknown:raise ValueError("Unsupported native options: "+str(unknown))
+    out={}
+    for k,default in CELL_DEFAULTS.items():
+        v=options.get(k,default)
+        if isinstance(default,bool):
+            if not isinstance(v,bool):raise ValueError(k)
+        elif isinstance(default,list):
+            v=list(map(float,v))
+            if len(v)!=2 or not all(map(math.isfinite,v)):raise ValueError(k)
+        elif isinstance(default,int):
+            if isinstance(v,bool) or int(v)!=v:raise ValueError(k)
+            v=int(v)
+        elif isinstance(default,float):
+            v=float(v)
+            if not math.isfinite(v):raise ValueError(k)
+        elif not isinstance(v,str):raise ValueError(k)
+        out[k]=v
+    if out["method"] not in ("dopri","rk4") or out["shooting"] not in ("matched","outward"):raise ValueError("Unknown numerical method")
+    return out
+
+def _nml_value(v):
+    if isinstance(v,str):
+        if len(v.encode())>2048 or any(c in v for c in ("\n","\r","\x00")):raise ValueError("Unsafe namelist string")
+        return "'"+v.replace("'", "''")+"'"
+    if isinstance(v,bool):return ".true." if v else ".false."
+    if isinstance(v,list):return ",".join(_nml_value(x) for x in v)
+    if isinstance(v,int):return str(v)
+    return format(float(v),".17e")
+
+def _cell_request(d,exe,table,task,options,coeff=None,background=None):
+    fields={"table_path":str(table),"table_tag":sha256(table),"task":task,**options}
+    if coeff is not None: fields["coefficient_path"]=str(coeff)
+    if background is not None: fields["background_path"]=str(background)
+    request=d/"request.nml"
+    request.write_text("&precision\n"+"\n".join(k+"="+_nml_value(v) for k,v in fields.items())+"\n/\n")
+    run_checked([exe,request,d/"result"],d)
+    if task!="coefficients":
+        result=json.loads((d/"result.json").read_text())
+        if result.get("status")!="ok":raise NativeExecutionError("Native cell calculation unsuccessful")
+        if task=="spectrum" and options["shooting"]=="matched":
+            nodes={}
+            for j in range(1,options["nmode"]+1):
+                mode=("f","p1")[j-1];nodes[mode]={}
+                for region in ("inner","outer"):
+                    path=d/f"result_mode{j}_{region}.csv"
+                    nodes[mode][region]={"W":_node_count(path,"w_over_r3"),"V":_node_count(path,"v_over_r2")}
+                    if None in nodes[mode][region].values():raise ValueError("Missing mode profile")
+            result["node_counts"]=nodes
+            result["node_identity_pass"]=all(
+                sum(profile[component] for profile in regions.values())==j
+                for j, regions in enumerate(nodes.values()) for component in ("W","V"))
+        result["backend"]="Fortran"
+        atomic_json(d/"result.json",result)
+
+def cell_artifact(table,task,options,upstream=None,*,require_f_p1=True):
+    """Build/reuse native coefficients, background and modes independently.
+    The manifest references parents; the mode directory never contains a full
+    background CSV. Matched shots still integrate their coupled ODEs.
+    """
+    if task not in ("coefficients","star","spectrum","shot"):raise ValueError(task)
+    table=Path(table).expanduser().resolve();opts=effective_options(options)
+    if task=="spectrum" and not opts["emit_mode_profiles"]:
+        raise ValueError("Spectrum requires profiles for node identification")
+    if opts["target_mass_kg"]==0:
+        # Native pc bounds are inactive for fixed central pressure.
+        opts.update(pc_lo_pa=1.2e34, pc_hi_pa=1.8e34)
+    inferred=upstream_key(table)
+    if inferred is not None and upstream is not None and inferred!=upstream:raise ValueError("Conflicting EOS parent identity")
+    upstream=upstream if upstream is not None else inferred
+    root=project_root();_,exe=_compile_solver()
+    expected_table=sha256(table)
+    def common():
+        if sha256(table)!=expected_table:raise RuntimeError("EOS changed between stages")
+        return {"table_sha256":expected_table,"upstream":upstream,"executable_sha256":sha256(exe),
+                "sources":source_hashes(root,["python_frontend/compose_cowling","python_frontend/compose_eos",
+                    "oscillation_source/support/src","oscillation_source/solutions/src","oscillation_source/solutions/app/cell_solve.f90"]),
+                "compiler":build_key(exe),"python":python_identity(),"units":"SI","seed":None}
+    copt={"alpha":opts["alpha"],"split_index":opts["split_index"]}
+    def cspec():return {**common(),"options":copt,"interpolation":"native-monotone-PCHIP-g-logP-firstlaw-v1"}
+    coeff=artifact("eos-coefficients",cspec,lambda d:_cell_request(d,exe,table,"coefficients",copt),
+                   lambda d: _require_file(d/"result.coeff"),root=root)
+    if task=="coefficients":return coeff
+    bgopt={k:opts[k] for k in BG_KEYS}
+    bgopt["mode_rtol"]=opts["rtol"]
+    def bspec():return {**common(),"coefficients":coeff.ref("result.coeff"),"options":bgopt,
+                       "boundary":"cell-pressure-cutoff-v1"}
+    def validate_star(d):
+        _require_file(d/"result.star");_require_file(d/"result_background.csv")
+        _valid_result(d/"result.json")
+        with (d/"result_background.csv").open() as f:
+            rows=csv.DictReader(f);first=next(rows);last=first
+            for row in rows:last=row
+        if not math.isclose(float(last["p_pa"]),opts["p_cut_pa"],rel_tol=2e-10):
+            raise ValueError("Background did not reach pressure boundary")
+    bg=artifact("cell-background",bspec,lambda d:_cell_request(d,exe,table,"star",bgopt,coeff.path/"result.coeff"),
+                validate_star,root=root)
+    if task=="star":return bg
+    def mspec():return {**common(),"coefficients":coeff.ref("result.coeff"),
+                       "background_state":bg.ref("result.star"),"background_profile":bg.ref("result_background.csv"),
+                       "options":opts,"boundary":"matched-or-outward-Cowling-l2",
+                       "require_f_p1":bool(require_f_p1 and task=="spectrum" and opts["shooting"]=="matched")}
+    def validate_mode(d):
+        res=_valid_result(d/"result.json")
+        if (d/"result_background.csv").exists():raise ValueError("Duplicate background output")
+        if task=="spectrum":
+            for j,label in enumerate(("f","p1")[:opts["nmode"]],1):
+                if res[label+"_hz"]<=0 or abs(res[label+"_residual"])>opts["residual_tol"]:raise ValueError("Invalid eigenmode")
+                if opts["shooting"]=="matched":
+                    for region in ("inner","outer"):_require_file(d/f"result_mode{j}_{region}.csv")
+                    if require_f_p1 and not res["node_identity_pass"]:
+                        raise ValueError("Native eigenmode node identity mismatch")
+                else:_require_file(d/f"result_mode{j}.csv")
+    return artifact("cell-"+task,mspec,lambda d:_cell_request(d,exe,table,task,opts,coeff.path/"result.coeff",bg.path/"result.star"),
+                    validate_mode,root=root)
+
+def _require_file(p):
+    if not p.is_file() or p.stat().st_size==0:raise ValueError("Missing artifact: "+str(p))
+
+def _valid_result(path):
+    r=json.loads(path.read_text())
+    if r.get("status")!="ok" or not all(math.isfinite(v) for v in r.values() if isinstance(v,(int,float))):
+        raise ValueError("Invalid native result")
+    if min(r["mass_kg"],r["radius_m"],r["admitted_eos_intervals"])<=0:raise ValueError("Invalid star")
+    return r
+
 def solve_cowling_spectrum(eos:EOSData | str | Path,pc_pa:float,frequency_lo_hz=(2000.0,6500.0),
                            frequency_hi_hz=(3000.0,8000.0),*,
                            target_mass_kg:float=0.0,p_cut_pa:float|None=None,
@@ -339,17 +488,19 @@ def solve_cowling_spectrum(eos:EOSData | str | Path,pc_pa:float,frequency_lo_hz=
                            r_limit_m:float=1e6)->dict:
     """Solve the Cowling f- and p1-mode spectrum on the given cold beta-equilibrated EOS.
 
+    For custom brackets, f_hz and p1_hz name the first and second slots.
+    Check node_identity_pass before identifying the roots as f and p1.
+
     By default the spectrum is computed directly at ``pc_pa`` (``target_mass_kg=0``
     skips the mass-closure bisection). Pass an explicit ``target_mass_kg>0`` to
     instead bisect the central pressure until the TOV mass closes on that target.
 
     Default frequency brackets follow the Fortran cell_solve defaults so that a
-    causal beta-equilibrated EOS yields both the f-mode (~2-3 kHz) and the p1-mode
+    causal beta-equilibrated EOS typically yields both the f-mode (~2-3 kHz) and the p1-mode
     (~7-8 kHz) without caller tuning. ``frequency_lo_hz``/``frequency_hi_hz`` are
     ``(f_low, p1_low)``/``(f_high, p1_high)`` Hz; the f-mode is bracketed in
     ``[f_low, f_high]`` and the p1-mode in ``[p1_low, p1_high]``.
     """
-    _,cell_solve=_compile_solver()
     with tempfile.TemporaryDirectory(prefix='compose-cowling-') as td0:
         td=Path(td0);table=_normalised_file(eos,td)
         if p_cut_pa is None:p_cut_pa=_surface_pressure(eos)
@@ -364,31 +515,9 @@ def solve_cowling_spectrum(eos:EOSData | str | Path,pc_pa:float,frequency_lo_hz=
             if not np.all(np.isfinite([pc_lo,pc_hi])) or pc_lo<=0 or pc_hi<=pc_lo:
                 raise ValueError("pc_bracket_pa must be finite, positive and strictly increasing")
             pc_pa=float(np.sqrt(pc_lo*pc_hi))
-        nml=td/'spectrum.nml';prefix=td/'spectrum'
-        nml.write_text(
-          "&precision\n"
-          f" table_path='{table}'\n task='spectrum'\n method='dopri'\n shooting='matched'\n"
-          f" match_index={match_index}\n split_index=69\n alpha=0.0\n pc_pa={pc_pa:.17e}\n"
-          f" p_cut_pa={p_cut_pa:.17e}\n r0_m=10.0\n r_limit_m={r_limit_m:.17e}\n target_mass_kg={target_mass_kg:.17e}\n"
-          f" pc_lo_pa={pc_lo:.17e}\n pc_hi_pa={pc_hi:.17e}\n"
-          f" rtol={rtol:.17e}\n mode_rtol={mode_rtol:.17e}\n step_cap={step_cap:.17e}\n"
-          f" mass_rtol={mass_rtol:.17e}\n frequency_lo={lo[0]:.17e},{lo[1]:.17e}\n"
-          f" frequency_hi={hi[0]:.17e},{hi[1]:.17e}\n root_atol_hz=1.0e-8\n"
-          f" residual_tol={residual_tol:.17e}\n nmode=2\n/\n"
-        )
-        run=subprocess.run([str(cell_solve),str(nml),str(prefix)],capture_output=True,text=True)
-        result_path=prefix.with_suffix('.json')
-        if not result_path.exists():
-            raise NativeExecutionError(f"Cowling Fortran solve failed: {run.stdout}\n{run.stderr}")
-        result=json.loads(result_path.read_text())
-        if run.returncode or result.get('status')!='ok':
-            raise NativeExecutionError(f"Cowling Fortran result invalid: {result}; {run.stderr}")
-        nodes={}
-        for j,mode in ((1,'f'),(2,'p1')):
-            nodes[mode]={}
-            for region in ('inner','outer'):
-                path=Path(str(prefix)+f'_mode{j}_{region}.csv')
-                nodes[mode][region]={
-                    'W':_node_count(path,'w_over_r3'),'V':_node_count(path,'v_over_r2')}
-        result['node_counts']=nodes;result['backend']='Fortran'
-        return result
+        opts=dict(match_index=match_index,pc_pa=pc_pa,p_cut_pa=p_cut_pa,r0_m=10.,
+                  r_limit_m=r_limit_m,target_mass_kg=target_mass_kg,
+                  pc_lo_pa=pc_lo,pc_hi_pa=pc_hi,rtol=rtol,mode_rtol=mode_rtol,
+                  step_cap=step_cap,mass_rtol=mass_rtol,frequency_lo=lo,frequency_hi=hi,
+                  root_atol_hz=1e-8,residual_tol=residual_tol,nmode=2)
+        return _cell_result(table,"spectrum",opts)

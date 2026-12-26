@@ -1,5 +1,7 @@
 # Release claims and limits
 
+The [December 26 supplement](STORAGE_AND_CONTINUATION_20261226.md) resolves the two local p1 assignments with a refined continuation. The original release controls and their recorded outcomes follow.
+
 Mandatory scoped claims (not global solver coverage):
 - Smooth: N03/N04/N08 analytic and independent checks; N09 B03_cut/B04_cut/B05 error budgets; N12 B06 direct reference agreement (not integrated certificate); N11 and N13 installed canonical smooth and B05.
 - Sharp rapid and slow: N02 exact declared source state, N03 one-crossed-jump background, N05 ideal conversion, N06 finite roots and conditioning, N07 local identity, N09 independent phase-fitted scalar Galerkin and fixed controls B09/B10, N11/N13 actual installed results. Only source-locked one-jump M2/M3 anchor claims.

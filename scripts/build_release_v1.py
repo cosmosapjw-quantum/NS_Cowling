@@ -11,14 +11,27 @@ if __name__ == "__main__" and _sys.argv[1:2] == ["--production-candidate"]:
 from pathlib import Path
 import json, csv, hashlib, shutil, subprocess, sys, os, zipfile, collections, platform
 import numpy as np
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 
 R=Path('/tmp/ns_oscillation_followup_20261106')
 BASE=Path('/tmp/eos_revised_adversarial_20261106')
 OUT=R/'DELIVERY_NS_COWLING_F_P1_v1'
 DATA=OUT/'data'; PAPER=OUT/'paper'; FIG=OUT/'figures'; WF=OUT/'workflow'; PROV=OUT/'provenance'
+# Historical, self-contained release exports are deliberately opt-in. No normal scan
+# may call this path; its archived bytes and original provenance remain immutable.
+if __name__ != '__main__':
+    raise RuntimeError("Run the explicit historical release exporter as a script")
+import argparse
+parser=argparse.ArgumentParser(description="Explicit historical release export")
+parser.add_argument("--estimated-peak-bytes",type=int,required=True)
+parser.add_argument("--allow-historical-release-copy",action="store_true",required=True)
+args=parser.parse_args()
+if args.estimated_peak_bytes<=0:parser.error("peak estimate must be positive")
+admission=subprocess.run(["git","research","admit",str(args.estimated_peak_bytes)],check=False)
+if admission.returncode:raise SystemExit(admission.returncode)
+if OUT.exists():raise SystemExit("Historical release output already exists; preserve it and use reference receipts")
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 for p in [DATA/'eos_original_normalized',DATA/'eos_projected',DATA/'representative_profiles',PAPER,FIG,WF,PROV]:
     p.mkdir(parents=True,exist_ok=True)
 

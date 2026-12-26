@@ -68,6 +68,8 @@ runner for current-source regressions. The original epoch claims remain unchange
 
 ## EOS/Cowling background
 
+See [staged native artifacts and B11/B13 local pressure-mode continuation](docs/production/STORAGE_AND_CONTINUATION_20261226.md) for repeatable runs and the evidence behind the updated local assignments.
+
 ## Scoped production-v1 research solver
 
 The finite production epoch is documented in [RESEARCH_SOLVER_USER_GUIDE](docs/production/RESEARCH_SOLVER_USER_GUIDE.md), [RELEASE_CLAIMS_AND_LIMITS](docs/production/RELEASE_CLAIMS_AND_LIMITS.md) and [REPRODUCE_RELEASE](docs/production/REPRODUCE_RELEASE.md). The versioned `compose-cowling run/resume` interface uses explicit source identity, finite cutoff, ideal one-jump conversion law and fail-closed mode identity. See [N13 final decision](artifacts/production/N13/release_manifest.json) for the actual qualification and separate historical compatibility disposition. The local candidate is not a public package release; no new redistribution rights are asserted. Earlier EOS390/generation and legacy release workflows below remain separate.

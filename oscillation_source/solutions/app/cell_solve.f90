@@ -2,7 +2,7 @@ program cell_solve
  use ns_precision, only: wp
  use ns_status
  use ns_table_io, only: normalized_table_t,load_normalized_table
- use ns_table_eos, only: table_eos_t,table_audit_t,init_table_eos
+ use ns_table_eos, only: table_eos_t,table_audit_t,init_table_eos,save_table_coefficients,load_table_coefficients
  use ns_controlled_table_variant, only: controlled_variant_audit_t,build_controlled_variant
  use ns_cell_shooting
  use ns_numerics_types, only: root_options_t,root_result_t
@@ -28,10 +28,13 @@ program cell_solve
  real(wp)::match_r(2),match_m(2),boundary_res(2),dummy_r,dummy_m
  real(wp)::f(2),res(2),mshot(2),rshot(2),width(2),lo,hi,mid,ml,mm,mh
  integer::steps(2),mcells(2)
- character(len=2048)::path
+ character(len=2048)::path,coefficient_path="",background_path=""
+ character(len=64)::table_tag=""
+ logical::emit_mode_profiles=.true.
+ real(wp)::requested_pc
  namelist /precision/ table_path,task,method,shooting,match_index,split_index,alpha,pc_pa,p_cut_pa,r0_m, &
  target_mass_kg,pc_lo_pa,pc_hi_pa,rtol,mode_rtol,step_cap,mass_rtol,frequency_lo,frequency_hi, &
- frequency_hz,root_atol_hz,residual_tol,nmode,r_limit_m
+ frequency_hz,root_atol_hz,residual_tol,nmode,r_limit_m,coefficient_path,background_path,emit_mode_profiles,table_tag
  if(command_argument_count()/=2)then
   print *, 'Usage: cell_solve input.nml output_prefix';stop 2
  endif
@@ -58,8 +61,27 @@ program cell_solve
  else
   call build_controlled_variant(raw,alpha,split_index,variant,vaudit,st);call must(st)
  endif
- call init_table_eos(variant,model,audit,st);call must(st)
  if(nmode<1.or.nmode>2.or.rtol<=0._wp.or.mode_rtol<=0._wp.or.mass_rtol<=0._wp)stop 2
+ if(task=='coefficients'.or.len_trim(coefficient_path)>0.or.len_trim(background_path)>0)then
+  if(len_trim(table_tag)/=64)stop 2
+ endif
+ if(task=='coefficients')then
+  call init_table_eos(variant,model,audit,st);call must(st)
+  call save_table_coefficients(trim(output_prefix)//'.coeff',model,audit,st,table_tag);call must(st)
+  call load_table_coefficients(trim(output_prefix)//'.coeff',variant,model,audit,st,table_tag);call must(st)
+  print *, 'coefficients verified',audit%admitted_intervals
+  stop
+ endif
+ if(len_trim(coefficient_path)>0)then
+  call load_table_coefficients(trim(coefficient_path),variant,model,audit,st,table_tag);call must(st)
+ else
+  call init_table_eos(variant,model,audit,st);call must(st)
+ endif
+ requested_pc=pc_pa
+ if(len_trim(background_path)>0)then
+  if(task=='star')stop 2
+  call load_star(trim(background_path))
+ else
  if(target_mass_kg>0._wp)then
   if(pc_lo_pa<=0._wp.or.pc_hi_pa<=pc_lo_pa)stop 2
   lo=log(pc_lo_pa);hi=log(pc_hi_pa);mid=(lo+hi)/2._wp
@@ -81,6 +103,8 @@ program cell_solve
  call integrate_cells(model,pc_pa,p_cut_pa,r0_m,rtol,step_cap,method,0._wp,star%nu_surface, &
       checkstar,trim(output_prefix)//'_background.csv',r_limit_m=r_limit_m)
  call must(checkstar%status)
+ if(task=='star'.and.len_trim(coefficient_path)>0)call save_star(trim(output_prefix)//'.star')
+ endif
  match_r=0._wp;match_m=0._wp;boundary_res=0._wp;f=0._wp;res=0._wp;mshot=0._wp;rshot=0._wp;width=0._wp;steps=0;mcells=0
  if(task=='spectrum')then
   do j=1,nmode
@@ -107,13 +131,24 @@ program cell_solve
   enddo
  else if(task=='shot')then
   if(shooting=='matched')then
-   call match_cells(model,pc_pa,p_cut_pa,r0_m,mode_rtol,step_cap,method,frequency_hz,star,match_index, &
-      res(1),match_r(1),match_m(1),st,trim(output_prefix)//'_shot',steps(1),boundary_res(1),r_limit_m)
+   if(emit_mode_profiles)then
+    call match_cells(model,pc_pa,p_cut_pa,r0_m,mode_rtol,step_cap,method,frequency_hz,star,match_index, &
+       res(1),match_r(1),match_m(1),st,trim(output_prefix)//'_shot',steps(1),boundary_res(1),r_limit_m=r_limit_m)
+   else
+    call match_cells(model,pc_pa,p_cut_pa,r0_m,mode_rtol,step_cap,method,frequency_hz,star,match_index, &
+       res(1),match_r(1),match_m(1),st,step_count=steps(1),surface_residual=boundary_res(1),r_limit_m=r_limit_m)
+   endif
    call must(st);f(1)=frequency_hz
+  else if(shooting=='outward')then
+   if(emit_mode_profiles)then
+    call integrate_cells(model,pc_pa,p_cut_pa,r0_m,mode_rtol,step_cap,method,frequency_hz,star%nu_surface, &
+     shot,trim(output_prefix)//'_shot.csv',r_limit_m=r_limit_m)
+   else
+    call integrate_cells(model,pc_pa,p_cut_pa,r0_m,mode_rtol,step_cap,method,frequency_hz,star%nu_surface,shot,r_limit_m=r_limit_m)
+   endif
+   call must(shot%status);f(1)=frequency_hz;res(1)=shot%residual;mshot(1)=shot%mass_kg
   else
-  call integrate_cells(model,pc_pa,p_cut_pa,r0_m,mode_rtol,step_cap,method,frequency_hz,star%nu_surface, &
-    shot,trim(output_prefix)//'_shot.csv',r_limit_m=r_limit_m)
-  call must(shot%status);f(1)=frequency_hz;res(1)=shot%residual;mshot(1)=shot%mass_kg
+   stop 2
   endif
  else if(task/='star')then
   print *,'unknown task';stop 2
@@ -165,6 +200,43 @@ program cell_solve
  close(unit)
  print *,'complete ',trim(output_prefix),f
 contains
+ ! Exact native restart state for mode integration. The Python artifact layer
+ ! binds this file to the EOS digest, executable and all background inputs.
+ subroutine save_star(path)
+  character(len=*),intent(in)::path
+  integer::u,io
+  open(newunit=u,file=path,access='stream',form='unformatted',status='new',action='write',iostat=io)
+  if(io/=0)stop 3
+  write(u,iostat=io)'NSSTAR02',storage_size(1._wp),raw%n,table_tag,method,split_index,alpha,requested_pc,p_cut_pa, &
+    r0_m,target_mass_kg,pc_lo_pa,pc_hi_pa,rtol,step_cap,mass_rtol,r_limit_m,pc_pa,star%radius_m,star%mass_kg, &
+    star%nu_surface,star%mu_surface,star%surface_pressure_rel_error,star%steps,star%cells,'ENDSTAR2'
+  if(io/=0)stop 3
+  close(u,iostat=io);if(io/=0)stop 3
+ end subroutine
+ subroutine load_star(path)
+  character(len=*),intent(in)::path
+  integer::u,io,n,bits,split
+  character(len=8)::magic,ending
+  character(len=16)::stored_method
+  character(len=64)::stored_tag
+  real(wp)::settings(11)
+  open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=io)
+  if(io/=0)stop 3
+  read(u,iostat=io)magic,bits,n,stored_tag,stored_method,split,settings,pc_pa,star%radius_m,star%mass_kg, &
+    star%nu_surface,star%mu_surface,star%surface_pressure_rel_error,star%steps,star%cells,ending
+  if(io/=0)stop 3
+  close(u)
+  if(magic/='NSSTAR02'.or.ending/='ENDSTAR2'.or.bits/=storage_size(1._wp).or.n/=raw%n.or. &
+     stored_tag/=table_tag.or.stored_method/=method.or.split/=split_index)stop 3
+  if(any(settings/=[alpha,requested_pc,p_cut_pa,r0_m,target_mass_kg,pc_lo_pa,pc_hi_pa,rtol,step_cap,mass_rtol,r_limit_m]))stop 3
+  if(.not.all(ieee_is_finite([pc_pa,star%radius_m,star%mass_kg,star%nu_surface,star%mu_surface, &
+     star%surface_pressure_rel_error])))stop 3
+  if(star%radius_m<=0._wp.or.star%mass_kg<=0._wp.or.pc_pa<=p_cut_pa.or.star%cells<=0)stop 3
+  if(target_mass_kg>0._wp)then
+   if(abs(star%mass_kg/target_mass_kg-1._wp)>mass_rtol)stop 3
+  endif
+  star%valid=.true.;call clear_status(star%status)
+ end subroutine
  subroutine must(status)
   type(status_t),intent(in)::status
   if(.not.is_ok(status))then

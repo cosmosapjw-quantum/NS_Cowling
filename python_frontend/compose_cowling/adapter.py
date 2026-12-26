@@ -162,7 +162,7 @@ def build_adapter(
         "cs2_cell_right": cs2_right,
     }, metrics
 
-def build_adapter_csv(source: Path, destination: Path, *, enforce_monotone_q: bool = True) -> dict[str, Any]:
+def _build_adapter_csv(source: Path, destination: Path, *, enforce_monotone_q: bool = True) -> dict[str, Any]:
     source, destination = Path(source), Path(destination)
     raw = np.genfromtxt(source, delimiter=",", names=True, dtype=None, encoding="utf-8")
     mu = np.asarray(raw["mu_b_mev"], dtype=float)
@@ -206,4 +206,36 @@ def build_adapter_csv(source: Path, destination: Path, *, enforce_monotone_q: bo
     }
     sidecar = destination.with_suffix(".adapter.json")
     sidecar.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    return receipt
+
+
+def adapter_artifact(source: Path, *, enforce_monotone_q: bool = True):
+    from compose_eos.native import project_root
+    from compose_eos.artifact import artifact, source_hashes, python_identity, atomic_json, upstream_key
+    source=Path(source).resolve();root=project_root()
+    def spec():
+        return {"source_sha256":sha256(source),"upstream":upstream_key(source),"sources":source_hashes(root,["python_frontend/compose_cowling/adapter.py",
+                  "python_frontend/compose_eos/artifact.py"]),"python":python_identity(),"seed":None,
+                "options":{"enforce_monotone_q":bool(enforce_monotone_q),"representation":"q-linear-Hermite","units":"MeV-fm/SI"}}
+    def build(d):
+        receipt=_build_adapter_csv(source,d/"adapter.csv",enforce_monotone_q=enforce_monotone_q)
+        receipt.pop("source_path");receipt.pop("adapter_path")
+        atomic_json(d/"adapter.adapter.json",receipt)
+    def validate(d):
+        receipt=json.loads((d/"adapter.adapter.json").read_text())
+        if receipt["adapter_sha256"]!=sha256(d/"adapter.csv") or receipt["source_sha256"]!=sha256(source):
+            raise ValueError("Adapter checksum mismatch")
+    return artifact("eos-legacy-adapter",spec,build,validate,root=root)
+
+def build_adapter_csv(source: Path, destination: Path, *, enforce_monotone_q: bool=True):
+    from compose_eos.artifact import materialize, atomic_json, canonical
+    source,destination=Path(source),Path(destination)
+    a=adapter_artifact(source,enforce_monotone_q=enforce_monotone_q)
+    materialize(a.path/"adapter.csv",destination)
+    receipt=json.loads((a.path/"adapter.adapter.json").read_text())
+    receipt.update(source_path=str(source),adapter_path=str(destination),artifact=a.ref("adapter.csv"))
+    sidecar=destination.with_suffix(".adapter.json")
+    if not sidecar.is_file() or sidecar.read_bytes()!=canonical(receipt)+b"\n":atomic_json(sidecar,receipt)
+    link=destination.with_suffix(destination.suffix+".artifact.json")
+    if not link.is_file() or link.read_bytes()!=canonical(receipt["artifact"])+b"\n":atomic_json(link,receipt["artifact"])
     return receipt

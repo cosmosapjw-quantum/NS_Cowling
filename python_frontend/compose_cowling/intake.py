@@ -1,22 +1,10 @@
-"""Read successful matched tables through the bundled compose_eos v3.3.0 API."""
+"""Prepare admitted tables through the native CompOSE reader."""
 from __future__ import annotations
-import csv
 import hashlib
 import json
-import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
-
-HEADER = [
-    "source_row","i_t","i_nb","i_yq","n_b_fm3","n_b_m3",
-    "pressure_mev_fm3","pressure_pa","energy_mev_fm3","energy_j_m3",
-    "mu_b_mev","mu_b_j","q1_p_over_nb_mev","q2_entropy_per_baryon",
-    "q3_mu_b_over_mn_minus_1","q4_mu_q_over_mn","q5_mu_l_over_mn",
-    "q6_f_over_nb_mn_minus_1","q7_e_over_nb_mn_minus_1"
-]
-MEVFM3_TO_JM3 = 1.602176634e32
-MEV_TO_J = 1.602176634e-13
 
 def _hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -26,18 +14,29 @@ def prepare_from_matched(
     classifier_json: Path,
     output_dir: Path,
     generator_package: Path,
+    *, references_only: bool = False,
 ) -> dict[str, Any]:
     generator_package = Path(generator_package).resolve()
     if not generator_package.is_dir():
         raise FileNotFoundError(f"compose_eos package directory not found: {generator_package}")
-    sys.path.insert(0, str(generator_package))
-    from compose_eos.io import read_compose
+    # Canonical native reader and conversion artifact. The bundled historical
+    # generator directory is retained as an explicit provenance argument.
+    from compose_eos.api import read_compose, normalize_artifact, compose_input_hashes
+    from compose_eos.artifact import materialize, atomic_json, admit_large
 
     matched_root, classifier_json, output_dir = map(Path, (matched_root, classifier_json, output_dir))
     classification = json.loads(classifier_json.read_text(encoding="utf-8"))
     results = classification.get("results")
     if not isinstance(results, list):
         raise ValueError("failure classifier does not contain a results list")
+    for row in results:
+        name = row["directory"]
+        if not name or Path(name).name != name or name in (".", ".."):
+            raise ValueError("Expected a table directory name")
+    # Estimate the raw-input and converted-table working set before a large cohort.
+    estimated=sum(sum(f.stat().st_size for f in (matched_root/r["directory"]).glob("eos.*") if f.is_file())
+                  for r in results if r.get("status")=="PASS")*4
+    if estimated>=64*1024**2: admit_large(estimated)
     output_dir.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, Any]] = []
     counts: Counter[str] = Counter()
@@ -52,6 +51,7 @@ def prepare_from_matched(
         if result.get("status") != "PASS" or metadata.get("status") != "PASS" or metadata.get("diagnostic_only", False):
             counts["NOT_ADMITTED_SOURCE_OR_JOIN"] += 1
             continue
+        hashes = compose_input_hashes(directory)
         eos = read_compose(str(directory))
         n, p, eps, mu = (eos.nb, eos.p, eos.eps, eos.mub)
         import numpy as np
@@ -63,23 +63,18 @@ def prepare_from_matched(
             raise ValueError(f"{dirname}: source first-law knot identity failed")
         if any(np.any(np.diff(x) <= 0) for x in (n,p,eps,mu)) or np.any(np.r_[n,p,eps,mu] <= 0):
             raise ValueError(f"{dirname}: source barotrope is not positive and strictly increasing")
-        hashes = {name:_hash(directory/name) for name in ("eos.nb","eos.thermo","eos.t","eos.yq")}
-        target = output_dir / f"{dirname}.csv"
-        mn = float(eos.mn)
-        with target.open("w", newline="", encoding="utf-8") as f:
-            writer = csv.writer(f)
-            writer.writerow(HEADER)
-            for i in range(eos.n):
-                vals = [
-                    i+1, eos.iT, eos.inb_start+i, eos.iYq,
-                    n[i], n[i]*1e45, p[i], p[i]*MEVFM3_TO_JM3,
-                    eps[i], eps[i]*MEVFM3_TO_JM3, mu[i], mu[i]*MEV_TO_J,
-                    eos.Q1[i], eos.Q2[i], eos.Q3[i], eos.Q4[i], eos.Q5[i], eos.Q6[i], eos.Q7[i]
-                ]
-                writer.writerow([format(float(v), ".17g") if isinstance(v, (float, int)) else v for v in vals])
+        converted=normalize_artifact(directory)
+        if converted.manifest["spec"]["input"] != hashes:
+            raise RuntimeError("Table changed during intake")
+        target=converted.path/"normalized.csv"
+        if not references_only:
+            target=materialize(target,output_dir/f"{dirname}.csv")
+            atomic_json(target.with_suffix(target.suffix+".artifact.json"),converted.ref("normalized.csv"))
+        mn=float(eos.mn)
         rows.append({
             "directory":dirname,"core":metadata.get("source_core"),"crust":metadata.get("source_crust"),
             "method":metadata.get("method"),"rows":int(eos.n),"table_path":str(target.resolve()),
+            "normalized_ref":converted.ref("normalized.csv"),
             "mn_MeV":mn,"mp_MeV":float(eos.mp),"beta_equilibrated":bool(eos.beta_equilibrated),
             "first_law_rel_max":float(np.max(identity)),
             "cs2_sample_min":float(np.min(np.diff(p)/np.diff(eps))),
@@ -89,7 +84,7 @@ def prepare_from_matched(
         counts["PREPARED"] += 1
     manifest = {
         "schema":"compose-cowling-prepared-eos-v1",
-        "generator":"compose_eos 3.3.0",
+        "generator":"native Fortran EOS frontend",
         "matched_root":str(matched_root.resolve()),
         "classifier_sha256":_hash(classifier_json),
         "n_classified":len(results),
@@ -97,5 +92,5 @@ def prepare_from_matched(
         "thermodynamics":"CompOSE source rows: P=n_B Q1, mu_B=m_n(1+Q3), epsilon=n_B m_n(1+Q7); independent knot identity epsilon+P=mu_B n_B",
         "entries":rows,
     }
-    (output_dir/"prepared_eos_manifest.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
+    atomic_json(output_dir/"prepared_eos_manifest.json",manifest)
     return manifest

@@ -44,6 +44,7 @@ module ns_table_eos
         logical :: ready=.false.
     end type
     public :: audit_table_eos, init_table_eos, eos_table_at_mu, eos_table_at_pressure
+    public :: save_table_coefficients, load_table_coefficients
 contains
     subroutine audit_table_eos(raw,audit,status)
         type(normalized_table_t),intent(in)::raw
@@ -176,6 +177,87 @@ contains
         end if
         model%raw=raw; model%ready=.true.; call clear_status(status)
     end subroutine init_table_eos
+
+    ! Cache format is private to a source/compiler/kind/endian keyed artifact.
+    ! The raw table stays authoritative and is not duplicated in this stream.
+    subroutine save_table_coefficients(path,model,audit,status,tag)
+        character(len=*),intent(in)::path
+        character(len=64),intent(in)::tag
+        type(table_eos_t),intent(in)::model
+        type(table_audit_t),intent(in)::audit
+        type(status_t),intent(out)::status
+        integer::u,ios,i
+        call fail_status(status,NS_INVALID_INPUT,'environment','coefficient write failed')
+        if(.not.model%ready.or..not.audit%fully_admitted)return
+        open(newunit=u,file=path,access='stream',form='unformatted',status='new',action='write',iostat=ios)
+        if(ios/=0)return
+        write(u,iostat=ios) 'NSCOEFF2',storage_size(1._wp),model%raw%n,tag
+        if(ios==0)write(u,iostat=ios) model%logn_knots,model%mu_knots
+        do i=1,model%raw%n-1
+            if(ios/=0)exit
+            associate(c=>model%p_cells(i))
+                write(u,iostat=ios)c%u0,c%h,c%a0,c%a1,c%a2,c%a3,c%min_dg_du,c%right_slope
+            end associate
+        enddo
+        if(ios==0)write(u,iostat=ios)'ENDCOEF2'
+        if(ios/=0)then
+            close(u);return
+        endif
+        close(u,iostat=ios)
+        if(ios==0)call clear_status(status)
+    end subroutine
+
+    subroutine load_table_coefficients(path,raw,model,audit,status,tag)
+        character(len=*),intent(in)::path
+        character(len=64),intent(in)::tag
+        type(normalized_table_t),intent(in)::raw
+        type(table_eos_t),intent(out)::model
+        type(table_audit_t),intent(out)::audit
+        type(status_t),intent(out)::status
+        integer::u,ios,i,n,bits
+        character(len=8)::magic
+        character(len=64)::stored_tag
+        real(wp)::g0,g1,tol
+        model=table_eos_t();audit=table_audit_t()
+        call fail_status(status,NS_INVALID_INPUT,'data','invalid cached coefficient stream')
+        if(.not.raw%ready.or.raw%n<2)return
+        open(newunit=u,file=path,access='stream',form='unformatted',status='old',action='read',iostat=ios)
+        if(ios/=0)return
+        read(u,iostat=ios)magic,bits,n,stored_tag
+        if(ios/=0)goto 900
+        if(magic/='NSCOEFF2'.or.bits/=storage_size(1._wp).or.n/=raw%n.or.tag/=stored_tag)goto 900
+        allocate(model%logn_knots(n),model%mu_knots(n),model%p_cells(n-1))
+        read(u,iostat=ios)model%logn_knots,model%mu_knots
+        if(ios/=0)goto 900
+        if(.not.all(ieee_is_finite(model%logn_knots)).or..not.all(ieee_is_finite(model%mu_knots)))goto 900
+        if(any(model%mu_knots<=0._wp).or.any(model%mu_knots(2:)<=model%mu_knots(:n-1)))goto 900
+        do i=1,n-1
+            associate(c=>model%p_cells(i))
+                read(u,iostat=ios)c%u0,c%h,c%a0,c%a1,c%a2,c%a3,c%min_dg_du,c%right_slope
+                if(ios/=0)goto 900
+                if(.not.all(ieee_is_finite([c%u0,c%h,c%a0,c%a1,c%a2,c%a3,c%min_dg_du,c%right_slope])))goto 900
+                if(c%h<=0._wp.or.c%u0/=log(raw%pressure_pa(i)))goto 900
+                if(c%h/=log(raw%pressure_pa(i+1))-log(raw%pressure_pa(i)))goto 900
+                g0=raw%energy_j_m3(i)-raw%pressure_pa(i)
+                g1=raw%energy_j_m3(i+1)-raw%pressure_pa(i+1)
+                tol=256._wp*epsilon(1._wp)*max(abs(g1),abs(g0),1._wp)
+                if(c%a0/=g0.or.abs(c%a0+c%a1+c%a2+c%a3-g1)>tol.or.c%min_dg_du< -tol)goto 900
+                c%ready=.true.
+            end associate
+        enddo
+        read(u,iostat=ios)magic
+        if(ios/=0.or.magic/='ENDCOEF2')goto 900
+        read(u,iostat=ios)magic(:1)
+        if(.not.is_iostat_end(ios))goto 900
+        close(u)
+        model%raw=raw;model%ready=.true.
+        audit%row_count=n;audit%interval_count=n-1;audit%admitted_intervals=n-1
+        audit%fully_admitted=.true.
+        call clear_status(status)
+        return
+900     close(u)
+        model=table_eos_t()
+    end subroutine
 
     subroutine construct_pchip(raw,cells,slopes,status)
         type(normalized_table_t),intent(in)::raw

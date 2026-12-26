@@ -126,7 +126,7 @@ program compose_eos_fortran
         ',"symmetry_second_derivative_mev":'//trim(real_text(rmf_diagnostic%symmetry_second_derivative))// &
         ',"symmetry_pnm_minus_snm_mev":'//trim(real_text(rmf_diagnostic%symmetry_pnm_minus_snm))//'}'
     endif
-  case('read')
+  case('read','read-internal')
     if(narg/=3)then;call emit_failure('read requires input CompOSE directory and output directory');stop 2;endif
     call read_compose(trim(arg1),eos,status)
     if(status/='ok')then;call emit_failure(trim(status));stop 3;endif
@@ -134,8 +134,10 @@ program compose_eos_fortran
     if(status/='ok')then;call emit_failure(trim(status));stop 3;endif
     call write_metadata(trim(arg2)//'/eos_data.nml',eos,status)
     if(status/='ok')then;call emit_failure(trim(status));stop 3;endif
-    call write_normalized_csv(trim(arg2)//'/normalized_eos.csv',eos,status)
-    if(status/='ok')then;call emit_failure(trim(status));stop 3;endif
+    if(trim(action)=='read')then
+      call write_normalized_csv(trim(arg2)//'/normalized_eos.csv',eos,status)
+      if(status/='ok')then;call emit_failure(trim(status));stop 3;endif
+    endif
     write(*,'(a)')'{"status":"ok","operation":"read","n":'//integer_text(eos%n)//'}'
   case('verify')
     if(narg/=3)then;call emit_failure('verify requires CompOSE directory and JSON output path');stop 2;endif

@@ -1,6 +1,7 @@
 """Public Python API backed by the native Fortran EOS reader/writer/verifier."""
 from __future__ import annotations
 import hashlib
+import os
 import json
 import tempfile
 from pathlib import Path
@@ -8,7 +9,8 @@ from .native import project_root as _package_source_root
 from typing import Any
 from .eos_data import EOSData
 from .physical_domain import physical_domain_report
-from .native import run_native, NativeFeatureUnavailable, NativeExecutionError
+from .artifact import artifact, source_hashes, sha256, materialize, build_key, python_identity, atomic_json, canonical
+from .native import executable, run_native, NativeFeatureUnavailable, NativeExecutionError
 
 def read_compose(directory: str | Path) -> EOSData:
     """Read a cold 1-D CompOSE slice with the Fortran reader."""
@@ -16,7 +18,7 @@ def read_compose(directory: str | Path) -> EOSData:
     with tempfile.TemporaryDirectory(prefix="compose-eos-read-") as td:
         target = Path(td) / "internal"
         target.mkdir()
-        run_native("read", source, target)
+        run_native("read" if os.environ.get("COMPOSE_EOS_FORTRAN_EXE") else "read-internal", source, target)
         return EOSData.from_internal_directory(target, source_dir=str(source))
 
 def write_compose(directory: str | Path, data: EOSData, copy_from: str | Path | None = None, *,
@@ -89,11 +91,51 @@ def check_consistency(data: EOSData, verbose: bool = True, *,
             "note":"C7-C9 are diagnostics; the native hard gate is C1-C6/C10/C11."},
         "native_report":raw}
 
-def normalize_compose(directory: str | Path, output_csv: str | Path) -> Path:
-    output=Path(output_csv).expanduser().resolve();output.parent.mkdir(parents=True,exist_ok=True)
-    run_native("normalize",Path(directory).expanduser().resolve(),output)
-    return output
+def compose_input_hashes(directory):
+    directory=Path(directory).resolve()
+    return {name:sha256(directory/name) if (directory/name).is_file() else None
+            for name in ("eos.nb","eos.t","eos.yq","eos.thermo","eos.compo")}
 
+def validate_normalized(path):
+    import numpy as np
+    a=np.genfromtxt(path,delimiter=",",names=True)
+    a=np.atleast_1d(a)
+    if len(a)<3: raise ValueError("Normalized EOS has too few rows")
+    for k in a.dtype.names:
+        if not np.all(np.isfinite(a[k])): raise ValueError("Nonfinite normalized EOS")
+    for x,y,factor in (("n_b_fm3","n_b_m3",1e45),("pressure_mev_fm3","pressure_pa",1.602176634e32),
+                        ("energy_mev_fm3","energy_j_m3",1.602176634e32),("mu_b_mev","mu_b_j",1.602176634e-13)):
+        if not np.allclose(a[x]*factor,a[y],rtol=2e-14,atol=0):
+            raise ValueError("Normalized EOS unit conversion mismatch: "+x)
+    if not np.all(np.diff(a["n_b_fm3"])>0):
+        raise ValueError("Invalid density ordering")
+    return len(a)
+
+def normalize_artifact(directory):
+    directory=Path(directory).expanduser().resolve()
+    root=_package_source_root()
+    exe=executable()
+    def spec():
+        return {"input":compose_input_hashes(directory),"native_sha256":sha256(exe),
+                "sources":source_hashes(root,["fortran_eos/src","fortran_eos/app","fortran_eos/build.sh","python_frontend/compose_eos"]),
+                "compiler":build_key(exe) if not os.environ.get("COMPOSE_EOS_FORTRAN_EXE") else {"override":str(exe)},
+                "python":python_identity(),"options":{"operation":"normalize","units":"CompOSE-MeV-fm/SI","seed":None}}
+    def build(d):
+        report=run_native("normalize",directory,d/"normalized.csv")
+        if report.get("status")!="ok": raise ValueError("Native normalization did not succeed")
+        atomic_json(d/"native.json",report)
+    def validate(d):
+        if validate_normalized(d/"normalized.csv")!=json.loads((d/"native.json").read_text())["n"]:
+            raise ValueError("Normalized EOS row count mismatch")
+    return artifact("eos-normalized",spec,build,validate,root=root)
+
+def normalize_compose(directory: str | Path, output_csv: str | Path) -> Path:
+    result=normalize_artifact(directory)
+    target=materialize(result.path/"normalized.csv",Path(output_csv).expanduser().resolve())
+    receipt=target.with_suffix(target.suffix+".artifact.json")
+    ref=result.ref("normalized.csv")
+    if not receipt.is_file() or receipt.read_bytes()!=canonical(ref)+b"\n":atomic_json(receipt,ref)
+    return target
 
 # Source-authoritative row selections admitted by E390-01C. Row numbers are
 # 1-based positions in the immutable eos.nb source grid, not density thresholds.

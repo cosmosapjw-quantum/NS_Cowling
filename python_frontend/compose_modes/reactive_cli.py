@@ -35,7 +35,13 @@ def run(a):
     if a.output.exists() or a.output.is_symlink():
         raise ValueError("choose a new receipt path")
     runtime = _runtime()
-    if a.cmd=="sfho-npemu":
+    if a.cmd=="sfho-joined":
+        from .joined import joined_spectrum
+        result = joined_spectrum(a.density_fm3, a.window_hz, core_points=a.core_points,
+                                 native_samples=a.native_samples, response_points=a.response_points,
+                                 surface_h=a.surface_h, ell=a.ell, m=a.m, base_intervals=a.base_intervals,
+                                 step_hz=a.step_hz, steps=a.steps, join_end=a.join_end, rate_end=a.rate_end)
+    elif a.cmd=="sfho-npemu":
         from .npemu import npemu_spectrum
         result = npemu_spectrum(a.density_fm3,a.window_hz,core_points=a.core_points,
                                 native_samples=a.native_samples,response_points=a.response_points,

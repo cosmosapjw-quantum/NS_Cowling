@@ -183,6 +183,11 @@ def _resample(fit,core,nc,points):
             ns = np.sort(np.r_[ns,.25])
         else:
             ns[i] = .25
+    return _equilibria(fit, core, ns)
+
+
+def _equilibria(fit, core, ns):
+    """Solve the two isentropic equilibrium constraints on a supplied grid."""
     x = np.log([r["n"] for r in core])
     seed = CubicSpline(x,[[r["T"],r["mu"]] for r in core],axis=0)
     samples = {}

@@ -9,6 +9,7 @@ it does not establish a coupled full-GR–RKTE–NS_URCA dynamical model.
 
 ## Mode identification and numerical checks
 
+- [Three g-mode decay rates on a fixed SFHo equilibrium](docs/production/JOINED_RESPONSE.md) tests the opt-in `sfho-joined` composition law, a matched one-rate control and transfer of Cowling weights to full GR.
 - [Coupled npeμ response and exact single-channel reduction](docs/production/MULTICOMPONENT.md) derives the inverse sound-speed poles and checks nine earlier cold npe frequencies.
 - [Two-current radiating modes](docs/production/MUON_GR.md) compares local g2 and g1 solutions on the fixed-entropy SFHo star.
 - [Finite-rate SFHo calculations](docs/production/FINITE_REACTIONS.md) cover complex Cowling continuation, a damping work integral and two local radiating GR poles with modified Urca.

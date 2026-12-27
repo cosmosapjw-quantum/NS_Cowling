@@ -64,7 +64,7 @@ def _geometry(bg, profile, samples):
     return PchipInterpolator(t, data, extrapolate=False), cuts
 
 
-def _match(geometry, profile, t_match, ell, hz, rtol):
+def _match(geometry, profile, t_match, ell, hz, rtol, atoms=None):
     data, cuts = geometry
     s = -1j*math.tau*hz
     k2 = -(s/299792.458)**2
@@ -73,8 +73,19 @@ def _match(geometry, profile, t_match, ell, hz, rtol):
         E, lapse, g, inv, h = data(t)
         # Clamp only endpoint roundoff. The profile has already been
         # required to cover the whole hydrostatic domain.
-        d1, d2, b1, b2 = profile(min(profile.x[-1], max(profile.x[0], h)))
-        gap = d1*s/(s+b1*lapse) + d2*s/(s+b2*lapse)
+        h = min(profile.x[-1], max(profile.x[0], h))
+        if atoms is None:
+            d1, d2, b1, b2 = profile(h)
+            gap = d1*s/(s+b1*lapse) + d2*s/(s+b2*lapse)
+        else:
+            # Independently interpolate the complex endpoint responses at
+            # the same local lapse. No pole matching between neighbours.
+            j = max(1, int(np.searchsorted(profile.x, h)))
+            a, u, v, p, q = atoms[j-1]
+            b, U, V, P, Q = atoms[j]
+            t_cell = (h-a)/(b-a)
+            gap = ((1-t_cell)*(u*s/(s+p*lapse)+v*s/(s+q*lapse)) +
+                   t_cell*(U*s/(s+P*lapse)+V*s/(s+Q*lapse)))
         a = inv-gap
         r, u = math.exp(t), lapse*lapse
         # x = exp(Lambda) xi^r/r^(ell-1)
@@ -106,7 +117,8 @@ def _match(geometry, profile, t_match, ell, hz, rtol):
     return det, abs(det)/a/b
 
 
-def pressure_root(bg, seed_hz, profile, *, ell=2, samples=32769, match=.44, rtol=2e-11):
+def pressure_root(bg, seed_hz, profile, *, ell=2, samples=32769, match=.44, rtol=2e-11,
+                  interpolation="columns"):
     """Refine a local seed with [h, D1, D2, b1, b2] rows, linear in h.
 
     Order the rates b1 <= b2 throughout the table.
@@ -120,14 +132,17 @@ def pressure_root(bg, seed_hz, profile, *, ell=2, samples=32769, match=.44, rtol
     if (type(seed_hz) not in (float, int, complex) or not cmath.isfinite(seed_hz)
             or seed_hz.real <= 0):
         raise ValueError("expected a positive-real-part seed")
+    if interpolation not in ("columns", "measure"):
+        raise ValueError("unknown interpolation")
     rate = _profile(bg, profile)
+    atoms = np.asarray(profile, dtype=float) if interpolation == "measure" else None
     material = _geometry(bg, rate, samples)
     t = math.log(match*bg.radius_km)
     if not material[0].x[0] < t < material[0].x[-1]:
         raise ValueError("match outside the star")
 
     def residual(hz):
-        return _match(material, rate, t, ell, hz, rtol)
+        return _match(material, rate, t, ell, hz, rtol, atoms)
 
     # Secant on the unnormalized determinant. Use relative line mismatch
     # for acceptance only, since complex normalization changes the slope.

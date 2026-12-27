@@ -68,6 +68,13 @@ def npemu_mobility(rows):
     surfaces and the domain of the rate approximation. The kinetic law
     is dY/dtau = -L @ (mu_p + mu_l - mu_n), ordered as electron, muon.
     """
+    return _mobility(rows, .22)
+
+
+def _mobility(rows, lower):
+    """Apply the same local checks on a caller's calibrated homogeneous domain."""
+    if lower not in (.16,.22):
+        raise ValueError("unknown core domain")
     try:
         raw = [[row[k] for k in ("n","T","Ye","Ymu")] for row in rows]
     except (TypeError, KeyError) as exc:
@@ -77,7 +84,7 @@ def npemu_mobility(rows):
         raise ValueError("expected nonempty, real local states")
     states = np.asarray(raw,dtype=float)
     n,t,ye,ym = states.T
-    if not (np.isfinite(states).all() and np.all((.22 <= n)&(n <= .55))
+    if not (np.isfinite(states).all() and np.all((lower <= n)&(n <= .55))
             and np.all((0 <= t)&(t <= 4.95)) and np.all((ye > 0)&(ym > 0))
             and np.all((ye <= .13)&(ym <= .13))):
         raise ValueError("outside SFHo local rate domain")

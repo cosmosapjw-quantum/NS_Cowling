@@ -22,10 +22,15 @@ def main(argv=None):
     reactive_cli.add_arguments(sub.add_parser("sfho-npemu",allow_abbrev=False,
                                                 help="Isentropic two-channel SFHo modes"),
                                multicomponent=True)
+    joined = sub.add_parser("sfho-joined", allow_abbrev=False,
+                            help="Fixed equilibrium with a quadratic composition extension")
+    reactive_cli.add_arguments(joined, multicomponent=True)
+    joined.add_argument("--join-end", type=float, default=.115, help="Composition join end in fm^-3")
+    joined.add_argument("--rate-end", type=float, default=.22, help="Mobility join end in fm^-3")
     a=p.parse_args(argv)
-    if a.cmd in ("cowling","sfho","sfho-reactive","sfho-npemu"):
+    if a.cmd in ("cowling","sfho","sfho-reactive","sfho-npemu","sfho-joined"):
         try:
-            if a.cmd in ("sfho-reactive","sfho-npemu"):
+            if a.cmd in ("sfho-reactive","sfho-npemu","sfho-joined"):
                 return reactive_cli.run(a)
             return cowling_cli.run(a) if a.cmd=="cowling" else sfho.run(a)
         except (OSError,ValueError,RuntimeError,ArithmeticError) as e:

@@ -93,7 +93,10 @@ def inverse_change(hz, weights, poles, lapse=1., fraction=1.):
 
 
 class _Spectrum:
-    def __init__(self,bg,table):
+    def __init__(self,bg,table,interpolation='columns'):
+        if interpolation not in ("columns","measure"):
+            raise ValueError("expected columns or measure interpolation")
+        self.interpolation = interpolation
         a = _real(table,"two-pole response")
         if (a.ndim!=2 or a.shape[1]!=5 or not 2<=len(a)<=8192 or
                 np.any(a[:,1:]<0) or np.any(a[:,3]>a[:,4])):
@@ -103,7 +106,13 @@ class _Spectrum:
         self.table = a
         self.meta = dict(model="two_poles",profile=a.tolist(),profile_sha256=digest(a.tolist()))
 
+        if interpolation == "measure":
+            self.meta["interpolation"] = "linear_positive_measure"
+
     def stages(self,data):
+        if self.interpolation == "measure":
+            from .measure import interpolate_measure
+            return interpolate_measure(data["h"],self.table)
         return tuple(np.column_stack([np.interp(data["h"],self.knots,col)
                                       for col in block.T])
                      for block in (self.table[:,1:3],self.table[:,3:5]))
@@ -136,11 +145,11 @@ class _Lift:
         return inverse_poles(ce,np.ones_like(ce),H,d,L)
 
 
-def continue_matrix(background, window_hz, *, profile, ell=2, m=0,
+def continue_matrix(background, window_hz, *, profile, ell=2, m=0, interpolation="columns",
                     step_hz=2., base_intervals=2048, steps=2):
     """Follow positive-frequency modes using the two-pole inverse response."""
     from .reactive import _continue
-    response = _Spectrum(background,profile)
+    response = _Spectrum(background,profile,interpolation)
     return _continue(background,window_hz,response.gap,None,ell,m,step_hz,
                      base_intervals,steps,response)
 

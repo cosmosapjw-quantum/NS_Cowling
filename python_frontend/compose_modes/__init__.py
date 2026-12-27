@@ -16,13 +16,16 @@ __all__ += ["continue_reactive", "prepare_sfho", "identify_stratified", "track_s
 
 
 __all__ += ["continue_matrix", "inverse_poles", "recover_scalar",
-            "prepare_reactive_npemu", "npemu_spectrum"]
+            "prepare_reactive_npemu", "npemu_spectrum", "prepare_joined", "joined_spectrum"]
 
 
 def __getattr__(name):
     if name in {"continue_matrix", "inverse_poles", "recover_scalar"}:
         from . import matrix_response
         return getattr(matrix_response, name)
+    if name in {"prepare_joined", "joined_spectrum"}:
+        from . import joined
+        return getattr(joined, name)
     if name in {"prepare_reactive_npemu", "npemu_spectrum"}:
         from . import npemu
         return getattr(npemu, name)

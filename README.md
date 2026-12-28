@@ -10,6 +10,7 @@ it does not establish a coupled full-GR–RKTE–NS_URCA dynamical model.
 ## Mode identification and numerical checks
 
 - [Which modes resolve a radial change in reaction rates?](docs/production/MODAL_KERNEL.md) derives the work and frequency-shift kernels, tests a near-degenerate pair against g4 and g5, and checks transfer to outgoing GR.
+- [What does a fifth radiating g mode add?](docs/production/GR_CONDITIONAL.md) derives the discrete GR sensitivity, bounds the g5 decay split at fixed lower modes and tests how the answer changes with frequency precision.
 - [Three g-mode decay rates on a fixed SFHo equilibrium](docs/production/JOINED_RESPONSE.md) tests the opt-in `sfho-joined` composition law, a matched one-rate control and transfer of Cowling weights to full GR.
 - [Coupled npeμ response and exact single-channel reduction](docs/production/MULTICOMPONENT.md) derives the inverse sound-speed poles and checks nine earlier cold npe frequencies.
 - [Two-current radiating modes](docs/production/MUON_GR.md) compares local g2 and g1 solutions on the fixed-entropy SFHo star.

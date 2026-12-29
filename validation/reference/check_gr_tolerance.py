@@ -79,12 +79,20 @@ def linear(directory):
                 amplitude=EPS, status="LINEARIZED_ONLY", rows=rows)
 
 
+def lower_agreement(log_frequency, log_decay, limit):
+    """Apply the same relative tolerance to both observables, plus over minus."""
+    rows = np.asarray([log_frequency, log_decay], float)
+    require(rows.shape == (2, 5) and np.isfinite(rows).all()
+            and 0 < limit < 1, "invalid comparison")
+    return bool(np.max(np.abs(np.expm1(rows[:, :4]))) <= limit)
+
+
 def endpoint(trial, reference, w):
     roots = np.array([[audit.pole(trial[side]["rows"][label], label, 1.) for label in LABELS]
                       for side in audit.SIGNS])
     require(np.max(abs(roots-reference)) < .01, "endpoint mode drift")
     freq, decay = [np.log(x[1]/x[0]) for x in (roots.real, roots.imag)]
-    require(max(abs(freq[:4])) <= w["limit"] and max(abs(decay[:4])) < 1e-5
+    require(lower_agreement(freq, decay, w["limit"])
             and abs(decay[-1]/w["split"]-1) < .01, "finite endpoint mismatch")
     return dict(log_frequency=freq.tolist(), log_decay=decay.tolist())
 

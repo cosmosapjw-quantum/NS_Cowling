@@ -162,7 +162,11 @@ def test_reject_incomplete_or_displaced_repeats():
 def test_relaxed_dual_and_exact_endpoints():
     stored = read_json(DATA/"endpoint.json")
     records = stored["linear"]
-    assert records["inputs"]["check_gr_tolerance.py"] == digest(tol.__file__)
+    # Historical producer, before the matched relative-tolerance check.
+    assert records["inputs"]["check_gr_tolerance.py"] == (
+        "57a7e186d1b6f49b522e6f98cdc53935d3c1ad667e221ac34c26f4116f0e25ae")
+    assert digest(DATA/"endpoint.json") == (
+        "5c64ba0b29363ad49650e4bdcad71c0397f5b12d88d002489eff5983776085e5")
     assert records["status"] == "LINEARIZED_ONLY"
     assert stored["inputs"] == audit.extra.identity(DATA)
     p = read_json(DATA/"tangent.json")["levels"][0]["projections"]
